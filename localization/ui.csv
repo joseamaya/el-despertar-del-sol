@@ -192,3 +192,21 @@ OBJ_PROV_RETURN,Lleva los fardos al ayllu,Take the bundles back to the ayllu
 DLG_PROV_END_1,"Maíz, chuño, charqui… Creíamos que no volveríamos a verlo.","Maize, chuño, charqui… We thought we would never see it again."
 DLG_PROV_END_2,Los chancas creen que en el Cusco ya no queda quien nos defienda. Tú les has dicho otra cosa.,The Chancas think there is no one left in Cusco to defend us. You have told them otherwise.
 DLG_PROV_END_3,Vuelve con nuestro curaca. Sabrá lo que has hecho.,Go back to our curaca. He will know what you have done.
+NAME_PRISONER,Preso,Prisoner
+NAME_PRISONER_ELDER,El mayor de los presos,The eldest prisoner
+OBJ_PRES_GORGE,Entra en la quebrada,Go into the ravine
+OBJ_PRES_PATROL,Un chanca vigila la quebrada ({count}),A Chanca is watching the ravine ({count})
+OBJ_PRES_LOOKOUT,Sube a la loma y mira quebrada arriba,Climb the rise and look up the ravine
+DLG_PRES_LOOKOUT_1,"Allí, junto al humo. Tres hombres atados, y los chancas comiendo a su lado.","There, by the smoke. Three men tied up, and the Chancas eating beside them."
+DLG_PRES_LOOKOUT_2,No los quieren muertos. Los quieren de guías.,They do not want them dead. They want them as guides.
+OBJ_PRES_CAMP,Echa a los chancas del campamento ({count}),Drive the Chancas out of the camp ({count})
+OBJ_PRES_FREE,Desata a los presos,Untie the prisoners
+PROMPT_UNTIE,E / A: desatar,E / A: untie
+DLG_PRES_FREED_1,Nos cogieron en Conchacalla. Querían que les enseñáramos el camino al Cusco.,They caught us at Conchacalla. They wanted us to show them the way to Cusco.
+DLG_PRES_FREED_2,"Pues lo andaréis conmigo, de vuelta con vuestra gente. Seguidme y no os separéis.","Then you will walk it with me, back to your people. Follow me and stay close."
+OBJ_PRES_LEAD,Lleva a los presos quebrada abajo,Lead the prisoners down the ravine
+OBJ_PRES_AMBUSH,¡Una emboscada! Protege a los presos ({count}),An ambush! Protect the prisoners ({count})
+OBJ_PRES_OUT,Saca a los presos de la quebrada,Get the prisoners out of the ravine
+DLG_PRES_END_1,"Señor, creí que acabaríamos llevándolos hasta el Cusco.","My lord, I thought we would end up leading them to Cusco."
+DLG_PRES_END_2,Los quilescachis no olvidan a quien no los deja atrás.,The Quilescachis do not forget those who do not leave them behind.
+DLG_PRES_END_3,Ve con nuestro curaca. Le diremos lo que has hecho.,Go to our curaca. We will tell him what you have done.

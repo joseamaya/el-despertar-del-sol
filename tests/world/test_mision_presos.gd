@@ -2,7 +2,8 @@ extends GdUnitTestSuite
 ## Mission B's zone (F10 task 6a, `docs/fases/F10-diseno-misiones.md` §4): a narrow
 ## ravine with a stream, a lookout and the scouts' camp in a hollow at the far end. The
 ## chapter loads it for the mission; the stream keeps off the path, and Cusi can walk from
-## the mouth to every point of the mission.
+## the mouth to every point of the mission, to where its warriors wait and to its
+## checkpoints.
 
 const LAYOUT: String = "res://resources/levels/presos_layout.tres"
 const SCENE: String = "res://scenes/levels/mision_presos.tscn"
@@ -60,10 +61,18 @@ func test_every_point_can_be_walked_to_from_the_mouth() -> void:
 		if i >= 10 and NavigationServer3D.map_get_iteration_id(map) > 0:
 			break
 	var from: Vector3 = level.to_global_point(_layout.start)
+	# The mission's points, and where its warriors wait and its checkpoints are (F10 6b).
+	var goals: Dictionary[String, Vector3] = {}
 	for key: StringName in _layout.points:
-		var goal: Vector3 = level.to_global_point(_layout.points[key])
+		goals[String(key)] = level.to_global_point(_layout.points[key])
+	for node: Node in level.sector.get_children():
+		for prefix: String in ["Spawn", "Wave", "Checkpoint"]:
+			if String(node.name).begins_with(prefix):
+				goals[String(node.name)] = (node as Node3D).global_position
+	for key: String in goals:
+		var goal: Vector3 = goals[key]
 		var path: PackedVector3Array = NavigationServer3D.map_get_path(map, from, goal, true)
-		assert_int(path.size()).override_failure_message(String(key)).is_greater(1)
+		assert_int(path.size()).override_failure_message(key).is_greater(1)
 		if path.size() < 2:
 			continue
 		var end: Vector3 = path[path.size() - 1]
@@ -74,3 +83,19 @@ func test_every_point_can_be_walked_to_from_the_mouth() -> void:
 			)
 			. is_less(REACHED)
 		)
+
+
+## The path ends in front of the prisoners, not among them: walking it to its end must not
+## run into one of them sitting tied (the playthrough bot did).
+func test_the_path_keeps_clear_of_the_prisoners() -> void:
+	for marker: StringName in [&"Preso_1", &"Preso_2", &"Preso_3"]:
+		var at: Vector2 = _layout.points[marker]
+		for p: int in _layout.path.size() - 1:
+			var near: Vector2 = Geometry2D.get_closest_point_to_segment(
+				at, _layout.path[p], _layout.path[p + 1]
+			)
+			(
+				assert_float(at.distance_to(near))
+				. override_failure_message("the path runs into %s" % marker)
+				. is_greater(2.5)
+			)
