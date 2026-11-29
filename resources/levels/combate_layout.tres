@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="SectorLayout" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sector_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+size = Vector2(120, 170)
+has_huaca = false
+has_llamas = false
+side_max_rise = 8.0
+side_far_grade = 0.15
+side_cell = 8.0
+profile = PackedVector2Array(85, -1, 70, 0, 50, 3, 30, 6.5, 10, 10, -10, 13.5, -30, 17, -40, 19, -50, 23.5, -55, 24, -70, 24.6, -78, 28, -85, 34)
+corridor = PackedVector2Array(85, 46, 60, 44, 20, 44, -30, 40, -52, 34, -70, 28, -85, 22)
+path = PackedVector2Array(0, 80, 1, 64, -2, 46, -3, 26, 0, 8, 3, -10, 2, -28, 0, -44, 0, -56)
+path_width = 2.8
+boundary_walls = PackedVector4Array(-24, 82.5, 24, 82.5)
+boundary_height = 0.75
+start = Vector2(0, 76)
+mentor = Vector2(3, 74)
+ending = Vector2(0, -52)
+cusco_view = Vector2(30, 620)
+points = Dictionary[StringName, Vector2]({
+&"Ladera": Vector2(-2, 50),
+&"Curaca_1": Vector2(-7, -62),
+&"Curaca_2": Vector2(0, -64),
+&"Curaca_3": Vector2(7, -62),
+&"Rellano": Vector2(0, -54)
+})
+checkpoints = PackedVector2Array(-3, 30)
+encounters = PackedVector3Array(-1, 18, 9, 1, -24, 10)
+encounter_enemies = PackedInt32Array(3, 4)
+encounter_reinforcements = PackedVector3Array(0, 0, 0, 20, -34, 2)
+houses = PackedVector3Array(-14, 70, 90, 14, 66, 270, -18, 58, 90, 20, 76, 180, -28, -70, 0, 26, -72, 0)
+stone_houses = PackedInt32Array(4, 5)
+props = PackedVector4Array(-11, 66, 0, 0, -9.5, 69, 0, 4, 11, 62, 30, 2, 10, 64.5, 0, 3)
+hearth_smoke_height = 2.5
+corrals = PackedVector3Array(-24, 40, 4)
+crags = PackedVector3Array(-26, -6, 5, 28, 6, 6, -14, -48, 5, 15, -49, 6, -30, -47, 7, 32, -45, 7, 40, 30, 5, -42, 20, 5)
+rock_count = 70
+ichu_corridor_density = 0.1
+ichu_side_density = 0.5
