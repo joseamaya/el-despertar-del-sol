@@ -3,7 +3,8 @@ extends Node
 ## Plays the whole vertical slice like a quick player (F4 task 12): walks the path with the
 ## game camera, reads every line, does Vicaquirao's drills (task 12a), makes the offering,
 ## helps the ayllu and frees the llamas, fights every skirmish with lock-on and light
-## attacks, and reaches the end.
+## attacks, and reaches the end. In a mission with an escort (F10 task 6b) it leads the
+## freed people back down the path, waiting for them when they fall behind.
 ## The player cannot die (it measures the slice, not the bot's skill). Gives up with an
 ## error if a step takes too long. Not part of the game: tools/scene_benchmark.gd adds it
 ## (--playthrough).
@@ -33,6 +34,8 @@ const REACT_EARLY: float = 0.05
 const GUARD_HOLD: float = 0.4
 ## Longest a step may take before the bot reports it stuck.
 const STEP_TIMEOUT: float = 150.0
+## While escorting, it waits when one of the freed falls this far behind.
+const ESCORT_WAIT: float = 6.0
 
 @export var slice: SliceDirector
 @export var level: SectorLevel
@@ -42,6 +45,8 @@ const STEP_TIMEOUT: float = 150.0
 @export var interaction: InteractionPoint
 ## Optional: Vicaquirao's drills.
 @export var drill: TrainingDrill
+## Optional: the people it frees and leads (ESCORT steps).
+@export var escort: EscortParty
 
 var _path: PackedVector2Array = PackedVector2Array()
 var _next: int = 1
@@ -76,7 +81,13 @@ func _physics_process(delta: float) -> void:
 	if _step_time > STEP_TIMEOUT:
 		_done = true
 		_release()
-		stuck.emit("step %d (%s) took over %d s" % [slice.flow.index(), _describe(), STEP_TIMEOUT])
+		var at: Vector2 = _layout_point(level.player.global_position)
+		stuck.emit(
+			(
+				"step %d (%s) took over %d s, the player at (%.1f, %.1f)"
+				% [slice.flow.index(), _describe(), STEP_TIMEOUT, at.x, at.y]
+			)
+		)
 		return
 	if dialogue.is_playing():
 		_release()
@@ -106,6 +117,8 @@ func _physics_process(delta: float) -> void:
 			_walk_towards(_layout_point(level.marker_position(step.marker)))
 		SliceStep.Kind.DRILL:
 			_train(step, delta)
+		SliceStep.Kind.ESCORT:
+			_lead(step)
 		_:
 			_release()
 
@@ -128,6 +141,9 @@ func _on_step_started(step: SliceStep) -> void:
 	_step = step
 	_step_time = 0.0
 	_wait = 0.0
+	if step.kind == SliceStep.Kind.ESCORT:
+		# Back down the path from wherever it stands.
+		_next = _closest_path_index(_layout_point(level.player.global_position)) + 1
 
 
 func _on_act_changed(act: SliceStep.Act) -> void:
@@ -152,7 +168,7 @@ func _keep_alive() -> void:
 	(level.player.get_node(^"Stamina") as StaminaComponent).reset()
 
 
-## Walks the path forward until its closest point to `goal`, then straight to it.
+## Walks the path, forward or back, until its closest point to `goal`, then straight to it.
 func _walk_towards(goal: Vector2) -> void:
 	var at: Vector2 = _layout_point(level.player.global_position)
 	var closest: int = _closest_path_index(goal)
@@ -162,7 +178,22 @@ func _walk_towards(goal: Vector2) -> void:
 		if at.distance_to(target) < REACH:
 			_next += 1
 			return
+	elif _next - 1 > closest:
+		target = _path[_next - 1]
+		if at.distance_to(target) < REACH:
+			_next -= 1
+			return
 	_head_to(level.to_global_point(target))
+
+
+## Heads for the step's marker, stopping while any of the freed lag behind.
+func _lead(step: SliceStep) -> void:
+	if escort != null:
+		for p: Prisoner in escort.free_members():
+			if p.global_position.distance_to(level.player.global_position) > ESCORT_WAIT:
+				_release()
+				return
+	_walk_towards(_layout_point(level.marker_position(step.marker)))
 
 
 func _fight_or_walk(zone: Vector3, delta: float) -> void:

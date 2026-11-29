@@ -52,6 +52,10 @@ const ACTION_RESTART: StringName = &"restart"
 ## Scouts (F9 task 12): the warrior of these indices of `spawn_points` walks this route
 ## (global points) until it notices the player.
 @export var patrol_routes: Dictionary[int, PackedVector3Array] = {}
+## Ambushes (F10 task 6b): the warriors of these zones (1-based) know where the player is
+## as soon as start_zone() places them, and come out for him. Not on a retry: then they
+## wait where they hid.
+@export var ambush_zones: PackedInt32Array = PackedInt32Array()
 
 var state: EncounterState = EncounterState.FIGHTING
 ## Zone being fought (1-based); 0 before the first one.
@@ -136,6 +140,9 @@ func start_zone(zone: int) -> void:
 	_spawn_zone(zone)
 	_disengage()
 	state = EncounterState.FIGHTING
+	if ambush_zones.has(zone):
+		for enemy: EnemyController in alive_enemies():
+			enemy.perception.alert_to(player.global_position)
 	encounter_started.emit()
 
 

@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="SliceSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/slice_sequence.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/systems/slice_step.gd" id="2_step"]
+[ext_resource type="Resource" path="res://resources/dialogue/presos/mirador.tres" id="3_lookout"]
+[ext_resource type="Resource" path="res://resources/dialogue/presos/liberados.tres" id="4_freed"]
+[ext_resource type="Resource" path="res://resources/dialogue/presos/salida.tres" id="5_out"]
+
+[sub_resource type="Resource" id="Step_Gorge"]
+script = ExtResource("2_step")
+act = 1
+kind = 0
+marker = &"Boca"
+radius = 6.0
+objective = &"OBJ_PRES_GORGE"
+checkpoint = &"Start"
+
+[sub_resource type="Resource" id="Step_Patrol"]
+script = ExtResource("2_step")
+act = 3
+kind = 1
+zone = 1
+objective = &"OBJ_PRES_PATROL"
+
+[sub_resource type="Resource" id="Step_Lookout"]
+script = ExtResource("2_step")
+act = 1
+kind = 0
+marker = &"Mirador"
+radius = 6.0
+objective = &"OBJ_PRES_LOOKOUT"
+checkpoint = &"Checkpoint1"
+
+[sub_resource type="Resource" id="Step_See"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("3_lookout")
+look_at = &"Campamento"
+look_pitch = -0.12
+
+[sub_resource type="Resource" id="Step_Camp"]
+script = ExtResource("2_step")
+act = 3
+kind = 1
+zone = 2
+objective = &"OBJ_PRES_CAMP"
+wave_notice = &"NOTICE_REINFORCEMENTS"
+
+[sub_resource type="Resource" id="Step_Free1"]
+script = ExtResource("2_step")
+act = 1
+kind = 4
+marker = &"Preso_1"
+radius = 2.0
+prompt = &"PROMPT_UNTIE"
+objective = &"OBJ_PRES_FREE"
+checkpoint = &"Checkpoint2"
+
+[sub_resource type="Resource" id="Step_Free2"]
+script = ExtResource("2_step")
+act = 1
+kind = 4
+marker = &"Preso_2"
+radius = 2.0
+prompt = &"PROMPT_UNTIE"
+objective = &"OBJ_PRES_FREE"
+
+[sub_resource type="Resource" id="Step_Free3"]
+script = ExtResource("2_step")
+act = 1
+kind = 4
+marker = &"Preso_3"
+radius = 2.0
+prompt = &"PROMPT_UNTIE"
+objective = &"OBJ_PRES_FREE"
+
+[sub_resource type="Resource" id="Step_Freed"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("4_freed")
+
+[sub_resource type="Resource" id="Step_Lead"]
+script = ExtResource("2_step")
+act = 1
+kind = 8
+marker = &"Emboscada"
+radius = 7.0
+objective = &"OBJ_PRES_LEAD"
+
+[sub_resource type="Resource" id="Step_Ambush"]
+script = ExtResource("2_step")
+act = 3
+kind = 1
+zone = 3
+objective = &"OBJ_PRES_AMBUSH"
+
+[sub_resource type="Resource" id="Step_Out"]
+script = ExtResource("2_step")
+act = 4
+kind = 8
+marker = &"Boca"
+radius = 7.0
+objective = &"OBJ_PRES_OUT"
+
+[sub_resource type="Resource" id="Step_Thanks"]
+script = ExtResource("2_step")
+act = 4
+kind = 3
+dialogue = ExtResource("5_out")
+
+[resource]
+script = ExtResource("1_seq")
+steps = Array[ExtResource("2_step")]([SubResource("Step_Gorge"), SubResource("Step_Patrol"), SubResource("Step_Lookout"), SubResource("Step_See"), SubResource("Step_Camp"), SubResource("Step_Free1"), SubResource("Step_Free2"), SubResource("Step_Free3"), SubResource("Step_Freed"), SubResource("Step_Lead"), SubResource("Step_Ambush"), SubResource("Step_Out"), SubResource("Step_Thanks")])
