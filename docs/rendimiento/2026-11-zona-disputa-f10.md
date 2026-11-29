@@ -1,4 +1,4 @@
-# Rendimiento · la zona de la misión C (F10, tarea 7a)
+# Rendimiento · la misión C, el pueblo del camino (F10, tareas 7a y 7b)
 
 **Fecha:** 2026-11-28 · **Equipo:** la GPU de referencia (Intel RPL-S, Vulkan) ·
 **Renderer:** Mobile · **3D:** 83 %.
@@ -51,8 +51,77 @@ Benchmark: el recorrido entero del camino (`--walk`), dos pasadas.
 **Lo que dice:** con 19 casas cuesta lo mismo que la quebrada. Sobra margen para los tres
 exploradores y la gente del pueblo de la 7b.
 
+## La misión (7b)
+
+**La secuencia** (`resources/slice/mision_disputa.tres`), según el diseño (§5):
+1. **Llegada a la plazuela.**
+2. **El anciano:** el Inca se ha ido a Caquia Xaquixaguana con los más de los pueblos; el
+   que se queda, muere.
+3. **La mujer:** aquí están sus chacras y sus muertos; ella no se va.
+4. **Bajan tres exploradores** (dos porras y un lancero), ya lanzados contra Cusi, desde lo
+   alto del pueblo. **Punto de control** en la plazuela.
+5. **El anciano pregunta qué hacen,** y Cusi elige:
+   - **«Quedaos y luchad conmigo»:** responde la mujer: sus hombres tomarán las armas e irán
+     con él. Nadie se va.
+   - **«Que se vaya quien quiera, sin reproche»:** el anciano se despide («si algún día
+     volvemos, será a tu lado») y echa a andar con dos de los suyos por el camino de
+     Xaquixaguana. La cámara los mira irse unos segundos. La mujer cierra: los que se quedan
+     están con Cusi.
+6. Se vuelve al centro.
+
+![Gente](../img/f10/disputa-gente.jpg)
+Llegando a la plazuela: la mujer (a la derecha) mira a Cusi; el anciano y los suyos, a la
+izquierda y junto a los fardos, esperan.
+
+Así se aplican las dos decisiones de la propuesta: el curaca da las gracias solo en el centro,
+y la marcha se ve ya en el pueblo.
+
+**La decisión se guarda** como flag del capítulo: `disputa_quedarse` o `disputa_irse`.
+Las tareas 8 y 9 lo leen para el centro y para «Ante los curacas».
+
+**Nuevo en el código:** `SectorPeople.start_flag` y `wait_in_view`. La gente de un sector
+puede echar a andar cuando la secuencia tiene un flag (no solo al empezar un combate) y
+esperar a la vista hasta entonces. El anciano y los suyos son un grupo así (`Leavers`, en
+`resources/levels/disputa_leavers.tres`). El resto del pueblo, sentado o de pie por la
+plazuela y junto a los fardos, está en `disputa_people.tres`.
+
+**canon-check de los textos:**
+
+| Afirmación | Estado | Fuente / fila |
+| --- | --- | --- |
+| Viracocha se ha ido a Caquia Xaquixaguana | Registrada · Según los cronistas | «Huida» |
+| Con él, los más de los pueblos de alrededor | Registrada · Según los cronistas | Betanzos, cap. VI; misión C del registro |
+| Un pueblo partido entre irse y quedarse | Registrada · Según los cronistas + Licencia | Misión C del registro |
+| Cusi deja irse sin reproche y promete la vuelta | Registrada · Según los cronistas | «Los que se fueron vuelven» (Betanzos, cap. IX) |
+| Chacras y muertos que cuidar | Sin afirmación histórica concreta | — |
+
+No hay entradas nuevas para el registro. La grafía (Caquia Xaquixaguana, Xaquixaguana)
+es la del registro.
+
+**La partida del bot** (`--playthrough`) en la GPU de referencia, dos veces. El bot elige
+siempre la primera opción, «Quedaos»; la otra rama la cubren las pruebas.
+
+| | Partida 1 | Partida 2 |
+| --- | --- | --- |
+| Terminada | Sí | Sí |
+| Tiempo de juego | 60 s | 62 s |
+| FPS medios | 149,6 | 147,6 |
+| 1 % más lento | 101 FPS | 102 FPS |
+| Frames de más de 16,7 ms | 1 | 1 |
+| Primitivas máx. | 0,50 M | 0,50 M |
+
+**El frame lento** es siempre el mismo: unos 22 ms, al aparecer los tres exploradores, sin
+compilar shaders. Es un solo frame y no se ha investigado.
+
+**Es una misión corta:** el bot la hace en un minuto, y una persona que lea tardará algo
+más. Es la misión de hablar; las otras dos son de recorrido.
+
 ## Sin verificar
 
-- **Andarla a mano.** Solo la ha recorrido el benchmark.
-- **Las llamas** del diseño no están: el corral está vacío. Las llamas del kit van unidas a
-  la escena de la familia de Carmenca. Se pueden añadir en la 7b si hacen falta.
+- **Jugarla a mano.** En especial:
+  - si la decisión se entiende y pesa;
+  - si la marcha del anciano se ve bien;
+  - si un combate tan corto basta.
+- **La rama «Que se vaya quien quiera» en la GPU:** solo la han recorrido las pruebas,
+  sin ventana.
+- **Las llamas** del diseño no están: el corral sigue vacío.

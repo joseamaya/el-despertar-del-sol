@@ -27,8 +27,8 @@ const CHARACTER_LAYER: int = 1 << 1
 @export var level: SectorLevel
 ## The mannequin every character of the slice shares.
 @export var model_scene: PackedScene
-## Optional: says when the walkers set off (`SectorPeople.start_zone`). Without it they
-## set off at once.
+## Optional: says when the walkers set off (`SectorPeople.start_zone`, `start_flag`).
+## Without it they set off at once.
 @export var slice: SliceDirector
 
 var _bodies: Array[Node3D] = []
@@ -38,13 +38,13 @@ var _wait: PackedFloat32Array = PackedFloat32Array()
 var _anims: Array[AnimationPlayer] = []
 var _cull_left: float = 0.0
 var _spoken: Array[bool] = []
-## The walkers wait, hidden, until they set off.
+## The walkers wait, hidden (or in view: `SectorPeople.wait_in_view`), until they set off.
 var _held: bool = false
 
 
 func _ready() -> void:
 	assert(people != null and level != null and model_scene != null, "SectorCrowd: parts.")
-	_held = people.start_zone > 0 and slice != null
+	_held = (people.start_zone > 0 or people.start_flag != &"") and slice != null
 	if _held:
 		slice.step_started.connect(_on_step_started)
 	# After the level has built the sector and its collision.
@@ -79,6 +79,7 @@ func set_off() -> void:
 	_held = false
 	for i: int in _bodies.size():
 		if _bodies[i] != null and _walks(i):
+			_face(_bodies[i], level.to_global_point(people.people[i].route[_next[i]]))
 			_play(_bodies[i], people.walk_clip if _wait[i] <= 0.0 else people.people[i].clip)
 	_cull()
 
@@ -125,11 +126,12 @@ func _spawn_all() -> void:
 		_spoken.append(person.line == &"")
 		_next.append(1 if walks else -1)
 		_wait.append(person.delay if walks else 0.0)
-		if walks:
+		# Waiting in view, they keep their own heading until they set off.
+		if walks and not (_held and people.wait_in_view):
 			_face(model, level.to_global_point(person.route[1]))
 		var walking: bool = walks and not _held and person.delay <= 0.0
 		_play(model, people.walk_clip if walking else person.clip)
-		if walks and _held:
+		if walks and _held and not people.wait_in_view:
 			model.visible = false
 			if _anims[i] != null:
 				_anims[i].active = false
@@ -147,7 +149,7 @@ func _cull() -> void:
 		if body == null:
 			continue
 		var near: bool = body.global_position.distance_squared_to(eye) <= reach
-		near = near and not (_held and _walks(i))
+		near = near and not (_held and _walks(i) and not people.wait_in_view)
 		body.visible = near
 		if _anims[i] != null:
 			_anims[i].active = near
@@ -172,7 +174,14 @@ func _walks(i: int) -> bool:
 
 
 func _on_step_started(step: SliceStep) -> void:
-	if _held and step.kind == SliceStep.Kind.ENCOUNTER and step.zone == people.start_zone:
+	if not _held:
+		return
+	var zone: bool = (
+		people.start_zone > 0
+		and step.kind == SliceStep.Kind.ENCOUNTER
+		and step.zone == people.start_zone
+	)
+	if zone or (people.start_flag != &"" and slice.has_flag(people.start_flag)):
 		set_off()
 
 

@@ -27,6 +27,9 @@ points = Dictionary[StringName, Vector2]({
 &"Mujer": Vector2(6, 1),
 &"Camino": Vector2(7, -58)
 })
+checkpoints = PackedVector2Array(1, 8)
+encounters = PackedVector3Array(-34, -40, 8)
+encounter_enemies = PackedInt32Array(3)
 houses = PackedVector3Array(-9, -13, 0, 9, -13, 0, -16, -2, 90, -16, 9, 90, 17, -2, 270, 17, 9, 270, -9, 16, 180, 12, 17, 180, -38, -26, 0, -38, -18, 0, -30, -27, 0, -30, 12, 90, -34, 30, 0, -22, 40, 0, 30, 26, 270, 34, -8, 270, 24, 42, 180, 26, -30, 270, -12, -32, 90)
 big_houses = PackedInt32Array(0, 1, 8)
 stone_houses = PackedInt32Array(8)

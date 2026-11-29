@@ -2,13 +2,23 @@
 
 [ext_resource type="PackedScene" path="res://scenes/levels/carmenca.tscn" id="1_carmenca"]
 [ext_resource type="Resource" path="res://resources/levels/disputa_layout.tres" id="2_layout"]
-[ext_resource type="Resource" path="res://resources/slice/mision_esbozo.tres" id="3_slice"]
-[ext_resource type="Resource" path="res://resources/levels/esbozo_people.tres" id="4_people"]
+[ext_resource type="Resource" path="res://resources/slice/mision_disputa.tres" id="3_slice"]
+[ext_resource type="Resource" path="res://resources/levels/disputa_people.tres" id="4_people"]
+[ext_resource type="Script" path="res://scripts/dialogue/sector_npc.gd" id="5_npc"]
+[ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="6_model"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_woman.tres" id="7_woman"]
+[ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="8_crowd"]
+[ext_resource type="Resource" path="res://resources/levels/disputa_leavers.tres" id="9_leavers"]
 
 [node name="MisionDisputa" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
 layout = ExtResource("2_layout")
+
+[node name="ArenaController" parent="."]
+lancer_spawns = PackedInt32Array(1)
+lancer_waves = PackedInt32Array()
+ambush_zones = PackedInt32Array(1)
 
 [node name="SliceDirector" parent="."]
 sequence = ExtResource("3_slice")
@@ -24,3 +34,19 @@ visible = false
 
 [node name="LevelEntry" parent="."]
 skip_opening_in_chapter = false
+
+[node name="Mujer" type="Node3D" parent="." node_paths=PackedStringArray("level", "face")]
+script = ExtResource("5_npc")
+level = NodePath("../SectorLevel")
+marker = &"Mujer"
+face = NodePath("../Player")
+look = ExtResource("7_woman")
+
+[node name="Model" parent="Mujer" instance=ExtResource("6_model")]
+
+[node name="Leavers" type="Node3D" parent="." node_paths=PackedStringArray("level", "slice")]
+script = ExtResource("8_crowd")
+people = ExtResource("9_leavers")
+level = NodePath("../SectorLevel")
+slice = NodePath("../SliceDirector")
+model_scene = ExtResource("6_model")
