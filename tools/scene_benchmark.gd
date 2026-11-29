@@ -30,6 +30,9 @@ extends SceneTree
 ## --slice-flag=NAME sets a slice flag as if the player had earned it (F4 task 6), e.g.
 ## llamas_freed brings the comuneros to the pass in --fight-zone=3.
 ##
+## --support=… and --chapter-flag=… give the level a chapter's Apoyo (ChapterPreset, F10
+## task 8): --support=2 --chapter-flag=disputa_quedarse is the hub's worst case.
+##
 ## Trailer footage (F5): add Godot's --write-movie to any of these and --timeout=SECONDS
 ## (wall clock) so the slower-than-real-time recording is not taken for a stuck driver.
 ##
@@ -117,6 +120,7 @@ func _initialize() -> void:
 	process_frame.connect(func() -> void: root.scaling_3d_scale = _scale_3d, CONNECT_ONE_SHOT)
 	var scene: Node = (load(_scene_path) as PackedScene).instantiate()
 	_disable_mouse_capture(scene)
+	ChapterPreset.apply(scene, OS.get_cmdline_user_args())
 	_prepare_arena(scene)
 	root.add_child(scene)
 	for action: String in _hold:

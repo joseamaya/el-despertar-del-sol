@@ -20,6 +20,8 @@
 [ext_resource type="Resource" path="res://resources/dialogue/centro/pregunta.tres" id="17_question"]
 [ext_resource type="Resource" path="res://resources/dialogue/centro/llegada.tres" id="18_arrival"]
 [ext_resource type="Script" path="res://scripts/chapter/hub_talk.gd" id="19_talk"]
+[ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="20_crowd"]
+[ext_resource type="Resource" path="res://resources/levels/centro_apoyo.tres" id="21_apoyo"]
 
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
@@ -45,8 +47,12 @@ question = ExtResource("17_question")
 arrival = ExtResource("18_arrival")
 people = [NodePath("../ApoMayta"), NodePath("../CuracaValle"), NodePath("../CuracaQuilescachis"), NodePath("../CuracaCamino"), NodePath("../Vicaquirao")]
 
-[node name="LevelEntry" parent="." node_paths=PackedStringArray("hub_talks")]
+[node name="LevelEntry" parent="." node_paths=PackedStringArray("hub_talks", "crowds")]
 hub_talks = NodePath("../HubTalks")
+crowds = [NodePath("../Crowd"), NodePath("../SupportCrowd")]
+
+[node name="PassingLine" parent="." node_paths=PackedStringArray("more_crowds")]
+more_crowds = [NodePath("../SupportCrowd")]
 
 [node name="ObjectiveMarker" parent="." node_paths=PackedStringArray("hub")]
 hub = NodePath("../HubTalks")
@@ -91,3 +97,9 @@ look = ExtResource("10_disputa")
 [node name="Model" parent="CuracaCamino" instance=ExtResource("6_model")]
 
 [connection signal="objective_changed" from="HubTalks" to="Hud" method="show_objective"]
+
+[node name="SupportCrowd" type="Node3D" parent="." node_paths=PackedStringArray("level")]
+script = ExtResource("20_crowd")
+people = ExtResource("21_apoyo")
+level = NodePath("../SectorLevel")
+model_scene = ExtResource("6_model")

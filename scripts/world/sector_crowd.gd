@@ -9,7 +9,9 @@ extends Node3D
 ## first time the camera does not see them. Beyond the draw distance a person is hidden
 ## and their animation stops, so the ones far away cost nothing. Someone with a line says
 ## it once, in passing, the first time they come near Cusi (F4: the family tells him what
-## is happening); a subtitle shows it without stopping the game.
+## is happening); a subtitle shows it without stopping the game. Someone whose Apoyo or
+## chapter flags are not met is not put there at all (F10 task 8,
+## `SectorPerson.is_present()`); their index stays, with no body.
 
 signal person_left(index: int)
 signal person_spoke(speaker: StringName, line: StringName)
@@ -30,6 +32,11 @@ const CHARACTER_LAYER: int = 1 << 1
 ## Optional: says when the walkers set off (`SectorPeople.start_zone`, `start_flag`).
 ## Without it they set off at once.
 @export var slice: SliceDirector
+
+## The chapter's Apoyo and progress, set by LevelEntry inside the game shell before the
+## level enters the tree (F10 task 8). Null: every ayllu Neutral, no flags.
+var support: SupportLedger
+var progress: ChapterProgress
 
 var _bodies: Array[Node3D] = []
 ## Per person: index of the route point they walk to (-1: not walking), seconds to wait.
@@ -106,6 +113,9 @@ func count() -> int:
 func _spawn_all() -> void:
 	for i: int in people.people.size():
 		var person: SectorPerson = people.people[i]
+		if not person.is_present(support, progress):
+			_add_absent()
+			continue
 		var model := model_scene.instantiate() as Node3D
 		model.name = "Person%d" % i
 		model.scale = Vector3.ONE * person.scale
@@ -135,6 +145,15 @@ func _spawn_all() -> void:
 			model.visible = false
 			if _anims[i] != null:
 				_anims[i].active = false
+
+
+## Someone who is not there: an empty slot, so the indices stay the people's.
+func _add_absent() -> void:
+	_bodies.append(null)
+	_anims.append(null)
+	_spoken.append(true)
+	_next.append(-1)
+	_wait.append(0.0)
 
 
 ## Hides and stills whoever is beyond the draw distance from the camera.

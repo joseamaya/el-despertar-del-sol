@@ -175,6 +175,13 @@ HUB_PEOPLE_ELDER,Mis hijos se fueron con la corte. Yo ya no tengo piernas para e
 HUB_PEOPLE_LEFT_BEHIND,Se llevaron lo que podían cargar. Lo demás se quedó aquí.,They took what they could carry. The rest stayed here.
 HUB_PEOPLE_WARRIOR,"Si vuelven los chancas, bajarán por Carmenca.","If the Chancas come back, they will come down through Carmenca."
 HUB_PEOPLE_CURACAS,Los curacas no vendrán hasta ver quién gana.,The curacas will not come until they see who wins.
+HUB_SUPPORT_VALLE,"Hemos vuelto a casa. Lo que dejaron los chancas, lo guardamos para tus hombres.","We have come home. What the Chancas left, we keep for your men."
+HUB_SUPPORT_QUILESCACHIS,Los nuestros ya están en casa. Ninguno enseñará el camino a los chancas.,Our men are home. None of them will show the Chancas the way.
+HUB_SUPPORT_CAMINO_STAY,"Aquí siguen nuestras chacras, y aquí seguimos nosotros.","Our fields are still here, and so are we."
+HUB_SUPPORT_CAMINO_LEFT,"Somos menos, pero los que quedamos estamos contigo.","We are fewer, but those of us who stayed are with you."
+HUB_SUPPORT_CAMINO_BACK,Te dije que volveríamos a tu lado. Aquí estamos.,I told you we would come back to your side. Here we are.
+HUB_SUPPORT_ARMED,Nos manda nuestro curaca. Iremos donde tú vayas.,Our curaca sends us. We will go wherever you go.
+HUB_SUPPORT_CARMENCA,Somos los del paso de Carmenca. No olvidamos lo de las llamas.,We are the men from the Carmenca pass. We have not forgotten the llamas.
 MISSION_SKETCH_CAPTION,Misión provisional: su nivel aún no está hecho,Provisional mission: its level is not built yet
 OBJ_MISSION_SKETCH,Llega al final del camino para darla por cumplida,Reach the end of the road to complete it
 OBJ_PROV_AYLLU,Sigue el camino hasta las casas del ayllu,Follow the path to the houses of the ayllu

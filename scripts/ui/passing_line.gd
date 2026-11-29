@@ -8,6 +8,9 @@ extends CanvasLayer
 const BOTTOM_GAP: int = 240
 
 @export var crowd: SectorCrowd
+## Other groups whose lines it shows too, with the first crowd's timing (F10 task 8: the
+## people who come back to the hub with the Apoyo).
+@export var more_crowds: Array[SectorCrowd] = []
 
 var _label: Label
 var _queue: Array[String] = []
@@ -32,6 +35,8 @@ func _ready() -> void:
 	_label.visible = false
 	add_child(_label)
 	crowd.person_spoke.connect(_on_person_spoke)
+	for other: SectorCrowd in more_crowds:
+		other.person_spoke.connect(_on_person_spoke)
 
 
 func _process(delta: float) -> void:
