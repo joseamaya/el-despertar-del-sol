@@ -45,6 +45,8 @@ look = ExtResource("look_elder")
 lift = 0.25
 speaker = &"NAME_ANCIANA"
 line = &"HUB_PEOPLE_CURACAS"
+ayllus = Array[StringName]([&"ayllu_valle", &"quilescachis", &"pueblo_camino"])
+max_level = 0
 
 [sub_resource type="Resource" id="Person_4"]
 script = ExtResource("2_person")

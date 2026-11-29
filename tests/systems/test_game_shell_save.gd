@@ -150,3 +150,47 @@ func test_the_end_screen_goes_on() -> void:
 	# F10 task 3: the hub says it again, with nothing else on screen.
 	var hub_hud := host.current_level().get_node(^"Hud") as Hud
 	assert_str(hub_hud.message_label.text).is_equal(notice)
+
+
+## F10 task 8: the Apoyo and the choice of mission C reach the hub, and come back with the
+## saved game.
+func test_the_hub_shows_the_apoyo_and_the_choice() -> void:
+	(
+		_save
+		. write(
+			{
+				"chapter":
+				{"missions": {"prologo": "done", "carmenca": "done", "disputa": "active"}},
+				"level": "mision_disputa",
+			}
+		)
+	)
+	var runner := scene_runner(SCENE)
+	var shell := runner.scene() as GameShell
+	assert_bool(shell.continue_game()).is_true()
+	var host := runner.find_child("LevelHost") as LevelHost
+	await _wait_loaded(host)
+	host.current_entry().level_finished.emit([&"disputa_irse"] as Array[StringName])
+	host.current_entry().continue_requested.emit()
+	await get_tree().process_frame
+	await _wait_loaded(host)
+	assert_str(String(host.current_id())).is_equal("centro")
+	assert_int(_village_people(host)).is_equal(2)
+	# Continuing the saved game puts the same people in the hub.
+	var again := scene_runner(SCENE)
+	var shell_again := again.scene() as GameShell
+	assert_bool(shell_again.continue_game()).is_true()
+	var host_again := again.find_child("LevelHost") as LevelHost
+	await _wait_loaded(host_again)
+	assert_str(String(host_again.current_id())).is_equal("centro")
+	assert_int(_village_people(host_again)).is_equal(2)
+
+
+## How many people of the road village stand in the hub.
+func _village_people(host: LevelHost) -> int:
+	var crowd := host.current_level().get_node(^"SupportCrowd") as SectorCrowd
+	var n: int = 0
+	for i: int in crowd.count():
+		if crowd.body(i) != null and crowd.people.people[i].ayllus.has(&"pueblo_camino"):
+			n += 1
+	return n

@@ -2,10 +2,12 @@ extends GdUnitTestSuite
 ## The people of the hub (F9 task 7): a half-empty Cusco, so only a few, sitting, kneeling,
 ## on guard or going round on errands, some with a line in passing. None stands or walks
 ## where someone gives a mission, through a house, a wall or the huaca, and the ones who
-## walk keep going round instead of leaving.
+## walk keep going round instead of leaving. The same holds for the ones who come with the
+## Apoyo (F10 task 8, `centro_apoyo.tres`).
 
 const LAYOUT: String = "res://resources/levels/centro_layout.tres"
 const PEOPLE: String = "res://resources/levels/centro_people.tres"
+const SUPPORT: String = "res://resources/levels/centro_apoyo.tres"
 const SCENE: String = "res://scenes/levels/centro.tscn"
 ## HubTalks' radius plus a body: nobody in the way of a talk.
 const TALK_CLEAR: float = 3.5
@@ -14,11 +16,20 @@ const WALL_CLEAR: float = 0.8
 
 var _layout: SectorLayout
 var _people: SectorPeople
+var _support: SectorPeople
 
 
 func before_test() -> void:
 	_layout = load(LAYOUT) as SectorLayout
 	_people = load(PEOPLE) as SectorPeople
+	_support = load(SUPPORT) as SectorPeople
+
+
+## Everyone who may be in the hub: the people of today and those the Apoyo brings.
+func _everyone() -> Array[SectorPerson]:
+	var out: Array[SectorPerson] = _people.people.duplicate()
+	out.append_array(_support.people)
+	return out
 
 
 ## Points every person stands on or walks through, sampled every half metre.
@@ -55,8 +66,9 @@ func test_only_a_few() -> void:
 
 
 func test_nobody_in_the_way_of_a_talk() -> void:
-	for i: int in _people.people.size():
-		for p: Vector2 in _points(_people.people[i]):
+	var everyone: Array[SectorPerson] = _everyone()
+	for i: int in everyone.size():
+		for p: Vector2 in _points(everyone[i]):
 			for spot: Vector2 in _talk_spots():
 				(
 					assert_float(p.distance_to(spot))
@@ -66,8 +78,9 @@ func test_nobody_in_the_way_of_a_talk() -> void:
 
 
 func test_nobody_goes_through_houses_walls_or_the_huaca() -> void:
-	for i: int in _people.people.size():
-		for p: Vector2 in _points(_people.people[i]):
+	var everyone: Array[SectorPerson] = _everyone()
+	for i: int in everyone.size():
+		for p: Vector2 in _points(everyone[i]):
 			var where: String = "person %d at %s" % [i, p]
 			for h: int in _layout.houses.size():
 				var house: Vector3 = _layout.houses[h]
@@ -93,7 +106,7 @@ func test_nobody_goes_through_houses_walls_or_the_huaca() -> void:
 
 
 func test_every_line_has_its_text() -> void:
-	for person: SectorPerson in _people.people:
+	for person: SectorPerson in _everyone():
 		if person.line == &"":
 			continue
 		assert_str(tr(person.line)).is_not_equal(String(person.line))
@@ -126,3 +139,20 @@ func test_the_walkers_go_round_instead_of_leaving() -> void:
 
 func after_test() -> void:
 	Engine.time_scale = 1.0
+
+
+## The ones the Apoyo brings stand off the path (F10 task 8), not in the way of who walks it.
+func test_the_apoyo_people_keep_off_the_path() -> void:
+	for i: int in _support.people.size():
+		var p: Vector2 = _support.people[i].at
+		var nearest: float = INF
+		for k: int in _layout.path.size() - 1:
+			var on: Vector2 = Geometry2D.get_closest_point_to_segment(
+				p, _layout.path[k], _layout.path[k + 1]
+			)
+			nearest = minf(nearest, p.distance_to(on))
+		(
+			assert_float(nearest)
+			. override_failure_message("support person %d at %s" % [i, p])
+			. is_greater(_layout.path_width * 0.5 + 1.0)
+		)

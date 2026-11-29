@@ -1,0 +1,295 @@
+[gd_resource type="Resource" script_class="SectorPeople" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sector_people.gd" id="1_people"]
+[ext_resource type="Script" path="res://scripts/world/sector_person.gd" id="2_person"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_man.tres" id="look_man"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_woman.tres" id="look_woman"]
+[ext_resource type="Resource" path="res://resources/characters/comunero.tres" id="look_com"]
+[ext_resource type="Resource" path="res://resources/characters/elder.tres" id="look_elder"]
+[ext_resource type="Resource" path="res://resources/characters/armed_comunero.tres" id="look_armed"]
+
+[sub_resource type="Resource" id="Person_0"]
+script = ExtResource("2_person")
+at = Vector2(-30, -20)
+yaw_deg = -160
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_woman")
+speaker = &"NAME_COMUNERA"
+line = &"HUB_SUPPORT_VALLE"
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_1"]
+script = ExtResource("2_person")
+at = Vector2(-33, -17)
+yaw_deg = 120
+clip = &"Idle"
+look = ExtResource("look_man")
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_2"]
+script = ExtResource("2_person")
+at = Vector2(-27.5, -17)
+yaw_deg = -120
+clip = &"Idle"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_3"]
+script = ExtResource("2_person")
+at = Vector2(-33, -23)
+yaw_deg = 90
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_4"]
+script = ExtResource("2_person")
+at = Vector2(-22.6, -28)
+yaw_deg = 90
+clip = &"Idle"
+look = ExtResource("look_armed")
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 2
+
+[sub_resource type="Resource" id="Person_5"]
+script = ExtResource("2_person")
+at = Vector2(-22.6, -26.4)
+yaw_deg = 90
+clip = &"Idle"
+look = ExtResource("look_armed")
+speaker = &"NAME_GUERRERO"
+line = &"HUB_SUPPORT_ARMED"
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 2
+
+[sub_resource type="Resource" id="Person_6"]
+script = ExtResource("2_person")
+at = Vector2(-22.6, -17.6)
+yaw_deg = 90
+clip = &"Idle"
+look = ExtResource("look_armed")
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 2
+
+[sub_resource type="Resource" id="Person_7"]
+script = ExtResource("2_person")
+at = Vector2(-30, 22)
+yaw_deg = -20
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_woman")
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_8"]
+script = ExtResource("2_person")
+at = Vector2(-33, 19)
+yaw_deg = 60
+clip = &"Idle"
+look = ExtResource("look_man")
+speaker = &"NAME_COMUNERO"
+line = &"HUB_SUPPORT_QUILESCACHIS"
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_9"]
+script = ExtResource("2_person")
+at = Vector2(-27.5, 19)
+yaw_deg = -60
+clip = &"Idle"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_10"]
+script = ExtResource("2_person")
+at = Vector2(-33, 25)
+yaw_deg = 90
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_11"]
+script = ExtResource("2_person")
+at = Vector2(-22.6, 28)
+yaw_deg = 90
+clip = &"Idle"
+look = ExtResource("look_armed")
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 2
+
+[sub_resource type="Resource" id="Person_12"]
+script = ExtResource("2_person")
+at = Vector2(-22.6, 26.4)
+yaw_deg = 90
+clip = &"Idle"
+look = ExtResource("look_armed")
+speaker = &"NAME_GUERRERO"
+line = &"HUB_SUPPORT_ARMED"
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 2
+
+[sub_resource type="Resource" id="Person_13"]
+script = ExtResource("2_person")
+at = Vector2(-22.6, 17.6)
+yaw_deg = 90
+clip = &"Idle"
+look = ExtResource("look_armed")
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 2
+
+[sub_resource type="Resource" id="Person_14"]
+script = ExtResource("2_person")
+at = Vector2(30, -20)
+yaw_deg = 160
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_woman")
+speaker = &"NAME_COMUNERA"
+line = &"HUB_SUPPORT_CAMINO_STAY"
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+without_flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_15"]
+script = ExtResource("2_person")
+at = Vector2(30, -20)
+yaw_deg = 160
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_woman")
+speaker = &"NAME_COMUNERA"
+line = &"HUB_SUPPORT_CAMINO_LEFT"
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_16"]
+script = ExtResource("2_person")
+at = Vector2(33, -23)
+yaw_deg = -90
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_17"]
+script = ExtResource("2_person")
+at = Vector2(33, -17)
+yaw_deg = -120
+clip = &"Idle"
+look = ExtResource("look_man")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+without_flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_18"]
+script = ExtResource("2_person")
+at = Vector2(27.5, -17)
+yaw_deg = 120
+clip = &"Idle"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+without_flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_19"]
+script = ExtResource("2_person")
+at = Vector2(22.6, -28)
+yaw_deg = -90
+clip = &"Idle"
+look = ExtResource("look_armed")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+flag = &"disputa_quedarse"
+
+[sub_resource type="Resource" id="Person_20"]
+script = ExtResource("2_person")
+at = Vector2(22.6, -26.4)
+yaw_deg = -90
+clip = &"Idle"
+look = ExtResource("look_armed")
+speaker = &"NAME_GUERRERO"
+line = &"HUB_SUPPORT_ARMED"
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+flag = &"disputa_quedarse"
+
+[sub_resource type="Resource" id="Person_21"]
+script = ExtResource("2_person")
+at = Vector2(22.6, -17.6)
+yaw_deg = -90
+clip = &"Idle"
+look = ExtResource("look_armed")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+flag = &"disputa_quedarse"
+
+[sub_resource type="Resource" id="Person_22"]
+script = ExtResource("2_person")
+at = Vector2(33, -17)
+yaw_deg = -120
+clip = &"Idle"
+look = ExtResource("look_elder")
+speaker = &"NAME_ANCIANO"
+line = &"HUB_SUPPORT_CAMINO_BACK"
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 2
+flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_23"]
+script = ExtResource("2_person")
+at = Vector2(27.5, -17)
+yaw_deg = 120
+clip = &"Idle"
+look = ExtResource("look_man")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 2
+flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_24"]
+script = ExtResource("2_person")
+at = Vector2(30.5, -15.8)
+yaw_deg = -180
+clip = &"Idle"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 2
+flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_25"]
+script = ExtResource("2_person")
+at = Vector2(22.6, -26.4)
+yaw_deg = -90
+clip = &"Idle"
+look = ExtResource("look_armed")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 2
+flag = &"disputa_irse"
+
+[sub_resource type="Resource" id="Person_26"]
+script = ExtResource("2_person")
+at = Vector2(-0.5, 9)
+yaw_deg = 60
+clip = &"Idle"
+look = ExtResource("look_com")
+speaker = &"NAME_COMUNERO"
+line = &"HUB_SUPPORT_CARMENCA"
+ayllus = Array[StringName]([&"ayllu_carmenca"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_27"]
+script = ExtResource("2_person")
+at = Vector2(0.9, 10.2)
+yaw_deg = -120
+clip = &"Idle"
+look = ExtResource("look_com")
+ayllus = Array[StringName]([&"ayllu_carmenca"])
+min_level = 1
+
+[resource]
+script = ExtResource("1_people")
+people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6"), SubResource("Person_7"), SubResource("Person_8"), SubResource("Person_9"), SubResource("Person_10"), SubResource("Person_11"), SubResource("Person_12"), SubResource("Person_13"), SubResource("Person_14"), SubResource("Person_15"), SubResource("Person_16"), SubResource("Person_17"), SubResource("Person_18"), SubResource("Person_19"), SubResource("Person_20"), SubResource("Person_21"), SubResource("Person_22"), SubResource("Person_23"), SubResource("Person_24"), SubResource("Person_25"), SubResource("Person_26"), SubResource("Person_27")])
+talk_radius = 6.0

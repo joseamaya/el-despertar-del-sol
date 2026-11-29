@@ -31,6 +31,8 @@ signal hub_requested
 @export var rite: HuacaRite
 ## Optional: they read the chapter's Apoyo (F8 task 6).
 @export var support_allies: SupportAllies
+## Optional: the people who come or go with the chapter's Apoyo and flags (F10 task 8).
+@export var crowds: Array[SectorCrowd] = []
 ## Optional: its end screen turns into "mission done, go on" (F8 task 7).
 @export var hud: Hud
 ## Optional, the hub only: the people who give the missions (F8 task 8; F9 task 6 turned
@@ -69,8 +71,12 @@ func prepare(game: Dictionary) -> void:
 		pause_menu.set_support.call_deferred(support)
 	if support_allies != null:
 		support_allies.support = support
+	var progress := game.get("progress", null) as ChapterProgress
 	if hub_talks != null:
-		hub_talks.progress = game.get("progress", null) as ChapterProgress
+		hub_talks.progress = progress
+	for crowd: SectorCrowd in crowds:
+		crowd.support = support
+		crowd.progress = progress
 	_saved_codex = _names(game.get("codex", []) as Array)
 	_saved_offerings = _names(game.get("offerings", []) as Array)
 
