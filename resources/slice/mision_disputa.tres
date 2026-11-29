@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SliceSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/slice_sequence.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/systems/slice_step.gd" id="2_step"]
+[ext_resource type="Resource" path="res://resources/dialogue/disputa/irse.tres" id="3_go"]
+[ext_resource type="Resource" path="res://resources/dialogue/disputa/quedarse.tres" id="4_stay"]
+[ext_resource type="Resource" path="res://resources/dialogue/disputa/pregunta.tres" id="5_ask"]
+[ext_resource type="Resource" path="res://resources/dialogue/disputa/decision.tres" id="6_choice"]
+[ext_resource type="Resource" path="res://resources/dialogue/disputa/fin_quedarse.tres" id="7_end_stay"]
+[ext_resource type="Resource" path="res://resources/dialogue/disputa/fin_irse.tres" id="8_end_leave"]
+
+[sub_resource type="Resource" id="Step_Arrive"]
+script = ExtResource("2_step")
+act = 1
+kind = 0
+marker = &"Plazuela"
+radius = 7.0
+objective = &"OBJ_DISP_SQUARE"
+checkpoint = &"Start"
+
+[sub_resource type="Resource" id="Step_Go"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("3_go")
+look_at = &"Anciano"
+
+[sub_resource type="Resource" id="Step_Stay"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("4_stay")
+look_at = &"Mujer"
+
+[sub_resource type="Resource" id="Step_Scouts"]
+script = ExtResource("2_step")
+act = 3
+kind = 1
+zone = 1
+objective = &"OBJ_DISP_SCOUTS"
+checkpoint = &"Checkpoint1"
+
+[sub_resource type="Resource" id="Step_Ask"]
+script = ExtResource("2_step")
+act = 2
+kind = 3
+dialogue = ExtResource("5_ask")
+
+[sub_resource type="Resource" id="Step_Choose"]
+script = ExtResource("2_step")
+act = 2
+kind = 6
+choice = ExtResource("6_choice")
+
+[sub_resource type="Resource" id="Step_EndStay"]
+script = ExtResource("2_step")
+act = 4
+kind = 3
+dialogue = ExtResource("7_end_stay")
+only_if = &"disputa_quedarse"
+
+[sub_resource type="Resource" id="Step_EndLeave"]
+script = ExtResource("2_step")
+act = 4
+kind = 3
+dialogue = ExtResource("8_end_leave")
+only_if = &"disputa_irse"
+
+[sub_resource type="Resource" id="Step_Watch"]
+script = ExtResource("2_step")
+act = 4
+kind = 2
+seconds = 5.0
+look_at = &"Camino"
+only_if = &"disputa_irse"
+
+[resource]
+script = ExtResource("1_seq")
+steps = Array[ExtResource("2_step")]([SubResource("Step_Arrive"), SubResource("Step_Go"), SubResource("Step_Stay"), SubResource("Step_Scouts"), SubResource("Step_Ask"), SubResource("Step_Choose"), SubResource("Step_EndStay"), SubResource("Step_EndLeave"), SubResource("Step_Watch")])

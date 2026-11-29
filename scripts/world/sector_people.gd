@@ -24,3 +24,9 @@ extends Resource
 ## Vicaquirao's training, so they are noticed); until then they are not there. 0: they
 ## set off as soon as the sector is built.
 @export_range(0, 10, 1) var start_zone: int = 0
+## Or they set off once the slice has this flag (F10 task 7b: the ones who leave the village
+## after Cusi lets them). Empty: only `start_zone` counts.
+@export var start_flag: StringName = &""
+## Until they set off they stand at the start of their route, in view, instead of not
+## being there.
+@export var wait_in_view: bool = false

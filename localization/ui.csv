@@ -210,3 +210,17 @@ OBJ_PRES_OUT,Saca a los presos de la quebrada,Get the prisoners out of the ravin
 DLG_PRES_END_1,"Señor, creí que acabaríamos llevándolos hasta el Cusco.","My lord, I thought we would end up leading them to Cusco."
 DLG_PRES_END_2,Los quilescachis no olvidan a quien no los deja atrás.,The Quilescachis do not forget those who do not leave them behind.
 DLG_PRES_END_3,Ve con nuestro curaca. Le diremos lo que has hecho.,Go to our curaca. We will tell him what you have done.
+OBJ_DISP_SQUARE,Sube a la plazuela del pueblo,Go up to the village square
+DLG_DISP_GO_1,"El Inca se ha ido a Caquia Xaquixaguana, y con él los más de los pueblos de alrededor.","The Inca has gone to Caquia Xaquixaguana, and most of the villages around have gone with him."
+DLG_DISP_GO_2,"Si los chancas nos encuentran aquí, no quedará nadie. El que se queda, muere.","If the Chancas find us here, no one will be left. Whoever stays, dies."
+DLG_DISP_STAY_1,Aquí están nuestras chacras. Aquí están nuestros muertos.,Our fields are here. Our dead are here.
+DLG_DISP_STAY_2,"¿Quién los cuidará si nos vamos? Yo no me voy.","Who will look after them if we go? I am not leaving."
+OBJ_DISP_SCOUTS,¡Bajan exploradores chancas al pueblo! ({count}),Chanca scouts are coming down into the village! ({count})
+DLG_DISP_ASK_1,Ya lo has visto: vendrán más. Dinos tú qué hacemos.,You have seen it: more will come. Tell us what to do.
+CHOICE_DISP_STAY,Quedaos y luchad conmigo.,Stay and fight with me.
+CHOICE_DISP_LEAVE,"Que se vaya quien quiera, sin reproche.","Let whoever wishes go, without reproach."
+DLG_DISP_END_STAY_1,Lo has dicho delante de todos.,You have said it in front of everyone.
+DLG_DISP_END_STAY_2,Nuestros hombres tomarán las armas e irán contigo.,Our men will take up arms and go with you.
+DLG_DISP_END_LEAVE_1,No nos lo echas en cara. No lo olvidaremos.,You do not hold it against us. We will not forget it.
+DLG_DISP_END_LEAVE_2,"Si algún día volvemos, será a tu lado.","If we ever come back, it will be to stand beside you."
+DLG_DISP_END_LEAVE_3,Los que nos quedamos estamos contigo.,Those of us who stay are with you.
