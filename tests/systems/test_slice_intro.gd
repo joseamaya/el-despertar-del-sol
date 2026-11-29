@@ -88,7 +88,12 @@ func test_the_button_skips_the_shots() -> void:
 	press.action = &"interact"
 	press.pressed = true
 	Input.parse_input_event(press)
-	await _frames(3)
+	# The press reaches the game on its next input flush, which on a busy machine may come
+	# after several physics frames (it failed once in CI with a fixed wait of three).
+	for i: int in 60:
+		await _frames(1)
+		if not _slice.is_in_intro():
+			break
 	var release := InputEventAction.new()
 	release.action = &"interact"
 	Input.parse_input_event(release)
