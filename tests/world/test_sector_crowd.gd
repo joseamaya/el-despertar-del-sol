@@ -159,10 +159,59 @@ func test_a_walker_waits_for_cusi_and_goes_on() -> void:
 	var player := _runner.find_child("Player") as PlayerController
 	var ahead: Vector3 = body.global_position + body.global_basis.z * 1.0
 	player.global_position = ahead + Vector3.UP * 0.1
+	Engine.time_scale = 1.0
 	await _frames(3)
 	var held: Vector3 = body.global_position
+	# Less than its patience: it waits.
 	await _frames(30)
 	assert_float(body.global_position.distance_to(held)).is_less(0.05)
 	player.global_position = ahead + body.global_basis.x * 6.0 + Vector3.UP * 0.5
 	await _frames(30)
 	assert_float(body.global_position.distance_to(held)).is_greater(0.5)
+
+
+## F10 task 11 (F9 debt 7): if Cusi stays in the way, the walker goes round him, without
+## walking through him, and carries on along its route.
+func test_a_walker_goes_round_cusi_if_he_stays_in_the_way() -> void:
+	var first: int = _walkers()[0]
+	_crowd.set_off()
+	Engine.time_scale = 8.0
+	await _frames(int(3.0 * 60.0 / 8.0))
+	Engine.time_scale = 1.0
+	var body: Node3D = _crowd.body(first)
+	var player := _runner.find_child("Player") as PlayerController
+	var ahead: Vector3 = body.global_position + body.global_basis.z * 1.0
+	player.global_position = ahead + Vector3.UP * 0.1
+	await _frames(3)
+	var start: Vector3 = body.global_position
+	var route: PackedVector2Array = _crowd.people.people[first].route
+	var goal: Vector3 = _level.to_global_point(route[route.size() - 1])
+	var nearest: float = INF
+	for i: int in int((_crowd.people.yield_patience + 3.0) * 60.0):
+		await get_tree().physics_frame
+		var to: Vector3 = player.global_position - body.global_position
+		nearest = minf(nearest, Vector2(to.x, to.z).length())
+	# Past Cusi and nearer the end of its route, never through him.
+	assert_float(body.global_position.distance_to(start)).is_greater(1.5)
+	var start_left: float = Vector2(goal.x - start.x, goal.z - start.z).length()
+	var left := Vector2(goal.x - body.global_position.x, goal.z - body.global_position.z)
+	assert_float(left.length()).is_less(start_left - 1.0)
+	assert_float(nearest).is_greater(0.5)
+
+
+## With no detour width the walker waits for Cusi as long as he stays (as before F10).
+func test_with_no_detour_the_walker_waits() -> void:
+	var first: int = _walkers()[0]
+	# A copy: the people resource is shared with the other tests.
+	_crowd.people = _crowd.people.duplicate() as SectorPeople
+	_crowd.people.detour_width = 0.0
+	_crowd.set_off()
+	Engine.time_scale = 8.0
+	await _frames(int(3.0 * 60.0 / 8.0))
+	var body: Node3D = _crowd.body(first)
+	var player := _runner.find_child("Player") as PlayerController
+	player.global_position = body.global_position + body.global_basis.z * 1.0 + Vector3.UP * 0.1
+	await _frames(3)
+	var held: Vector3 = body.global_position
+	await _frames(60)
+	assert_float(body.global_position.distance_to(held)).is_less(0.05)

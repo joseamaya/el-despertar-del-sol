@@ -18,6 +18,10 @@ extends Resource
 ## A walker stops while Cusi stands this close ahead of them, and goes on once he is out
 ## of the way.
 @export_range(0.0, 4.0, 0.1, "suffix:m") var yield_distance: float = 1.3
+## If Cusi stays in the way this long, the walker goes round him (F10 task 11)...
+@export_range(0.0, 10.0, 0.1, "suffix:s") var yield_patience: float = 1.5
+## ...stepping this far to his side, then back to the route. 0: they wait for him forever.
+@export_range(0.0, 3.0, 0.1, "suffix:m") var detour_width: float = 1.1
 ## Seconds a line stays on screen.
 @export_range(1.0, 15.0, 0.5, "suffix:s") var line_time: float = 4.5
 ## The ones who walk set off when the slice starts the encounter of this zone (after
