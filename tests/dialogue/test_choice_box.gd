@@ -10,6 +10,10 @@ var _box: ChoiceBox
 
 func before_test() -> void:
 	_player = auto_free((load(PLAYER) as PackedScene).instantiate()) as PlayerController
+	# In a level the camera rig is given to the lock-on; here a bare camera does.
+	var camera := auto_free(Camera3D.new()) as Camera3D
+	add_child(camera)
+	(_player.get_node(^"LockOn") as LockOnController).camera = camera
 	add_child(_player)
 	_box = auto_free(ChoiceBox.new()) as ChoiceBox
 	_box.player = _player

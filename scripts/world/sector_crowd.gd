@@ -4,7 +4,8 @@ extends Node3D
 ## at their doors, and a family leaving down to the valley once Vicaquirao's training is
 ## over (`SectorPeople.start_zone`; before that they are not there). They are models
 ## with a looping clip, a body Cusi cannot walk through (F8 task 11) and nothing else: no
-## lock-on, no AI, no shadows. A walker stops while Cusi stands in their way. The
+## lock-on, no AI, no shadows. A walker stops while Cusi stands in their way and, if he
+## stays there, goes round him on the other side (F10 task 11). The
 ## ones who walk follow the ground along their route and, once at its end, vanish the
 ## first time the camera does not see them. Beyond the draw distance a person is hidden
 ## and their animation stops, so the ones far away cost nothing. Someone with a line says
@@ -42,6 +43,9 @@ var _bodies: Array[Node3D] = []
 ## Per person: index of the route point they walk to (-1: not walking), seconds to wait.
 var _next: PackedInt32Array = PackedInt32Array()
 var _wait: PackedFloat32Array = PackedFloat32Array()
+## Per person: seconds Cusi has stood in their way; the points they walk to go round him.
+var _stuck: PackedFloat32Array = PackedFloat32Array()
+var _detours: Dictionary[int, PackedVector3Array] = {}
 var _anims: Array[AnimationPlayer] = []
 var _cull_left: float = 0.0
 var _spoken: Array[bool] = []
@@ -136,6 +140,7 @@ func _spawn_all() -> void:
 		_spoken.append(person.line == &"")
 		_next.append(1 if walks else -1)
 		_wait.append(person.delay if walks else 0.0)
+		_stuck.append(0.0)
 		# Waiting in view, they keep their own heading until they set off.
 		if walks and not (_held and people.wait_in_view):
 			_face(model, level.to_global_point(person.route[1]))
@@ -154,6 +159,7 @@ func _add_absent() -> void:
 	_spoken.append(true)
 	_next.append(-1)
 	_wait.append(0.0)
+	_stuck.append(0.0)
 
 
 ## Hides and stills whoever is beyond the draw distance from the camera.
@@ -207,13 +213,31 @@ func _on_step_started(step: SliceStep) -> void:
 func _walk(i: int, delta: float) -> void:
 	var body: Node3D = _bodies[i]
 	var route: PackedVector2Array = people.people[i].route
-	var goal: Vector3 = level.to_global_point(route[_next[i]])
+	var detour: bool = _detours.has(i)
+	var goal: Vector3 = _detours[i][0] if detour else level.to_global_point(route[_next[i]])
 	var flat := Vector3(goal.x - body.global_position.x, 0.0, goal.z - body.global_position.z)
-	if _blocked(body, flat):
+	if not detour and _blocked(body, flat):
+		_stuck[i] += delta
+		if people.detour_width > 0.0 and _stuck[i] >= people.yield_patience:
+			_stuck[i] = 0.0
+			_detours[i] = _detour_points(body, flat)
+			_face(body, _detours[i][0])
 		_play(body, people.people[i].clip)
 		return
+	_stuck[i] = 0.0
 	_play(body, people.walk_clip)
 	var step: float = people.walk_speed * delta
+	if detour and flat.length() <= maxf(step, REACHED):
+		var left: PackedVector3Array = _detours[i]
+		left.remove_at(0)
+		if left.is_empty():
+			# Past Cusi: back to the route.
+			_detours.erase(i)
+			_face(body, level.to_global_point(route[_next[i]]))
+		else:
+			_detours[i] = left
+			_face(body, left[0])
+		return
 	if flat.length() <= maxf(step, REACHED):
 		_next[i] += 1
 		if _next[i] >= route.size() and people.people[i].loop:
@@ -238,6 +262,18 @@ func _blocked(body: Node3D, flat: Vector3) -> bool:
 	var to: Vector3 = level.player.global_position - body.global_position
 	to.y = 0.0
 	return to.length() <= people.yield_distance and to.dot(flat) > 0.0
+
+
+## How a walker blocked by Cusi goes round him: to his side, `detour_width` away, on the
+## side away from him (to the walker's right if he is dead ahead), then past him.
+func _detour_points(body: Node3D, flat: Vector3) -> PackedVector3Array:
+	var cusi: Vector3 = level.player.global_position
+	var ahead: Vector3 = flat.normalized()
+	var side: Vector3 = ahead.cross(Vector3.UP)
+	if (cusi - body.global_position).dot(side) > 0.0:
+		side = -side
+	var beside: Vector3 = cusi + side * people.detour_width
+	return PackedVector3Array([beside, beside + ahead * people.detour_width])
 
 
 ## A capsule on the characters' layer, so Cusi (and the warriors) cannot walk through.
