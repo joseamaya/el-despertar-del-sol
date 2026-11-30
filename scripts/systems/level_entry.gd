@@ -72,6 +72,10 @@ func prepare(game: Dictionary) -> void:
 	if support_allies != null:
 		support_allies.support = support
 	var progress := game.get("progress", null) as ChapterProgress
+	if slice != null and progress != null:
+		slice.chapter_flags = progress.level_flags()
+	if support_allies != null:
+		support_allies.progress = progress
 	if hub_talks != null:
 		hub_talks.progress = progress
 	for crowd: SectorCrowd in crowds:
@@ -163,8 +167,13 @@ func offerings() -> Array[StringName]:
 	return _offerings.duplicate()
 
 
+## The level's own flags: not the ones it was given by the chapter (F10 task 9).
 func _on_slice_finished() -> void:
-	level_finished.emit(slice.flow.flags())
+	var own: Array[StringName] = []
+	for flag: StringName in slice.flow.flags():
+		if not slice.chapter_flags.has(flag):
+			own.append(flag)
+	level_finished.emit(own)
 
 
 func _on_offering_made(marker: StringName) -> void:

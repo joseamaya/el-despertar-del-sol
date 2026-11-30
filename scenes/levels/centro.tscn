@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://scripts/chapter/hub_talk.gd" id="19_talk"]
 [ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="20_crowd"]
 [ext_resource type="Resource" path="res://resources/levels/centro_apoyo.tres" id="21_apoyo"]
+[ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
@@ -103,3 +104,6 @@ script = ExtResource("20_crowd")
 people = ExtResource("21_apoyo")
 level = NodePath("../SectorLevel")
 model_scene = ExtResource("6_model")
+
+[node name="SupportAllies" parent="."]
+tuning = ExtResource("90_allies")

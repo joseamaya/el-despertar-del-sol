@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="SliceSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/slice_sequence.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/systems/slice_step.gd" id="2_step"]
+[ext_resource type="Resource" path="res://resources/dialogue/combate/inicio.tres" id="3_start"]
+[ext_resource type="Resource" path="res://resources/dialogue/combate/fin_camino.tres" id="4_road"]
+[ext_resource type="Resource" path="res://resources/dialogue/combate/fin_valle.tres" id="5_valley"]
+[ext_resource type="Resource" path="res://resources/dialogue/combate/fin_quilescachis.tres" id="6_quiles"]
+
+[sub_resource type="Resource" id="Step_Arrive"]
+script = ExtResource("2_step")
+act = 1
+kind = 0
+marker = &"Ladera"
+radius = 7.0
+objective = &"OBJ_SHOW_SLOPE"
+checkpoint = &"Start"
+
+[sub_resource type="Resource" id="Step_Look"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("3_start")
+look_at = &"Rellano"
+look_pitch = 0.12
+
+[sub_resource type="Resource" id="Step_Scouts1"]
+script = ExtResource("2_step")
+act = 3
+kind = 1
+zone = 1
+objective = &"OBJ_SHOW_SCOUTS"
+
+[sub_resource type="Resource" id="Step_Scouts2"]
+script = ExtResource("2_step")
+act = 3
+kind = 1
+zone = 2
+objective = &"OBJ_SHOW_SCOUTS"
+checkpoint = &"Checkpoint1"
+wave_notice = &"NOTICE_REINFORCEMENTS"
+
+[sub_resource type="Resource" id="Step_Climb"]
+script = ExtResource("2_step")
+act = 4
+kind = 0
+marker = &"Rellano"
+radius = 5.0
+objective = &"OBJ_SHOW_CURACAS"
+
+[sub_resource type="Resource" id="Step_EndRoad"]
+script = ExtResource("2_step")
+act = 4
+kind = 3
+dialogue = ExtResource("4_road")
+look_at = &"Curaca_3"
+flag = &"curaca_spoke"
+only_if = &"disputa_quedarse"
+
+[sub_resource type="Resource" id="Step_EndValley"]
+script = ExtResource("2_step")
+act = 4
+kind = 3
+dialogue = ExtResource("5_valley")
+look_at = &"Curaca_1"
+flag = &"curaca_spoke"
+only_if = &"done_provisiones"
+unless = &"curaca_spoke"
+
+[sub_resource type="Resource" id="Step_EndQuiles"]
+script = ExtResource("2_step")
+act = 4
+kind = 3
+dialogue = ExtResource("6_quiles")
+look_at = &"Curaca_2"
+flag = &"curaca_spoke"
+unless = &"curaca_spoke"
+
+[resource]
+script = ExtResource("1_seq")
+steps = Array[ExtResource("2_step")]([SubResource("Step_Arrive"), SubResource("Step_Look"), SubResource("Step_Scouts1"), SubResource("Step_Scouts2"), SubResource("Step_Climb"), SubResource("Step_EndRoad"), SubResource("Step_EndValley"), SubResource("Step_EndQuiles")])

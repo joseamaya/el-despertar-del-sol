@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://resources/characters/refugee_woman.tres" id="7_woman"]
 [ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="8_crowd"]
 [ext_resource type="Resource" path="res://resources/levels/disputa_leavers.tres" id="9_leavers"]
+[ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 
 [node name="MisionDisputa" instance=ExtResource("1_carmenca")]
 
@@ -50,3 +51,6 @@ people = ExtResource("9_leavers")
 level = NodePath("../SectorLevel")
 slice = NodePath("../SliceDirector")
 model_scene = ExtResource("6_model")
+
+[node name="SupportAllies" parent="."]
+tuning = ExtResource("90_allies")

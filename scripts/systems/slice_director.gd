@@ -50,6 +50,9 @@ var resume: Dictionary = {}
 ## Inside the chapter (F9, decision 3 of the backlog; set by LevelEntry): the slice starts
 ## past its opening shots, because the prologue already opened the story.
 var skip_opening: bool = false
+## What the chapter knows that this level's steps may ask (F10 task 9; set by LevelEntry):
+## its flags, and `done_<mission>` for every mission done. Set before the first step.
+var chapter_flags: Array[StringName] = []
 
 var flow: SliceFlow
 ## Seconds of play since the slice began, frozen at its end; pauses do not count
@@ -153,9 +156,11 @@ func has_flag(flag: StringName) -> bool:
 
 func _begin() -> void:
 	flow = SliceFlow.new(sequence)
+	for flag: StringName in chapter_flags:
+		flow.set_flag(flag)
 	if not resume.is_empty():
 		var marker := StringName(str(resume.get("checkpoint", "")))
-		var saved: Array[StringName] = []
+		var saved: Array[StringName] = chapter_flags.duplicate()
 		for flag: Variant in resume.get("flags", []) as Array:
 			saved.append(StringName(str(flag)))
 		flow.restore(int(resume.get("step", 0)), saved, marker)
