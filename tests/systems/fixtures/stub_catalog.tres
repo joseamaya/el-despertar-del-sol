@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LevelCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/level_catalog.gd" id="1_catalog"]
+
+[resource]
+script = ExtResource("1_catalog")
+levels = Dictionary[StringName, String]({
+&"prologo": "res://tests/systems/fixtures/stub_level.tscn",
+&"carmenca": "res://tests/systems/fixtures/stub_level.tscn",
+&"centro": "res://tests/systems/fixtures/stub_level.tscn",
+&"mision_provisiones": "res://tests/systems/fixtures/stub_level.tscn",
+&"mision_presos": "res://tests/systems/fixtures/stub_level.tscn",
+&"mision_disputa": "res://tests/systems/fixtures/stub_level.tscn",
+&"combate_visible": "res://tests/systems/fixtures/stub_level.tscn"
+})
+first_level = &"prologo"

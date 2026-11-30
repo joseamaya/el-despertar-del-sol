@@ -160,3 +160,32 @@ func test_inside_the_chapter_carmenca_skips_its_opening() -> void:
 	var carmenca := host.current_level().get_node(^"SliceDirector") as SliceDirector
 	assert_bool(carmenca.is_in_intro()).is_false()
 	assert_bool(carmenca.flow.has_flag(SliceDirector.SKIP_INTRO)).is_true()
+
+
+## F10 task 10: one game through the real levels, with the show of force before the third
+## mission: every level loads after the others, with the Apoyo it has by then, and the
+## saved game continues in the hub between missions.
+func test_the_real_levels_in_free_order() -> void:
+	var runner := scene_runner(SCENE)
+	var shell := runner.scene() as GameShell
+	var host := runner.find_child("LevelHost") as LevelHost
+	await _to_hub(shell, host)
+	for mission: StringName in [&"provisiones", &"presos", &"combate_visible", &"disputa"]:
+		var talks := host.current_level().get_node(^"HubTalks") as HubTalks
+		assert_array(talks.open_missions()).contains(mission)
+		talks.accept(mission)
+		await get_tree().process_frame
+		await _wait_loaded(host)
+		assert_str(String(host.current_id())).is_equal(String(shell.chapter.mission(mission).level))
+		assert_object(host.current_level().get_node(^"SliceDirector")).is_not_null()
+		await _finish_level(host)
+		assert_str(String(host.current_id())).is_equal("centro")
+		assert_bool(shell.progress.is_done(mission)).override_failure_message(mission).is_true()
+		shell.back_to_title()
+		assert_bool(shell.continue_game()).is_true()
+		await _wait_loaded(host)
+		assert_str(String(host.current_id())).is_equal("centro")
+		assert_bool(shell.progress.is_done(mission)).is_true()
+	for ayllu: StringName in [&"ayllu_valle", &"quilescachis"]:
+		assert_int(shell.support.level(ayllu)).is_equal(SupportLedger.Level.ALLY)
+	assert_int(shell.support.level(&"pueblo_camino")).is_equal(SupportLedger.Level.SYMPATHIZER)
