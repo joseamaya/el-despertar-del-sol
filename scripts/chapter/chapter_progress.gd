@@ -107,6 +107,15 @@ func has_flag(flag: StringName) -> bool:
 	return _flags.has(flag)
 
 
+## What a level may ask of the chapter (F10 task 9): its flags, and `done_<mission>` for
+## every mission done.
+func level_flags() -> Array[StringName]:
+	var out: Array[StringName] = _flags.duplicate()
+	for id: StringName in _done:
+		out.append(StringName("done_%s" % id))
+	return out
+
+
 ## What the saved game keeps.
 func to_dict() -> Dictionary:
 	var missions: Dictionary = {}

@@ -182,6 +182,16 @@ HUB_SUPPORT_CAMINO_LEFT,"Somos menos, pero los que quedamos estamos contigo.","W
 HUB_SUPPORT_CAMINO_BACK,Te dije que volveríamos a tu lado. Aquí estamos.,I told you we would come back to your side. Here we are.
 HUB_SUPPORT_ARMED,Nos manda nuestro curaca. Iremos donde tú vayas.,Our curaca sends us. We will go wherever you go.
 HUB_SUPPORT_CARMENCA,Somos los del paso de Carmenca. No olvidamos lo de las llamas.,We are the men from the Carmenca pass. We have not forgotten the llamas.
+OBJ_SHOW_SLOPE,Sube por la ladera,Climb the slope
+OBJ_SHOW_SCOUTS,¡Echa a los exploradores de la ladera! ({count}),Drive the scouts off the slope! ({count})
+OBJ_SHOW_CURACAS,Sube hasta los curacas,Climb up to the curacas
+NOTICE_ALLIES_CURACAS,¡Los hombres de los curacas pelean a tu lado!,The curacas' men fight at your side!
+DLG_SHOW_START_1,Mira arriba. Los curacas han venido a ver de qué estamos hechos.,Look up. The curacas have come to see what we are made of.
+DLG_SHOW_START_2,Ahí bajan los exploradores. Que no quede ni uno en la ladera.,Here come the scouts. Not one of them stays on the slope.
+DLG_SHOW_END_ROAD_1,Dije que mis hombres irían contigo. Hoy lo han visto todos.,I said my men would go with you. Today everyone has seen it.
+DLG_SHOW_END_VALLEY_1,"Lo hemos visto con nuestros ojos. El valle está contigo, Cusi.","We have seen it with our own eyes. The valley stands with you, Cusi."
+DLG_SHOW_END_QUILES_1,"Los quilescachis no guiarán a los chancas. Pelearán contra ellos, a tu lado.","The Quilescachis will not guide the Chancas. They will fight them, at your side."
+DLG_SHOW_END_2,Vuelve al Cusco. Mandaremos a nuestra gente.,Go back to Cusco. We will send our people.
 MISSION_SKETCH_CAPTION,Misión provisional: su nivel aún no está hecho,Provisional mission: its level is not built yet
 OBJ_MISSION_SKETCH,Llega al final del camino para darla por cumplida,Reach the end of the road to complete it
 OBJ_PROV_AYLLU,Sigue el camino hasta las casas del ayllu,Follow the path to the houses of the ayllu

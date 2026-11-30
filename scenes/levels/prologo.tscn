@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://resources/levels/prologo_layout.tres" id="2_layout"]
 [ext_resource type="Resource" path="res://resources/slice/prologo_slice.tres" id="3_slice"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_people.tres" id="4_people"]
+[ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 
 [node name="Prologo" instance=ExtResource("1_carmenca")]
 
@@ -21,3 +22,6 @@ visible = false
 
 [node name="LevelEntry" parent="."]
 skip_opening_in_chapter = false
+
+[node name="SupportAllies" parent="."]
+tuning = ExtResource("90_allies")

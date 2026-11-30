@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/allies/escort_party.gd" id="5_party"]
 [ext_resource type="Resource" path="res://resources/tuning/escort.tres" id="6_tuning"]
 [ext_resource type="PackedScene" path="res://scenes/allies/prisoner.tscn" id="7_prisoner"]
+[ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 
 [node name="MisionPresos" instance=ExtResource("1_carmenca")]
 
@@ -43,3 +44,6 @@ arena = NodePath("../ArenaController")
 slice = NodePath("../SliceDirector")
 interaction = NodePath("../InteractionPoint")
 markers = Array[StringName]([&"Preso_1", &"Preso_2", &"Preso_3"])
+
+[node name="SupportAllies" parent="."]
+tuning = ExtResource("90_allies")

@@ -6,7 +6,9 @@ extends Node3D
 ## own data: their blows only wear posture down, so the player still finishes every
 ## fight. When no free chanca is left facing the player, the nearest drawn one comes back.
 ## When the pass's reinforcements arrive, the comuneros left idle draw them away too, but
-## the nearest one still comes for the player (F4 task 12b).
+## the nearest one still comes for the player (F4 task 12b). F10 task 9: who comes is a list
+## of groups by Apoyo (`SupportAllyGroup`), and they may come to several zones, again behind
+## the player each time («Ante los curacas»: the men the curacas send).
 
 signal allies_arrived
 
@@ -20,15 +22,17 @@ const BODY_PATH: NodePath = ^"Visual/Model/Armature/GeneralSkeleton/Mannequin"
 @export var slice: SliceDirector
 @export var level: SectorLevel
 
-## The chapter's Apoyo, set by LevelEntry inside the game shell (F8 task 6). Null: only
-## this level's flag counts, as in the slice.
+## The chapter's Apoyo and progress, set by LevelEntry inside the game shell (F8 task 6,
+## F10 task 9). Null: only this level's flags count, as in the slice.
 var support: SupportLedger
+var progress: ChapterProgress
 
 var _allies: Array[EnemyController] = []
 ## Chanca drawn away -> the comunero holding it, and the director it had.
 var _pairs: Dictionary[EnemyController, EnemyController] = {}
 var _directors: Dictionary[EnemyController, EncounterDirector] = {}
 var _arrived: bool = false
+var _announced: bool = false
 
 
 func _ready() -> void:
@@ -59,25 +63,33 @@ func holder_of(chanca: EnemyController) -> EnemyController:
 	return _pairs.get(chanca, null)
 
 
+## The groups who come now, with this level's flags and the chapter's Apoyo.
+func coming() -> Array[SupportAllyGroup]:
+	var out: Array[SupportAllyGroup] = []
+	for group: SupportAllyGroup in tuning.groups:
+		if group.count > 0 and group.comes(slice, support, progress):
+			out.append(group)
+	return out
+
+
 func _should_come() -> bool:
 	return (
-		tuning.count > 0
-		and arena.active_zone == tuning.zone
-		and arena.is_zone_engaged()
-		and (slice.has_flag(tuning.flag) or _ayllu_supports())
+		tuning.zones.has(arena.active_zone) and arena.is_zone_engaged() and not coming().is_empty()
 	)
-
-
-func _ayllu_supports() -> bool:
-	return support != null and support.level(tuning.ayllu) != SupportLedger.Level.NEUTRAL
 
 
 func _arrive() -> void:
 	_arrived = true
-	for i: int in tuning.count:
-		_spawn(i)
+	var looks: Array[CharacterLook] = []
+	for group: SupportAllyGroup in coming():
+		for i: int in group.count:
+			looks.append(group.look if group.look != null else tuning.look)
+	for i: int in looks.size():
+		_spawn(i, looks.size(), looks[i])
 	_pair_idle()
-	slice.announce(tuning.notice)
+	if not _announced:
+		_announced = true
+		slice.announce(tuning.notice)
 	allies_arrived.emit()
 
 
@@ -102,7 +114,7 @@ func _pair_idle() -> void:
 			next += 1
 
 
-func _spawn(index: int) -> EnemyController:
+func _spawn(index: int, count: int, look: CharacterLook) -> EnemyController:
 	var ally := ally_scene.instantiate() as EnemyController
 	ally.name = "Comunero%d" % index
 	var data: EnemyData = tuning.data
@@ -121,10 +133,10 @@ func _spawn(index: int) -> EnemyController:
 	ally.alert_marker = null
 	# The warrior scene tints its body; the comunero's look tints both surfaces.
 	(ally.get_node(BODY_PATH) as GeometryInstance3D).material_override = null
-	if tuning.look != null:
-		CharacterOutfit.apply(ally.get_node(^"Visual/Model") as Node3D, tuning.look)
+	if look != null:
+		CharacterOutfit.apply(ally.get_node(^"Visual/Model") as Node3D, look)
 	ally.director = null
-	ally.position = _spawn_point(index)
+	ally.position = _spawn_point(index, count)
 	add_child(ally)
 	# Not a lock-on target (its own _ready sets the layer).
 	(ally.get_node(^"LockOnTarget") as Area3D).collision_layer = 0
@@ -134,9 +146,9 @@ func _spawn(index: int) -> EnemyController:
 
 
 ## Behind the player along the slope (+Z in the layout is downhill), on the navmesh.
-func _spawn_point(index: int) -> Vector3:
+func _spawn_point(index: int, count: int) -> Vector3:
 	var local: Vector3 = level.sector.to_local(arena.player.global_position)
-	var side: float = (index - (tuning.count - 1) * 0.5) * tuning.spawn_spread
+	var side: float = (index - (count - 1) * 0.5) * tuning.spawn_spread
 	var xz := Vector2(local.x + side, local.z + tuning.spawn_behind)
 	var at: Vector3 = level.to_global_point(xz)
 	var map: RID = get_world_3d().navigation_map
@@ -196,12 +208,12 @@ func _on_ally_died(ally: EnemyController) -> void:
 
 
 func _on_reinforcements_arrived(zone: int) -> void:
-	if _arrived and zone == tuning.zone:
+	if _arrived and zone == arena.active_zone:
 		_pair_idle()
 
 
 ## A zone starts or restarts after a defeat: the comuneros go, and come again when the
-## pass sees the player.
+## zone sees the player (if it is one of theirs).
 func _on_encounter_started() -> void:
 	for ally: EnemyController in _allies:
 		if is_instance_valid(ally):

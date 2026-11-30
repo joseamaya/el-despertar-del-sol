@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="SupportAlliesTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/allies/support_allies_tuning.gd" id="1_tuning"]
+[ext_resource type="Resource" path="res://resources/enemies/comunero.tres" id="2_data"]
+[ext_resource type="Resource" path="res://resources/characters/comunero.tres" id="3_look"]
+[ext_resource type="Script" path="res://scripts/allies/support_ally_group.gd" id="4_group"]
+[ext_resource type="Resource" path="res://resources/characters/armed_comunero.tres" id="5_armed"]
+
+[sub_resource type="Resource" id="Group_valle"]
+script = ExtResource("4_group")
+ayllu = &"ayllu_valle"
+look = ExtResource("5_armed")
+
+[sub_resource type="Resource" id="Group_quilescachis"]
+script = ExtResource("4_group")
+ayllu = &"quilescachis"
+look = ExtResource("5_armed")
+
+[sub_resource type="Resource" id="Group_camino_stay"]
+script = ExtResource("4_group")
+count = 2
+ayllu = &"pueblo_camino"
+without_flag = &"disputa_irse"
+look = ExtResource("5_armed")
+
+[sub_resource type="Resource" id="Group_camino_leave"]
+script = ExtResource("4_group")
+ayllu = &"pueblo_camino"
+flag = &"disputa_irse"
+look = ExtResource("5_armed")
+
+[sub_resource type="Resource" id="Group_carmenca"]
+script = ExtResource("4_group")
+ayllu = &"ayllu_carmenca"
+
+[resource]
+script = ExtResource("1_tuning")
+data = ExtResource("2_data")
+groups = Array[ExtResource("4_group")]([SubResource("Group_valle"), SubResource("Group_quilescachis"), SubResource("Group_camino_stay"), SubResource("Group_camino_leave"), SubResource("Group_carmenca")])
+zones = PackedInt32Array(1, 2)
+look = ExtResource("3_look")
+notice = &"NOTICE_ALLIES_CURACAS"

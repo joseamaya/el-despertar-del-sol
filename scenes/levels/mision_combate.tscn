@@ -2,8 +2,12 @@
 
 [ext_resource type="PackedScene" path="res://scenes/levels/carmenca.tscn" id="1_carmenca"]
 [ext_resource type="Resource" path="res://resources/levels/combate_layout.tres" id="2_layout"]
-[ext_resource type="Resource" path="res://resources/slice/mision_esbozo.tres" id="3_slice"]
+[ext_resource type="Resource" path="res://resources/slice/mision_combate.tres" id="3_slice"]
 [ext_resource type="Resource" path="res://resources/levels/esbozo_people.tres" id="4_people"]
+[ext_resource type="Resource" path="res://resources/tuning/support_allies_curacas.tres" id="90_allies"]
+[ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="91_crowd"]
+[ext_resource type="Resource" path="res://resources/levels/combate_curacas.tres" id="92_curacas"]
+[ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="93_model"]
 
 [node name="MisionCombate" instance=ExtResource("1_carmenca")]
 
@@ -16,11 +20,23 @@ sequence = ExtResource("3_slice")
 [node name="Crowd" parent="."]
 people = ExtResource("4_people")
 
-[node name="Vicaquirao" parent="."]
-visible = false
-
 [node name="Comunero" parent="."]
 visible = false
 
-[node name="LevelEntry" parent="."]
+[node name="LevelEntry" parent="." node_paths=PackedStringArray("crowds")]
 skip_opening_in_chapter = false
+crowds = [NodePath("../Curacas")]
+
+[node name="ArenaController" parent="."]
+lancer_spawns = PackedInt32Array(1, 3, 5)
+lancer_waves = PackedInt32Array(1)
+ambush_zones = PackedInt32Array(1, 2)
+
+[node name="SupportAllies" parent="."]
+tuning = ExtResource("90_allies")
+
+[node name="Curacas" type="Node3D" parent="." node_paths=PackedStringArray("level")]
+script = ExtResource("91_crowd")
+people = ExtResource("92_curacas")
+level = NodePath("../SectorLevel")
+model_scene = ExtResource("93_model")

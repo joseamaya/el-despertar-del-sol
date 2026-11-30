@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="SectorPeople" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sector_people.gd" id="1_people"]
+[ext_resource type="Script" path="res://scripts/world/sector_person.gd" id="2_person"]
+[ext_resource type="Resource" path="res://resources/characters/curaca_valle.tres" id="look_0"]
+[ext_resource type="Resource" path="res://resources/characters/curaca_quilescachis.tres" id="look_1"]
+[ext_resource type="Resource" path="res://resources/characters/curaca_camino.tres" id="look_2"]
+
+[sub_resource type="Resource" id="Person_0"]
+script = ExtResource("2_person")
+at = Vector2(-7, -62)
+clip = &"Idle"
+look = ExtResource("look_0")
+ayllus = Array[StringName]([&"ayllu_valle"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_1"]
+script = ExtResource("2_person")
+at = Vector2(0, -64)
+clip = &"Idle"
+look = ExtResource("look_1")
+ayllus = Array[StringName]([&"quilescachis"])
+min_level = 1
+
+[sub_resource type="Resource" id="Person_2"]
+script = ExtResource("2_person")
+at = Vector2(7, -62)
+clip = &"Idle"
+look = ExtResource("look_2")
+ayllus = Array[StringName]([&"pueblo_camino"])
+min_level = 1
+
+[resource]
+script = ExtResource("1_people")
+people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2")])
+draw_distance = 150.0
