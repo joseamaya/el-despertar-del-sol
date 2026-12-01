@@ -241,3 +241,10 @@ DLG_DISP_END_STAY_2,Nuestros hombres tomarán las armas e irán contigo.,Our men
 DLG_DISP_END_LEAVE_1,No nos lo echas en cara. No lo olvidaremos.,You do not hold it against us. We will not forget it.
 DLG_DISP_END_LEAVE_2,"Si algún día volvemos, será a tu lado.","If we ever come back, it will be to stand beside you."
 DLG_DISP_END_LEAVE_3,Los que nos quedamos estamos contigo.,Those of us who stay are with you.
+OBJ_SPRING,Ve a la fuente,Go to the spring
+OBJ_LOOKOUT,Asómate al borde,Go to the edge
+PROMPT_PRAY,E / A: rezar,E / A: pray
+PROMPT_TAKE_CRYSTAL,E / A: coger el cristal,E / A: take the crystal
+DLG_VISION_1,"No temas, Cusi Yupanqui.","Do not be afraid, Cusi Yupanqui."
+DLG_VISION_2,Mañana vendrán tus enemigos a dar batalla. Yo te socorreré con gente.,"Tomorrow your enemies will come to give battle. I will help you with people."
+DLG_VISION_3,Vuelve al Cusco. Vencerás a los chancas.,Go back to Cusco. You will defeat the Chancas.

@@ -11,6 +11,7 @@ levels = Dictionary[StringName, String]({
 &"mision_provisiones": "res://scenes/levels/mision_provisiones.tscn",
 &"mision_presos": "res://scenes/levels/mision_presos.tscn",
 &"mision_disputa": "res://scenes/levels/mision_disputa.tscn",
-&"combate_visible": "res://scenes/levels/mision_combate.tscn"
+&"combate_visible": "res://scenes/levels/mision_combate.tscn",
+&"susurpuquio": "res://scenes/levels/susurpuquio.tscn"
 })
 first_level = &"prologo"

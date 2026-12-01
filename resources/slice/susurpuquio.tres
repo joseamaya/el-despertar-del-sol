@@ -2,15 +2,74 @@
 
 [ext_resource type="Script" path="res://scripts/systems/slice_sequence.gd" id="1_seq"]
 [ext_resource type="Script" path="res://scripts/systems/slice_step.gd" id="2_step"]
+[ext_resource type="Resource" path="res://resources/dialogue/susurpuquio/vision.tres" id="3_vision"]
 
-[sub_resource type="Resource" id="Step_Spring"]
+[sub_resource type="Resource" id="Step_Title"]
+script = ExtResource("2_step")
+act = 0
+kind = 2
+seconds = 4.0
+look_at = &"Fuente"
+look_pitch = 0.02
+caption = &"MISSION_SUSURPUQUIO"
+checkpoint = &"Start"
+
+[sub_resource type="Resource" id="Step_Pray"]
 script = ExtResource("2_step")
 act = 1
-kind = 0
+kind = 4
 marker = &"Rezo"
 radius = 2.0
-checkpoint = &"Start"
+prompt = &"PROMPT_PRAY"
+objective = &"OBJ_SPRING"
+
+[sub_resource type="Resource" id="Step_Crystal"]
+script = ExtResource("2_step")
+act = 4
+kind = 9
+look_at = &"Fuente"
+look_pitch = -0.45
+
+[sub_resource type="Resource" id="Step_Words"]
+script = ExtResource("2_step")
+act = 4
+kind = 3
+dialogue = ExtResource("3_vision")
+look_at = &"Fuente"
+look_pitch = -0.1
+
+[sub_resource type="Resource" id="Step_Fade"]
+script = ExtResource("2_step")
+act = 4
+kind = 9
+look_at = &"Fuente"
+look_pitch = -0.45
+
+[sub_resource type="Resource" id="Step_Take"]
+script = ExtResource("2_step")
+act = 4
+kind = 4
+marker = &"Fuente"
+radius = 3.2
+prompt = &"PROMPT_TAKE_CRYSTAL"
+flag = &"crystal_taken"
+
+[sub_resource type="Resource" id="Step_Lookout"]
+script = ExtResource("2_step")
+act = 4
+kind = 0
+marker = &"Mirador"
+radius = 2.0
+objective = &"OBJ_LOOKOUT"
+
+[sub_resource type="Resource" id="Step_Fires"]
+script = ExtResource("2_step")
+act = 4
+kind = 2
+seconds = 6.0
+look_at = &"Fuegos"
+look_pitch = 0.03
 
 [resource]
 script = ExtResource("1_seq")
-steps = Array[ExtResource("2_step")]([SubResource("Step_Spring")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_Title"), SubResource("Step_Pray"), SubResource("Step_Crystal"), SubResource("Step_Words"), SubResource("Step_Fade"), SubResource("Step_Take"), SubResource("Step_Lookout"), SubResource("Step_Fires")])
