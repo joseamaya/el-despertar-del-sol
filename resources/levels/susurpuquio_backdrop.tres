@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BackdropLayout" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/backdrop_layout.gd" id="1_backdrop"]
+
+[resource]
+script = ExtResource("1_backdrop")
+hills_start = 1100.0
+town_centre = Vector2(0, 1300)
+floor_height = -90.0
+light_size = 7.0
+town_radius = 330.0
+houses = 380
+apus = PackedVector4Array(150, 4200, 1500, 900, 175, 5200, 1900, 1150, 200, 4600, 1400, 800, 120, 3600, 1100, 650, 230, 3900, 1200, 700, 95, 4600, 1300, 750, 265, 3400, 1000, 600, 70, 3800, 1000, 560, -20, 3000, 900, 520, 300, 3000, 900, 500)
+haze = 0.0003
+lit_houses = 14
+fires = PackedVector3Array(824, -2040, 16, 1174, -2207, 16, 803, -2473, 14, -935, -2101, 16, -1250, -2165, 14)
+fire_energy = 5.0
