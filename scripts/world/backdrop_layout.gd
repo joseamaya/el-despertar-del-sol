@@ -41,6 +41,19 @@ extends Resource
 @export_range(0.3, 1.5, 0.01) var far_brightness: float = 0.85
 @export var seed: int = 11
 
+@export_group("Night")
+## Houses of the town with a light at the door (F11 task 3a: the few lights of a half-empty
+## Cusco at night), picked at random. 0: none, as by day.
+@export_range(0, 400, 1) var lit_houses: int = 0
+## Size of each light: big enough to read as a point from the hills.
+@export_range(0.5, 20.0, 0.1, "suffix:m") var light_size: float = 5.0
+@export var light_color: Color = Color(1.0, 0.62, 0.3)
+@export_range(0.0, 16.0, 0.1) var light_energy: float = 3.0
+## Camp fires on the hills (x, z, size in m), in the sector's frame like the smoke.
+@export var fires: PackedVector3Array = PackedVector3Array()
+@export var fire_color: Color = Color(1.0, 0.55, 0.2)
+@export_range(0.0, 16.0, 0.1) var fire_energy: float = 4.0
+
 
 ## Height of the open valley at a local point: the floor plus the hills around the town.
 ## Near the sector the builder blends it with the sector's own ground.

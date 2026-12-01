@@ -36,11 +36,14 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var sector := _level.find_children("*", "SectorLevel", true, false)[0] as SectorLevel
-	var hud: Node = _level.get_node_or_null(^"Hud")
-	if hud is CanvasLayer:
-		(hud as CanvasLayer).visible = false
+	# No HUD and no objective arrow in the shots (F11 task 3a: the arrow showed in task 2's).
+	for ui: NodePath in [^"Hud", ^"ObjectiveMarker"]:
+		var layer := _level.get_node_or_null(ui) as CanvasLayer
+		if layer != null:
+			layer.visible = false
 	var camera := Camera3D.new()
-	camera.far = 2000.0
+	# As far as the level's backdrop reaches (the fires on the hills, F11 task 3a).
+	camera.far = sector.backdrop.view_distance if sector.backdrop != null else 2000.0
 	root.add_child(camera)
 	await _frames(SETTLE_FRAMES)
 	for shot: String in _shots:

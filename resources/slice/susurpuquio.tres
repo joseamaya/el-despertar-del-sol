@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SliceSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/slice_sequence.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/systems/slice_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Step_Spring"]
+script = ExtResource("2_step")
+act = 1
+kind = 0
+marker = &"Rezo"
+radius = 2.0
+checkpoint = &"Start"
+
+[resource]
+script = ExtResource("1_seq")
+steps = Array[ExtResource("2_step")]([SubResource("Step_Spring")])
