@@ -1,0 +1,120 @@
+# F11 · El hilo de la historia del Capítulo I
+
+**Fecha:** 2026-12-01 · **Estado:** aprobado por el desarrollador el 2026-12-01: entran todos
+los puentes (P1–P6), con sus textos, **después de la tarea 3b**.
+
+**Por qué:** al jugar el capítulo entero, el desarrollador siente que no hay continuidad.
+Este documento recorre el capítulo nivel por nivel con lo que el jugador **ve y lee** al
+empezar y al acabar cada uno, señala los huecos y propone puentes baratos.
+
+**De dónde sale:** de los datos del juego (secuencias `resources/slice/*.tres`, diálogos
+`resources/dialogue/`, el centro y `localization/ui.csv`). No está jugado de nuevo: las
+sensaciones las pone el desarrollador.
+
+## 1. El recorrido hoy
+
+```mermaid
+flowchart TD
+  P["Prólogo · La corte se va"] -->|corte en seco| C["Carmenca"]
+  C -->|«Misión cumplida»| H(("Centro · el Cusco"))
+  H --> A["A · Lo que se llevaron"] --> H
+  H --> B["B · Los presos de Conchacalla"] --> H
+  H --> D["C · Irse o quedarse"] --> H
+  H -->|2 de 3| V["Ante los curacas"] --> H
+  H -.->|«ve esta noche a la fuente»| S["Susurpuquio<br/>(aún no está en el juego)"]
+```
+
+| Nivel | Al empezar | Al acabar | Paso al siguiente |
+| --- | --- | --- | --- |
+| **Prólogo** | Tres rótulos: «Cusco, hacia 1438. Uscovilca acampa en Vilcaconga…», «El Inca Viracocha deja la ciudad…», «Muchos se van con él. Cusi Yupanqui se queda.» Objetivo: reúnete con Vicaquirao | Al llegar junto a Vicaquirao, el nivel termina. **Él no dice nada** | Carga Carmenca directamente |
+| **Carmenca** | En el capítulo se saltan sus tres rótulos (repetían los del prólogo). Empieza con el diálogo de Vicaquirao en la ladera: «Mira abajo, Cusi. El Cusco despierta sin su Inca…» | Pututus: «Ya no son exploradores: es el ejército de Uscovilca.» «Mi padre dejó el Cusco. Yo no lo dejaré.» | Panel «Misión cumplida» y el centro |
+| **Centro, la primera vez** | Apo Mayta: los curacas no han huido pero esperan a ver quién gana; «Habla con ellos». **Nadie presenta a Apo Mayta** | — | Cada curaca ofrece su misión en 2 frases |
+| **A · Lo que se llevaron** | Solo el objetivo «Sigue el camino hasta las casas del ayllu». **El título de la misión no se ve nunca** | «Vuelve con nuestro curaca. Sabrá lo que has hecho.» | Panel y el centro: aviso de Apoyo; el curaca da las gracias si vas a hablarle |
+| **B · Los presos de Conchacalla** | Solo el objetivo «Entra en la quebrada» | «Ve con nuestro curaca. Le diremos lo que has hecho.» | Igual |
+| **C · Irse o quedarse** | Solo el objetivo «Sube a la plazuela del pueblo» | Según la decisión, «Nuestros hombres tomarán las armas…» o «Si algún día volvemos, será a tu lado» | Igual |
+| **Centro, entre misiones** | Vicaquirao repite «Todavía son pocos los que confían en ti. Habla con los curacas», **haya 0 o 1 misiones hechas** | — | — |
+| **Ante los curacas** | Objetivo y Vicaquirao: «Mira arriba. Los curacas han venido a ver de qué estamos hechos.» | Un curaca: «Vuelve al Cusco. Mandaremos a nuestra gente.» | Panel y el centro |
+| **Centro, tras el combate** | Vicaquirao, si vas a hablarle: «Antes de lo que viene, ve esta noche a la fuente de Susurpuquio.» | — | **No pasa nada más:** Susurpuquio es la tarea 3b |
+
+## 2. Los huecos
+
+Ordenados de más a menos grave.
+
+1. **No hay final.** El capítulo se para en el centro con una frase que manda a un sitio que
+   no existe. Lo cierra la tarea 3b (Susurpuquio y el final), ya prevista.
+2. **No se sabe qué pasa con el ejército chanca.** Carmenca acaba con «es el ejército de
+   Uscovilca», y en la escena siguiente nadie lo menciona: el jugador hace recados durante
+   tres misiones con el enemigo a las puertas. Falta una frase que diga dónde está y por qué
+   aún no ataca.
+3. **Las misiones empiezan sin decir dónde ni para qué.** El título («Los presos de
+   Conchacalla») existe pero no se muestra nunca. Lo que la explica es lo que dijo el curaca
+   en el centro, una carga antes.
+4. **Del prólogo a Carmenca, corte en seco.** Vicaquirao no dice nada al encontrarle, y
+   Carmenca empieza sin decir que es otro sitio.
+5. **El centro no reacciona a lo que haces.** Vicaquirao dice lo mismo con 0 o con 1 misión
+   hecha, y al volver del combate nadie celebra que los curacas mandan a su gente. Solo hay
+   avisos de Apoyo («Apoyo: …, simpatizante»).
+6. **Apo Mayta aparece sin presentación.** Es el que explica el centro, y el jugador no sabe
+   quién es.
+7. **No hay sensación de tiempo:** no se sabe si todo pasa en un día o en una semana. La
+   estructura A tenía «Día 1, 2, 3»; la B lo perdió. El registro tampoco fija cuánto duró.
+8. **La música es la misma provisional en todo el capítulo:** no marca los cambios de
+   momento. Es de la tarea 6.
+
+## 3. Puentes propuestos
+
+Todos son textos cortos que van por `tr()` y las mismas piezas que ya existen (diálogos,
+rótulos, `HubTalk`). **No se toca el texto de la `0.2-slice`** publicada: Carmenca se queda
+como está.
+
+| # | Hueco | Dónde | Texto propuesto | Coste |
+| --- | --- | --- | --- | --- |
+| P1 | 4 | Fin del prólogo: Vicaquirao, al encontrarle | «Ven conmigo a Carmenca. Si los chancas bajan al Cusco, bajarán por ahí.» | Bajo: un diálogo |
+| P2 | 4 | Carmenca en el capítulo: un rótulo en lugar de los tres que se saltan | «Esa misma mañana, en Carmenca» | Bajo: un paso con rótulo, solo en el capítulo |
+| P3 | 2, 6 | Centro, la primera vez: Vicaquirao antes de Apo Mayta | «Han acampado en los cerros, sobre Carmenca. Mientras no bajen, tenemos tiempo de buscar gente.» «Apo Mayta también se ha quedado. Escúchale.» | Bajo: dos frases en la llegada |
+| P4 | 3 | Al empezar cada misión: el título como rótulo | «Lo que se llevaron», «Los presos de Conchacalla», «Irse o quedarse», «Ante los curacas» (ya existen) | Bajo-medio: mostrar el título del catálogo al empezar |
+| P5 | 5 | Centro: Vicaquirao según las misiones hechas | 0: la de hoy. 1: «Uno de los curacas ya está contigo. Los otros todavía miran.» | Medio: `HubTalk` con frases según el progreso |
+| P6 | 5 | Centro, al volver del combate: Apo Mayta | «Los curacas cumplen: su gente ya llega al Cusco.» | Medio: una llegada al centro tras una misión concreta |
+| P7 | 1 | Susurpuquio y el final | Lo de la tarea 3b, ya aprobado | Tarea 3b |
+
+**Lo que no propongo:**
+- **Días o fechas (hueco 7):** pedirían fijar una duración que el registro no tiene. Basta
+  con P3 («mientras no bajen») y con el «esta noche» que ya dice Vicaquirao.
+- **Recuperar al quipucamayoc narrador:** se dejó fuera en el backlog. P1–P6 hacen su
+  trabajo con personajes que ya están.
+
+**Estimación:** P1–P4, medio día; P5 y P6, medio día más, con pruebas. Cabe en F11 como
+parte de la tarea 10 («Ritmo del capítulo») o como tarea nueva antes de ella. Lo decides tú.
+
+## 4. canon-check de los puentes
+
+| # | Afirmación | Estado | Etiqueta | Fila del registro |
+| --- | --- | --- | --- | --- |
+| P1 | Vicaquirao está con Cusi | Registrada | Según los cronistas | «Huida», «Aliados» |
+| P1 | Los chancas atacan el Cusco por Carmenca | Registrada | Según los cronistas | «Defensa del Cusco» (Betanzos, cap. VIII) |
+| P2 | Carmenca la misma mañana del prólogo | Sin registrar | Licencia del juego | Nueva: condensa el tiempo; sin fuente |
+| P3 | Los chancas acampan en los cerros sobre Carmenca **desde que llegan** | Amplía una fila | Licencia del juego apoyada en Cieza | «Fuegos de los chancas…» (Cieza, cap. XLV) habla de la víspera; esta la extiende a todo el capítulo |
+| P3 | Buscar gente mientras tanto | Registrada | Licencia del juego | «Los curacas… acuden al Cusco» (Betanzos, cap. VII, mensajeros) |
+| P3 | Apo Mayta se queda con Cusi | Registrada | Según los cronistas | «Huida» |
+| P4 | Títulos de las misiones | Ya aprobados | Licencia del juego | Nombres fijados en `F10-diseno-misiones.md` §6 |
+| P5 | Los curacas esperan a ver quién gana | Registrada | Licencia del juego | Base del Apoyo |
+| P6 | Los curacas mandan gente al Cusco | Registrada | Licencia del juego | Base del Apoyo, GDD §8.2 |
+
+- **Errores:** ninguno. No hay contradicciones ni nada que rompa §3.5.
+- **Entradas propuestas** para `HISTORICAL_REFERENCES.md`, pendientes de tu OK:
+  1. «Carmenca, la misma mañana del prólogo: el capítulo condensa el tiempo» (Licencia del
+     juego, sin fuente).
+  2. Ampliar «Fuegos de los chancas…» con «acampan en los cerros sobre Carmenca desde el
+     final de Carmenca hasta el asalto» (Licencia del juego apoyada en Cieza, cap. XLV).
+
+## 5. Decisiones
+
+**Tomadas (2026-12-01):** todos los puentes, después de la 3b, como tarea 3c del backlog.
+Las dos entradas nuevas del registro se añaden al implementarlos. Las preguntas eran:
+
+1. **Qué puentes entran:** todos (P1–P6) o una parte. **Recomiendo todos:** son baratos,
+   y P3 y P4 son los que más cambian la sensación.
+2. **Los textos:** cámbialos como quieras. Las dos entradas nuevas del registro las
+   decides tú.
+3. **Cuándo:** antes de la 3b, después o como parte de la tarea 10. **Recomiendo después
+   de la 3b:** el final es el hueco mayor, y con él en el juego se juzga mejor el resto.
