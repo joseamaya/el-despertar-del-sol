@@ -91,7 +91,7 @@ frase «Antes de lo que viene, ve esta noche a la fuente de Susurpuquio» ya exi
 | 2 | La fuente | Sí (INTERACT) | Al llegar, «Rezar». Cusi se arrodilla junto al agua, como en Betanzos (reza llorando) y Sarmiento (ayuna, «en gran aflicción»). Sin palabras |
 | 3 | El cristal | No (unos 40 s) | La cámara baja al agua. Cae algo brillante y el agua se ilumina por dentro. La figura aparece, de luz, de pie sobre la fuente. Habla (sección 4). Se apaga despacio |
 | 4 | Coger el cristal | Sí (INTERACT) | En el fondo queda una tabla de cristal que brilla poco. «Coger el cristal». Molina: «el Ynca le tomó y guardó». Se desbloquea la entrada del códice |
-| 5 | El final | No | Cusi se levanta y mira los fuegos de los chancas. Fundido a negro. Rótulos: «Al amanecer, Uscovilca bajó por Carmenca.» y «Fin del Capítulo I». Créditos |
+| 5 | El final | No | Cusi se levanta y mira los fuegos de los chancas. Fundido a negro. Rótulos, con el estilo de cine de la intro del prólogo (`F11-hilo-narrativo.md`, P0): «Al amanecer, Uscovilca bajó por Carmenca.» y «Fin del Capítulo I». Créditos |
 
 - **Si el jugador se aleja,** no pasa nada: no hay combate ni forma de fallar.
 - **El cristal** se guarda en el códice, no en el inventario (no hay inventario). En el
