@@ -7,6 +7,7 @@ extends SceneTree
 ##       --scene=res://scenes/levels/centro.tscn --out=<dir> \
 ##       --shot=plaza:0,30,6:0,0 --shot=alto:0,70,45:0,0
 ## --support=… and --chapter-flag=… show it with a chapter's Apoyo (ChapterPreset).
+## --palette=…, --no-glow and --no-local-light change its look (LookPreset, F11 task 2).
 
 ## Frames to let the level build, bake and settle before the first shot.
 const SETTLE_FRAMES: int = 60
@@ -28,6 +29,7 @@ func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	_level = (load(_scene_path) as PackedScene).instantiate()
 	ChapterPreset.apply(_level, OS.get_cmdline_user_args())
+	LookPreset.apply(_level, OS.get_cmdline_user_args())
 	root.add_child(_level)
 	_run.call_deferred()
 

@@ -29,7 +29,10 @@ static func build(
 		var mi := node as MeshInstance3D
 		if mi != null and mi.mesh is ArrayMesh and not String(node.name).begins_with("Smoke"):
 			bake_sun(
-				mi.mesh as ArrayMesh, mi.basis.inverse() * to_sun, b.sun_shading, b.far_brightness
+				mi.mesh as ArrayMesh,
+				mi.basis.inverse() * to_sun,
+				b.sun_shading,
+				b.far_brightness * p.far_light
 			)
 	return root
 
