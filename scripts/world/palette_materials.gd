@@ -54,6 +54,8 @@ static func environment_for(palette: PaletteTuning) -> Environment:
 	sky_mat.sky_horizon_color = palette.sky_horizon
 	sky_mat.ground_horizon_color = palette.ground_horizon
 	sky_mat.ground_bottom_color = palette.ground_horizon.darkened(0.3)
+	sky_mat.energy_multiplier = palette.sky_energy
+	sky_mat.sun_angle_max = palette.sun_halo_deg
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
 	var env := Environment.new()

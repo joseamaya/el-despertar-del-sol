@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/mision_combate.tscn" id="1_combate"]
+[ext_resource type="Resource" path="res://resources/style/palette_noche_clara.tres" id="2_palette"]
+[ext_resource type="Script" path="res://tools/night_probe.gd" id="3_probe"]
+[ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="4_model"]
+
+[node name="NightTest" instance=ExtResource("1_combate")]
+
+[node name="SectorLevel" parent="."]
+palette = ExtResource("2_palette")
+
+[node name="NightProbe" type="Node3D" parent="." node_paths=PackedStringArray("level")]
+script = ExtResource("3_probe")
+level = NodePath("../SectorLevel")
+model_scene = ExtResource("4_model")
+fires = PackedVector2Array(-30, -78, -12, -82, 8, -84, 26, -80)

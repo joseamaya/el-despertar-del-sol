@@ -33,6 +33,8 @@ extends SceneTree
 ## --support=… and --chapter-flag=… give the level a chapter's Apoyo (ChapterPreset, F10
 ## task 8): --support=2 --chapter-flag=disputa_quedarse is the hub's worst case.
 ##
+## --palette=…, --no-glow and --no-local-light change the look (LookPreset, F11 task 2).
+##
 ## Trailer footage (F5): add Godot's --write-movie to any of these and --timeout=SECONDS
 ## (wall clock) so the slower-than-real-time recording is not taken for a stuck driver.
 ##
@@ -121,6 +123,7 @@ func _initialize() -> void:
 	var scene: Node = (load(_scene_path) as PackedScene).instantiate()
 	_disable_mouse_capture(scene)
 	ChapterPreset.apply(scene, OS.get_cmdline_user_args())
+	LookPreset.apply(scene, OS.get_cmdline_user_args())
 	_prepare_arena(scene)
 	root.add_child(scene)
 	for action: String in _hold:

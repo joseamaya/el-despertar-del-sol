@@ -49,6 +49,13 @@ extends Resource
 ## Height fog: denser below this height (valley mist).
 @export_range(-200.0, 200.0, 1.0, "suffix:m") var fog_height: float = -55.0
 @export_range(0.0, 2.0, 0.01) var fog_height_density: float = 0.03
+## Brightness of the whole sky (F11 task 2: dark at night). 1: as drawn by the colours.
+@export_range(0.0, 2.0, 0.01) var sky_energy: float = 1.0
+## Angle of the glow around the sun's (or the moon's) disc in the sky.
+@export_range(1.0, 60.0, 0.5, "suffix:°") var sun_halo_deg: float = 30.0
+## Light on the far backdrop, which is drawn unshaded with the sun baked into its colours
+## (F11 task 2: dark at night). Multiplies `BackdropLayout.far_brightness`.
+@export_range(0.0, 1.5, 0.01) var far_light: float = 1.0
 
 @export_group("Light")
 @export var sun_color: Color = Color(1.0, 0.78, 0.55)
