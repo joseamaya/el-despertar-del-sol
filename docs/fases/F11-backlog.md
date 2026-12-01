@@ -24,7 +24,8 @@
   ambientes propios del centro, de la noche ni de la quebrada.
 - **Sin noche:** todos los niveles son de día. Nada de luces dinámicas en el renderer Mobile
   todavía.
-- **La duración del capítulo no se ha medido** jugando de principio a fin.
+- **La duración del capítulo no se ha medido** jugando de principio a fin (ver la medición
+  previa del bot en la tarea 10).
 
 **Alcance:** cuatro bloques.
 - **Susurpuquio:** la noche, la fuente, el cristal y la figura de luz, y el final del
@@ -52,7 +53,7 @@
 | 7 | **Efectos nuevos:** estocada de lanza, cristal en el agua, la figura de luz y el aviso de resistencia (deuda de F6), CC0 | Pendiente |
 | 8 | **El tirón al crear guerreros** (deuda 2 de F10): unos 32 ms al empezar el combate visible y 20–30 ms en otros. Investigar y, si compensa, crear los guerreros antes (en la carga o en un frame tranquilo). Repetir de paso en reposo las mediciones de A, B y el combate (deuda 6) | Pendiente |
 | 9 | **Deudas pequeñas de F10:** las llamas del corral de la misión C (deuda 4) y el rodeo de los caminantes junto a paredes (deuda 5) | Pendiente |
-| 10 | **Ritmo del capítulo:** medir cuánto dura de principio a fin (tu partida y la del bot) y comprobar la regla de `capitulo-1.md` §5: ninguna parte pasa de 20 min sin combate. Proponer ajustes si no llega a 90 min o si se pasa | Pendiente |
+| 10 | **Ritmo del capítulo:** medir cuánto dura de principio a fin (tu partida y la del bot) y comprobar la regla de `capitulo-1.md` §5: ninguna parte pasa de 20 min sin combate. Proponer ajustes si no llega a 90 min o si se pasa | Pendiente. **Medición previa** (bot, antes de la 3b): `docs/rendimiento/2026-12-ritmo-previo-f11.md`. ~20 min de bot, unos 25–40 min estimados para una persona; la regla de §5 se cumple |
 | 11 | **Build final y Windows:** exportar Linux y Windows con todo el capítulo; arrancar el de Windows en una máquina Windows (o con Wine si no hay). Mirar el mando en el capítulo entero | Pendiente |
 | 12 | **Prueba del desarrollador:** el capítulo de principio a fin en build exportada, cronometrado | Pendiente |
 | 13 | **Prueba de la `0.2-slice` en paralelo** (`0016`, deuda 1 de F10): falta el enlace de la encuesta y la difusión | Pendiente |
