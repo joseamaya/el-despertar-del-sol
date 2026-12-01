@@ -1,6 +1,7 @@
 # F11 · El hilo de la historia del Capítulo I
 
-**Fecha:** 2026-12-01 · **Estado:** propuesta, pendiente del desarrollador.
+**Fecha:** 2026-12-01 · **Estado:** aprobado por el desarrollador el 2026-12-01: entran todos
+los puentes (P1–P6), con sus textos, **después de la tarea 3b**.
 
 **Por qué:** al jugar el capítulo entero, el desarrollador siente que no hay continuidad.
 Este documento recorre el capítulo nivel por nivel con lo que el jugador **ve y lee** al
@@ -106,7 +107,10 @@ parte de la tarea 10 («Ritmo del capítulo») o como tarea nueva antes de ella.
   2. Ampliar «Fuegos de los chancas…» con «acampan en los cerros sobre Carmenca desde el
      final de Carmenca hasta el asalto» (Licencia del juego apoyada en Cieza, cap. XLV).
 
-## 5. Decisiones que se te piden
+## 5. Decisiones
+
+**Tomadas (2026-12-01):** todos los puentes, después de la 3b, como tarea 3c del backlog.
+Las dos entradas nuevas del registro se añaden al implementarlos. Las preguntas eran:
 
 1. **Qué puentes entran:** todos (P1–P6) o una parte. **Recomiendo todos:** son baratos,
    y P3 y P4 son los que más cambian la sensación.
