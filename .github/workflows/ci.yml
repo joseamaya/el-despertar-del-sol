@@ -21,20 +21,68 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint:
-    name: Lint (gdtoolkit)
+  # Whether the change touches anything but documentation (docs/ and *.md). A docs-only
+  # change still runs every required job, so their checks report and main can be merged,
+  # but each job skips its steps (`needs.changes.outputs.code`). The jobs are not skipped
+  # whole: a skipped matrix job reports under its unexpanded name ("Tests
+  # (${{ matrix.group }})") and the required checks would wait forever. When in doubt
+  # (manual run, unknown range, a failed diff) it counts as code.
+  changes:
+    name: Changes
     runs-on: ubuntu-24.04
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # A pull request is checked out as its merge commit: the first parent is main.
+          case "$EVENT" in
+            pull_request) range="HEAD^1 HEAD" ;;
+            push) range="$BEFORE HEAD" ;;
+            *) range="" ;;
+          esac
+          code=true
+          if [ -n "$range" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+            && files=$(git diff --name-only $range) && [ -n "$files" ]; then
+            echo "$files"
+            if ! echo "$files" | grep -vqE '^docs/|\.md$'; then
+              code=false
+            fi
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
+  lint:
+    name: Lint (gdtoolkit)
+    needs: [changes]
+    runs-on: ubuntu-24.04
+    env:
+      CODE: ${{ needs.changes.outputs.code }}
+    steps:
+      - name: Documentation only, nothing to check
+        if: env.CODE != 'true'
+        run: echo "Only docs/ and *.md changed."
+      - uses: actions/checkout@v7
+        if: env.CODE == 'true'
       - uses: actions/setup-python@v7
+        if: env.CODE == 'true'
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
+        if: env.CODE == 'true'
       - run: gdlint $(git ls-files '*.gd' ':!:addons/*')
+        if: env.CODE == 'true'
       - run: gdformat --check $(git ls-files '*.gd' ':!:addons/*')
+        if: env.CODE == 'true'
       # The tests run in two jobs by folder (see `test`): a folder left out of both would
       # silently never run.
       - name: Every test folder is in a test job
+        if: env.CODE == 'true'
         run: |
           status=0
           for dir in tests/*/; do
@@ -47,7 +95,10 @@ jobs:
 
   test:
     name: Tests (${{ matrix.group }})
+    needs: [changes]
     runs-on: ubuntu-24.04
+    env:
+      CODE: ${{ needs.changes.outputs.code }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,10 +111,15 @@ jobs:
           - group: Sistemas
             paths: "res://tests/allies,res://tests/audio,res://tests/chapter,res://tests/characters,res://tests/codex,res://tests/combat,res://tests/core,res://tests/dialogue,res://tests/enemies,res://tests/interaction,res://tests/physics,res://tests/player,res://tests/support,res://tests/tools,res://tests/training,res://tests/ui"
     steps:
+      - name: Documentation only, nothing to test
+        if: env.CODE != 'true'
+        run: echo "Only docs/ and *.md changed."
       - uses: actions/checkout@v7
+        if: env.CODE == 'true'
         with:
           lfs: true
       - uses: godot-gdunit-labs/gdUnit4-action@v1.4.2
+        if: env.CODE == 'true'
         with:
           godot-version: ${{ env.GODOT_VERSION }}
           version: installed
@@ -82,8 +138,10 @@ jobs:
 
   export:
     name: Export ${{ matrix.preset }}
-    needs: [lint, test]
+    needs: [changes, lint, test]
     runs-on: ubuntu-24.04
+    env:
+      CODE: ${{ needs.changes.outputs.code }}
     strategy:
       fail-fast: false
       matrix:
@@ -93,12 +151,17 @@ jobs:
           - preset: Windows
             output: build/windows/el-despertar-del-sol.exe
     steps:
+      - name: Documentation only, nothing to export
+        if: env.CODE != 'true'
+        run: echo "Only docs/ and *.md changed."
       - uses: actions/checkout@v7
+        if: env.CODE == 'true'
         with:
           lfs: true
 
       - name: Cache Godot and export templates
         id: cache-godot
+        if: env.CODE == 'true'
         uses: actions/cache@v5
         with:
           path: |
@@ -107,7 +170,7 @@ jobs:
           key: godot-${{ env.GODOT_VERSION }}-stable-templates
 
       - name: Download Godot and export templates
-        if: steps.cache-godot.outputs.cache-hit != 'true'
+        if: env.CODE == 'true' && steps.cache-godot.outputs.cache-hit != 'true'
         run: |
           base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
           mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
@@ -119,16 +182,18 @@ jobs:
           cp /tmp/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
 
       - name: Import project
+        if: env.CODE == 'true'
         run: ~/godot/godot --headless --path . --import
 
       - name: Export ${{ matrix.preset }}
+        if: env.CODE == 'true'
         run: |
           mkdir -p "$(dirname '${{ matrix.output }}')"
           ~/godot/godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.output }}"
           test -s "${{ matrix.output }}"
 
       - name: Smoke-run Linux build
-        if: matrix.preset == 'Linux'
+        if: env.CODE == 'true' && matrix.preset == 'Linux'
         run: timeout 60 ./${{ matrix.output }} --headless --quit-after 10
 
       # Builds are kept only from main and manual runs: a pull request is played from its
@@ -137,7 +202,7 @@ jobs:
       # So the older builds of this platform are removed first (an upload over quota
       # fails), and only the newest is kept.
       - name: Remove older ${{ matrix.preset }} builds
-        if: github.event_name != 'pull_request'
+        if: env.CODE == 'true' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
           PREFIX: el-despertar-del-sol-${{ matrix.preset }}-
@@ -149,7 +214,7 @@ jobs:
           done
 
       - uses: actions/upload-artifact@v7
-        if: github.event_name != 'pull_request'
+        if: env.CODE == 'true' && github.event_name != 'pull_request'
         with:
           name: el-despertar-del-sol-${{ matrix.preset }}-${{ github.sha }}
           path: ${{ matrix.output }}
