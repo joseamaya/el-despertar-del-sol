@@ -38,6 +38,8 @@ signal hub_requested
 ## Optional, the hub only: the people who give the missions (F8 task 8; F9 task 6 turned
 ## the doors into talks).
 @export var hub_talks: HubTalks
+## Optional: the chapter's credits (F11 task 3b); when they end, back to the title.
+@export var credits: CreditsRoll
 ## Inside the chapter this level starts past its opening shots (F9: Carmenca, once the
 ## prologue has opened the story). Off for the prologue itself.
 @export var skip_opening_in_chapter: bool = false
@@ -101,6 +103,8 @@ func host() -> void:
 		slice.slice_finished.connect(_on_slice_finished)
 		slice.checkpoint_reached.connect(checkpoint_reached.emit)
 		slice.continue_requested.connect(continue_requested.emit)
+	if credits != null:
+		credits.finished.connect(title_requested.emit)
 	if hub_talks != null:
 		hub_talks.mission_chosen.connect(mission_chosen.emit)
 		hub_talks.start()

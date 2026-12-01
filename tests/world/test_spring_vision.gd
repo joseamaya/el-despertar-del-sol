@@ -49,6 +49,8 @@ func test_the_sequence_follows_the_design() -> void:
 				SliceStep.Kind.INTERACT,
 				SliceStep.Kind.REACH,
 				SliceStep.Kind.WAIT,
+				SliceStep.Kind.WAIT,
+				SliceStep.Kind.WAIT,
 			]
 		)
 	)
@@ -129,5 +131,6 @@ func test_the_night_plays_to_its_end() -> void:
 	assert_bool(vision.crystal.visible).is_false()
 	# To the edge, to look at the fires.
 	level.place_player_at(&"Mirador", Vector3(0.0, 0.0, -1.0))
-	await runner.simulate_frames(200, FRAME_MS)
+	# The fires, dawn and the end of the chapter: 6 + 6 + 5 s.
+	await runner.simulate_frames(400, FRAME_MS)
 	assert_bool(finished[0]).is_true()

@@ -53,8 +53,9 @@ func new_game() -> void:
 	play_next()
 
 
-## Continues the saved game: its progress, and its level from the last checkpoint. False
-## (and "Continue" hidden) if there is none or it cannot be read.
+## Continues the saved game: its progress, and its level from the last checkpoint, or the
+## hub if that mission is over. False (and "Continue" hidden) if there is none or it
+## cannot be read.
 func continue_game() -> bool:
 	var data: Dictionary = saves.read() if saves != null else {}
 	if data.is_empty():
@@ -74,8 +75,10 @@ func continue_game() -> bool:
 		if host.load_level(level, &"", resume):
 			title.hide_menu()
 			return true
-	if level == chapter.hub_level and _hub_open():
-		if host.load_level(level, &"", resume):
+	# Saved in the hub, or at the end of a mission already done (F11 task 3b: the chapter's
+	# last level, saved as it ends): back in the hub once it is open.
+	if _hub_open():
+		if host.load_level(chapter.hub_level, &"", resume):
 			title.hide_menu()
 			return true
 	return play_next()

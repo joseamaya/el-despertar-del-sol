@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://scripts/world/spring_vision.gd" id="10_vision"]
 [ext_resource type="Resource" path="res://resources/levels/susurpuquio_vision.tres" id="11_vision"]
 [ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="12_model"]
+[ext_resource type="Script" path="res://scripts/ui/credits_roll.gd" id="13_credits"]
+[ext_resource type="Resource" path="res://resources/ui/credits_capitulo_1.tres" id="14_credits"]
 
 [node name="Susurpuquio" instance=ExtResource("1_carmenca")]
 
@@ -33,6 +35,12 @@ visible = false
 [node name="Comunero" parent="."]
 visible = false
 
+[node name="Hud" parent="."]
+end_screen = false
+
+[node name="LevelEntry" parent="." node_paths=PackedStringArray("credits")]
+credits = NodePath("../CreditsRoll")
+
 [node name="SupportAllies" parent="."]
 tuning = ExtResource("7_allies")
 
@@ -48,3 +56,8 @@ pool = NodePath("../SpringPool")
 slice = NodePath("../SliceDirector")
 level = NodePath("../SectorLevel")
 model_scene = ExtResource("12_model")
+
+[node name="CreditsRoll" type="CanvasLayer" parent="." node_paths=PackedStringArray("slice")]
+script = ExtResource("13_credits")
+slice = NodePath("../SliceDirector")
+credits = ExtResource("14_credits")
