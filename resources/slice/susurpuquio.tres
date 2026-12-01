@@ -12,6 +12,7 @@ seconds = 4.0
 look_at = &"Fuente"
 look_pitch = 0.02
 caption = &"MISSION_SUSURPUQUIO"
+caption_style = 1
 checkpoint = &"Start"
 
 [sub_resource type="Resource" id="Step_Pray"]
@@ -70,6 +71,26 @@ seconds = 6.0
 look_at = &"Fuegos"
 look_pitch = 0.03
 
+[sub_resource type="Resource" id="Step_Dawn"]
+script = ExtResource("2_step")
+act = 4
+kind = 2
+seconds = 6.0
+look_at = &"Fuegos"
+look_pitch = 0.03
+caption = &"CTX_CHAPTER_DAWN"
+caption_style = 2
+
+[sub_resource type="Resource" id="Step_End"]
+script = ExtResource("2_step")
+act = 4
+kind = 2
+seconds = 5.0
+look_at = &"Fuegos"
+look_pitch = 0.03
+caption = &"CHAPTER_1_END"
+caption_style = 2
+
 [resource]
 script = ExtResource("1_seq")
-steps = Array[ExtResource("2_step")]([SubResource("Step_Title"), SubResource("Step_Pray"), SubResource("Step_Crystal"), SubResource("Step_Words"), SubResource("Step_Fade"), SubResource("Step_Take"), SubResource("Step_Lookout"), SubResource("Step_Fires")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_Title"), SubResource("Step_Pray"), SubResource("Step_Crystal"), SubResource("Step_Words"), SubResource("Step_Fade"), SubResource("Step_Take"), SubResource("Step_Lookout"), SubResource("Step_Fires"), SubResource("Step_Dawn"), SubResource("Step_End")])

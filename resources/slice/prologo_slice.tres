@@ -11,6 +11,7 @@ seconds = 6.0
 look_at = &"Ending"
 look_pitch = -0.04
 caption = &"CTX_PROLOGUE_1"
+caption_style = 2
 unless = &"skip_intro"
 checkpoint = &"Start"
 
@@ -22,6 +23,7 @@ seconds = 6.0
 look_at = &"Ending"
 look_pitch = -0.04
 caption = &"CTX_PROLOGUE_2"
+caption_style = 1
 unless = &"skip_intro"
 
 [sub_resource type="Resource" id="Shot_3"]
@@ -32,6 +34,7 @@ seconds = 6.0
 look_at = &"Mentor"
 look_pitch = -0.04
 caption = &"CTX_PROLOGUE_3"
+caption_style = 1
 unless = &"skip_intro"
 
 [sub_resource type="Resource" id="Step_Meet"]

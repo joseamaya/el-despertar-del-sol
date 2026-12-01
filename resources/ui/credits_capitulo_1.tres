@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CreditsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/credits_data.gd" id="1_credits"]
+
+[resource]
+script = ExtResource("1_credits")
+lines = Array[StringName]([&"TITLE_NAME", &"TITLE_SUBTITLE", &"CREDITS_BY", &"CREDITS_SOURCES", &"CREDITS_ASSETS", &"CREDITS_CHARACTERS", &"CREDITS_MUSIC", &"CREDITS_SOUNDS", &"CREDITS_CONCH", &"CREDITS_ENGINE"])
+headings = Array[StringName]([&"TITLE_NAME", &"CREDITS_ASSETS"])

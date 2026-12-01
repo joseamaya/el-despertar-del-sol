@@ -112,7 +112,7 @@ parte de la tarea 10 («Ritmo del capítulo») o como tarea nueva antes de ella.
 **Tomadas (2026-12-01):** todos los puentes, después de la 3b, como tarea 3c del backlog.
 Las dos entradas nuevas del registro se añaden al implementarlos.
 
-**P0 · La introducción del prólogo como cine** (decidido el 2026-12-01, entra en la 3c).
+**P0 · La introducción del prólogo como cine** (decidido el 2026-12-01; hecho en la 3b, PR 2: `F11-final-capitulo.md`).
 Hoy los tres rótulos del prólogo salen en la franja baja, la misma del diálogo, y se leen
 como si alguien hablara. Pasan a ser una introducción:
 1. **Pantalla negra** con «Cusco, hacia 1438» en grande y centrado, unos 3 s.

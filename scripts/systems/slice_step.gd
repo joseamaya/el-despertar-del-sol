@@ -12,6 +12,9 @@ enum Kind { REACH, ENCOUNTER, WAIT, DIALOGUE, INTERACT, RITE, CHOICE, DRILL, ESC
 ## DRILL: what Vicaquirao asks the player to do (F4 task 12a; LOCK, F6 task 3: lock onto
 ## him). New values go last: the slice stores them as numbers.
 enum Drill { BLOCK, PARRY, EVADE, HIT, LOCK }
+## How `caption` shows (SliceCaption, F11): the band in the lower third, the line between
+## black bars like a film, or on a black screen.
+enum CaptionStyle { BAND, CINEMA, BLACK }
 
 @export var act: Act = Act.OPENING
 @export var kind: Kind = Kind.REACH
@@ -43,6 +46,7 @@ enum Drill { BLOCK, PARRY, EVADE, HIT, LOCK }
 ## Shown large on screen while the step lasts (translation key): the opening shots
 ## (F5, build 0.1.1). Empty: none.
 @export var caption: StringName = &""
+@export var caption_style: CaptionStyle = CaptionStyle.BAND
 ## Warriors of this zone (1-based) stand idle at their spawn points while the step lasts,
 ## so the opening can show the Chancas before the fight. 0: none.
 @export_range(0, 10, 1) var stage_zone: int = 0

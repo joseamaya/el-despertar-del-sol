@@ -49,6 +49,9 @@ const ACT_KEYS: Array[StringName] = [
 @export var message_panel: Control
 @export var message_label: Label
 @export var hint_label: Label
+## Off where the level ends with something else on screen (F11 task 3b: the chapter's
+## credits): no end panel.
+@export var end_screen: bool = true
 
 ## Stamina warnings shown so far (for tests).
 var stamina_warnings: int = 0
@@ -273,6 +276,9 @@ func show_notice(key: StringName, params: Dictionary = {}) -> void:
 func _show_end(copied: bool = false) -> void:
 	_banner_left = 0.0
 	_ended = true
+	if not end_screen:
+		message_panel.visible = false
+		return
 	if _chapter_end:
 		message_label.text = tr(&"MISSION_DONE")
 		hint_label.text = "%s\n\n%s" % [tr(&"MISSION_GO_ON"), tr(&"CREDITS_CONCH")]

@@ -248,3 +248,12 @@ PROMPT_TAKE_CRYSTAL,E / A: coger el cristal,E / A: take the crystal
 DLG_VISION_1,"No temas, Cusi Yupanqui.","Do not be afraid, Cusi Yupanqui."
 DLG_VISION_2,Mañana vendrán tus enemigos a dar batalla. Yo te socorreré con gente.,"Tomorrow your enemies will come to give battle. I will help you with people."
 DLG_VISION_3,Vuelve al Cusco. Vencerás a los chancas.,Go back to Cusco. You will defeat the Chancas.
+CTX_CHAPTER_DAWN,"Al amanecer, Uscovilca bajó por Carmenca.","At dawn, Uscovilca came down through Carmenca."
+CHAPTER_1_END,Fin del Capítulo I,End of Chapter I
+CREDITS_BY,Un juego de Miguel Amaya,A game by Miguel Amaya
+CREDITS_SOURCES,"Basado en las crónicas de Juan de Betanzos, Pedro Sarmiento de Gamboa, Pedro Cieza de León y Cristóbal de Molina","Based on the chronicles of Juan de Betanzos, Pedro Sarmiento de Gamboa, Pedro Cieza de León and Cristóbal de Molina"
+CREDITS_ASSETS,Recursos de terceros,Third-party assets
+CREDITS_CHARACTERS,"Personajes y animaciones: Quaternius, CC0","Characters and animations: Quaternius, CC0"
+CREDITS_MUSIC,"Música provisional: «Peru Style 3», Tozan, CC0","Placeholder music: “Peru Style 3”, Tozan, CC0"
+CREDITS_SOUNDS,"Sonidos: Kenney, IgnasD y TinyWorlds, CC0","Sounds: Kenney, IgnasD and TinyWorlds, CC0"
+CREDITS_ENGINE,"Hecho con Godot Engine, licencia MIT","Made with Godot Engine, MIT licence"

@@ -10,6 +10,8 @@ extends SceneTree
 ## --palette=…, --no-glow and --no-local-light change its look (LookPreset, F11 task 2).
 ## --vision plays the vision at the spring first (SpringVision, F11 task 3b): the shots
 ## show the figure over the water.
+## --at=S1,S2,… takes a shot with the game's own camera (and its captions) S seconds after
+## the level starts, one per value: the opening and the ending as the player sees them.
 
 ## Frames to let the level build, bake and settle before the first shot.
 const SETTLE_FRAMES: int = 60
@@ -18,6 +20,7 @@ var _scene_path: String = "res://scenes/levels/centro.tscn"
 var _out: String = "user://capturas"
 var _shots: PackedStringArray = PackedStringArray()
 var _vision: bool = false
+var _at: PackedFloat64Array = PackedFloat64Array()
 var _level: Node
 
 
@@ -31,6 +34,8 @@ func _initialize() -> void:
 			_shots.append(arg.trim_prefix("--shot="))
 		elif arg == "--vision":
 			_vision = true
+		elif arg.begins_with("--at="):
+			_at = arg.trim_prefix("--at=").split_floats(",")
 	DirAccess.make_dir_recursive_absolute(_out)
 	_level = (load(_scene_path) as PackedScene).instantiate()
 	ChapterPreset.apply(_level, OS.get_cmdline_user_args())
@@ -46,6 +51,10 @@ func _run() -> void:
 		var layer := _level.get_node_or_null(ui) as CanvasLayer
 		if layer != null:
 			layer.visible = false
+	if not _at.is_empty():
+		await _game_shots()
+		quit()
+		return
 	var camera := Camera3D.new()
 	# As far as the level's backdrop reaches (the fires on the hills, F11 task 3a).
 	camera.far = sector.backdrop.view_distance if sector.backdrop != null else 2000.0
@@ -68,6 +77,17 @@ func _run() -> void:
 		var err: Error = root.get_texture().get_image().save_jpg(path, 0.88)
 		print("CAPTURE ", path, " ", error_string(err))
 	quit()
+
+
+## Shots with the game's camera at the --at times, counted from the start.
+func _game_shots() -> void:
+	var start: int = Time.get_ticks_msec()
+	for at: float in _at:
+		while Time.get_ticks_msec() - start < at * 1000.0:
+			await process_frame
+		var path: String = "%s/t%04.1f.jpg" % [_out, at]
+		var err: Error = root.get_texture().get_image().save_jpg(path, 0.88)
+		print("CAPTURE ", path, " ", error_string(err))
 
 
 func _frames(count: int) -> void:
