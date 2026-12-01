@@ -1,6 +1,6 @@
 # F11 · Diseño de Susurpuquio y del final (tarea 1)
 
-**Estado:** propuesta, pendiente de decisión del desarrollador.
+**Estado:** aprobado por el desarrollador el 2026-12-01, con las siete recomendaciones: la figura como silueta de luz (A), las tres frases, Cusi solo, «Continuar» al centro, la piedra de la guerra, las seis entradas del códice y los cambios del registro, ya hechos.
 
 **Para qué sirve:** fijar, antes de construir, cómo termina el Capítulo I:
 - la zona de Susurpuquio y el guion de la noche;
