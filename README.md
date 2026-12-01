@@ -3,7 +3,7 @@
 Action-RPG histórico en tercera persona ambientado en el Cusco de c. 1438.
 Diseño completo en [`docs/GDD.md`](docs/GDD.md). Reglas de trabajo en [`AGENTS.md`](AGENTS.md).
 
-**Estado:** Fase 10 · Las misiones de Apoyo. Fases 0–9 cerradas: el vertical slice está jugable y publicado (`0.2-slice`, en prueba con jugadores en paralelo), y el Capítulo I tiene menú, partida guardada, prólogo, Carmenca con lanceros y patrullas, y un centro del Cusco de 1438 donde se habla con los curacas (`docs/capitulo-1.md`).
+**Estado:** Fase 11 · Susurpuquio y cierre. Fases 0–10 cerradas: el vertical slice está jugable y publicado (`0.2-slice`, en prueba con jugadores en paralelo), y el Capítulo I tiene menú, partida guardada, prólogo, Carmenca con lanceros y patrullas, un centro del Cusco de 1438 donde se habla con los curacas, las tres misiones de Apoyo en cualquier orden y el combate visible ante los curacas (`docs/capitulo-1.md`).
 
 ## Requisitos
 
