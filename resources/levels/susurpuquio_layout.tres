@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SectorLayout" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sector_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+size = Vector2(120, 130)
+has_huaca = false
+has_llamas = false
+side_max_rise = 2.5
+side_far_grade = 0.05
+side_cell = 8.0
+profile = PackedVector2Array(65, -13, 50, -8, 30, -3.5, 10, 1, -10, 5, -28, 9.5, -44, 10.4, -56, 10.8, -65, 11)
+corridor = PackedVector2Array(65, 30, 40, 28, 0, 26, -30, 22, -50, 18, -65, 14)
+path = PackedVector2Array(0, 54, -12, 44, 12, 32, -12, 20, 12, 8, -10, -4, 8, -16, -4, -26, -4, -32)
+path_width = 1.6
+boundary_walls = PackedVector4Array(-30, 60, 30, 60)
+boundary_height = 0.75
+start = Vector2(0, 54)
+ending = Vector2(-4, -35.4)
+cusco_view = Vector2(0, 1300)
+points = Dictionary[StringName, Vector2]({
+&"Fuente": Vector2(-4, -38),
+&"Mirador": Vector2(4, -33),
+&"Rezo": Vector2(-4, -35.4)
+})
+crags = PackedVector3Array(-4, -44.5, 9, -12, -43, 6, 5, -45, 5, -20, -30, 4, 18, -24, 4)
+rock_count = 60
+ichu_corridor_density = 0.12
+ichu_side_density = 0.5

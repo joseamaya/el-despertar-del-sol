@@ -59,12 +59,14 @@ sin combate y contemplativa (GDD §9).
 
 ```mermaid
 flowchart LR
-  E["Entrada<br/>camino desde el Cusco"] --> S["Sendero entre ichu<br/>y piedras (2–3 min)"]
+  E["Entrada<br/>camino desde el Cusco"] --> S["Sendero entre ichu<br/>y piedras (~1 min)"]
   S --> F["La fuente<br/>pozo de piedra bajo una peña,<br/>agua quieta"]
   F -.vista.-> C["Atrás y abajo:<br/>pocas luces del Cusco"]
   F -.vista.-> K["Al frente, en los cerros:<br/>fuegos de los chancas"]
 ```
 
+- **El sendero** serpentea unos 150 m: un minuto andando, medio corriendo. El diseño decía
+  2–3 min, que no cabían en 60 × 90 m. **Decidido por el desarrollador (2026-12-01):** ~1 min.
 - **Dónde:** a poca distancia del Cusco, junto al camino de Xaquixaguana. Molina la pone en
   ese camino y Betanzos a «dos tiros de honda». La distancia exacta es licencia.
 - **La fuente:**

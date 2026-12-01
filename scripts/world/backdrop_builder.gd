@@ -19,7 +19,7 @@ static func build(
 	var root := Node3D.new()
 	root.name = "Backdrop"
 	_build_valley(root, b, layout, p, eye)
-	_build_town(root, b, layout, p, eye)
+	var houses: PackedVector3Array = _build_town(root, b, layout, p, eye)
 	_build_apus(root, b, p)
 	_build_smoke(root, b, layout, p)
 	# The sun in the sector's local frame, for the shading baked into far colours.
@@ -34,6 +34,9 @@ static func build(
 				b.sun_shading,
 				b.far_brightness * p.far_light
 			)
+	# After the baking: lights and fires keep their own colour.
+	_build_lights(root, b, houses)
+	_build_fires(root, b, layout)
 	return root
 
 
@@ -117,9 +120,11 @@ static func _plot_colour(
 
 
 ## The town: houses grouped in neighbourhoods, one merged mesh per neighbourhood.
+## Returns where each house stands.
 static func _build_town(
 	root: Node3D, b: BackdropLayout, layout: SectorLayout, p: PaletteTuning, eye: Vector3
-) -> void:
+) -> PackedVector3Array:
+	var placed := PackedVector3Array()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = b.seed
 	var per: int = maxi(1, b.houses / b.neighbourhoods)
@@ -143,9 +148,70 @@ static func _build_town(
 			var at := Vector3(xz.x, height_at(b, layout, xz.x, xz.y), xz.y)
 			var basis := Basis(Vector3.UP, -street + (PI * 0.5 if rng.randf() < 0.3 else 0.0))
 			st.append_from(house, 0, Transform3D(basis, at))
+			placed.append(at)
 		var mesh: ArrayMesh = st.commit()
 		_tint_by_distance(mesh, b, p, eye)
 		_far_mesh(root, "Town%d" % n, mesh, p)
+	return placed
+
+
+## The lights of the town at night: one glowing box at `lit_houses` of the houses, all in
+## one mesh. No light sources: the glow does it.
+static func _build_lights(root: Node3D, b: BackdropLayout, houses: PackedVector3Array) -> void:
+	if b.lit_houses <= 0 or houses.is_empty():
+		return
+	var order: Array[int] = []
+	for i: int in houses.size():
+		order.append(i)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = b.seed + 7
+	for i: int in range(order.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var swap: int = order[i]
+		order[i] = order[j]
+		order[j] = swap
+	var cube := BoxMesh.new()
+	cube.size = Vector3.ONE * b.light_size
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for k: int in mini(b.lit_houses, order.size()):
+		var at: Vector3 = houses[order[k]] + Vector3.UP * b.light_size * 0.5
+		st.append_from(cube, 0, Transform3D(Basis.IDENTITY, at))
+	_glow_mesh(root, "TownLights", st.commit(), b.light_color, b.light_energy)
+
+
+## Camp fires on the hills: glowing balls on the backdrop's ground.
+static func _build_fires(root: Node3D, b: BackdropLayout, layout: SectorLayout) -> void:
+	if b.fires.is_empty():
+		return
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for f: Vector3 in b.fires:
+		var ball := SphereMesh.new()
+		ball.radius = f.z * 0.5
+		ball.height = f.z
+		ball.radial_segments = 8
+		ball.rings = 4
+		var at := Vector3(f.x, height_at(b, layout, f.x, f.y) + f.z * 0.5, f.y)
+		st.append_from(ball, 0, Transform3D(Basis.IDENTITY, at))
+	_glow_mesh(root, "Fires", st.commit(), b.fire_color, b.fire_energy)
+
+
+static func _glow_mesh(
+	root: Node3D, node_name: String, mesh: ArrayMesh, colour: Color, energy: float
+) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = colour
+	mat.emission_enabled = true
+	mat.emission = colour
+	mat.emission_energy_multiplier = energy
+	mat.disable_fog = true
+	var node := MeshInstance3D.new()
+	node.name = node_name
+	node.mesh = mesh
+	node.material_override = mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(node)
 
 
 ## A tiny house seen from afar: adobe box and an ichu roof, about 20 triangles.
