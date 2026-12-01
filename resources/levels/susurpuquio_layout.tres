@@ -20,6 +20,7 @@ start = Vector2(0, 54)
 ending = Vector2(-4, -35.4)
 cusco_view = Vector2(0, 1300)
 points = Dictionary[StringName, Vector2]({
+&"Fuegos": Vector2(4, -44),
 &"Fuente": Vector2(-4, -38),
 &"Mirador": Vector2(4, -33),
 &"Rezo": Vector2(-4, -35.4)

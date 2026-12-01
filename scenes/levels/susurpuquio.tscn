@@ -9,6 +9,9 @@
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="7_allies"]
 [ext_resource type="Script" path="res://scripts/world/spring_pool.gd" id="8_spring"]
 [ext_resource type="Resource" path="res://resources/levels/susurpuquio_spring.tres" id="9_spring"]
+[ext_resource type="Script" path="res://scripts/world/spring_vision.gd" id="10_vision"]
+[ext_resource type="Resource" path="res://resources/levels/susurpuquio_vision.tres" id="11_vision"]
+[ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="12_model"]
 
 [node name="Susurpuquio" instance=ExtResource("1_carmenca")]
 
@@ -17,8 +20,9 @@ layout = ExtResource("2_layout")
 palette = ExtResource("3_palette")
 backdrop = ExtResource("4_backdrop")
 
-[node name="SliceDirector" parent="."]
+[node name="SliceDirector" parent="." node_paths=PackedStringArray("vision")]
 sequence = ExtResource("5_slice")
+vision = NodePath("../SpringVision")
 
 [node name="Crowd" parent="."]
 people = ExtResource("6_people")
@@ -36,3 +40,11 @@ tuning = ExtResource("7_allies")
 script = ExtResource("8_spring")
 level = NodePath("../SectorLevel")
 tuning = ExtResource("9_spring")
+
+[node name="SpringVision" type="Node3D" parent="." node_paths=PackedStringArray("pool", "slice", "level")]
+script = ExtResource("10_vision")
+tuning = ExtResource("11_vision")
+pool = NodePath("../SpringPool")
+slice = NodePath("../SliceDirector")
+level = NodePath("../SectorLevel")
+model_scene = ExtResource("12_model")

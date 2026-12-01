@@ -8,6 +8,8 @@ extends SceneTree
 ##       --shot=plaza:0,30,6:0,0 --shot=alto:0,70,45:0,0
 ## --support=… and --chapter-flag=… show it with a chapter's Apoyo (ChapterPreset).
 ## --palette=…, --no-glow and --no-local-light change its look (LookPreset, F11 task 2).
+## --vision plays the vision at the spring first (SpringVision, F11 task 3b): the shots
+## show the figure over the water.
 
 ## Frames to let the level build, bake and settle before the first shot.
 const SETTLE_FRAMES: int = 60
@@ -15,6 +17,7 @@ const SETTLE_FRAMES: int = 60
 var _scene_path: String = "res://scenes/levels/centro.tscn"
 var _out: String = "user://capturas"
 var _shots: PackedStringArray = PackedStringArray()
+var _vision: bool = false
 var _level: Node
 
 
@@ -26,6 +29,8 @@ func _initialize() -> void:
 			_out = arg.trim_prefix("--out=")
 		elif arg.begins_with("--shot="):
 			_shots.append(arg.trim_prefix("--shot="))
+		elif arg == "--vision":
+			_vision = true
 	DirAccess.make_dir_recursive_absolute(_out)
 	_level = (load(_scene_path) as PackedScene).instantiate()
 	ChapterPreset.apply(_level, OS.get_cmdline_user_args())
@@ -46,6 +51,10 @@ func _run() -> void:
 	camera.far = sector.backdrop.view_distance if sector.backdrop != null else 2000.0
 	root.add_child(camera)
 	await _frames(SETTLE_FRAMES)
+	var vision := _level.find_child("SpringVision", true, false) as SpringVision
+	if _vision and vision != null:
+		vision.appear()
+		await vision.vision_done
 	for shot: String in _shots:
 		var parts: PackedStringArray = shot.split(":")
 		var at: PackedFloat64Array = parts[1].split_floats(",")
