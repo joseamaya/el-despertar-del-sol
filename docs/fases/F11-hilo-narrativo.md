@@ -110,7 +110,23 @@ parte de la tarea 10 («Ritmo del capítulo») o como tarea nueva antes de ella.
 ## 5. Decisiones
 
 **Tomadas (2026-12-01):** todos los puentes, después de la 3b, como tarea 3c del backlog.
-Las dos entradas nuevas del registro se añaden al implementarlos. Las preguntas eran:
+Las dos entradas nuevas del registro se añaden al implementarlos.
+
+**P0 · La introducción del prólogo como cine** (decidido el 2026-12-01, entra en la 3c).
+Hoy los tres rótulos del prólogo salen en la franja baja, la misma del diálogo, y se leen
+como si alguien hablara. Pasan a ser una introducción:
+1. **Pantalla negra** con «Cusco, hacia 1438» en grande y centrado, unos 3 s.
+2. **Fundido a la ciudad con franjas de cine** (arriba y abajo). La cámara se mueve despacio
+   y las otras dos frases salen centradas, con otra letra y sin la franja del diálogo.
+3. **Fundido de vuelta a Cusi:** se van las franjas y aparece el objetivo.
+
+- **Se mantiene:** el texto (sin `canon-check` nuevo) y que se pueda saltar.
+- **Cómo:** un modo de rótulo nuevo en `SliceCaption`, centrado y con franjas, que elige cada
+  paso. La `0.2-slice` publicada (Carmenca suelta) conserva la franja de siempre.
+- **El mismo estilo** lo usan los rótulos del final de Susurpuquio (3b): el capítulo empieza
+  y acaba igual.
+
+Las preguntas eran:
 
 1. **Qué puentes entran:** todos (P1–P6) o una parte. **Recomiendo todos:** son baratos,
    y P3 y P4 son los que más cambian la sensación.
