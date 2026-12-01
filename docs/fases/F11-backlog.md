@@ -1,0 +1,101 @@
+# F11 · Susurpuquio y cierre — backlog
+
+**Estado:** aprobado por el desarrollador el 2026-12-01, con las cuatro recomendaciones.
+
+- **Criterio de salida (GDD §15, `docs/capitulo-1.md` §8):** el Capítulo I se juega de
+  principio a fin (90–100 min) en build exportada, Windows y Linux.
+- **Estimación:** 2 semanas (2026-12-01 – 2026-12-12). Si se pasa de 3, se recorta alcance.
+
+**Base:**
+- **`docs/capitulo-1.md`:** estructura B (§3), sistemas (§6.2, «Noche y Susurpuquio»), arte
+  y audio (§7.1, §7.3 y §7.4) y plan (§8).
+- **GDD §9:** el cierre del capítulo es la visión de Susurpuquio, «contemplativa y jugable».
+  GDD §8.4: huacas con ofrenda, visión, mejora pequeña y entrada del códice.
+- **El registro:** «Visión de Susurpuquio» (cristal en la fuente, figura de luz **ambigua**:
+  ni Sol ni Viracocha) y «Vicaquirao le dice a Cusi que vaya de noche a la fuente» (F9).
+- **La nota de F10,** sección «Pasa a F11».
+
+**Lo que hay hoy:**
+- **El capítulo** ya define la misión `susurpuquio`, que se abre tras el combate visible.
+  Su nivel no existe en el catálogo.
+- **Una sola huaca,** la de Carmenca (`HuacaRite`). El GDD pide 2–3 en el capítulo.
+- **El códice** tiene la entrada de esa huaca y poco más.
+- **Música provisional:** *Peru Style 3*, con arpa y bajo, anacrónicos en 1438. No hay
+  ambientes propios del centro, de la noche ni de la quebrada.
+- **Sin noche:** todos los niveles son de día. Nada de luces dinámicas en el renderer Mobile
+  todavía.
+- **La duración del capítulo no se ha medido** jugando de principio a fin.
+
+**Alcance:** cuatro bloques.
+- **Susurpuquio:** la noche, la fuente, el cristal y la figura de luz, y el final del
+  capítulo.
+- **Huacas y códice nuevos.**
+- **Música y ambientes CC0.**
+- **Cierre del capítulo:** ritmo de 90–100 min, deudas de F10 y la build final en Windows y
+  Linux.
+
+**Fuera del alcance:**
+- la prueba con jugadores del capítulo (F12);
+- el Capítulo II y sus enemigos (honderos, escuderos);
+- voces;
+- cambiar la `0.2-slice` publicada.
+
+| # | Tarea | Estado |
+| --- | --- | --- |
+| 1 | **Diseño de Susurpuquio y del final:** la zona (fuente o manantial, a qué distancia del Cusco), el guion de pasos (Vicaquirao lo manda, Cusi va de noche, el cristal cae, la figura habla, el final), cuánto se controla a Cusi y qué texto dice la figura, siempre ambiguo. Qué pasa al terminar: «Fin del Capítulo I», créditos y vuelta al título. Las huacas nuevas (cuántas y dónde) y las entradas nuevas del códice. Textos con `canon-check`. Un documento corto con planos, para que decidas | Pendiente |
+| 2 | **La noche en el renderer Mobile:** prueba técnica antes de construir la zona. Luz de luna, cielo nocturno, niebla de distancia (sin volumétrica), materiales emisivos y, como mucho, una o dos luces locales. Capturas para que decidas el aspecto y medición en la GPU de referencia | Pendiente |
+| 3 | **Susurpuquio:** **3a, la zona:** el layout con la fuente, el agua (shader sencillo compatible con Mobile) y la noche de la tarea 2; medir. **3b, la escena:** el guion de la tarea 1 en el director; el cristal y la figura de luz (maniquí con material emisivo, sin rasgos); el final del capítulo. Pruebas de integración | Pendiente |
+| 4 | **Huacas nuevas:** las de la tarea 1, con su ofrenda, visión breve, mejora pequeña y entrada del códice (`HuacaRite`, solo contenido). Pruebas | Pendiente |
+| 5 | **Códice nuevo:** las entradas de la tarea 1 (Quilescachi, los curacas, Conchacalla, Susurpuquio…), con `canon-check` | Pendiente |
+| 6 | **Música y ambientes:** buscar piezas CC0 con instrumentos prehispánicos (quena, antara, tinya, wankar) para el centro, el combate, la tensión y Susurpuquio, y ambientes CC0 (murmullo del Cusco, noche, quebrada). Te las presento para que elijas; se registran en `ASSET_SOURCES.md`. Si no aparecen, decides tú (ver «Decisiones») | Pendiente |
+| 7 | **Efectos nuevos:** estocada de lanza, cristal en el agua, la figura de luz y el aviso de resistencia (deuda de F6), CC0 | Pendiente |
+| 8 | **El tirón al crear guerreros** (deuda 2 de F10): unos 32 ms al empezar el combate visible y 20–30 ms en otros. Investigar y, si compensa, crear los guerreros antes (en la carga o en un frame tranquilo). Repetir de paso en reposo las mediciones de A, B y el combate (deuda 6) | Pendiente |
+| 9 | **Deudas pequeñas de F10:** las llamas del corral de la misión C (deuda 4) y el rodeo de los caminantes junto a paredes (deuda 5) | Pendiente |
+| 10 | **Ritmo del capítulo:** medir cuánto dura de principio a fin (tu partida y la del bot) y comprobar la regla de `capitulo-1.md` §5: ninguna parte pasa de 20 min sin combate. Proponer ajustes si no llega a 90 min o si se pasa | Pendiente |
+| 11 | **Build final y Windows:** exportar Linux y Windows con todo el capítulo; arrancar el de Windows en una máquina Windows (o con Wine si no hay). Mirar el mando en el capítulo entero | Pendiente |
+| 12 | **Prueba del desarrollador:** el capítulo de principio a fin en build exportada, cronometrado | Pendiente |
+| 13 | **Prueba de la `0.2-slice` en paralelo** (`0016`, deuda 1 de F10): falta el enlace de la encuesta y la difusión | Pendiente |
+| 14 | **Cierre de F11** con `phase-gate` | Pendiente |
+
+## Orden propuesto
+
+- **Semana 1:** 1 → 2 → 3a → 3b. Sin el diseño (1) no se construye la zona, y sin la prueba
+  de la noche (2) no se sabe qué cabe en la GPU.
+- **Semana 2:** 4 → 5 → 6 → 7 → 8, y 9 en un hueco. Después 10 → 11 → 12 → 14.
+- **13** en paralelo todo el tiempo.
+
+## Decisiones que se te piden
+
+Tomadas con el backlog (2026-12-01), las cuatro según la recomendación:
+
+1. **El quipucamayoc narrador** (`capitulo-1.md` §5): su nombre está por decidir y el canon
+   que lo apoyaría (Guamán Poma, la edición de 2010 de Betanzos) sigue pendiente.
+   **Recomiendo dejarlo fuera del Capítulo I:** las jornadas ya se entienden sin él, y
+   meterlo pide un personaje, textos y canon nuevos en una fase de 2 semanas.
+2. **Cuántas huacas nuevas.** El GDD pide 2–3 en el capítulo y hay 1. **Recomiendo una
+   más** (total 2), en una de las misiones o en el camino a Susurpuquio; dónde, en la
+   tarea 1.
+3. **Si no aparece música CC0 adecuada:** mantener *Peru Style 3* como provisional hasta F12,
+   quitar la música y dejar solo ambientes, o encargarla (con precio). **Recomiendo**
+   decidirlo cuando veas lo que encuentre la tarea 6.
+4. **La tercera misión después del combate visible** (deuda 3 de F10) deja a su ayllu en
+   Simpatizante. **Recomiendo dejarlo así:** el combate premia a quien ya estaba contigo.
+
+Por el camino:
+
+- **Tarea 1:** el diseño de Susurpuquio, el texto de la figura y el final.
+- **Tarea 2:** el aspecto de la noche.
+- **Tarea 6:** qué música y qué ambientes.
+- **Tarea 12:** si se cumple el criterio.
+
+## Qué se recorta primero
+
+Si F11 se pasa de 3 semanas, en este orden (`capitulo-1.md` §8.2 y lo de esta fase):
+
+1. **Los efectos nuevos** (tarea 7): se quedan los de hoy.
+2. **La música nueva:** se queda la provisional.
+3. **Susurpuquio interactivo:** la visión pasa a ser una escena breve sin control.
+4. **La huaca nueva:** el capítulo se queda con la de Carmenca.
+
+**No se recortan:** Susurpuquio como final del capítulo, la build en Windows y Linux, la
+medición de la duración y de cada zona, y la prueba del desarrollador.
