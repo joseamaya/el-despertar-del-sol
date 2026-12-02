@@ -125,8 +125,9 @@ jobs:
           version: installed
           paths: ${{ matrix.paths }}
           # Minutes per half. The whole suite took 8m44s on PR #32, ~14 min on PR #45 (then
-          # split in two).
-          timeout: 15
+          # split in two). The Carmenca half took ~12.5 min on main by F11 and ran out of
+          # time on PR #147 on a runner ~30 % slower, with no test failing: 25 leaves room.
+          timeout: 25
           # The check-run report (dorny/test-reporter) fails with HTTP 404 when it updates
           # its own check run, although all tests pass: first on push to main (F1
           # close-out), then on PR #27 (F3). It is a convenience view, so it stays off.

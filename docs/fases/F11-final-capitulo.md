@@ -11,9 +11,18 @@ decisión P0 de `F11-hilo-narrativo.md`, que el desarrollador aceptó meter aqu�
     franjas se van con un fundido.
   - `BLACK`: pantalla negra y el texto centrado.
   - El aviso «saltar» solo sale en los planos de apertura que se pueden saltar.
-- **El prólogo (P0):** el primer rótulo, sobre negro; los otros dos, como cine; y fundido
-  de vuelta a Cusi. Los textos no cambian. El movimiento de cámara es el giro que ya hacían
-  los planos (de `Ending` a `Mentor`), no un travelling nuevo.
+- **La intro del capítulo (P0), antes del juego:**
+  - al pulsar «Nueva partida», una pantalla negra (`IntroScreen`) con las tres frases del
+    prólogo, de una en una, centradas y con fundido. Son unos 4,5 s por frase y los
+    tiempos están en `resources/ui/intro_capitulo_1.tres`;
+  - el prólogo se carga detrás y queda quieto (`process_mode` desactivado) hasta que acaba
+    la intro; entonces el negro se abre sobre Cusi;
+  - se salta con interactuar, aceptar o cancelar. «Continuar» no la muestra;
+  - el prólogo ya no tiene planos de apertura: empieza con el objetivo de reunirse con
+    Vicaquirao. Los textos no cambian.
+  - **Por qué:** la primera versión ponía los rótulos dentro del nivel, como cine sobre la
+    ciudad. Al probarla, el desarrollador vio que se solapaban con el juego y prefirió una
+    intro antes de él (2026-12-02).
 - **Susurpuquio:**
   - el rótulo de llegada, como cine;
   - después de mirar los fuegos, a negro: «Al amanecer, Uscovilca bajó por Carmenca.» y
@@ -34,7 +43,7 @@ decisión P0 de `F11-hilo-narrativo.md`, que el desarrollador aceptó meter aqu�
 
 | | |
 | --- | --- |
-| ![](../img/f11/prologo-intro-negro.jpg) El prólogo empieza en negro | ![](../img/f11/prologo-intro-cine.jpg) Y sigue como cine, con franjas |
+| ![](../img/f11/intro-capitulo.jpg) La intro, antes del prólogo | ![](../img/f11/intro-prologo.jpg) El negro se abre sobre Cusi |
 | ![](../img/f11/final-amanecer.jpg) El final de Susurpuquio | ![](../img/f11/final-creditos.jpg) Los créditos |
 
 ## Medido
