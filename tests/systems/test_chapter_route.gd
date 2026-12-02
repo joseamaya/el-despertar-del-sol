@@ -145,16 +145,16 @@ func test_only_missions_offer_the_way_back() -> void:
 	assert_bool(to_hub.visible).is_false()
 
 
-## F9 (decision 3 of the backlog): inside the chapter the prologue keeps its opening shots
-## and Carmenca starts past them; the slice on its own still has them (other tests).
+## F9 (decision 3 of the backlog): inside the chapter Carmenca starts past its opening
+## shots; the slice on its own still has them (other tests). The chapter opens with the
+## intro before the prologue instead (F11, tests/ui/test_intro_screen.gd).
 func test_inside_the_chapter_carmenca_skips_its_opening() -> void:
 	var runner := scene_runner(SCENE)
 	var shell := runner.scene() as GameShell
 	var host := runner.find_child("LevelHost") as LevelHost
 	shell.new_game()
 	await _wait_loaded(host)
-	var prologue := host.current_level().get_node(^"SliceDirector") as SliceDirector
-	assert_bool(prologue.is_in_intro()).is_true()
+	assert_bool((runner.find_child("IntroScreen") as IntroScreen).is_playing()).is_true()
 	await _finish_level(host)
 	assert_str(String(host.current_id())).is_equal("carmenca")
 	var carmenca := host.current_level().get_node(^"SliceDirector") as SliceDirector

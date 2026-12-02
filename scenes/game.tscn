@@ -7,12 +7,15 @@
 [ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="5_loading"]
 [ext_resource type="Texture2D" path="res://assets/ui/title_background.jpg" id="6_bg"]
 [ext_resource type="Resource" path="res://resources/chapters/capitulo_1.tres" id="7_chapter"]
+[ext_resource type="Script" path="res://scripts/ui/intro_screen.gd" id="8_intro"]
+[ext_resource type="Resource" path="res://resources/ui/intro_capitulo_1.tres" id="9_intro_data"]
 
-[node name="Game" type="Node" node_paths=PackedStringArray("host", "title")]
+[node name="Game" type="Node" node_paths=PackedStringArray("host", "title", "intro")]
 script = ExtResource("1_shell")
 host = NodePath("LevelHost")
 title = NodePath("TitleMenu")
 chapter = ExtResource("7_chapter")
+intro = NodePath("IntroScreen")
 
 [node name="LevelHost" type="Node" parent="." node_paths=PackedStringArray("loading")]
 script = ExtResource("2_host")
@@ -25,3 +28,7 @@ background_image = ExtResource("6_bg")
 
 [node name="LoadingScreen" type="CanvasLayer" parent="."]
 script = ExtResource("5_loading")
+
+[node name="IntroScreen" type="CanvasLayer" parent="."]
+script = ExtResource("8_intro")
+intro = ExtResource("9_intro_data")

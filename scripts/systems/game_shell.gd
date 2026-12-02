@@ -6,10 +6,14 @@ extends Node
 ## checkpoint and when a level ends. Comes back to the title when a level asks; the saved
 ## game stays at the last checkpoint. From the hub, a mission is played in its level and
 ## brings Cusi back next to the curaca who gave it, done or abandoned (F10 task 3).
+## A new game opens with the chapter's intro on black (F11): the first level loads behind
+## it and waits, still, until the intro ends.
 
 @export var host: LevelHost
 @export var title: TitleMenu
 @export var chapter: ChapterData
+## The intro a new game opens with; none, straight into the first level.
+@export var intro: IntroScreen
 
 ## Null on the title menu, before a game starts.
 var progress: ChapterProgress
@@ -26,6 +30,8 @@ var _hub_notices: Array[Array] = []
 ## Codex entries and offerings of the game, as of the last save (F8 tasks 5 and 8).
 var _codex: Array = []
 var _offerings: Array = []
+## The next level to load is the new game's first, to hold still while the intro plays.
+var _hold_next: bool = false
 
 
 func _ready() -> void:
@@ -41,6 +47,8 @@ func _ready() -> void:
 	host.continue_requested.connect(_on_continue_requested)
 	host.mission_chosen.connect(_on_mission_chosen)
 	host.hub_requested.connect(_on_hub_requested)
+	if intro != null:
+		intro.finished.connect(_on_intro_finished)
 	title.set_can_continue(saves != null and saves.has_save())
 	title.show_menu()
 
@@ -50,6 +58,9 @@ func _ready() -> void:
 func new_game() -> void:
 	_begin_game()
 	_save_on_load = true
+	if intro != null:
+		intro.play()
+		_hold_next = true
 	play_next()
 
 
@@ -117,6 +128,8 @@ func go_on() -> bool:
 
 ## Leaves the level and shows the title menu; the saved game stays at the last checkpoint.
 func back_to_title() -> void:
+	if intro != null:
+		intro.end()
 	host.unload()
 	title.set_can_continue(saves != null and saves.has_save())
 	title.show_menu()
@@ -143,6 +156,10 @@ func save_now() -> void:
 
 
 func _on_level_loaded(id: StringName) -> void:
+	if _hold_next:
+		_hold_next = false
+		if intro.is_playing():
+			host.current_level().process_mode = Node.PROCESS_MODE_DISABLED
 	if _save_on_load:
 		_save_on_load = false
 		save_now()
@@ -156,6 +173,14 @@ func _on_level_loaded(id: StringName) -> void:
 		_hub_notices.clear()
 	elif progress.active() != &"" and _hub_open():
 		entry.offer_hub_return()
+
+
+## The intro is over: the first level, if it is there, starts.
+func _on_intro_finished() -> void:
+	_hold_next = false
+	var level: Node = host.current_level()
+	if level != null:
+		level.process_mode = Node.PROCESS_MODE_INHERIT
 
 
 func _on_checkpoint_reached(_id: StringName, _marker: StringName) -> void:

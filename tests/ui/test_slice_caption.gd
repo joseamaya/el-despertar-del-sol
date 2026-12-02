@@ -1,10 +1,9 @@
 extends GdUnitTestSuite
-## SliceCaption's three looks (F11): the band of Carmenca's opening, the film bars of the
-## prologue (decision P0, docs/fases/F11-hilo-narrativo.md) and the black screen of the
-## start of the prologue and the end of the chapter.
+## SliceCaption's three looks (F11): the band of Carmenca's opening, the film bars and the
+## black screen of the end of the chapter. (The prologue's lines became the intro before
+## the level: tests/ui/test_intro_screen.gd.)
 
 const PROLOGUE: String = "res://scenes/levels/prologo.tscn"
-const PROLOGUE_SEQUENCE: String = "res://resources/slice/prologo_slice.tres"
 const NIGHT_SEQUENCE: String = "res://resources/slice/susurpuquio.tres"
 
 
@@ -12,15 +11,6 @@ func _caption() -> SliceCaption:
 	var runner: GdUnitSceneRunner = scene_runner(PROLOGUE)
 	await runner.simulate_frames(2)
 	return runner.find_child("SliceCaption") as SliceCaption
-
-
-func test_the_prologue_opens_on_black_then_like_a_film() -> void:
-	var steps: Array[SliceStep] = (load(PROLOGUE_SEQUENCE) as SliceSequence).steps
-	assert_int(steps[0].caption_style).is_equal(SliceStep.CaptionStyle.BLACK)
-	assert_int(steps[1].caption_style).is_equal(SliceStep.CaptionStyle.CINEMA)
-	assert_int(steps[2].caption_style).is_equal(SliceStep.CaptionStyle.CINEMA)
-	# The texts do not change (P0): the same three lines.
-	assert_str(String(steps[0].caption)).is_equal("CTX_PROLOGUE_1")
 
 
 func test_the_chapter_ends_on_black() -> void:
