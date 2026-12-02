@@ -48,6 +48,10 @@ func test_black_and_film_put_the_line_in_the_middle() -> void:
 	assert_bool((caption.find_child("BarTop", true, false) as ColorRect).visible).is_true()
 	caption.hide_caption()
 	assert_bool(caption.is_showing()).is_false()
+	# The line goes at once, not with the bars: the act banner comes in the middle next.
+	for label: Node in caption.find_children("*", "Label", true, false):
+		if (label as Label).text == tr(&"CTX_PROLOGUE_2"):
+			assert_float((label as Label).modulate.a).is_equal(0.0)
 
 
 func test_only_the_opening_shots_say_they_can_be_skipped() -> void:

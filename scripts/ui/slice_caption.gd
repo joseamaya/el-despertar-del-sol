@@ -78,11 +78,15 @@ func show_caption(
 	_tween.tween_property(_screen, ^"modulate:a", 1.0, SCREEN_FADE_TIME)
 
 
-## Hides the caption: the band at once, the black or the bars fading out.
+## Hides the caption: the band and the line at once, the black or the bars fading out.
+## The line goes at once because what comes next (the act banner, the objective) shows in
+## the middle too: fading, they overlapped (F11, the developer's review of the prologue).
 func hide_caption() -> void:
 	_kill_tween()
 	_shown = false
 	_band.visible = false
+	_centre.modulate.a = 0.0
+	_centre_hint.text = ""
 	if not _screen.visible:
 		return
 	_tween = create_tween()
