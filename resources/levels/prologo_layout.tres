@@ -11,6 +11,7 @@ profile = PackedVector2Array(-85, 4, 85, 0)
 corridor = PackedVector2Array(-85, 20, 85, 20)
 side_max_rise = 6.0
 path = PackedVector2Array(0, 75, 0, -75)
+boundary_walls = PackedVector4Array(-20, 77, 20, 77, -20, -79, 20, -79)
 path_width = 3.0
 start = Vector2(0, 72)
 mentor = Vector2(3, -62)
