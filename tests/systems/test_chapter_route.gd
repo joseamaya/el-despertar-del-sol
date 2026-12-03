@@ -160,6 +160,10 @@ func test_inside_the_chapter_carmenca_skips_its_opening() -> void:
 	var carmenca := host.current_level().get_node(^"SliceDirector") as SliceDirector
 	assert_bool(carmenca.is_in_intro()).is_false()
 	assert_bool(carmenca.flow.has_flag(SliceDirector.SKIP_INTRO)).is_true()
+	# F11 task 3c, bridge P2: one caption in place of its opening shots.
+	assert_str(String(carmenca.flow.current().caption)).is_equal("CTX_CARMENCA_SAME_MORNING")
+	var caption := host.current_level().get_node(^"SliceCaption") as SliceCaption
+	assert_str(caption.shown_text()).is_equal(tr(&"CTX_CARMENCA_SAME_MORNING"))
 
 
 ## F10 task 10: one game through the real levels, with the show of force before the third

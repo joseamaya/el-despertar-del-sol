@@ -138,3 +138,44 @@ Las preguntas eran:
    decides tú.
 3. **Cuándo:** antes de la 3b, después o como parte de la tarea 10. **Recomiendo después
    de la 3b:** el final es el hueco mayor, y con él en el juego se juzga mejor el resto.
+
+## 6. Hecho
+
+### Primera parte: el prólogo y Carmenca (2026-12-02)
+
+**El camino hasta Vicaquirao** (petición del desarrollador: «recorre varios metros sin hacer
+nada»; opción B). El paseo, de unos 135 m, ahora cuenta lo que dice la intro. Es solo contenido
+(`resources/levels/prologo_people.tres`): `SectorPerson` ya sabía decir una frase al cruzarse con Cusi.
+- **Tres de los que se van con la corte hablan al cruzarse con Cusi:**
+  - «Se va el Inca y se va la corte. ¿Qué hacemos aquí sin él?»
+  - «Nos vamos con el Inca a Caquia Xaquixaguana. Dicen que los chancas son muchos.»
+  - «¿Tú no vienes, joven señor?»
+- **Un anciano sentado a su puerta:** «Yo ya he visto muchas guerras. No me muevo de mi casa.»
+- **Un guerrero, a unos 20 m de Vicaquirao:** «Vicaquirao te espera más adelante, señor.»
+- **El ritmo de las frases:** los que se van salen repartidos por la calle, no todos junto a
+  Vicaquirao. Así hay una frase cada 4–5 s, de los 2 a los 24 s, sin solaparse con el diálogo
+  final. Cada frase dura 4 s (`line_time`).
+
+**P1:** al llegar, Vicaquirao dice «Ven conmigo a Carmenca. Si los chancas bajan al Cusco,
+bajarán por ahí.» (`resources/dialogue/prologo/encuentro.tres`). Después se carga Carmenca.
+
+**P2:** dentro del capítulo, Carmenca abre con «Esa misma mañana, en Carmenca» en estilo cine
+(4 s, mirando al Cusco). Es un paso con `only_if = done_prologo`: la `0.2-slice` (Carmenca
+suelta) no lo ve. La entrada nueva del registro está en `HISTORICAL_REFERENCES.md`.
+
+**Medido con el bot, en reposo:** el prólogo pasa de 26 a 29 s; los 3 s son el diálogo de
+Vicaquirao. Va a 157 FPS de media. Una persona que camina y lee tardará más.
+
+| | |
+| --- | --- |
+| ![](../img/f11/prologo-camino-anciano.jpg) El anciano a su puerta | ![](../img/f11/prologo-camino-comunero.jpg) Los que se van, con su carga |
+| ![](../img/f11/prologo-vicaquirao.jpg) Vicaquirao, al encontrarle | ![](../img/f11/carmenca-misma-manana.jpg) Carmenca en el capítulo |
+
+**Sin verificar:**
+- jugado a mano;
+- si el ritmo de las frases funciona cuando la persona camina, se para o corre en sentido
+  contrario: las frases salen a 12 m, en el orden en que se cruza con cada uno;
+- **las partidas guardadas a mitad de Carmenca:** el paso nuevo desplaza en uno el índice de los
+  pasos, así que esas partidas retoman un paso antes.
+
+**Falta de la 3c:** P3–P6 y el rótulo de los actos («Las terrazas» sale en todos los niveles).
