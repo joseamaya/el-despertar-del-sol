@@ -162,6 +162,12 @@ bajarán por ahí.» (`resources/dialogue/prologo/encuentro.tres`). Después se 
 **P2:** dentro del capítulo, Carmenca abre con «Esa misma mañana, en Carmenca» en estilo cine
 (4 s, mirando al Cusco). Es un paso con `only_if = done_prologo`: la `0.2-slice` (Carmenca
 suelta) no lo ve. La entrada nueva del registro está en `HISTORICAL_REFERENCES.md`.
+- **Corregido tras la prueba del desarrollador:** encima del rótulo salía el de acto, «Amanecer en
+  Carmenca», también centrado, y no se leía ninguno. Ahora, si el paso que abre un acto ya
+  lleva un rótulo centrado (cine o negro), ese rótulo hace de título y el de acto no sale
+  (`Hud`). Carmenca suelta conserva su rótulo de acto: allí el texto va en la franja de abajo.
+  `level_capture --at` deja ahora el HUD en las capturas, para que se vea lo mismo que ve
+  el jugador; antes lo ocultaba y por eso el solape no salió en mis capturas.
 
 **Medido con el bot, en reposo:** el prólogo pasa de 26 a 29 s; los 3 s son el diálogo de
 Vicaquirao. Va a 157 FPS de media. Una persona que camina y lee tardará más.

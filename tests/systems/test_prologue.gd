@@ -40,6 +40,10 @@ func test_carmenca_alone_skips_the_same_morning_caption() -> void:
 	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
 	await runner.simulate_frames(5)
 	var slice := runner.find_child("SliceDirector") as SliceDirector
+	# Its opening shots keep the act banner: their caption is the band below.
+	var hud := runner.find_child("Hud") as Hud
+	assert_bool(hud.message_panel.visible).is_true()
+	assert_str(hud.message_label.text).is_equal(tr(&"SLICE_ACT_OPENING"))
 	slice.skip_intro()
 	await runner.simulate_frames(2)
 	assert_int(slice.flow.current().kind).is_not_equal(SliceStep.Kind.WAIT)

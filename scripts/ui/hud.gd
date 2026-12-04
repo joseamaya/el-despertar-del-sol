@@ -246,7 +246,13 @@ func _hide_message() -> void:
 	message_panel.visible = false
 
 
+## A step that opens its act with a caption in the middle of the screen (CINEMA, BLACK) is
+## its own title: the act banner would show over it (F11 task 3c, the developer's review of
+## "Esa misma mañana, en Carmenca").
 func _show_banner(act: SliceStep.Act) -> void:
+	var step: SliceStep = slice.flow.current() if slice.flow != null else null
+	if step != null and step.caption != &"" and step.caption_style != SliceStep.CaptionStyle.BAND:
+		return
 	show_notice(ACT_KEYS[act])
 
 

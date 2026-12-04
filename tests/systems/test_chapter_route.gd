@@ -164,6 +164,9 @@ func test_inside_the_chapter_carmenca_skips_its_opening() -> void:
 	assert_str(String(carmenca.flow.current().caption)).is_equal("CTX_CARMENCA_SAME_MORNING")
 	var caption := host.current_level().get_node(^"SliceCaption") as SliceCaption
 	assert_str(caption.shown_text()).is_equal(tr(&"CTX_CARMENCA_SAME_MORNING"))
+	# The caption is the act's title: the act banner does not show over it.
+	var hud := host.current_level().find_child("Hud", true, false) as Hud
+	assert_bool(hud.message_panel.visible).is_false()
 
 
 ## F10 task 10: one game through the real levels, with the show of force before the third
