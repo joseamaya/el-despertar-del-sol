@@ -102,6 +102,9 @@ const STEP_MAX_RUN: float = 1.5
 @export var shrines: PackedVector3Array = PackedVector3Array()
 ## Corrals: (x, z, radius); opening downhill (+Z).
 @export var corrals: PackedVector3Array = PackedVector3Array()
+## Maize fields (F11, the ayllu of the valley): x, z of the centre, width (x) and depth
+## (z) in metres. Ploughed soil and maize, nothing that blocks.
+@export var fields: PackedVector4Array = PackedVector4Array()
 ## Crags framing the pass: (x, z, height).
 @export var crags: PackedVector3Array = PackedVector3Array()
 ## Traces of the people who fled (F4 task 12c): (x, z, yaw in degrees, KitProps.Kind).
@@ -143,6 +146,14 @@ func house_size_at(index: int) -> Vector3:
 
 
 ## True if `xz` is within `reach` of one of the `shrines` (to keep scatter out of them).
+## Whether `xz` lies in a maize field, or within `margin` of one.
+func in_field(xz: Vector2, margin: float = 0.0) -> bool:
+	for f: Vector4 in fields:
+		if absf(xz.x - f.x) < f.z * 0.5 + margin and absf(xz.y - f.y) < f.w * 0.5 + margin:
+			return true
+	return false
+
+
 func near_shrine(xz: Vector2, reach: float) -> bool:
 	for s: Vector3 in shrines:
 		if xz.distance_to(Vector2(s.x, s.y)) < reach:

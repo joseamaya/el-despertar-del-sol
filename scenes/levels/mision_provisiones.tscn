@@ -10,10 +10,14 @@
 [ext_resource type="Resource" path="res://resources/characters/elder.tres" id="8_elder"]
 [ext_resource type="Script" path="res://scripts/interaction/pickup_props.gd" id="9_pickups"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
+[ext_resource type="Resource" path="res://resources/style/palette_mediodia.tres" id="80_palette"]
+[ext_resource type="Resource" path="res://resources/levels/provisiones_backdrop.tres" id="81_backdrop"]
 
 [node name="MisionProvisiones" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
+palette = ExtResource("80_palette")
+backdrop = ExtResource("81_backdrop")
 layout = ExtResource("2_layout")
 
 [node name="ArenaController" parent="."]

@@ -10,10 +10,14 @@
 [ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="8_crowd"]
 [ext_resource type="Resource" path="res://resources/levels/disputa_leavers.tres" id="9_leavers"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
+[ext_resource type="Resource" path="res://resources/style/palette_tarde.tres" id="80_palette"]
+[ext_resource type="Resource" path="res://resources/levels/campo_backdrop.tres" id="81_backdrop"]
 
 [node name="MisionDisputa" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
+palette = ExtResource("80_palette")
+backdrop = ExtResource("81_backdrop")
 layout = ExtResource("2_layout")
 
 [node name="ArenaController" parent="."]

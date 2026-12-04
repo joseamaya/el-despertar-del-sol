@@ -265,6 +265,8 @@ func _show_banner(act: SliceStep.Act) -> void:
 	_titled = true
 	if first and not covered and slice.title != &"":
 		show_notice(slice.title)
+		if slice.place != &"" and message_label.text == tr(slice.title):
+			hint_label.text = tr(slice.place)
 
 
 ## Inside the chapter, the end screen announces the mission done and "go on" (F8 task 7).

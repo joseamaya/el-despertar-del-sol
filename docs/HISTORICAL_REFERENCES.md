@@ -78,6 +78,7 @@ Columna vertebral: Juan de Betanzos, *Suma y narración de los incas* (1551).
 | La piedra de la guerra como huaca con ofrenda (coca) y visión | Licencia del juego apoyada en «Piedra de la guerra» (Cieza, cap. XLV: Inca Yupanqui sale a ella antes del asalto) y en «Ofrenda de hojas de coca» | F11, tarea 1 |
 | Visión de la piedra de la guerra: filas de guerreros con lanza larga que bajan por una ladera, en la niebla | Licencia del juego, presagio apoyado en «Defensa del Cusco» (Betanzos, cap. VIII) y «Armas de los chancas» | F11, tarea 1 |
 | Carmenca, al día siguiente del prólogo: la corte se va un amanecer y Cusi sube a Carmenca el siguiente; el ejército de Uscovilca llega desde Vilcaconga (siete leguas) a lo largo de ese segundo día («Al día siguiente, en Carmenca») | Licencia del juego, sin fuente; la distancia, de «Campamento chanca» | F11 tarea 3c (puente P2), `fases/F11-hilo-narrativo.md` §6 |
+| El lugar y la hora de cada misión de Apoyo: el ayllu del valle en el fondo del valle, con maizales y el río, a mediodía; la quebrada, de mañana; el pueblo del camino de Xaquixaguana, por la tarde; la ladera sobre el Cusco, de mañana | Licencia del juego (dirección artística); el maíz del ayllu, de «Misión A» (Betanzos, cap. VI) | F11, `fases/F11-identidad-lugares.md` |
 
 ## Lo que no se cambia (GDD §3.5)
 
