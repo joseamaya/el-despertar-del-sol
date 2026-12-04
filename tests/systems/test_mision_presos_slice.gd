@@ -1,8 +1,9 @@
 extends GdUnitTestSuite
 ## Integration: mission B, «Los presos de Conchacalla» (F10 task 6b, `F10-diseno-misiones.md`
-## §4). A lancer watches the ravine; from the lookout Cusi sees the camp; two clubs and a
-## lancer hold it, and one more comes when they fall; the three prisoners are untied and led
-## down the ravine; two clubs come out of hiding on the way; the eldest speaks at the mouth.
+## §4). A lancer watches the ravine; from the lookout Cusi sees the camp; two lancers and a
+## club hold it, and one more comes when they fall; the three prisoners are untied and led
+## down the ravine; a lancer and a club come out of hiding on the way (most Chancas carry
+## the long spear since F11); the eldest speaks at the mouth.
 ## If a prisoner falls, the fight goes back to the checkpoint where they were freed. The
 ## player is teleported and warriors are killed outright: this checks the flow.
 
@@ -130,10 +131,10 @@ func test_from_the_lookout_cusi_sees_the_camp() -> void:
 	assert_object(_arena.player_spawn).is_same(_level.marker_node(&"Checkpoint1"))
 
 
-func test_the_camp_is_two_clubs_and_a_lancer_and_one_more_comes() -> void:
+func test_the_camp_is_two_lancers_and_a_club_and_one_more_comes() -> void:
 	await _play_until(SliceStep.Kind.ENCOUNTER, 2)
 	assert_int(_arena.alive_enemies().size()).is_equal(3)
-	assert_int(_lancers()).is_equal(1)
+	assert_int(_lancers()).is_equal(2)
 	assert_int(_arena.wave_size(2)).is_equal(1)
 	await _kill_zone()
 	assert_bool(_arena.is_wave_pending()).is_true()
@@ -164,7 +165,7 @@ func test_the_ambush_comes_out_for_cusi_on_the_way_down() -> void:
 	await _finish_step()
 	assert_int(_slice.flow.current().zone).is_equal(3)
 	assert_int(_arena.alive_enemies().size()).is_equal(2)
-	assert_int(_lancers()).is_equal(0)
+	assert_int(_lancers()).is_equal(1)
 	for enemy: EnemyController in _arena.alive_enemies():
 		assert_bool(enemy.perception.has_target()).is_true()
 	# Downstream of the party, where it is heading.
