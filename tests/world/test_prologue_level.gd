@@ -66,5 +66,10 @@ func test_the_people_on_the_way_speak() -> void:
 		var person: SectorPerson = crowd.people.people[i]
 		if person.route.is_empty() and person.line != &"":
 			level.player.global_position = crowd.body(i).global_position + Vector3(1.5, 0.5, 0.0)
-			await get_tree().create_timer(SectorCrowd.CULL_INTERVAL + 0.1).timeout
+			# The crowd looks every CULL_INTERVAL of physics time: wait physics frames, not
+			# wall time (on a slow CI runner a timer ran out first).
+			for frame: int in 120:
+				if heard.has(person.line):
+					break
+				await get_tree().physics_frame
 	assert_array(heard).contains([&"PROLOGUE_PEOPLE_ELDER", &"PROLOGUE_PEOPLE_WARRIOR"])

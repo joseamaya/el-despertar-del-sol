@@ -14,7 +14,7 @@ clip = &"Idle"
 look = ExtResource("look_refugee_man")
 speaker = &"NAME_COMUNERO"
 line = &"BARK_FLEE_1"
-route = PackedVector2Array(-35, 124, -4, 124, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+route = PackedVector2Array(1.8, 113.8, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
 
 [sub_resource type="Resource" id="Person_1"]
 script = ExtResource("2_person")
@@ -22,23 +22,23 @@ clip = &"Idle"
 look = ExtResource("look_refugee_woman")
 speaker = &"NAME_COMUNERA"
 line = &"BARK_FLEE_2"
-route = PackedVector2Array(-35, 124, -4, 124, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
-delay = 2.2
+route = PackedVector2Array(2, 112.5, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+delay = 1.0
 
 [sub_resource type="Resource" id="Person_2"]
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_comunero")
 scale = 0.65
-route = PackedVector2Array(-35, 124, -4, 124, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
-delay = 4.0
+route = PackedVector2Array(4, 113.5, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+delay = 1.6
 
 [sub_resource type="Resource" id="Person_3"]
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(-35, 124, -4, 124, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
-delay = 5.6
+route = PackedVector2Array(3, 114.3, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+delay = 2.4
 
 [sub_resource type="Resource" id="Person_4"]
 script = ExtResource("2_person")
@@ -70,5 +70,6 @@ look = ExtResource("look_loyal_warrior")
 
 [resource]
 script = ExtResource("1_people")
+walk_speed = 1.7
 start_zone = 1
 people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6"), SubResource("Person_7")])

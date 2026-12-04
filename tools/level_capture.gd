@@ -10,7 +10,7 @@ extends SceneTree
 ## --palette=…, --no-glow and --no-local-light change its look (LookPreset, F11 task 2).
 ## --vision plays the vision at the spring first (SpringVision, F11 task 3b): the shots
 ## show the figure over the water.
-## --at=S1,S2,… takes a shot with the game's own camera (and its captions) S seconds after
+## --at=S1,S2,… takes a shot with the game's own camera (its captions and HUD) S seconds after
 ## the level starts, one per value: the opening and the ending as the player sees them.
 
 ## Frames to let the level build, bake and settle before the first shot.
@@ -46,15 +46,17 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var sector := _level.find_children("*", "SectorLevel", true, false)[0] as SectorLevel
+	# The game's own shots keep the HUD: they show what the player sees (F11 task 3c, the
+	# act banner over a caption did not show in them).
+	if not _at.is_empty():
+		await _game_shots()
+		quit()
+		return
 	# No HUD and no objective arrow in the shots (F11 task 3a: the arrow showed in task 2's).
 	for ui: NodePath in [^"Hud", ^"ObjectiveMarker"]:
 		var layer := _level.get_node_or_null(ui) as CanvasLayer
 		if layer != null:
 			layer.visible = false
-	if not _at.is_empty():
-		await _game_shots()
-		quit()
-		return
 	var camera := Camera3D.new()
 	# As far as the level's backdrop reaches (the fires on the hills, F11 task 3a).
 	camera.far = sector.backdrop.view_distance if sector.backdrop != null else 2000.0

@@ -155,13 +155,48 @@ nada»; opción B). El paseo, de unos 135 m, ahora cuenta lo que dice la intro. 
 - **El ritmo de las frases:** los que se van salen repartidos por la calle, no todos junto a
   Vicaquirao. Así hay una frase cada 4–5 s, de los 2 a los 24 s, sin solaparse con el diálogo
   final. Cada frase dura 4 s (`line_time`).
+- **Corregido tras la prueba del desarrollador** («no llega a encontrarse con la gente que viene
+  bajando, van muy lentos»): andaban a 1,25 m/s y la frase saltaba a 12 m, antes del cruce.
+  Ahora andan a 1,7 m/s (huyen) y hablan a 7 m, justo al pasar junto a Cusi. (La queja era
+  de Carmenca, no del prólogo, pero este cambio también mejora el prólogo y se queda.)
+
+**Carmenca: la familia que huye** (prueba del desarrollador: al subir por las terrazas, Cusi
+no se cruzaba con los que bajaban). Salían al empezar la pelea de las terrazas desde un lado
+(x = −35), a 31 m del camino y a 1,25 m/s; cuando llegaban, Cusi ya estaba arriba y nunca
+los veía. Ahora (`carmenca_people.tres`):
+- **Salen del camino que sube Cusi,** en la terraza que hay bajo los chancas, y bajan por él
+  hasta la salida. Siguen sin estar antes de la primera pelea, como se decidió en F4.
+- **Andan a 1,7 m/s.**
+- **Siguen hablando a 12 m,** para que también se oiga quien espera en el mirador.
+- **Con el bot:** «¡Hay chancas en las terrazas de arriba!…» sale unos 4 s después de empezar
+  a subir, se cruzan con Cusi en las escaleras y después sale la segunda frase.
+- **Afecta también a Carmenca suelta** en las builds futuras de la `0.2-slice`; la publicada no
+  cambia. Los textos son los de siempre.
 
 **P1:** al llegar, Vicaquirao dice «Ven conmigo a Carmenca. Si los chancas bajan al Cusco,
 bajarán por ahí.» (`resources/dialogue/prologo/encuentro.tres`). Después se carga Carmenca.
 
-**P2:** dentro del capítulo, Carmenca abre con «Esa misma mañana, en Carmenca» en estilo cine
+**P2:** dentro del capítulo, Carmenca abre con «Al día siguiente, en Carmenca» en estilo cine
 (4 s, mirando al Cusco). Es un paso con `only_if = done_prologo`: la `0.2-slice` (Carmenca
 suelta) no lo ve. La entrada nueva del registro está en `HISTORICAL_REFERENCES.md`.
+- **Corregido tras la prueba del desarrollador:** encima del rótulo salía el de acto, «Amanecer en
+  Carmenca», también centrado, y no se leía ninguno. Ahora, si el paso que abre un acto ya
+  lleva un rótulo centrado (cine o negro), ese rótulo hace de título y el de acto no sale
+  (`Hud`). Carmenca suelta conserva su rótulo de acto: allí el texto va en la franja de abajo.
+  `level_capture --at` deja ahora el HUD en las capturas, para que se vea lo mismo que ve
+  el jugador; antes lo ocultaba y por eso el solape no salió en mis capturas.
+
+**P2, de «la misma mañana» a «al día siguiente»** (decidido por el desarrollador, 2026-12-03).
+Al ordenar el tiempo del prólogo y de Carmenca salía esto: al amanecer el ejército está en
+Vilcaconga, a siete leguas (unos 35–40 km), y esa misma mañana ya suenan sus pututus en
+Carmenca. Con un día entre medias:
+- **Día 1, al amanecer:** la corte se va (el prólogo).
+- **Día 2:** Carmenca. «El Cusco despierta sin su Inca» es la primera mañana sin él; llegan
+  primero los exploradores y después el ejército.
+- **Después:** el ejército acampa en los cerros (P3), las misiones (días sin fijar), la víspera
+  en Susurpuquio y el asalto al amanecer siguiente.
+
+La entrada del registro se cambió en el mismo sentido. El original de §3 y §4 queda como estaba.
 
 **Medido con el bot, en reposo:** el prólogo pasa de 26 a 29 s; los 3 s son el diálogo de
 Vicaquirao. Va a 157 FPS de media. Una persona que camina y lee tardará más.
@@ -169,7 +204,7 @@ Vicaquirao. Va a 157 FPS de media. Una persona que camina y lee tardará más.
 | | |
 | --- | --- |
 | ![](../img/f11/prologo-camino-anciano.jpg) El anciano a su puerta | ![](../img/f11/prologo-camino-comunero.jpg) Los que se van, con su carga |
-| ![](../img/f11/prologo-vicaquirao.jpg) Vicaquirao, al encontrarle | ![](../img/f11/carmenca-misma-manana.jpg) Carmenca en el capítulo |
+| ![](../img/f11/prologo-vicaquirao.jpg) Vicaquirao, al encontrarle | ![](../img/f11/carmenca-dia-siguiente.jpg) Carmenca en el capítulo |
 
 **Sin verificar:**
 - jugado a mano;
@@ -178,4 +213,16 @@ Vicaquirao. Va a 157 FPS de media. Una persona que camina y lee tardará más.
 - **las partidas guardadas a mitad de Carmenca:** el paso nuevo desplaza en uno el índice de los
   pasos, así que esas partidas retoman un paso antes.
 
-**Falta de la 3c:** P3–P6 y el rótulo de los actos («Las terrazas» sale en todos los niveles).
+**P4 y el rótulo de los actos** (prueba del desarrollador: «Las terrazas» en el prólogo hacía
+que pareciera un sitio desvinculado de Carmenca). Los rótulos de acto («Las terrazas», «El
+ayllu», «El paso», «El Cusco») son los actos de Carmenca, y salían en todos los niveles.
+- **Carmenca los conserva** (`SliceSequence.act_banners`).
+- **Los demás niveles, dentro del capítulo,** muestran al empezar el título de su misión
+  en el catálogo (P4) y después ningún rótulo de acto: «La corte se va» en el prólogo, «Lo
+  que se llevaron» en la misión A, etc. Fuera del capítulo (herramientas, pruebas) no
+  muestran nada.
+- **Susurpuquio** ya abre con su título en estilo cine, que hace de rótulo.
+- **Sin captura:** el título solo sale dentro del juego completo, y las herramientas de
+  captura cargan el nivel suelto. Lo cubre una prueba (`test_chapter_route`).
+
+**Falta de la 3c:** P3, P5 y P6.

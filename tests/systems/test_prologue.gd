@@ -33,13 +33,17 @@ func test_vicaquirao_speaks_before_it_ends() -> void:
 	assert_str(box.shown_text()).contains(tr(&"DLG_PROLOGUE_MEET"))
 
 
-## F11 task 3c, bridge P2, outside the chapter: the 0.2-slice's Carmenca does not say "that
-## same morning" (it has no prologue before it).
-func test_carmenca_alone_skips_the_same_morning_caption() -> void:
+## F11 task 3c, bridge P2, outside the chapter: the 0.2-slice's Carmenca does not say "the
+## next day" (it has no prologue before it).
+func test_carmenca_alone_skips_the_next_day_caption() -> void:
 	var runner := scene_runner("res://scenes/levels/carmenca.tscn")
 	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
 	await runner.simulate_frames(5)
 	var slice := runner.find_child("SliceDirector") as SliceDirector
+	# Its opening shots keep the act banner: their caption is the band below.
+	var hud := runner.find_child("Hud") as Hud
+	assert_bool(hud.message_panel.visible).is_true()
+	assert_str(hud.message_label.text).is_equal(tr(&"SLICE_ACT_OPENING"))
 	slice.skip_intro()
 	await runner.simulate_frames(2)
 	assert_int(slice.flow.current().kind).is_not_equal(SliceStep.Kind.WAIT)

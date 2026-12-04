@@ -55,6 +55,9 @@ var skip_opening: bool = false
 ## What the chapter knows that this level's steps may ask (F10 task 9; set by LevelEntry):
 ## its flags, and `done_<mission>` for every mission done. Set before the first step.
 var chapter_flags: Array[StringName] = []
+## The mission this level plays in the chapter (translation key; F11 task 3c, P4; set by
+## LevelEntry). Empty outside the chapter.
+var title: StringName = &""
 
 var flow: SliceFlow
 ## Seconds of play since the slice began, frozen at its end; pauses do not count
