@@ -33,9 +33,9 @@ func test_vicaquirao_speaks_before_it_ends() -> void:
 	assert_str(box.shown_text()).contains(tr(&"DLG_PROLOGUE_MEET"))
 
 
-## F11 task 3c, bridge P2, outside the chapter: the 0.2-slice's Carmenca does not say "that
-## same morning" (it has no prologue before it).
-func test_carmenca_alone_skips_the_same_morning_caption() -> void:
+## F11 task 3c, bridge P2, outside the chapter: the 0.2-slice's Carmenca does not say "the
+## next day" (it has no prologue before it).
+func test_carmenca_alone_skips_the_next_day_caption() -> void:
 	var runner := scene_runner("res://scenes/levels/carmenca.tscn")
 	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
 	await runner.simulate_frames(5)

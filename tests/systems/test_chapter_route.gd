@@ -161,9 +161,9 @@ func test_inside_the_chapter_carmenca_skips_its_opening() -> void:
 	assert_bool(carmenca.is_in_intro()).is_false()
 	assert_bool(carmenca.flow.has_flag(SliceDirector.SKIP_INTRO)).is_true()
 	# F11 task 3c, bridge P2: one caption in place of its opening shots.
-	assert_str(String(carmenca.flow.current().caption)).is_equal("CTX_CARMENCA_SAME_MORNING")
+	assert_str(String(carmenca.flow.current().caption)).is_equal("CTX_CARMENCA_NEXT_DAY")
 	var caption := host.current_level().get_node(^"SliceCaption") as SliceCaption
-	assert_str(caption.shown_text()).is_equal(tr(&"CTX_CARMENCA_SAME_MORNING"))
+	assert_str(caption.shown_text()).is_equal(tr(&"CTX_CARMENCA_NEXT_DAY"))
 	# The caption is the act's title: the act banner does not show over it.
 	var hud := host.current_level().find_child("Hud", true, false) as Hud
 	assert_bool(hud.message_panel.visible).is_false()

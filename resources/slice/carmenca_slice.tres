@@ -61,7 +61,7 @@ radius = 4.0
 seconds = 4.0
 look_at = &"CuscoView"
 look_pitch = -0.06
-caption = &"CTX_CARMENCA_SAME_MORNING"
+caption = &"CTX_CARMENCA_NEXT_DAY"
 caption_style = 1
 only_if = &"done_prologo"
 

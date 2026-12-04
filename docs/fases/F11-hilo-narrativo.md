@@ -159,7 +159,7 @@ nada»; opción B). El paseo, de unos 135 m, ahora cuenta lo que dice la intro. 
 **P1:** al llegar, Vicaquirao dice «Ven conmigo a Carmenca. Si los chancas bajan al Cusco,
 bajarán por ahí.» (`resources/dialogue/prologo/encuentro.tres`). Después se carga Carmenca.
 
-**P2:** dentro del capítulo, Carmenca abre con «Esa misma mañana, en Carmenca» en estilo cine
+**P2:** dentro del capítulo, Carmenca abre con «Al día siguiente, en Carmenca» en estilo cine
 (4 s, mirando al Cusco). Es un paso con `only_if = done_prologo`: la `0.2-slice` (Carmenca
 suelta) no lo ve. La entrada nueva del registro está en `HISTORICAL_REFERENCES.md`.
 - **Corregido tras la prueba del desarrollador:** encima del rótulo salía el de acto, «Amanecer en
@@ -169,13 +169,25 @@ suelta) no lo ve. La entrada nueva del registro está en `HISTORICAL_REFERENCES.
   `level_capture --at` deja ahora el HUD en las capturas, para que se vea lo mismo que ve
   el jugador; antes lo ocultaba y por eso el solape no salió en mis capturas.
 
+**P2, de «la misma mañana» a «al día siguiente»** (decidido por el desarrollador, 2026-12-03).
+Al ordenar el tiempo del prólogo y de Carmenca salía esto: al amanecer el ejército está en
+Vilcaconga, a siete leguas (unos 35–40 km), y esa misma mañana ya suenan sus pututus en
+Carmenca. Con un día entre medias:
+- **Día 1, al amanecer:** la corte se va (el prólogo).
+- **Día 2:** Carmenca. «El Cusco despierta sin su Inca» es la primera mañana sin él; llegan
+  primero los exploradores y después el ejército.
+- **Después:** el ejército acampa en los cerros (P3), las misiones (días sin fijar), la víspera
+  en Susurpuquio y el asalto al amanecer siguiente.
+
+La entrada del registro se cambió en el mismo sentido. El original de §3 y §4 queda como estaba.
+
 **Medido con el bot, en reposo:** el prólogo pasa de 26 a 29 s; los 3 s son el diálogo de
 Vicaquirao. Va a 157 FPS de media. Una persona que camina y lee tardará más.
 
 | | |
 | --- | --- |
 | ![](../img/f11/prologo-camino-anciano.jpg) El anciano a su puerta | ![](../img/f11/prologo-camino-comunero.jpg) Los que se van, con su carga |
-| ![](../img/f11/prologo-vicaquirao.jpg) Vicaquirao, al encontrarle | ![](../img/f11/carmenca-misma-manana.jpg) Carmenca en el capítulo |
+| ![](../img/f11/prologo-vicaquirao.jpg) Vicaquirao, al encontrarle | ![](../img/f11/carmenca-dia-siguiente.jpg) Carmenca en el capítulo |
 
 **Sin verificar:**
 - jugado a mano;
