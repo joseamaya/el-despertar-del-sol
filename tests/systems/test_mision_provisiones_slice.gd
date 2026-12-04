@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## Integration: mission A, «Lo que se llevaron» (F10 task 4b, `F10-diseno-misiones.md` §3).
-## The woman tells what happened; two clubs at the stores, a scout walking the terraces and
-## the porters (a lancer and two clubs) at the pass, one at a time; the three bundles are
+## The woman tells what happened; two lancers at the stores, a scout with a club walking the
+## valley and the porters (two lancers and a club) at the pass, one at a time; the three bundles are
 ## picked up and taken back to the ayllu. A defeat goes back to the last checkpoint. The
 ## player is teleported and warriors are killed outright: this checks the flow.
 
@@ -112,13 +112,14 @@ func test_a_scout_walks_the_terraces() -> void:
 	assert_object(_arena.player_spawn).is_same(_level.marker_node(&"Checkpoint2"))
 
 
-func test_the_porters_are_a_lancer_and_two_clubs() -> void:
+func test_the_porters_are_two_lancers_and_a_club() -> void:
 	await _play_to_zone(3)
 	var lancers: int = 0
 	for enemy: EnemyController in _arena.alive_enemies():
 		lancers += 1 if enemy.scene_file_path == LANCER else 0
 	assert_int(_arena.alive_enemies().size()).is_equal(3)
-	assert_int(lancers).is_equal(1)
+	# Most Chancas carry the long spear (DECISIONS/0017; two of three since F11).
+	assert_int(lancers).is_equal(2)
 
 
 func test_a_defeat_at_the_porters_goes_back_to_their_checkpoint() -> void:

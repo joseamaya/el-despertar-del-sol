@@ -198,12 +198,15 @@ func test_a_zone_that_has_not_seen_the_player_does_not_hunt() -> void:
 		assert_bool(enemy.perception.has_target()).is_false()
 
 
-## F9 task 11: one lancer in each zone among the club warriors, one among the reinforcements.
-func test_every_zone_has_one_lancer() -> void:
+## F9 task 11, and F11 (two of three Chancas carry the spear, DECISIONS/0017): in each zone
+## the scout who walks its round keeps the club and the others carry the spear; so do all
+## the reinforcements.
+func test_most_warriors_carry_the_spear() -> void:
+	var expected: Array[int] = [1, 1, 2]
 	for zone: int in range(1, _level.layout.encounters.size() + 1):
 		var lancers: int = 0
 		for enemy: EnemyController in _only_zone(zone):
 			if enemy.data.display_name == "Lancero chanca":
 				lancers += 1
-		assert_int(lancers).override_failure_message("zone %d" % zone).is_equal(1)
-	assert_array(Array(_arena.lancer_waves)).contains_exactly([1])
+		assert_int(lancers).override_failure_message("zone %d" % zone).is_equal(expected[zone - 1])
+	assert_array(Array(_arena.lancer_waves)).contains_exactly([0, 1, 2])

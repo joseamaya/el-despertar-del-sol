@@ -110,7 +110,7 @@ func test_three_scouts_come_down_for_cusi() -> void:
 	for enemy: EnemyController in alive:
 		lancers += 1 if enemy.scene_file_path == LANCER else 0
 		assert_bool(enemy.perception.has_target()).is_true()
-	assert_int(lancers).is_equal(1)
+	assert_int(lancers).is_equal(2)
 	assert_object(_arena.player_spawn).is_same(_level.marker_node(&"Checkpoint1"))
 
 

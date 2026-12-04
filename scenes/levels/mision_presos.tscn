@@ -19,8 +19,8 @@ backdrop = ExtResource("81_backdrop")
 layout = ExtResource("2_layout")
 
 [node name="ArenaController" parent="."]
-lancer_spawns = PackedInt32Array(0, 2)
-lancer_waves = PackedInt32Array()
+lancer_spawns = PackedInt32Array(0, 1, 2, 4)
+lancer_waves = PackedInt32Array(0)
 ambush_zones = PackedInt32Array(3)
 
 [node name="SliceDirector" parent="." node_paths=PackedStringArray("escort")]

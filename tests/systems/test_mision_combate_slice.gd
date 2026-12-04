@@ -175,7 +175,7 @@ func test_the_curacas_who_back_cusi_watch_and_their_men_come() -> void:
 	for enemy: EnemyController in alive:
 		lancers += 1 if enemy.scene_file_path == LANCER else 0
 		assert_bool(enemy.perception.has_target()).is_true()
-	assert_int(lancers).is_equal(1)
+	assert_int(lancers).is_equal(2)
 	assert_bool(_allies.has_arrived()).is_true()
 	assert_int(_allies.allies().size()).is_equal(2)
 	assert_int(_armed_allies()).is_equal(2)
