@@ -155,6 +155,9 @@ nada»; opción B). El paseo, de unos 135 m, ahora cuenta lo que dice la intro. 
 - **El ritmo de las frases:** los que se van salen repartidos por la calle, no todos junto a
   Vicaquirao. Así hay una frase cada 4–5 s, de los 2 a los 24 s, sin solaparse con el diálogo
   final. Cada frase dura 4 s (`line_time`).
+- **Corregido tras la prueba del desarrollador** («no llega a encontrarse con la gente que viene
+  bajando, van muy lentos»): andaban a 1,25 m/s y la frase saltaba a 12 m, antes del cruce.
+  Ahora andan a 1,7 m/s (huyen) y hablan a 7 m, justo al pasar junto a Cusi.
 
 **P1:** al llegar, Vicaquirao dice «Ven conmigo a Carmenca. Si los chancas bajan al Cusco,
 bajarán por ahí.» (`resources/dialogue/prologo/encuentro.tres`). Después se carga Carmenca.
