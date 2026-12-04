@@ -11,14 +11,14 @@
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_man")
-route = PackedVector2Array(-2.5, 60, -2.5, 80)
+route = PackedVector2Array(-2.5, 62, -2.5, 80)
 delay = 0.0
 
 [sub_resource type="Resource" id="Person_1"]
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(2.5, 50, 2.5, 80)
+route = PackedVector2Array(2.5, 55, 2.5, 80)
 delay = 0.0
 speaker = &"NAME_COMUNERA"
 line = &"PROLOGUE_PEOPLE_COURT"
@@ -34,14 +34,14 @@ delay = 1.0
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(2.5, 15, 2.5, 80)
+route = PackedVector2Array(2.5, 12, 2.5, 80)
 delay = 0.0
 
 [sub_resource type="Resource" id="Person_4"]
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_man")
-route = PackedVector2Array(-2.5, -7, -2.5, 80)
+route = PackedVector2Array(-2.5, -6, -2.5, 80)
 delay = 0.0
 speaker = &"NAME_COMUNERO"
 line = &"PROLOGUE_PEOPLE_CAQUIA"
@@ -50,14 +50,14 @@ line = &"PROLOGUE_PEOPLE_CAQUIA"
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_loyal_warrior")
-route = PackedVector2Array(2.5, -22, 2.5, 80)
+route = PackedVector2Array(2.5, -25, 2.5, 80)
 delay = 0.0
 
 [sub_resource type="Resource" id="Person_6"]
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(-2.5, -36, -2.5, 80)
+route = PackedVector2Array(-2.5, -37, -2.5, 80)
 delay = 0.0
 speaker = &"NAME_COMUNERA"
 line = &"PROLOGUE_PEOPLE_COMING"
@@ -66,12 +66,12 @@ line = &"PROLOGUE_PEOPLE_COMING"
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_man")
-route = PackedVector2Array(2.5, -50, 2.5, 80)
+route = PackedVector2Array(2.5, -52, 2.5, 80)
 delay = 1.5
 
 [sub_resource type="Resource" id="Person_8"]
 script = ExtResource("2_person")
-at = Vector2(-7, 32)
+at = Vector2(-5.5, 33)
 yaw_deg = 90.0
 clip = &"Sitting_Idle"
 look = ExtResource("look_elder")
@@ -80,7 +80,7 @@ line = &"PROLOGUE_PEOPLE_ELDER"
 
 [sub_resource type="Resource" id="Person_9"]
 script = ExtResource("2_person")
-at = Vector2(-4, -40)
+at = Vector2(-3, -35)
 clip = &"Idle"
 look = ExtResource("look_loyal_warrior")
 speaker = &"NAME_GUERRERO"
@@ -89,4 +89,6 @@ line = &"PROLOGUE_PEOPLE_WARRIOR"
 [resource]
 script = ExtResource("1_people")
 line_time = 4.0
+walk_speed = 1.7
+talk_radius = 7.0
 people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6"), SubResource("Person_7"), SubResource("Person_8"), SubResource("Person_9")])

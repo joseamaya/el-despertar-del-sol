@@ -149,7 +149,7 @@ PROLOGUE_PEOPLE_ELDER,Yo ya he visto muchas guerras. No me muevo de mi casa.,I h
 PROLOGUE_PEOPLE_COMING,"¿Tú no vienes, joven señor?","Are you not coming, young lord?"
 PROLOGUE_PEOPLE_WARRIOR,"Vicaquirao te espera más adelante, señor.","Vicaquirao is waiting for you further on, my lord."
 DLG_PROLOGUE_MEET,"Ven conmigo a Carmenca. Si los chancas bajan al Cusco, bajarán por ahí.","Come with me to Carmenca. If the Chancas come down on Cusco, that is the way they will come."
-CTX_CARMENCA_SAME_MORNING,"Esa misma mañana, en Carmenca","That same morning, in Carmenca"
+CTX_CARMENCA_NEXT_DAY,"Al día siguiente, en Carmenca","The next day, in Carmenca"
 TALK_PROMPT,E / A: hablar con {name},E / A: talk to {name}
 NAME_APO_MAYTA,Apo Mayta,Apo Mayta
 NAME_CURACA_VALLEY,Curaca del valle,Curaca of the valley
