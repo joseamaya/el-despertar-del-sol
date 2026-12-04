@@ -157,7 +157,21 @@ nada»; opción B). El paseo, de unos 135 m, ahora cuenta lo que dice la intro. 
   final. Cada frase dura 4 s (`line_time`).
 - **Corregido tras la prueba del desarrollador** («no llega a encontrarse con la gente que viene
   bajando, van muy lentos»): andaban a 1,25 m/s y la frase saltaba a 12 m, antes del cruce.
-  Ahora andan a 1,7 m/s (huyen) y hablan a 7 m, justo al pasar junto a Cusi.
+  Ahora andan a 1,7 m/s (huyen) y hablan a 7 m, justo al pasar junto a Cusi. (La queja era
+  de Carmenca, no del prólogo, pero este cambio también mejora el prólogo y se queda.)
+
+**Carmenca: la familia que huye** (prueba del desarrollador: al subir por las terrazas, Cusi
+no se cruzaba con los que bajaban). Salían al empezar la pelea de las terrazas desde un lado
+(x = −35), a 31 m del camino y a 1,25 m/s; cuando llegaban, Cusi ya estaba arriba y nunca
+los veía. Ahora (`carmenca_people.tres`):
+- **Salen del camino que sube Cusi,** en la terraza que hay bajo los chancas, y bajan por él
+  hasta la salida. Siguen sin estar antes de la primera pelea, como se decidió en F4.
+- **Andan a 1,7 m/s.**
+- **Siguen hablando a 12 m,** para que también se oiga quien espera en el mirador.
+- **Con el bot:** «¡Hay chancas en las terrazas de arriba!…» sale unos 4 s después de empezar
+  a subir, se cruzan con Cusi en las escaleras y después sale la segunda frase.
+- **Afecta también a Carmenca suelta** en las builds futuras de la `0.2-slice`; la publicada no
+  cambia. Los textos son los de siempre.
 
 **P1:** al llegar, Vicaquirao dice «Ven conmigo a Carmenca. Si los chancas bajan al Cusco,
 bajarán por ahí.» (`resources/dialogue/prologo/encuentro.tres`). Después se carga Carmenca.

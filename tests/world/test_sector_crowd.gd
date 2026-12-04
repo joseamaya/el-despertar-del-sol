@@ -46,7 +46,8 @@ func test_everyone_is_there_on_the_ground_and_cheap() -> void:
 		var body: Node3D = _crowd.body(i)
 		var start: Vector2 = people[i].route[0] if i in _walkers() else people[i].at
 		var ground: Vector3 = _level.to_global_point(start)
-		assert_float(absf(body.global_position.y - ground.y)).is_less(0.6)
+		var off: float = absf(body.global_position.y - ground.y)
+		assert_float(off).override_failure_message("person %d: %.2f m" % [i, off]).is_less(0.6)
 		var solids: Array[Node] = body.find_children("*", "CollisionObject3D", true, false)
 		assert_int(solids.size()).is_equal(1)
 		assert_int((solids[0] as CollisionObject3D).collision_layer).is_equal(
@@ -176,7 +177,9 @@ func test_a_walker_goes_round_cusi_if_he_stays_in_the_way() -> void:
 	var first: int = _walkers()[0]
 	_crowd.set_off()
 	Engine.time_scale = 8.0
-	await _frames(int(3.0 * 60.0 / 8.0))
+	# On the last stretch, straight to the end of the route: the family's route zigzags down
+	# the terraces before it (F11 task 3c), and there "nearer the end" means nothing.
+	await _frames(int(25.0 * 60.0 / 8.0))
 	Engine.time_scale = 1.0
 	var body: Node3D = _crowd.body(first)
 	var player := _runner.find_child("Player") as PlayerController
@@ -215,3 +218,18 @@ func test_with_no_detour_the_walker_waits() -> void:
 	var held: Vector3 = body.global_position
 	await _frames(60)
 	assert_float(body.global_position.distance_to(held)).is_less(0.05)
+
+
+## F11 task 3c (the developer's review): climbing the terraces, Cusi never met the family,
+## who came in from the side, far below him. Now they come down the path he climbs.
+func test_the_family_comes_down_the_path_cusi_climbs() -> void:
+	var layout: SectorLayout = _level.layout
+	for i: int in _walkers():
+		var route: PackedVector2Array = _crowd.people.people[i].route
+		var on_path: int = 0
+		for point: Vector2 in route:
+			if layout.distance_to_path(point) < 1.0:
+				on_path += 1
+		assert_int(on_path).override_failure_message("walker %d" % i).is_greater_equal(4)
+		# They start above the lookout, up the terraces, not beside it.
+		assert_float(route[0].y).is_less(layout.start.y - 25.0)
