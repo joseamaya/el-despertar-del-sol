@@ -196,3 +196,39 @@ func test_the_real_levels_in_free_order() -> void:
 	for ayllu: StringName in [&"ayllu_valle", &"quilescachis"]:
 		assert_int(shell.support.level(ayllu)).is_equal(SupportLedger.Level.ALLY)
 	assert_int(shell.support.level(&"pueblo_camino")).is_equal(SupportLedger.Level.SYMPATHIZER)
+
+
+## F11 task 3c (P4, and the developer's review: «Las terrazas» in the prologue read as
+## another place): inside the chapter a level shows its mission's title as it starts and
+## none of Carmenca's act names; Carmenca keeps them.
+func test_each_level_shows_its_title_not_carmencas_acts() -> void:
+	var runner := scene_runner(SCENE)
+	var shell := runner.scene() as GameShell
+	var host := runner.find_child("LevelHost") as LevelHost
+	shell.new_game()
+	await _wait_loaded(host)
+	(runner.find_child("IntroScreen") as IntroScreen).end()
+	await get_tree().process_frame
+	var hud := host.current_level().get_node(^"Hud") as Hud
+	assert_str(hud.message_label.text).is_equal(tr(&"MISSION_PROLOGUE"))
+	var slice := host.current_level().get_node(^"SliceDirector") as SliceDirector
+	assert_bool(slice.sequence.act_banners).is_false()
+	await _finish_level(host)
+	await _finish_level(host)
+	var talks := host.current_level().get_node(^"HubTalks") as HubTalks
+	talks.accept(&"provisiones")
+	await get_tree().process_frame
+	await _wait_loaded(host)
+	hud = host.current_level().get_node(^"Hud") as Hud
+	assert_str(hud.message_label.text).is_equal(tr(&"MISSION_PROVISIONS"))
+	# A later act shows nothing of Carmenca's.
+	slice = host.current_level().get_node(^"SliceDirector") as SliceDirector
+	hud.message_panel.visible = false
+	slice.act_changed.emit(SliceStep.Act.COMBAT)
+	assert_bool(hud.message_panel.visible).is_false()
+	(
+		assert_bool(
+			(load("res://resources/slice/carmenca_slice.tres") as SliceSequence).act_banners
+		)
+		. is_true()
+	)

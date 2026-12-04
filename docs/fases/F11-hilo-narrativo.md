@@ -213,4 +213,16 @@ Vicaquirao. Va a 157 FPS de media. Una persona que camina y lee tardará más.
 - **las partidas guardadas a mitad de Carmenca:** el paso nuevo desplaza en uno el índice de los
   pasos, así que esas partidas retoman un paso antes.
 
-**Falta de la 3c:** P3–P6 y el rótulo de los actos («Las terrazas» sale en todos los niveles).
+**P4 y el rótulo de los actos** (prueba del desarrollador: «Las terrazas» en el prólogo hacía
+que pareciera un sitio desvinculado de Carmenca). Los rótulos de acto («Las terrazas», «El
+ayllu», «El paso», «El Cusco») son los actos de Carmenca, y salían en todos los niveles.
+- **Carmenca los conserva** (`SliceSequence.act_banners`).
+- **Los demás niveles, dentro del capítulo,** muestran al empezar el título de su misión
+  en el catálogo (P4) y después ningún rótulo de acto: «La corte se va» en el prólogo, «Lo
+  que se llevaron» en la misión A, etc. Fuera del capítulo (herramientas, pruebas) no
+  muestran nada.
+- **Susurpuquio** ya abre con su título en estilo cine, que hace de rótulo.
+- **Sin captura:** el título solo sale dentro del juego completo, y las herramientas de
+  captura cargan el nivel suelto. Lo cubre una prueba (`test_chapter_route`).
+
+**Falta de la 3c:** P3, P5 y P6.

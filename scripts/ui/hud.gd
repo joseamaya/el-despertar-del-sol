@@ -66,6 +66,8 @@ var _objective_left: float = 0.0
 var _objective_text: String = ""
 ## Seconds left for the act banner; 0 when no banner is up.
 var _banner_left: float = 0.0
+## Whether the level's title has had its moment (F11 task 3c).
+var _titled: bool = false
 var _warn_tween: Tween
 ## Inside the chapter (F8 task 7; set by LevelEntry): the end screen says the mission is
 ## done and asks to go on, instead of the slice's ending, time and survey summary.
@@ -246,14 +248,23 @@ func _hide_message() -> void:
 	message_panel.visible = false
 
 
-## A step that opens its act with a caption in the middle of the screen (CINEMA, BLACK) is
-## its own title: the act banner would show over it (F11 task 3c, the developer's review of
-## "Al día siguiente, en Carmenca").
+## Carmenca names each act; the other levels show their mission's title once, as the
+## level starts (F11 task 3c, P4), and nothing outside the chapter. A step that opens its
+## act with a caption in the middle of the screen (CINEMA, BLACK) is its own title: a
+## banner would show over it (the developer's review of "Al día siguiente, en Carmenca").
 func _show_banner(act: SliceStep.Act) -> void:
 	var step: SliceStep = slice.flow.current() if slice.flow != null else null
-	if step != null and step.caption != &"" and step.caption_style != SliceStep.CaptionStyle.BAND:
+	var covered: bool = (
+		step != null and step.caption != &"" and step.caption_style != SliceStep.CaptionStyle.BAND
+	)
+	if slice.sequence.act_banners:
+		if not covered:
+			show_notice(ACT_KEYS[act])
 		return
-	show_notice(ACT_KEYS[act])
+	var first: bool = not _titled
+	_titled = true
+	if first and not covered and slice.title != &"":
+		show_notice(slice.title)
 
 
 ## Inside the chapter, the end screen announces the mission done and "go on" (F8 task 7).
