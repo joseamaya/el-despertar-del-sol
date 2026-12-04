@@ -143,6 +143,13 @@ CTX_PROLOGUE_1,"Cusco, hacia 1438. Uscovilca acampa en Vilcaconga, a siete legua
 CTX_PROLOGUE_2,"El Inca Viracocha deja la ciudad con su hijo Urco, camino de Caquia Xaquixaguana","The Inca Viracocha leaves the city with his son Urco, bound for Caquia Xaquixaguana"
 CTX_PROLOGUE_3,Muchos se van con él. Cusi Yupanqui se queda.,Many go with him. Cusi Yupanqui stays.
 OBJ_PROLOGUE,Reúnete con Vicaquirao al final de la calle,Meet Vicaquirao at the end of the street
+PROLOGUE_PEOPLE_COURT,Se va el Inca y se va la corte. ¿Qué hacemos aquí sin él?,The Inca is leaving and the court with him. What are we to do here without him?
+PROLOGUE_PEOPLE_CAQUIA,Nos vamos con el Inca a Caquia Xaquixaguana. Dicen que los chancas son muchos.,We are going with the Inca to Caquia Xaquixaguana. They say the Chancas are many.
+PROLOGUE_PEOPLE_ELDER,Yo ya he visto muchas guerras. No me muevo de mi casa.,I have seen many wars already. I am not leaving my house.
+PROLOGUE_PEOPLE_COMING,"¿Tú no vienes, joven señor?","Are you not coming, young lord?"
+PROLOGUE_PEOPLE_WARRIOR,"Vicaquirao te espera más adelante, señor.","Vicaquirao is waiting for you further on, my lord."
+DLG_PROLOGUE_MEET,"Ven conmigo a Carmenca. Si los chancas bajan al Cusco, bajarán por ahí.","Come with me to Carmenca. If the Chancas come down on Cusco, that is the way they will come."
+CTX_CARMENCA_SAME_MORNING,"Esa misma mañana, en Carmenca","That same morning, in Carmenca"
 TALK_PROMPT,E / A: hablar con {name},E / A: talk to {name}
 NAME_APO_MAYTA,Apo Mayta,Apo Mayta
 NAME_CURACA_VALLEY,Curaca del valle,Curaca of the valley

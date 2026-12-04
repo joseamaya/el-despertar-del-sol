@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/systems/slice_sequence.gd" id="1_seq"]
 [ext_resource type="Script" path="res://scripts/systems/slice_step.gd" id="2_step"]
+[ext_resource type="Resource" path="res://resources/dialogue/prologo/encuentro.tres" id="3_meet"]
 
 [sub_resource type="Resource" id="Step_Meet"]
 script = ExtResource("2_step")
@@ -12,6 +13,13 @@ radius = 4.0
 objective = &"OBJ_PROLOGUE"
 checkpoint = &"Start"
 
+[sub_resource type="Resource" id="Step_Words"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+radius = 4.0
+dialogue = ExtResource("3_meet")
+
 [resource]
 script = ExtResource("1_seq")
-steps = Array[ExtResource("2_step")]([SubResource("Step_Meet")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_Meet"), SubResource("Step_Words")])

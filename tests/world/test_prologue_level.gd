@@ -33,3 +33,38 @@ func test_both_ends_of_the_street_are_closed() -> void:
 	# Nothing in the way between the start and Vicaquirao.
 	var to_mentor: float = layout.mentor.y - layout.start.y
 	assert_float(to_mentor).is_less(0.0)
+
+
+## F11 task 3c: the walk to Vicaquirao tells the story. Three of the people leaving with the
+## court speak as they pass, an old man stays at his door and a warrior points the way.
+func test_the_people_on_the_way_speak() -> void:
+	var runner: GdUnitSceneRunner = scene_runner(SCENE)
+	await runner.simulate_frames(3)
+	var crowd := runner.find_child("Crowd") as SectorCrowd
+	var lines: Array[StringName] = []
+	for person: SectorPerson in crowd.people.people:
+		if person.line != &"":
+			lines.append(person.line)
+			assert_str(tr(person.line)).is_not_equal(String(person.line))
+	(
+		assert_array(lines)
+		. contains_exactly_in_any_order(
+			[
+				&"PROLOGUE_PEOPLE_COURT",
+				&"PROLOGUE_PEOPLE_CAQUIA",
+				&"PROLOGUE_PEOPLE_COMING",
+				&"PROLOGUE_PEOPLE_ELDER",
+				&"PROLOGUE_PEOPLE_WARRIOR",
+			]
+		)
+	)
+	# Those who stay say it when Cusi comes near.
+	var level := runner.find_child("SectorLevel") as SectorLevel
+	var heard: Array[StringName] = []
+	crowd.person_spoke.connect(func(_s: StringName, line: StringName) -> void: heard.append(line))
+	for i: int in crowd.count():
+		var person: SectorPerson = crowd.people.people[i]
+		if person.route.is_empty() and person.line != &"":
+			level.player.global_position = crowd.body(i).global_position + Vector3(1.5, 0.5, 0.0)
+			await get_tree().create_timer(SectorCrowd.CULL_INTERVAL + 0.1).timeout
+	assert_array(heard).contains([&"PROLOGUE_PEOPLE_ELDER", &"PROLOGUE_PEOPLE_WARRIOR"])

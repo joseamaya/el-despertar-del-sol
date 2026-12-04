@@ -77,6 +77,7 @@ Columna vertebral: Juan de Betanzos, *Suma y narración de los incas* (1551).
 | Fuegos de los chancas en los cerros, vistos desde Susurpuquio la víspera | Licencia del juego apoyada en Cieza, *Señorío*, cap. XLV (los chancas acampan junto al cerro de Carmenca) | F11, tarea 1 |
 | La piedra de la guerra como huaca con ofrenda (coca) y visión | Licencia del juego apoyada en «Piedra de la guerra» (Cieza, cap. XLV: Inca Yupanqui sale a ella antes del asalto) y en «Ofrenda de hojas de coca» | F11, tarea 1 |
 | Visión de la piedra de la guerra: filas de guerreros con lanza larga que bajan por una ladera, en la niebla | Licencia del juego, presagio apoyado en «Defensa del Cusco» (Betanzos, cap. VIII) y «Armas de los chancas» | F11, tarea 1 |
+| Carmenca, la misma mañana del prólogo: el capítulo condensa el tiempo («Esa misma mañana, en Carmenca») | Licencia del juego, sin fuente | F11 tarea 3c (puente P2), `fases/F11-hilo-narrativo.md` §4 |
 
 ## Lo que no se cambia (GDD §3.5)
 
