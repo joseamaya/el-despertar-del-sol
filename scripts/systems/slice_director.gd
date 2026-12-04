@@ -58,6 +58,8 @@ var chapter_flags: Array[StringName] = []
 ## The mission this level plays in the chapter (translation key; F11 task 3c, P4; set by
 ## LevelEntry). Empty outside the chapter.
 var title: StringName = &""
+## Where it happens, under the title (F11; set by LevelEntry). Empty: only the title.
+var place: StringName = &""
 
 var flow: SliceFlow
 ## Seconds of play since the slice began, frozen at its end; pauses do not count

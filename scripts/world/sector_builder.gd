@@ -33,6 +33,7 @@ static func build(layout: SectorLayout, palette: PaletteTuning) -> Node3D:
 		_build_huaca(root, layout, palette)
 	SectorTown.build(root, layout, palette)
 	SectorDressing.dress(root, layout, palette)
+	SectorFields.build(root, layout, palette)
 	SectorVegetation.plant(root, layout, palette)
 	_build_markers(root, layout)
 	return root

@@ -74,6 +74,42 @@ static func shrub(radius: float, seed: int, p: PaletteTuning) -> ArrayMesh:
 	return LowPolyMesh.end(st)
 
 
+## A maize plant about `height` m tall: a stalk, four leaves bending out and the tassel
+## (F11, the fields of the ayllu of the valley). About 20 triangles.
+static func maize(height: float, seed: int, p: PaletteTuning) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var green: Color = Color(0.3, 0.46, 0.18).lerp(p.field_green, 0.3)
+	var w: float = 0.07
+	for side: Vector3 in [Vector3.RIGHT, Vector3.BACK]:
+		_vertex(st, -side * w, green.darkened(0.3))
+		_vertex(st, side * w, green.darkened(0.3))
+		_vertex(st, Vector3.UP * height, green.lightened(0.1))
+	for i: int in 4:
+		var angle: float = TAU * i / 4.0 + rng.randf_range(-0.4, 0.4)
+		var out := Vector3(cos(angle), 0.0, sin(angle))
+		var side := Vector3(-out.z, 0.0, out.x)
+		var at: Vector3 = Vector3.UP * height * (0.3 + 0.15 * i)
+		var length: float = height * rng.randf_range(0.3, 0.42)
+		var tip: Vector3 = at + out * length - Vector3.UP * length * 0.25
+		var mid: Vector3 = at + out * length * 0.5 + Vector3.UP * length * 0.12
+		var leaf: Color = green.lerp(p.field_ochre, rng.randf_range(0.0, 0.25))
+		_vertex(st, at - side * 0.1, leaf.darkened(0.15))
+		_vertex(st, at + side * 0.1, leaf.darkened(0.15))
+		_vertex(st, mid, leaf)
+		_vertex(st, mid - side * 0.12, leaf)
+		_vertex(st, mid + side * 0.12, leaf)
+		_vertex(st, tip, leaf.lightened(0.1))
+	var top: Vector3 = Vector3.UP * height
+	var tassel: Color = p.field_ochre.lightened(0.15)
+	_vertex(st, top + Vector3(-0.08, 0.0, 0.0), tassel)
+	_vertex(st, top + Vector3(0.08, 0.0, 0.0), tassel)
+	_vertex(st, top + Vector3(0.0, height * 0.12, 0.0), tassel.lightened(0.1))
+	return st.commit()
+
+
 static func _vertex(st: SurfaceTool, at: Vector3, colour: Color) -> void:
 	st.set_color(colour)
 	st.set_normal(Vector3.UP)

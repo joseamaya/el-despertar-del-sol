@@ -211,6 +211,8 @@ func test_each_level_shows_its_title_not_carmencas_acts() -> void:
 	await get_tree().process_frame
 	var hud := host.current_level().get_node(^"Hud") as Hud
 	assert_str(hud.message_label.text).is_equal(tr(&"MISSION_PROLOGUE"))
+	# And where it happens, under it (F11, docs/fases/F11-identidad-lugares.md §3).
+	assert_str(hud.hint_label.text).is_equal(tr(&"PLACE_PROLOGUE"))
 	var slice := host.current_level().get_node(^"SliceDirector") as SliceDirector
 	assert_bool(slice.sequence.act_banners).is_false()
 	await _finish_level(host)
@@ -221,6 +223,7 @@ func test_each_level_shows_its_title_not_carmencas_acts() -> void:
 	await _wait_loaded(host)
 	hud = host.current_level().get_node(^"Hud") as Hud
 	assert_str(hud.message_label.text).is_equal(tr(&"MISSION_PROVISIONS"))
+	assert_str(hud.hint_label.text).is_equal(tr(&"PLACE_PROVISIONS"))
 	# A later act shows nothing of Carmenca's.
 	slice = host.current_level().get_node(^"SliceDirector") as SliceDirector
 	hud.message_panel.visible = false

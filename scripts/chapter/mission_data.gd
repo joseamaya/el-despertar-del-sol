@@ -7,6 +7,9 @@ extends Resource
 @export var id: StringName = &""
 ## Shown in the hub and the pause menu (translation key).
 @export var title: StringName = &""
+## Where it happens, shown under the title as the level starts (translation key; F11,
+## `docs/fases/F11-identidad-lugares.md` §3). Empty: only the title.
+@export var place: StringName = &""
 ## The level it is played in (LevelCatalog id).
 @export var level: StringName = &""
 ## The ayllu whose Apoyo it raises (F8 task 6). Empty: none.

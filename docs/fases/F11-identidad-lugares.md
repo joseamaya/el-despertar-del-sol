@@ -1,6 +1,7 @@
 # F11 · Un lugar distinto para cada misión
 
-**Fecha:** 2026-12-04 · **Estado:** propuesta, pendiente del desarrollador.
+**Fecha:** 2026-12-04 · **Estado:** aprobado por el desarrollador el 2026-12-04, con los
+maizales y las demás recomendaciones de §6. Hecho: §7.
 
 **Por qué:** al jugar, el desarrollador ve que la misión A «es el escenario de Carmenca» y
 que el capítulo salta de un sitio a otro y repite cosas. Pidió, de las opciones que le di,
@@ -33,7 +34,7 @@ juego (izquierda, hoy; derecha, la propuesta).
 | Misión | Lugar | Hora | Qué cambia |
 | --- | --- | --- | --- |
 | A · Lo que se llevaron | Un ayllu en el fondo del valle | Mediodía | **Sin terrazas:** llano verde que sube suave; el río a un lado; el fondo, sin el Cusco |
-| B · Los presos de Conchacalla | La quebrada | Mañana fría, en sombra | Solo la luz (paleta `altura_fria`, que ya existía) |
+| B · Los presos de Conchacalla | La quebrada | Mañana fría, en sombra | La luz (paleta `quebrada`, sacada de `altura_fria`) y el fondo, sin el Cusco |
 | C · Irse o quedarse | El pueblo del camino de Xaquixaguana | Tarde, con el sol bajo | Laderas más bajas, más abierto; el fondo, sin el Cusco |
 | Ante los curacas | La ladera sobre el Cusco | Mañana alta | Solo la luz. Es la única que debe ver el Cusco cerca |
 
@@ -137,3 +138,54 @@ directamente si las misiones se sienten repetidas, y para el diseño del Capítu
 3. **Los rótulos del lugar** y sus textos (§3).
 4. **Qué se recorta para pagarlo:** recomiendo las tareas 7 y lo que quede de la 6.
 5. **El riesgo del juego de cada misión** (§5): anotarlo para F12, o no.
+
+## 7. Hecho (2026-12-04)
+
+- **La luz de cada misión:** paletas nuevas `mediodia` (A), `quebrada` (B), `tarde` (C) y
+  `manana` (Ante los curacas).
+- **Los fondos:**
+  - A tiene uno propio: el valle sin la ciudad y con dos humos de hogar;
+  - B y C comparten `campo_backdrop`: sin la ciudad;
+  - solo «Ante los curacas» conserva el Cusco.
+- **A sin terrazas:** el perfil sube suave, el camino ya no zigzaguea y hay un río a un lado.
+  Los pasos, las peleas y los fardos no cambian.
+- **Los maizales** (`SectorFields`, pieza nueva del generador):
+  - `SectorLayout.fields` guarda x, z, ancho y fondo de cada campo; A tiene cinco;
+  - la tierra va arada en surcos;
+  - las matas de maíz (`KitPlants.maize`, unos 20 triángulos) van en filas, en una
+    MultiMesh por campo, sin sombras y con distancia de dibujado;
+  - no tienen colisión: se cruzan andando;
+  - el ichu y las rocas ya no salen dentro de los campos.
+- **El rótulo del lugar:** `MissionData.place`, bajo el título, en el texto pequeño del
+  rótulo. Textos de §3.
+- **El registro:** una entrada nueva, el lugar y la hora de cada misión (Licencia del juego).
+- **El backlog:**
+  - la tarea 3d es nueva;
+  - las tareas 6 y 7 quedan recortadas.
+
+![](../img/f11/lugares-a-maizales.jpg)
+*Los maizales del ayllu del valle.*
+
+### Medido
+
+Con el bot, que termina las cuatro misiones. Primitivas máximas (no dependen de la carga
+del equipo):
+
+| Misión | `main` | Ahora |
+| --- | --- | --- |
+| A | 809 k | 566 k |
+| B | 558 k | 526 k |
+| C | 497 k | 536 k |
+| Ante los curacas | 466 k | 438 k |
+
+- **Las primeras paletas** tenían cuatro cascadas de sombra, el valor por defecto, y
+  costaban hasta 300 k primitivas más. Ahora tienen dos, como Carmenca, y una prueba lo vigila.
+- **A cuesta menos que antes:** sin terrazas ni escaleras, y con los maizales, va por debajo.
+
+### Sin verificar
+
+- **Los FPS en reposo:** la medición se hizo con el equipo cargado por otros procesos
+  (carga ~40) y no vale. Hay que repetirla en reposo; se puede juntar con la de la tarea 8.
+- **Jugado a mano.**
+- **El aspecto de A:** la luz de mediodía queda algo lavada. Se ajusta en
+  `palette_mediodia.tres` si no te gusta.

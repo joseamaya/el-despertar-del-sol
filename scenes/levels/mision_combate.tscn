@@ -8,10 +8,12 @@
 [ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="91_crowd"]
 [ext_resource type="Resource" path="res://resources/levels/combate_curacas.tres" id="92_curacas"]
 [ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="93_model"]
+[ext_resource type="Resource" path="res://resources/style/palette_manana.tres" id="80_palette"]
 
 [node name="MisionCombate" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
+palette = ExtResource("80_palette")
 layout = ExtResource("2_layout")
 
 [node name="SliceDirector" parent="."]

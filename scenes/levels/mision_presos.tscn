@@ -8,10 +8,14 @@
 [ext_resource type="Resource" path="res://resources/tuning/escort.tres" id="6_tuning"]
 [ext_resource type="PackedScene" path="res://scenes/allies/prisoner.tscn" id="7_prisoner"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
+[ext_resource type="Resource" path="res://resources/style/palette_quebrada.tres" id="80_palette"]
+[ext_resource type="Resource" path="res://resources/levels/campo_backdrop.tres" id="81_backdrop"]
 
 [node name="MisionPresos" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
+palette = ExtResource("80_palette")
+backdrop = ExtResource("81_backdrop")
 layout = ExtResource("2_layout")
 
 [node name="ArenaController" parent="."]

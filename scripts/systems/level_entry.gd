@@ -78,6 +78,7 @@ func prepare(game: Dictionary) -> void:
 		slice.chapter_flags = progress.level_flags()
 		var mission: MissionData = progress.chapter.mission(progress.active())
 		slice.title = mission.title if mission != null else &""
+		slice.place = mission.place if mission != null else &""
 	if support_allies != null:
 		support_allies.progress = progress
 	if hub_talks != null:
