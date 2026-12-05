@@ -120,6 +120,10 @@ func test_the_square_has_a_huaca_out_of_the_way() -> void:
 	var reach: float = SectorTown.RING_RADIUS + 1.5
 	assert_float(_layout.distance_to_path(at)).is_greater(reach)
 	var people: Dictionary = _people()
+	# F11 task 4: where Cusi stands to make the offering is by the stone, outside its ring.
+	var offering: Vector2 = people[&"PiedraGuerra"]
+	assert_float(at.distance_to(offering)).is_between(SectorTown.RING_RADIUS, reach)
+	people.erase(&"PiedraGuerra")
 	for key: StringName in people:
 		(
 			assert_float(at.distance_to(people[key] as Vector2))

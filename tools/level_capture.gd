@@ -8,6 +8,8 @@ extends SceneTree
 ##       --shot=plaza:0,30,6:0,0 --shot=alto:0,70,45:0,0
 ## --support=… and --chapter-flag=… show it with a chapter's Apoyo (ChapterPreset).
 ## --palette=…, --no-glow and --no-local-light change its look (LookPreset, F11 task 2).
+## --rite=MARKER makes the offering at that marker first; with --at, the shots count from
+## it (F11 task 4).
 ## --vision plays the vision at the spring first (SpringVision, F11 task 3b): the shots
 ## show the figure over the water.
 ## --at=S1,S2,… takes a shot with the game's own camera (its captions and HUD) S seconds after
@@ -20,6 +22,7 @@ var _scene_path: String = "res://scenes/levels/centro.tscn"
 var _out: String = "user://capturas"
 var _shots: PackedStringArray = PackedStringArray()
 var _vision: bool = false
+var _rite: StringName = &""
 var _at: PackedFloat64Array = PackedFloat64Array()
 var _level: Node
 
@@ -34,6 +37,8 @@ func _initialize() -> void:
 			_shots.append(arg.trim_prefix("--shot="))
 		elif arg == "--vision":
 			_vision = true
+		elif arg.begins_with("--rite="):
+			_rite = StringName(arg.trim_prefix("--rite="))
 		elif arg.begins_with("--at="):
 			_at = arg.trim_prefix("--at=").split_floats(",")
 	DirAccess.make_dir_recursive_absolute(_out)
@@ -49,6 +54,8 @@ func _run() -> void:
 	# The game's own shots keep the HUD: they show what the player sees (F11 task 3c, the
 	# act banner over a caption did not show in them).
 	if not _at.is_empty():
+		if _rite != &"":
+			await _start_rite(sector)
 		await _game_shots()
 		quit()
 		return
@@ -79,6 +86,16 @@ func _run() -> void:
 		var err: Error = root.get_texture().get_image().save_jpg(path, 0.88)
 		print("CAPTURE ", path, " ", error_string(err))
 	quit()
+
+
+## --rite=MARKER: Cusi stands at the marker and makes the offering there; the --at times
+## count from then (F11 task 4: the war stone's vision).
+func _start_rite(sector: SectorLevel) -> void:
+	await _frames(SETTLE_FRAMES)
+	sector.place_player_at(_rite, Vector3(0.0, 0.0, 1.0))
+	await _frames(2)
+	var rite := _level.find_child("HuacaRite", true, false) as HuacaRite
+	rite.perform(_rite)
 
 
 ## Shots with the game's camera at the --at times, counted from the start.

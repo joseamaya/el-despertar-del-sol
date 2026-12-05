@@ -47,6 +47,7 @@ kind = 0
 marker = &"Rellano"
 radius = 5.0
 objective = &"OBJ_SHOW_CURACAS"
+codex_entry = &"curacas_vecinos"
 
 [sub_resource type="Resource" id="Step_EndRoad"]
 script = ExtResource("2_step")

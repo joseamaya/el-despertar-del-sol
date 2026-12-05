@@ -51,6 +51,7 @@ script = ExtResource("2_step")
 act = 2
 kind = 6
 choice = ExtResource("6_choice")
+codex_entry = &"los_que_se_fueron"
 
 [sub_resource type="Resource" id="Step_EndStay"]
 script = ExtResource("2_step")

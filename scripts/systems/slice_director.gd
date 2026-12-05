@@ -8,6 +8,8 @@ extends Node
 
 signal act_changed(act: SliceStep.Act)
 signal step_started(step: SliceStep)
+## A step was completed (F11 task 5: LevelEntry unlocks its codex entry).
+signal step_completed(step: SliceStep)
 signal checkpoint_reached(marker: StringName)
 signal slice_finished
 ## A step with a notice completed: show it (translation key).
@@ -252,10 +254,11 @@ func _lock_next_interaction() -> void:
 
 
 func _complete(extra_flag: StringName = &"") -> void:
-	var notice: StringName = flow.current().notice
+	var done: SliceStep = flow.current()
 	var next: SliceStep = flow.advance(extra_flag)
-	if notice != &"":
-		notice_shown.emit(notice)
+	step_completed.emit(done)
+	if done.notice != &"":
+		notice_shown.emit(done.notice)
 	_start(next)
 
 

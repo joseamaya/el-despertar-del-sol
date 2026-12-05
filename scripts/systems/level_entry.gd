@@ -54,6 +54,8 @@ func _ready() -> void:
 	# The last child: the codex, the rite and the player are ready by now.
 	if codex != null:
 		codex.restore(_saved_codex)
+		if slice != null:
+			slice.step_completed.connect(_on_step_completed)
 	if rite != null:
 		rite.restore_offerings(_saved_offerings)
 		rite.offering_made.connect(_on_offering_made)
@@ -181,6 +183,11 @@ func _on_slice_finished() -> void:
 		if not slice.chapter_flags.has(flag):
 			own.append(flag)
 	level_finished.emit(own)
+
+
+func _on_step_completed(step: SliceStep) -> void:
+	if step.codex_entry != &"":
+		codex.unlock(step.codex_entry)
 
 
 func _on_offering_made(marker: StringName) -> void:

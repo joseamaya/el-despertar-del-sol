@@ -84,6 +84,7 @@ script = ExtResource("2_step")
 act = 4
 kind = 3
 dialogue = ExtResource("4_back")
+codex_entry = &"depositos"
 
 [resource]
 script = ExtResource("1_seq")
