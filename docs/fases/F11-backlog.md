@@ -3,7 +3,8 @@
 **Estado:** aprobado por el desarrollador el 2026-12-01, con las cuatro recomendaciones.
 
 - **Criterio de salida (GDD §15, `docs/capitulo-1.md` §8):** el Capítulo I se juega de
-  principio a fin (90–100 min) en build exportada, Windows y Linux.
+  principio a fin en build exportada, Windows y Linux, con su duración medida. Ya no pide
+  90–100 min (`DECISIONS/0019`, 2026-12-05).
 - **Estimación:** 2 semanas (2026-12-01 – 2026-12-12). Si se pasa de 3, se recorta alcance.
 
 **Base:**
@@ -32,7 +33,7 @@
   capítulo.
 - **Huacas y códice nuevos.**
 - **Música y ambientes CC0.**
-- **Cierre del capítulo:** ritmo de 90–100 min, deudas de F10 y la build final en Windows y
+- **Cierre del capítulo:** el ritmo (medido; los 90–100 min ya no son requisito, `0019`), deudas de F10 y la build final en Windows y
   Linux.
 
 **Fuera del alcance:**
@@ -54,7 +55,7 @@
 | 7 | **Efectos nuevos:** estocada de lanza, cristal en el agua, la figura de luz y el aviso de resistencia (deuda de F6), CC0 | **Recortada** (2026-12-04) por la 3d: se quedan los efectos de hoy |
 | 8 | **El tirón al crear guerreros** (deuda 2 de F10): unos 32 ms al empezar el combate visible y 20–30 ms en otros. Investigar y, si compensa, crear los guerreros antes (en la carga o en un frame tranquilo). Repetir de paso en reposo las mediciones de A, B y el combate (deuda 6) | **Hecha** (2026-12-05): la ropa se construye una vez por aspecto y el primer guerrero se crea al cargar; el tirón del primer combate baja de 33–40 ms a 26–30 ms. Las misiones en reposo, a 141–159 FPS (`rendimiento/2026-12-tiron-f11.md`) |
 | 9 | **Deudas pequeñas de F10:** las llamas del corral de la misión C (deuda 4) y el rodeo de los caminantes junto a paredes (deuda 5) | Pendiente |
-| 10 | **Ritmo del capítulo:** medir cuánto dura de principio a fin (tu partida y la del bot) y comprobar la regla de `capitulo-1.md` §5: ninguna parte pasa de 20 min sin combate. Proponer ajustes si no llega a 90 min o si se pasa | **Medido** (2026-12-05): ~22–23 min de bot, unos 28–40 min para una persona; la regla de §5 se cumple. **El criterio de 90–100 min no se cumple:** decisión pendiente (`rendimiento/2026-12-ritmo-f11.md`) |
+| 10 | **Ritmo del capítulo:** medir cuánto dura de principio a fin (tu partida y la del bot) y comprobar la regla de `capitulo-1.md` §5: ninguna parte pasa de 20 min sin combate. Proponer ajustes si no llega a 90 min o si se pasa | **Medido** (2026-12-05): ~22–23 min de bot, unos 28–40 min para una persona; la regla de §5 se cumple. **El criterio de 90–100 min no se cumplía:** el desarrollador lo ajustó (`DECISIONS/0019`; `rendimiento/2026-12-ritmo-f11.md`) |
 | 11 | **Build final y Windows:** exportar Linux y Windows con todo el capítulo; arrancar el de Windows en una máquina Windows (o con Wine si no hay). Mirar el mando en el capítulo entero | **En curso** (2026-12-05): Linux y Windows exportan; la de Linux arranca hasta el título sin errores. **Falta** arrancar la de Windows (no hay Wine ni máquina Windows aquí) y mirar el mando |
 | 12 | **Prueba del desarrollador:** el capítulo de principio a fin en build exportada, cronometrado | Pendiente |
 | 13 | **Prueba de la `0.2-slice` en paralelo** (`0016`, deuda 1 de F10): falta el enlace de la encuesta y la difusión | Pendiente |
