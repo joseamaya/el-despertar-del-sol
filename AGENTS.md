@@ -7,7 +7,7 @@ manda el GDD y se avisa al desarrollador.
 ## Fase actual
 
 **F11 · Susurpuquio y cierre** (2 semanas). Criterio de salida: el Capítulo I se juega de
-principio a fin (90–100 min) en build exportada, Windows y Linux (GDD §15,
+principio a fin en build exportada, Windows y Linux, con su duración medida (GDD §15,
 `docs/capitulo-1.md` §8). Si se pasa un 50 % de la estimación, se recorta alcance.
 La prueba de la `0.2-slice` sigue en paralelo (`docs/DECISIONS/0016`).
 Solo se trabaja en el alcance de la fase actual. Nada de la fase siguiente se adelanta.

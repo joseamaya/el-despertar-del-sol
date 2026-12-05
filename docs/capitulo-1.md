@@ -82,7 +82,7 @@ flowchart TD
   V --> S["Noche · Susurpuquio<br/>visión (5 min)"]
 ```
 
-- **Duración:** unos 90–100 min.
+- **Duración:** unos 90–100 min como objetivo de diseño. Medido en F11: unos 28–40 min; ya no es requisito de F11 (`DECISIONS/0019`).
 - **Escenarios nuevos:**
   - el Cusco como centro pequeño (plaza y calles de pirca y adobe);
   - 3 zonas de misión: 2 reutilizan el kit de Carmenca y 1 es nueva;
@@ -294,7 +294,7 @@ de 1,2 M primitivas.
 | **F8 · Base del capítulo** | 3 sem | Cambio de escena, partida guardada, estado del capítulo y misiones, y Apoyo por ayllu. El slice pasa a ser el nivel de Carmenca dentro del capítulo. Prólogo en bruto. Skill `canon-check`. Descarga de UAL2 Standard | Desde el menú: «Nueva partida» → prólogo → Carmenca → centro (en bruto); «Continuar» recupera la partida. Build exportada |
 | **F9 · El centro y el lancero** | 3 sem | El Cusco como centro (arte, gente, curacas, Vicaquirao y Apo Mayta). El lancero chanca: estocada procedural, IA de distancia y tuning. Exploradores que patrullan | El centro se recorre a 60 FPS y se reconoce andino; pelear contra lanceros se siente bien (lo pruebas tú) |
 | **F10 · Las misiones de Apoyo** | 3 sem | Misiones A (llamas o provisiones), B (prisioneros, con escolta) y C (la disputa del curaca). El combate visible ante los curacas. El Apoyo se ve en el centro | Las 3 misiones se juegan en cualquier orden, y el Apoyo cambia el centro y el combate visible |
-| **F11 · Susurpuquio y cierre** | 2 sem | La noche, la fuente, el cristal y la figura de luz. Huacas y códice nuevos. Música y ambientes CC0. Pulido del ritmo | El capítulo se juega de principio a fin (90–100 min) en build exportada, Windows y Linux |
+| **F11 · Susurpuquio y cierre** | 2 sem | La noche, la fuente, el cristal y la figura de luz. Huacas y códice nuevos. Música y ambientes CC0. Pulido del ritmo | El capítulo se juega de principio a fin en build exportada, Windows y Linux, con su duración medida (`DECISIONS/0019`) |
 | **F12 · Prueba de la demo** | 2 sem | Prueba con jugadores del capítulo completo, con el criterio 8 incluido. Arreglos y decisión de publicarla (itch.io o Steam, GDD §20) | Probado por 5–10 personas y decidido: publicar, ajustar o recortar |
 
 **Total: unas 13 semanas** (F8–F12), más F7.
