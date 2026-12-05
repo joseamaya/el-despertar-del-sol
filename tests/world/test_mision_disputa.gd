@@ -33,11 +33,29 @@ func test_the_chapter_plays_the_mission_here() -> void:
 	assert_str(catalog.path_of(&"mision_disputa")).is_equal(SCENE)
 
 
-func test_the_mission_points_and_no_huaca_or_llamas() -> void:
+func test_the_mission_points_and_no_huaca() -> void:
 	for point: StringName in POINTS:
 		assert_bool(_layout.points.has(point)).override_failure_message(point).is_true()
 	assert_bool(_layout.has_huaca).is_false()
-	assert_bool(_layout.has_llamas).is_false()
+
+
+## F11 task 9 (F10 debt 4): the village's corral holds its llamas. They are scenery: the
+## mission has no marker to free them, so they stay inside.
+func test_the_corral_holds_llamas_that_stay_inside() -> void:
+	assert_bool(_layout.has_llamas).is_true()
+	assert_bool(_layout.points.has(&"Llamas")).is_false()
+	var corral: Vector3 = _layout.corrals[0]
+	assert_vector(_layout.llamas).is_equal(Vector2(corral.x, corral.y))
+	var runner: GdUnitSceneRunner = scene_runner(SCENE)
+	await runner.simulate_frames(2)
+	var level := runner.find_child("SectorLevel") as SectorLevel
+	var pen := runner.find_child("LlamaPen") as LlamaPen
+	assert_int(pen.llamas().size()).is_greater(0)
+	for llama: MeshInstance3D in pen.llamas():
+		var local: Vector3 = level.sector.to_local(llama.global_position)
+		var at := Vector2(local.x, local.z)
+		assert_float(at.distance_to(_layout.llamas)).is_less(corral.z)
+	assert_bool(pen.is_free()).is_false()
 
 
 func test_no_house_or_prop_stands_on_the_path() -> void:

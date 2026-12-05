@@ -6,7 +6,7 @@
 script = ExtResource("1_layout")
 size = Vector2(140, 140)
 has_huaca = false
-has_llamas = false
+has_llamas = true
 side_max_rise = 3.0
 side_far_grade = 0.15
 side_cell = 6.0
@@ -19,6 +19,7 @@ boundary_height = 0.75
 gate_posts = PackedVector3Array(-24, -24.35, 90, -24, -19.65, 90)
 start = Vector2(0, 64)
 mentor = Vector2(3, 62)
+llamas = Vector2(30, -48)
 ending = Vector2(1, 2)
 cusco_view = Vector2(30, 620)
 points = Dictionary[StringName, Vector2]({
