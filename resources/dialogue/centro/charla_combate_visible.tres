@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/chapter/hub_talk.gd" id="1_talk"]
 [ext_resource type="Resource" path="res://resources/dialogue/centro/vicaquirao_combate.tres" id="2_offer"]
 [ext_resource type="Resource" path="res://resources/dialogue/centro/vicaquirao_espera.tres" id="3_waiting"]
+[ext_resource type="Resource" path="res://resources/dialogue/centro/vicaquirao_uno.tres" id="4_one"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_script.gd" id="5_dscript"]
 
 [resource]
 script = ExtResource("1_talk")
@@ -11,5 +13,6 @@ speaker = &"NAME_VICAQUIRAO"
 mission = &"combate_visible"
 offer = ExtResource("2_offer")
 waiting = ExtResource("3_waiting")
+waiting_after = Array[ExtResource("5_dscript")]([ExtResource("4_one")])
 objective = &"HUB_OBJECTIVE_VICAQUIRAO"
 priority = 1

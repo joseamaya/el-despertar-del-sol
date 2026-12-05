@@ -187,3 +187,54 @@ func test_accepting_lets_the_hub_go_before_the_objective_updates() -> void:
 	assert_bool(hub.is_inside_tree()).is_false()
 	assert_array(changed).is_empty()
 	parent.add_child(hub)
+
+
+## Plays the hub's start (arrival and returns) to its end; the lines shown, in order.
+func _start_and_read() -> Array[String]:
+	_talks.arrival_delay = 0.0
+	var box := _runner.find_child("DialogueBox") as DialogueBox
+	var seen: Array[String] = []
+	_talks.start()
+	for i: int in 60:
+		if _dialogue.is_playing():
+			if seen.is_empty() or seen[seen.size() - 1] != box.shown_text():
+				seen.append(box.shown_text())
+			_dialogue.advance()
+		await get_tree().process_frame
+	return seen
+
+
+## F11 task 3c, P3: on the first visit Vicaquirao says where the Chanca army is and why
+## there is time, and hands over to Apo Mayta, who explains the hub.
+func test_vicaquirao_opens_the_arrival_and_hands_over_to_apo_mayta() -> void:
+	var seen: Array[String] = await _start_and_read()
+	assert_int(seen.size()).is_greater_equal(3)
+	assert_str(seen[0]).contains(tr(&"HUB_ARRIVAL_VICA_1"))
+	assert_str(seen[1]).contains(tr(&"HUB_ARRIVAL_VICA_2"))
+	assert_str(seen[2]).contains(tr(&"HUB_ARRIVAL_1"))
+
+
+## F11 task 3c, P5: Vicaquirao notices the first curaca on Cusi's side.
+func test_vicaquirao_says_more_as_the_curacas_come() -> void:
+	var talk: HubTalk = _talks.talk_at(&"Mentor")
+	assert_object(_talks.waiting_for(talk)).is_same(talk.waiting)
+	_finish(&"provisiones")
+	var one: DialogueScript = _talks.waiting_for(talk)
+	assert_object(one).is_not_same(talk.waiting)
+	assert_str(String(one.lines[0].text)).is_equal("HUB_VICAQUIRAO_ONE")
+	_finish(&"presos")
+	assert_int(_progress.state(&"combate_visible")).is_equal(ChapterProgress.MissionState.AVAILABLE)
+
+
+## F11 task 3c, P6: back from the show of force, Apo Mayta says the curacas keep their
+## word; once.
+func test_apo_mayta_greets_the_return_from_the_show_of_force_once() -> void:
+	_progress.set_flag(HubTalks.ARRIVAL_FLAG)
+	_finish(&"provisiones")
+	_finish(&"presos")
+	_finish(&"combate_visible")
+	var seen: Array[String] = await _start_and_read()
+	assert_array(seen).contains([tr(&"HUB_APO_AFTER_SHOW")])
+	assert_array(seen).not_contains([tr(&"HUB_ARRIVAL_1")])
+	seen = await _start_and_read()
+	assert_array(seen).is_empty()
