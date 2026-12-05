@@ -55,6 +55,7 @@
 [ext_resource type="Script" path="res://scripts/ui/objective_marker.gd" id="52_marker"]
 [ext_resource type="Resource" path="res://resources/tuning/objective_marker.tres" id="53_marker"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/chanca_lancer.tscn" id="55_lancer"]
+[ext_resource type="Script" path="res://scripts/core/scene_warmup.gd" id="70_warmup"]
 
 [node name="Carmenca" type="Node3D" unique_id=1002510060]
 
@@ -362,6 +363,11 @@ level = NodePath("../SectorLevel")
 arena = NodePath("../ArenaController")
 player = NodePath("../Player")
 camera = NodePath("../CameraRig/SpringArm3D/Camera3D")
+
+
+[node name="SceneWarmup" type="Node" parent="."]
+script = ExtResource("70_warmup")
+scenes = Array[PackedScene]([ExtResource("12_27mym"), ExtResource("55_lancer")])
 
 [connection signal="hit_landed" from="Player/Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi/Hitbox" to="HitStop" method="on_hit_landed"]
 [connection signal="target_locked" from="Player/LockOn" to="CameraRig" method="set_lock_target"]

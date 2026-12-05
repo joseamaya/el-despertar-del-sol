@@ -149,3 +149,39 @@ func test_carmenca_characters_wear_their_looks() -> void:
 func test_the_mannequin_is_imported_with_lods() -> void:
 	var settings: String = FileAccess.get_file_as_string(MODEL + ".import")
 	assert_str(settings).contains("meshes/generate_lods=true")
+
+
+## F11 task 8: two characters with the same look share its mesh, skin and materials (built
+## once: dressing five allies and three Chancas in one frame was a ~30 ms hitch); another look
+## gets its own.
+func test_the_same_look_is_built_once_and_shared() -> void:
+	var look := load(LOOKS + "/comunero.tres") as CharacterLook
+	var other := load(LOOKS + "/elder.tres") as CharacterLook
+	var a: Node3D = _model()
+	var b: Node3D = _model()
+	var c: Node3D = _model()
+	CharacterOutfit.apply(a, look)
+	CharacterOutfit.apply(b, look)
+	CharacterOutfit.apply(c, other)
+	var pa: MeshInstance3D = _outfits(a)[0]
+	var pb: MeshInstance3D = _outfits(b)[0]
+	var pc: MeshInstance3D = _outfits(c)[0]
+	assert_object(pb.mesh).is_same(pa.mesh)
+	assert_object(pb.skin).is_same(pa.skin)
+	assert_object(pb.material_override).is_same(pa.material_override)
+	assert_object(pc.mesh).is_not_same(pa.mesh)
+	var body_a := _skeleton(a).find_child(CharacterOutfit.BODY, false, false) as MeshInstance3D
+	var body_b := _skeleton(b).find_child(CharacterOutfit.BODY, false, false) as MeshInstance3D
+	assert_object(body_b.get_surface_override_material(0)).is_same(
+		body_a.get_surface_override_material(0)
+	)
+
+
+## F11 task 8: the levels create one warrior and one lancer as they load, so the first fight
+## does not pay for the first instance.
+func test_levels_warm_up_their_warriors() -> void:
+	var level := (load(SCENE) as PackedScene).instantiate()
+	var warmup := level.get_node(^"SceneWarmup") as SceneWarmup
+	var arena := level.get_node(^"ArenaController") as ArenaController
+	assert_array(warmup.scenes).contains([arena.enemy_scene, arena.lancer_scene])
+	level.free()
