@@ -10,6 +10,14 @@ const PREFIX: String = "Outfit_"
 ## The node holding all the pieces.
 const PIECES: String = PREFIX + "Pieces"
 
+## Built once per look and shared by everyone who wears it (F11 task 8: dressing five allies
+## and three Chancas in one frame rebuilt the same mesh eight times, a ~30 ms hitch as a fight
+## started). Every UAL mannequin has the same skeleton, so the mesh and its skin fit all.
+static var _meshes: Dictionary[CharacterLook, ArrayMesh] = {}
+static var _skins: Dictionary[CharacterLook, Skin] = {}
+static var _colours: Dictionary[Color, StandardMaterial3D] = {}
+static var _pieces: StandardMaterial3D
+
 @export var look: CharacterLook
 ## The imported model (the node holding the skeleton).
 @export var model: Node3D
@@ -36,13 +44,16 @@ static func apply(model: Node3D, look: CharacterLook) -> void:
 			child.queue_free()
 	if look.parts.is_empty():
 		return
-	var skin := Skin.new()
+	if not _meshes.has(look):
+		var built := Skin.new()
+		_meshes[look] = outfit_mesh(look, skeleton, built)
+		_skins[look] = built
 	var outfit := MeshInstance3D.new()
 	outfit.name = PIECES
-	outfit.mesh = outfit_mesh(look, skeleton, skin)
+	outfit.mesh = _meshes[look]
 	outfit.material_override = _pieces_material()
 	skeleton.add_child(outfit)
-	outfit.skin = skin
+	outfit.skin = _skins[look]
 	outfit.skeleton = outfit.get_path_to(skeleton)
 
 
@@ -114,13 +125,20 @@ static func mesh_for(part: LookPart) -> Mesh:
 
 
 static func _pieces_material() -> StandardMaterial3D:
-	var mat: StandardMaterial3D = _material(Color.WHITE)
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	return mat
+	if _pieces == null:
+		_pieces = _new_material(Color.WHITE)
+		_pieces.vertex_color_use_as_albedo = true
+		_pieces.vertex_color_is_srgb = true
+	return _pieces
 
 
 static func _material(color: Color) -> StandardMaterial3D:
+	if not _colours.has(color):
+		_colours[color] = _new_material(color)
+	return _colours[color]
+
+
+static func _new_material(color: Color) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
 	mat.roughness = 0.85
