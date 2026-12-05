@@ -25,8 +25,11 @@ const ACCEPT: int = 0
 @export var talks: Array[HubTalk] = []
 ## Asked after an offer: accept first, then "later".
 @export var question: DialogueChoice
-## Played once, on the first visit (Apo Mayta).
+## Played once, on the first visit (Vicaquirao and Apo Mayta).
 @export var arrival: DialogueScript
+## Played once, the first time Cusi is back in the hub after each of these missions (F11
+## task 3c, P6: Apo Mayta after the show of force).
+@export var after_missions: Dictionary[StringName, DialogueScript] = {}
 ## The people standing at the talks' markers, turned towards Cusi when he speaks to them.
 @export var people: Array[SectorNpc] = []
 @export_range(0.5, 10.0, 0.5, "suffix:m") var radius: float = 3.0
@@ -44,14 +47,26 @@ func _ready() -> void:
 	assert(dialogue != null and choice != null and question != null, "HubTalks: dialogue.")
 
 
-## Called by LevelEntry once the level is hosted: the arrival, the first time.
+## Called by LevelEntry once the level is hosted: the arrival, the first time, and what is
+## said once back from a mission in `after_missions`.
 func start() -> void:
 	_update_objective()
-	if progress == null or arrival == null or progress.has_flag(ARRIVAL_FLAG):
+	if progress == null:
+		return
+	var first: bool = arrival != null and not progress.has_flag(ARRIVAL_FLAG)
+	var back: Array[StringName] = []
+	for id: StringName in after_missions:
+		if progress.is_done(id) and not progress.has_flag(_after_flag(id)):
+			back.append(id)
+	if not first and back.is_empty():
 		return
 	await get_tree().create_timer(arrival_delay, false).timeout
-	progress.set_flag(ARRIVAL_FLAG)
-	await _play(arrival)
+	if first:
+		progress.set_flag(ARRIVAL_FLAG)
+		await _play(arrival)
+	for id: StringName in back:
+		progress.set_flag(_after_flag(id))
+		await _play(after_missions[id])
 	_update_objective()
 
 
@@ -94,7 +109,7 @@ func talk_to(marker: StringName) -> StringName:
 		ChapterProgress.MissionState.DONE:
 			await _play(talk.thanks)
 		_:
-			await _play(talk.waiting)
+			await _play(waiting_for(talk))
 	_busy = false
 	if accepted != &"":
 		accept(accepted)
@@ -209,6 +224,20 @@ func is_busy() -> bool:
 	return _busy
 
 
+## What `talk` says while its mission is locked: more as the missions that open it get done.
+func waiting_for(talk: HubTalk) -> DialogueScript:
+	if progress == null or talk.waiting_after.is_empty():
+		return talk.waiting
+	var mission: MissionData = progress.chapter.mission(talk.mission)
+	var done: int = 0
+	if mission != null:
+		for id: StringName in mission.requires:
+			done += 1 if progress.is_done(id) else 0
+	if done == 0:
+		return talk.waiting
+	return talk.waiting_after[mini(done, talk.waiting_after.size()) - 1]
+
+
 ## Also called deferred after `accept`, when the hub may already be gone (F10 task 3).
 func _update_objective() -> void:
 	if not is_inside_tree():
@@ -217,6 +246,10 @@ func _update_objective() -> void:
 	if text != _objective:
 		_objective = text
 		objective_changed.emit(text)
+
+
+static func _after_flag(mission_id: StringName) -> StringName:
+	return StringName("hub_after_%s" % mission_id)
 
 
 func _state(talk: HubTalk) -> ChapterProgress.MissionState:

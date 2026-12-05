@@ -23,6 +23,8 @@
 [ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="20_crowd"]
 [ext_resource type="Resource" path="res://resources/levels/centro_apoyo.tres" id="21_apoyo"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
+[ext_resource type="Resource" path="res://resources/dialogue/centro/apo_mayta_tras_combate.tres" id="90_after_show"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_script.gd" id="90_dscript"]
 
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
@@ -46,6 +48,9 @@ choice = NodePath("../ChoiceBox")
 talks = Array[ExtResource("19_talk")]([ExtResource("11_talk_apo_mayta"), ExtResource("12_talk_llamas"), ExtResource("13_talk_prisioneros"), ExtResource("14_talk_disputa"), ExtResource("15_talk_combate_visible"), ExtResource("16_talk_susurpuquio")])
 question = ExtResource("17_question")
 arrival = ExtResource("18_arrival")
+after_missions = Dictionary[StringName, ExtResource("90_dscript")]({
+&"combate_visible": ExtResource("90_after_show")
+})
 people = [NodePath("../ApoMayta"), NodePath("../CuracaValle"), NodePath("../CuracaQuilescachis"), NodePath("../CuracaCamino"), NodePath("../Vicaquirao")]
 
 [node name="LevelEntry" parent="." node_paths=PackedStringArray("hub_talks", "crowds")]

@@ -225,4 +225,19 @@ ayllu», «El paso», «El Cusco») son los actos de Carmenca, y salían en todo
 - **Sin captura:** el título solo sale dentro del juego completo, y las herramientas de
   captura cargan el nivel suelto. Lo cubre una prueba (`test_chapter_route`).
 
-**Falta de la 3c:** P3, P5 y P6.
+### Segunda parte: el centro (2026-12-05)
+
+- **P3:** la primera vez que Cusi llega al centro, antes de Apo Mayta, habla Vicaquirao:
+  «Han acampado en los cerros, sobre Carmenca. Mientras no bajen, tenemos tiempo de buscar
+  gente.» y «Apo Mayta también se ha quedado. Escúchale.» (`llegada.tres`). La ampliación
+  de «Fuegos de los chancas…» queda en el registro.
+- **P5:** Vicaquirao según las misiones hechas (`HubTalk.waiting_after`):
+  - con ninguna, la frase de siempre;
+  - con una: «Uno de los curacas ya está contigo. Los otros todavía miran.»;
+  - con dos, ofrece «Ante los curacas».
+- **P6:** al volver de «Ante los curacas», Apo Mayta dice una vez: «Los curacas cumplen: su
+  gente ya llega al Cusco.» (`HubTalks.after_missions`).
+- **Sin captura:** solo sale dentro del juego completo. Lo cubren pruebas
+  (`test_hub_talks`).
+
+**La 3c queda hecha.**

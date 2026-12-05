@@ -14,6 +14,9 @@ extends Resource
 @export var offer: DialogueScript
 ## While the mission is still locked. Null: nothing to say yet.
 @export var waiting: DialogueScript
+## While it is still locked but some of the missions that open it are done (F11 task 3c,
+## P5): entry n - 1 when n are done, the last one for more. Empty: always `waiting`.
+@export var waiting_after: Array[DialogueScript] = []
 ## Once the mission is done.
 @export var thanks: DialogueScript
 ## The objective while the mission is open: a translation key with {count} and {total}
