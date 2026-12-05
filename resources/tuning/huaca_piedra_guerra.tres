@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="HuacaRiteTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/huaca_rite_tuning.gd" id="1_rite"]
+
+[resource]
+script = ExtResource("1_rite")
+codex_entry = &"piedra_guerra"
+hold = 3.5
+distance_min = 7.0
+figure_color = Color(0.24, 0.26, 0.3, 1)
+seed = 23
+shape = 1
+rows = 3
+per_row = 4
+row_gap = 2.4
+column_gap = 1.7
+direction_deg = 90.0
+advance = 4.0
+around_marker = true

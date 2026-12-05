@@ -66,5 +66,8 @@ enum CaptionStyle { BAND, CINEMA, BLACK }
 @export var unless: StringName = &""
 ## Shown as a banner when the step completes (translation key).
 @export var notice: StringName = &""
+## Codex entry unlocked when the step completes (F11 task 5: the mission's own entry, or
+## the crystal at Susurpuquio). Empty: none.
+@export var codex_entry: StringName = &""
 ## ENCOUNTER: shown as a banner when the zone calls its reinforcements (F4 task 12b).
 @export var wave_notice: StringName = &""

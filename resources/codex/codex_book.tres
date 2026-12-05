@@ -3,7 +3,13 @@
 [ext_resource type="Script" path="res://scripts/codex/codex_book.gd" id="1_book"]
 [ext_resource type="Script" path="res://scripts/codex/codex_entry.gd" id="2_entry"]
 [ext_resource type="Resource" path="res://resources/codex/huaca.tres" id="3_huaca"]
+[ext_resource type="Resource" path="res://resources/codex/piedra_guerra.tres" id="4_stone"]
+[ext_resource type="Resource" path="res://resources/codex/depositos.tres" id="5_stores"]
+[ext_resource type="Resource" path="res://resources/codex/quilescachi.tres" id="6_quilescachi"]
+[ext_resource type="Resource" path="res://resources/codex/los_que_se_fueron.tres" id="7_left"]
+[ext_resource type="Resource" path="res://resources/codex/curacas_vecinos.tres" id="8_curacas"]
+[ext_resource type="Resource" path="res://resources/codex/vision_susurpuquio.tres" id="9_vision"]
 
 [resource]
 script = ExtResource("1_book")
-entries = Array[ExtResource("2_entry")]([ExtResource("3_huaca")])
+entries = Array[ExtResource("2_entry")]([ExtResource("3_huaca"), ExtResource("4_stone"), ExtResource("5_stores"), ExtResource("6_quilescachi"), ExtResource("7_left"), ExtResource("8_curacas"), ExtResource("9_vision")])

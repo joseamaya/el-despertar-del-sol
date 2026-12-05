@@ -25,6 +25,8 @@
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 [ext_resource type="Resource" path="res://resources/dialogue/centro/apo_mayta_tras_combate.tres" id="90_after_show"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_script.gd" id="90_dscript"]
+[ext_resource type="Resource" path="res://resources/tuning/huaca_piedra_guerra.tres" id="91_rite"]
+[ext_resource type="Script" path="res://scripts/chapter/hub_offering.gd" id="92_offering"]
 
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
@@ -101,6 +103,17 @@ face = NodePath("../Player")
 look = ExtResource("10_disputa")
 
 [node name="Model" parent="CuracaCamino" instance=ExtResource("6_model")]
+
+
+[node name="HuacaRite" parent="."]
+tuning = ExtResource("91_rite")
+
+[node name="HubOffering" type="Node" parent="." node_paths=PackedStringArray("level", "player", "prompt", "rite")]
+script = ExtResource("92_offering")
+level = NodePath("../SectorLevel")
+player = NodePath("../Player")
+prompt = NodePath("../InteractionPrompt")
+rite = NodePath("../HuacaRite")
 
 [connection signal="objective_changed" from="HubTalks" to="Hud" method="show_objective"]
 

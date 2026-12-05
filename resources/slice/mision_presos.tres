@@ -109,6 +109,7 @@ script = ExtResource("2_step")
 act = 4
 kind = 3
 dialogue = ExtResource("5_out")
+codex_entry = &"quilescachi"
 
 [resource]
 script = ExtResource("1_seq")

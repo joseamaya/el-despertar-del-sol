@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 ## unlocked ones in book order. The game's book has unique ids and translated texts.
 
 const BOOK: String = "res://resources/codex/codex_book.tres"
+const CARMENCA_RITE: String = "res://resources/tuning/huaca_rite.tres"
 const CSV: String = "res://localization/ui.csv"
 
 var _codex: Codex
@@ -67,5 +68,47 @@ func test_game_book_ids_are_unique_and_texts_translated() -> void:
 
 
 func test_huaca_rite_unlocks_a_book_entry() -> void:
-	var tuning := load("res://resources/tuning/huaca_rite.tres") as HuacaRiteTuning
+	var tuning := load(CARMENCA_RITE) as HuacaRiteTuning
 	assert_object((load(BOOK) as CodexBook).find(tuning.codex_entry)).is_not_null()
+
+
+## F11 task 5: one entry for each thing done, unlocked as it is done. Each mission's
+## sequence and the war stone name an entry of the book, and no entry is named twice.
+func test_each_mission_and_the_war_stone_unlock_their_entry() -> void:
+	var book := load(BOOK) as CodexBook
+	assert_int(book.entries.size()).is_equal(7)
+	var named: Array[StringName] = []
+	for path: String in [
+		"res://resources/slice/mision_provisiones.tres",
+		"res://resources/slice/mision_presos.tres",
+		"res://resources/slice/mision_disputa.tres",
+		"res://resources/slice/mision_combate.tres",
+		"res://resources/slice/susurpuquio.tres",
+	]:
+		var ids: Array[StringName] = []
+		for step: SliceStep in (load(path) as SliceSequence).steps:
+			if step.codex_entry != &"":
+				ids.append(step.codex_entry)
+				# A step every playthrough reaches: no condition on it.
+				assert_str(String(step.only_if)).override_failure_message(path).is_empty()
+				assert_str(String(step.unless)).override_failure_message(path).is_empty()
+		assert_int(ids.size()).override_failure_message(path).is_equal(1)
+		assert_object(book.find(ids[0])).override_failure_message(path).is_not_null()
+		named.append(ids[0])
+	var stone := load("res://resources/tuning/huaca_piedra_guerra.tres") as HuacaRiteTuning
+	named.append(stone.codex_entry)
+	named.append((load(CARMENCA_RITE) as HuacaRiteTuning).codex_entry)
+	for entry: CodexEntry in book.entries:
+		assert_int(named.count(entry.id)).override_failure_message(entry.id).is_equal(1)
+
+
+## The level unlocks the entry of a step as the step completes (LevelEntry).
+func test_a_completed_step_unlocks_its_entry() -> void:
+	var runner := scene_runner("res://scenes/levels/mision_provisiones.tscn")
+	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
+	await runner.simulate_frames(3)
+	var codex := runner.find_child("Codex") as Codex
+	var step := SliceStep.new()
+	step.codex_entry = &"depositos"
+	(runner.find_child("SliceDirector") as SliceDirector).step_completed.emit(step)
+	assert_bool(codex.is_unlocked(&"depositos")).is_true()

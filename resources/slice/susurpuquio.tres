@@ -54,6 +54,7 @@ marker = &"Fuente"
 radius = 3.2
 prompt = &"PROMPT_TAKE_CRYSTAL"
 flag = &"crystal_taken"
+codex_entry = &"vision_susurpuquio"
 
 [sub_resource type="Resource" id="Step_Lookout"]
 script = ExtResource("2_step")
