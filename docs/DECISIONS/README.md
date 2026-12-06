@@ -25,3 +25,4 @@ que la cite.
 | 0017 | Canon del Capítulo I: visión, armas de los chancas y leales (F7) | Aceptada |
 | 0018 | Dos de cada tres chancas llevan lanza (F11) | Aceptada |
 | 0019 | El criterio de salida de F11 deja de pedir 90–100 minutos | Aceptada |
+| 0020 | Una fase de arte objetivo antes de seguir produciendo | Propuesta |
