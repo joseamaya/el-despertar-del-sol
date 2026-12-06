@@ -295,9 +295,10 @@ de 1,2 M primitivas.
 | **F9 · El centro y el lancero** | 3 sem | El Cusco como centro (arte, gente, curacas, Vicaquirao y Apo Mayta). El lancero chanca: estocada procedural, IA de distancia y tuning. Exploradores que patrullan | El centro se recorre a 60 FPS y se reconoce andino; pelear contra lanceros se siente bien (lo pruebas tú) |
 | **F10 · Las misiones de Apoyo** | 3 sem | Misiones A (llamas o provisiones), B (prisioneros, con escolta) y C (la disputa del curaca). El combate visible ante los curacas. El Apoyo se ve en el centro | Las 3 misiones se juegan en cualquier orden, y el Apoyo cambia el centro y el combate visible |
 | **F11 · Susurpuquio y cierre** | 2 sem | La noche, la fuente, el cristal y la figura de luz. Huacas y códice nuevos. Música y ambientes CC0. Pulido del ritmo | El capítulo se juega de principio a fin en build exportada, Windows y Linux, con su duración medida (`DECISIONS/0019`) |
-| **F12 · Prueba de la demo** | 2 sem | Prueba con jugadores del capítulo completo, con el criterio 8 incluido. Arreglos y decisión de publicarla (itch.io o Steam, GDD §20) | Probado por 5–10 personas y decidido: publicar, ajustar o recortar |
+| **F12 · Arte objetivo** | 3 sem | Muestra con el arte final: Cusi, Vicaquirao, el guerrero chanca, la apertura de Carmenca con su luz y la interfaz. La modela el desarrollador en Blender (`DECISIONS/0020`) | La muestra en build exportada a 60 FPS, y una estimación del arte del capítulo con horas medidas |
+| **F13 · Prueba de la demo** | 2 sem | Prueba con jugadores del capítulo completo, con el criterio 8 incluido. Arreglos y decisión de publicarla (itch.io o Steam, GDD §20) | Probado por 5–10 personas y decidido: publicar, ajustar o recortar |
 
-**Total: unas 13 semanas** (F8–F12), más F7.
+**Total: unas 16 semanas** (F8–F13), más F7.
 
 ### 8.1. La prueba de la 0.2 y la cláusula de `0016`
 
