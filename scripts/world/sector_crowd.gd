@@ -220,8 +220,11 @@ func _walk(i: int, delta: float) -> void:
 		_stuck[i] += delta
 		if people.detour_width > 0.0 and _stuck[i] >= people.yield_patience:
 			_stuck[i] = 0.0
-			_detours[i] = _detour_points(body, flat)
-			_face(body, _detours[i][0])
+			var around: PackedVector3Array = _detour_points(body, flat)
+			# No way round without a wall: keep waiting for Cusi to step aside.
+			if not around.is_empty():
+				_detours[i] = around
+				_face(body, around[0])
 		_play(body, people.people[i].clip)
 		return
 	_stuck[i] = 0.0
@@ -264,16 +267,22 @@ func _blocked(body: Node3D, flat: Vector3) -> bool:
 	return to.length() <= people.yield_distance and to.dot(flat) > 0.0
 
 
-## How a walker blocked by Cusi goes round him: to his side, `detour_width` away, on the
-## side away from him (to the walker's right if he is dead ahead), then past him.
+## How a walker blocked by Cusi goes round him: to his side, `detour_width` away, then
+## past him. First on the side away from him (to the walker's right if he is dead ahead);
+## if a wall stands there, on the other (F11 task 9). Empty if both are walled.
 func _detour_points(body: Node3D, flat: Vector3) -> PackedVector3Array:
 	var cusi: Vector3 = level.player.global_position
 	var ahead: Vector3 = flat.normalized()
 	var side: Vector3 = ahead.cross(Vector3.UP)
 	if (cusi - body.global_position).dot(side) > 0.0:
 		side = -side
-	var beside: Vector3 = cusi + side * people.detour_width
-	return PackedVector3Array([beside, beside + ahead * people.detour_width])
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	for way: Vector3 in [side, -side]:
+		var beside: Vector3 = _ground(cusi + way * people.detour_width)
+		var past: Vector3 = _ground(beside + ahead * people.detour_width)
+		if CrowdDetour.is_clear(space, PackedVector3Array([body.global_position, beside, past])):
+			return PackedVector3Array([beside, past])
+	return PackedVector3Array()
 
 
 ## A capsule on the characters' layer, so Cusi (and the warriors) cannot walk through.

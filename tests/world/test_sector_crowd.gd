@@ -220,6 +220,74 @@ func test_with_no_detour_the_walker_waits() -> void:
 	assert_float(body.global_position.distance_to(held)).is_less(0.05)
 
 
+## A wall on Cusi's side (layout world layer), parallel to the walker's way.
+func _wall_beside(cusi: Vector3, side: Vector3, ahead: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = SectorBuilder.WORLD_LAYER
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.3, 2.0, 5.0)
+	shape.shape = box
+	body.add_child(shape)
+	_level.add_child(body)
+	body.global_position = cusi + side * _crowd.people.detour_width + Vector3.UP * 0.8
+	body.look_at(body.global_position + ahead, Vector3.UP)
+
+
+## Stops the first walker on the last stretch with Cusi dead ahead. Returns [body, side].
+func _blocked_walker() -> Array:
+	var first: int = _walkers()[0]
+	_crowd.set_off()
+	Engine.time_scale = 8.0
+	await _frames(int(25.0 * 60.0 / 8.0))
+	Engine.time_scale = 1.0
+	var body: Node3D = _crowd.body(first)
+	var ahead: Vector3 = body.global_basis.z
+	ahead.y = 0.0
+	ahead = ahead.normalized()
+	var player := _runner.find_child("Player") as PlayerController
+	player.global_position = body.global_position + ahead * 1.0 + Vector3.UP * 0.1
+	await _frames(3)
+	return [body, ahead]
+
+
+## F11 task 9 (F10 debt 5): with a wall on each side of Cusi, the walker does not go
+## through it: it waits.
+func test_a_walker_walled_in_waits_instead_of_going_through() -> void:
+	var got: Array = await _blocked_walker()
+	var body: Node3D = got[0]
+	var ahead: Vector3 = got[1]
+	var player := _runner.find_child("Player") as PlayerController
+	var side: Vector3 = ahead.cross(Vector3.UP)
+	_wall_beside(player.global_position, side, ahead)
+	_wall_beside(player.global_position, -side, ahead)
+	await _frames(3)
+	var held: Vector3 = body.global_position
+	await _frames(int((_crowd.people.yield_patience + 2.0) * 60.0))
+	assert_float(body.global_position.distance_to(held)).is_less(0.05)
+
+
+## With a wall on one side, it goes round on the other.
+func test_a_walker_goes_round_on_the_open_side() -> void:
+	var got: Array = await _blocked_walker()
+	var body: Node3D = got[0]
+	var ahead: Vector3 = got[1]
+	var player := _runner.find_child("Player") as PlayerController
+	var side: Vector3 = ahead.cross(Vector3.UP)
+	# The side it would take first: away from Cusi, or its right if he is dead ahead.
+	if (player.global_position - body.global_position).dot(side) > 0.0:
+		side = -side
+	_wall_beside(player.global_position, side, ahead)
+	await _frames(3)
+	var start: Vector3 = body.global_position
+	var furthest: float = -INF
+	for i: int in int((_crowd.people.yield_patience + 3.0) * 60.0):
+		await get_tree().physics_frame
+		furthest = maxf(furthest, (body.global_position - start).dot(-side))
+	assert_float(body.global_position.distance_to(start)).is_greater(1.5)
+	assert_float(furthest).is_greater(0.5)
+
+
 ## F11 task 3c (the developer's review): climbing the terraces, Cusi never met the family,
 ## who came in from the side, far below him. Now they come down the path he climbs.
 func test_the_family_comes_down_the_path_cusi_climbs() -> void:
