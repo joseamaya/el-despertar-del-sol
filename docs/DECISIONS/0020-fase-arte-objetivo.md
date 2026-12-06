@@ -25,10 +25,13 @@ una estimación del arte del capítulo hecha con horas medidas.
 
 La prueba de la demo pasa a ser F13.
 
+## Ya decidido
+- **Quién hace el arte:** el desarrollador, en Blender (2026-12-05). El agente prepara el
+  `.blend` de partida, la guía de exportación y la integración, y mide el rendimiento y el
+  coste.
+
 ## Pendiente de decidir
 - Si la fase va antes de la prueba con jugadores (lo recomendado) o después.
-- Quién hace el arte: el desarrollador en Blender, el agente con scripts de Blender o un
-  artista por encargo.
 - El canon de la ropa chanca: leer *The Chanka* (2010) o registrar la licencia.
 
 ## Consecuencias (si se acepta)

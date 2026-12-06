@@ -84,17 +84,26 @@ pasar antes a la prueba con jugadores.
        puede avisar al jugador o dejar la prueba solo en esa parte.
    - **Después de la prueba:** se prueba el juego como está, y el arte se decide con lo que
      digan los jugadores.
-3. **Quién hace el arte.** Es la pregunta que más cambia el coste:
-   - **Tú, en Blender.** Es lo que prevé el GDD §10.5. El agente prepara la guía, la
-     integración, las mediciones y las herramientas.
-   - **El agente, con scripts de Blender** (`bpy`) que generan las piezas, como hoy el kit en
-     código, y tú las revisas. Encaja con piezas geométricas (pirca, casas, rocas); para
-     personajes con buena silueta, lo dudo.
-   - **Encargarlo** a un artista: cuesta dinero, pero el resultado es más previsible. Habría
-     que pedir presupuesto.
+3. **Quién hace el arte:** **decidido (2026-12-05): tú, en Blender**, como prevé el GDD §10.5.
+   Ver §5.1 para el reparto del trabajo.
 4. **El canon de la ropa chanca.** La pintura facial está registrada como «inventada pero
    coherente» (`HISTORICAL_REFERENCES.md`). Leer Bauer, Kellett y Aráoz, *The Chanka* (2010),
    sigue pendiente. Si el chanca va a ser «final», conviene leerlo antes o registrar la licencia.
+
+### 5.1. El reparto: tú modelas, el agente prepara y mide
+
+| Quién | Qué |
+| --- | --- |
+| **Tú** | La guía de estilo (el agente redacta el borrador y tú decides), los modelos y las piezas en Blender, y el visto bueno de cada pieza en el juego |
+| **El agente, antes de la semana 1** | Un `.blend` de partida con el esqueleto de UAL1, la escala y los ejes de Godot. Una guía corta de exportación: `.glb`, nombres, materiales y dónde guardar cada archivo. Una escena de prueba que carga un `.glb` y lo muestra con las animaciones y la paleta |
+| **El agente, durante la fase** | Meter cada pieza en el juego (`CharacterOutfit` o lo que lo sustituya, y el montaje de `SectorBuilder`), medir FPS y draw calls, apuntar tus horas por pieza y escribir el informe de coste |
+
+- **Las horas:** como el coste es lo que se mide, conviene que apuntes las horas de cada pieza,
+  aunque sea a mano. El informe las necesita.
+- **Lo que esto cambia del plan:** las semanas 1 y 2 dependen de tu tiempo en Blender, no del
+  agente. Si son unas 20 h por semana (GDD §15), 3 personajes en una semana es justo; si no
+  llega, se recorta la muestra (por ejemplo, Vicaquirao queda para después) antes de alargar
+  la fase.
 
 ## 6. Antes de empezar: preguntar a los jugadores
 
