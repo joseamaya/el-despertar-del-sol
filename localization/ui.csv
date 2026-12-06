@@ -65,7 +65,7 @@ DLG_FAMILY_1,¡Señor! Los chancas pasaron al alba y se llevaron nuestras llamas
 DLG_FAMILY_2,"Las tienen atadas más abajo, pasadas las casas. Sin ellas no pasaremos el invierno.","They have them tied up further on, past the houses. Without them we will not last the winter."
 CHOICE_FAMILY_ACCEPT,Recuperaré tus llamas.,I will bring your llamas back.
 CHOICE_FAMILY_DECLINE,No puedo detenerme: el Cusco me espera.,I cannot stop: Cusco is waiting for me.
-CHOICE_CONFIRM,W / S: elegir · E / A: confirmar,W / S: choose · E / A: confirm
+CHOICE_CONFIRM,W / S o cruceta: elegir · E / A: confirmar,W / S or D-pad: choose · E / A: confirm
 DLG_FAMILY_YES,"Si lo haces, los hombres de mi ayllu te ayudarán a defender el paso.","If you do, the men of my ayllu will help you defend the pass."
 DLG_FAMILY_NO,"…Que las huacas te acompañen, entonces.","…May the huacas go with you, then."
 PROMPT_LLAMAS,E / A: desatar las llamas,E / A: untie the llamas
