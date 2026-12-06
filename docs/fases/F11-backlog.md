@@ -37,7 +37,7 @@
   Linux.
 
 **Fuera del alcance:**
-- la prueba con jugadores del capítulo (F12);
+- la prueba con jugadores del capítulo (F13, tras el arte objetivo de F12: `0020`);
 - el Capítulo II y sus enemigos (honderos, escuderos);
 - voces;
 - cambiar la `0.2-slice` publicada.

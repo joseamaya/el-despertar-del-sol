@@ -1,6 +1,6 @@
-# 0020 · Una fase de arte objetivo antes de seguir produciendo
+# 0020 · Una fase de arte objetivo antes de la prueba con jugadores
 
-**Fecha:** 2026-12-05 · **Estado:** propuesta (pendiente del desarrollador)
+**Fecha:** 2026-12-05 · **Estado:** aceptada (decidida por el desarrollador)
 
 ## Contexto
 - **Lo que dicen los jugadores:** todos los que han probado el Capítulo I querrían verlo con el
@@ -13,7 +13,7 @@
 
 Propuesta completa: `docs/fases/propuesta-arte-objetivo.md`.
 
-## Decisión (propuesta)
+## Decisión
 Tras cerrar F11, una fase de unas 3 semanas, **F12 · Arte objetivo**, con una muestra al nivel
 final:
 - Cusi, Vicaquirao y el guerrero chanca;
@@ -26,16 +26,18 @@ una estimación del arte del capítulo hecha con horas medidas.
 La prueba de la demo pasa a ser F13.
 
 ## Ya decidido
+- **Se hace, antes de la prueba con jugadores** (2026-12-05). La demo de la prueba lleva la
+  muestra con el arte final y el resto como esté.
 - **Quién hace el arte:** el desarrollador, en Blender (2026-12-05). El agente prepara el
   `.blend` de partida, la guía de exportación y la integración, y mide el rendimiento y el
   coste.
 
-## Pendiente de decidir
-- Si la fase va antes de la prueba con jugadores (lo recomendado) o después.
+## Pendiente (en la semana 0 de la fase)
 - El canon de la ropa chanca: leer *The Chanka* (2010) o registrar la licencia.
 
-## Consecuencias (si se acepta)
-- **El GDD §15:** se añade la fase y la prueba pasa a F13.
+## Consecuencias
+- **El GDD §15 y `capitulo-1.md` §8:** se añade F12 · Arte objetivo y la prueba pasa a F13
+  (hecho en este cambio).
 - **`AGENTS.md`:** la sección «Fase actual», al abrir la fase.
 - **La guía de estilo** que salga de la semana 0 se enlaza desde el GDD §10.
 

@@ -1,7 +1,7 @@
 # Propuesta · Una fase de arte objetivo (después de F11)
 
-**Fecha:** 2026-12-05 · **Estado:** propuesta, pendiente del desarrollador ·
-**Decisión asociada:** `DECISIONS/0020` (borrador).
+**Fecha:** 2026-12-05 · **Estado:** aceptada (2026-12-05) ·
+**Decisión asociada:** `DECISIONS/0020`.
 
 ## 1. Por qué
 
@@ -75,8 +75,8 @@ pasar antes a la prueba con jugadores.
 
 ## 5. Lo que tienes que decidir
 
-1. **Si se hace la fase** (`0020`).
-2. **Dónde va en el plan:**
+1. **Si se hace la fase:** **decidido (2026-12-05): sí** (`0020`).
+2. **Dónde va en el plan:** **decidido (2026-12-05): antes de la prueba con jugadores.**
    - **Antes de la prueba con jugadores** (F12 · Arte objetivo, F13 · Prueba de la demo).
      **Lo recomiendo:** los jugadores ya han dicho que el aspecto les pesa, y la prueba medirá
      mejor el juego si la primera impresión es la final.
