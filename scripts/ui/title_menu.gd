@@ -57,9 +57,13 @@ func is_showing() -> bool:
 	return _root.visible
 
 
-## "Continue" shows only with a saved game (F8 task 5).
+## "Continue" shows only with a saved game (F8 task 5). Hiding it while it has the focus
+## (a save that cannot be read) moves the focus to "New game", or a pad is left with none.
 func set_can_continue(can: bool) -> void:
+	var had_focus: bool = _continue.has_focus()
 	_continue.visible = can
+	if had_focus and not can:
+		_new_game.grab_focus()
 
 
 func can_continue() -> bool:

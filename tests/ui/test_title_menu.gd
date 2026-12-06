@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
-## The title menu (F8 task 2): "Continue" only with a saved game, its buttons emit the
-## shell's signals, the settings page opens and comes back, and every text is translated.
+## The title menu (F8 task 2): "Continue" only with a saved game, hiding it leaves the
+## focus on "New game", its buttons emit the shell's signals, the settings page opens and
+## comes back, and every text is translated.
 
 var _title: TitleMenu
 
@@ -14,6 +15,16 @@ func test_continue_shows_only_with_a_saved_game() -> void:
 	assert_bool(_title.can_continue()).is_false()
 	_title.set_can_continue(true)
 	assert_bool(_title.can_continue()).is_true()
+
+
+func test_hiding_continue_with_the_focus_moves_it_to_new_game() -> void:
+	_title.set_can_continue(true)
+	_title.show_menu()
+	var continue_button := _title.find_child("Continue", true, false) as Button
+	assert_bool(continue_button.has_focus()).is_true()
+	_title.set_can_continue(false)
+	var new_game := _title.find_child("NewGame", true, false) as Button
+	assert_bool(new_game.has_focus()).is_true()
 
 
 func test_buttons_emit_the_signals() -> void:
