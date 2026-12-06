@@ -84,26 +84,35 @@ pasar antes a la prueba con jugadores.
        puede avisar al jugador o dejar la prueba solo en esa parte.
    - **Después de la prueba:** se prueba el juego como está, y el arte se decide con lo que
      digan los jugadores.
-3. **Quién hace el arte:** **decidido (2026-12-05): tú, en Blender**, como prevé el GDD §10.5.
-   Ver §5.1 para el reparto del trabajo.
+3. **Quién hace el arte:** **decidido (2026-12-05): el agente, con scripts de Blender**; tú
+   diriges, revisas y apruebas, como en F3 (`0010`). Sustituye a lo decidido antes ese mismo
+   día («tú en Blender»), porque el plan no cuenta con que modeles (`0010`). Ver §5.1.
 4. **El canon de la ropa chanca.** La pintura facial está registrada como «inventada pero
    coherente» (`HISTORICAL_REFERENCES.md`). Leer Bauer, Kellett y Aráoz, *The Chanka* (2010),
    sigue pendiente. Si el chanca va a ser «final», conviene leerlo antes o registrar la licencia.
 
-### 5.1. El reparto: tú modelas, el agente prepara y mide
+### 5.1. El reparto: el agente modela con scripts, tú diriges
 
 | Quién | Qué |
 | --- | --- |
-| **Tú** | La guía de estilo (el agente redacta el borrador y tú decides), los modelos y las piezas en Blender, y el visto bueno de cada pieza en el juego |
-| **El agente, antes de la semana 1** | Un `.blend` de partida con el esqueleto de UAL1, la escala y los ejes de Godot. Una guía corta de exportación: `.glb`, nombres, materiales y dónde guardar cada archivo. Una escena de prueba que carga un `.glb` y lo muestra con las animaciones y la paleta |
-| **El agente, durante la fase** | Meter cada pieza en el juego (`CharacterOutfit` o lo que lo sustituya, y el montaje de `SectorBuilder`), medir FPS y draw calls, apuntar tus horas por pieza y escribir el informe de coste |
+| **El agente** | La guía de estilo (borrador), los modelos y las piezas con scripts de Blender ejecutados sin ventana, sus renders y capturas, la integración en el juego (`CharacterOutfit` o lo que lo sustituya, y el montaje de `SectorBuilder`), las mediciones de FPS y draw calls, y el informe de coste |
+| **Tú** | La guía de estilo (decides), revisar cada pieza en capturas y en el juego, pedir cambios y aprobarla |
 
-- **Las horas:** como el coste es lo que se mide, conviene que apuntes las horas de cada pieza,
-  aunque sea a mano. El informe las necesita.
-- **Lo que esto cambia del plan:** las semanas 1 y 2 dependen de tu tiempo en Blender, no del
-  agente. Si son unas 20 h por semana (GDD §15), 3 personajes en una semana es justo; si no
-  llega, se recorta la muestra (por ejemplo, Vicaquirao queda para después) antes de alargar
-  la fase.
+- **Los scripts quedan en el repositorio,** como el kit actual (`0010`): cada pieza se puede
+  volver a generar, y lo que se pueda probar (medidas, número de polígonos, que encaje con el
+  esqueleto) tiene pruebas.
+- **El coste que se mide** son las horas de agente y tus horas de revisión por pieza.
+- **Lo que se espera:**
+  - **Bien:** el escenario (pirca, casas, ichu, rocas), la ropa, los tocados y los objetos, y
+    el chanca vestido sobre el maniquí.
+  - **Peor que a mano:** las caras y la silueta con carácter de Cusi y Vicaquirao. Si la prueba
+    de la semana 0 no convence en eso, se decide entonces: retoques a mano, un encargo o
+    dejar los cuerpos del maniquí con mejor ropa.
+- **Semana 0, la prueba:** una casa con techo de ichu y el chanca vestido, junto a lo de hoy,
+  con capturas en el juego. Con ella decides si seguir así.
+- **Sin Blender MCP para empezar:** los scripts sin ventana bastan para la prueba. Se revisa
+  el MCP (código, estado, versión fijada) solo si las vueltas con renders son demasiado lentas
+  o si decides retocar a mano. Si se añade, va en una decisión propia.
 
 ## 6. Antes de empezar: preguntar a los jugadores
 
