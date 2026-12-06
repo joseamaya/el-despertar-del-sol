@@ -28,12 +28,17 @@ La prueba de la demo pasa a ser F13.
 ## Ya decidido
 - **Se hace, antes de la prueba con jugadores** (2026-12-05). La demo de la prueba lleva la
   muestra con el arte final y el resto como esté.
-- **Quién hace el arte:** el desarrollador, en Blender (2026-12-05). El agente prepara el
-  `.blend` de partida, la guía de exportación y la integración, y mide el rendimiento y el
-  coste.
+- **Quién hace el arte:** el agente, con scripts de Blender sin ventana, guardados en el
+  repositorio como el kit actual. El desarrollador dirige, revisa y aprueba, como en F3
+  (`0010`, que no cuenta con que el desarrollador modele). Cambió el mismo 2026-12-05: antes
+  decía «el desarrollador, en Blender».
 
 ## Pendiente (en la semana 0 de la fase)
 - El canon de la ropa chanca: leer *The Chanka* (2010) o registrar la licencia.
+- Si el reparto vale: con la prueba de la semana 0 (una casa con techo de ichu y el chanca
+  vestido). Sobre todo para las caras de Cusi y Vicaquirao.
+- Blender MCP: no se usa para empezar. Se revisa, y se decide aparte, solo si hace falta
+  (`0010`, punto 2).
 
 ## Consecuencias
 - **El GDD §15 y `capitulo-1.md` §8:** se añade F12 · Arte objetivo y la prueba pasa a F13
