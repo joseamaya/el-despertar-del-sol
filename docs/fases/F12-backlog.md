@@ -1,0 +1,74 @@
+# F12 · Arte objetivo — backlog
+
+**Estado:** propuesto (2026-12-07), pendiente de que lo apruebe el desarrollador. Empieza en
+paralelo con el cierre de F11 (`DECISIONS/0022`).
+
+- **Criterio de salida (GDD §15, `DECISIONS/0020`):** Cusi, Vicaquirao, el guerrero chanca,
+  la apertura de Carmenca con su luz y la interfaz, con el arte final, en build exportada a
+  60 FPS en el equipo de referencia; y una estimación del arte del capítulo hecha con horas
+  medidas.
+- **Estimación:** 3 semanas más la semana 0 (2–3 días). Si se pasa un 50 %, se recorta (ver
+  «Qué se recorta primero»).
+
+**Base:**
+- **La propuesta:** `docs/fases/propuesta-arte-objetivo.md`: la muestra (§2), el plan (§3),
+  lo técnico (§4) y el reparto (§5.1).
+- **El GDD §10:** low poly detallado, colores planos con detalles pintados, la luz hace el
+  trabajo, kit modular de 20–30 piezas, un cuerpo base con ropa, tocado y accesorios por
+  facción. Paleta: ocres, marrones, grises de piedra, verdes secos y azules atmosféricos;
+  rojo y amarillo para los incas, otra gama para los chancas.
+- **El reparto (`0020`):** el agente modela con scripts de Blender sin ventana, guardados en
+  el repositorio; el desarrollador dirige, revisa y aprueba.
+
+**Lo que hay hoy:** ver la propuesta, §1. En corto: maniquí UAL1 con piezas
+(`CharacterOutfit`), los chancas teñidos de azul sin ropa, el kit en código a nivel de
+blockout (`kit_*.gd`) y la interfaz sin tocapus.
+
+**Fuera del alcance:** el resto de zonas y personajes, la música, los efectos, reanimar
+(las 43 animaciones de UAL1 se quedan) y cambiar la build `0.3-capitulo-1` mientras se
+reparte (`0021`).
+
+## Tareas
+
+| # | Tarea | Estado |
+| --- | --- | --- |
+| **Semana 0** | | |
+| 1 | **El canon de la ropa chanca:** buscar lo que dicen las fuentes de su ropa, tocado, armas y colores (Bauer, Kellett y Aráoz, *The Chanka*, 2010, si se puede consultar; si no, las crónicas ya leídas). Propuesta de lo que se registra como «Según los cronistas» y lo que queda como licencia, con `canon-check`. **Decides tú** | Pendiente |
+| 2 | **La tubería de Blender:** un script sin ventana que genera una pieza, la exporta a `.glb` y la importa en Godot; dónde viven los scripts (`tools/blender/`) y los `.glb` (Git LFS); cómo se vuelven a generar y qué se prueba (medidas, polígonos, que encaje con el esqueleto). La CI no necesita Blender: usa los `.glb` guardados | Pendiente |
+| 3 | **La prueba del reparto:** una casa con techo de ichu y el chanca vestido sobre el esqueleto de UAL1, junto a lo de hoy, con capturas en el juego, polígonos, draw calls y FPS. Con ella decides si el reparto vale (`0020`, «Pendiente») | Pendiente |
+| 4 | **La guía de estilo (borrador):** referencias, paleta con valores, polígonos por personaje y por pieza, colores planos o textura pintada, siluetas por facción, cómo se ven las caras. Sale de la prueba 3. **Decides tú**; se enlaza desde el GDD §10 | Pendiente |
+| **Semana 1** | | |
+| 5 | **Los tres personajes:** Cusi, Vicaquirao y el chanca (con lanza y con porra) sobre el esqueleto de UAL1, con las 43 animaciones; su integración en `CharacterOutfit` o lo que lo sustituya. Las caras de Cusi y Vicaquirao son la parte dudosa (propuesta §5.1) | Pendiente |
+| **Semana 2** | | |
+| 6 | **El kit del escenario:** 8–10 piezas (pirca, casa con techo de ichu, terraza, escalera, rocas, ichu, apu de fondo) para la apertura de Carmenca, montadas por `SectorBuilder` sin multiplicar los draw calls. Medidas con `scene_benchmark` | Pendiente |
+| 7 | **La luz del amanecer** en la apertura de Carmenca: luz direccional, cielo, niebla de distancia y materiales, sin efectos de Forward+. `LightmapGI` solo si se puede con el montaje en carga; no se promete | Pendiente |
+| **Semana 3** | | |
+| 8 | **La interfaz:** caja de diálogo, barras de vida y resistencia y pantalla de título con motivos de tocapu (GDD §12) | Pendiente |
+| 9 | **Integración y muestra:** la build con la muestra, una captura y un tráiler corto | Pendiente |
+| 10 | **El informe de coste:** horas de agente y de revisión por pieza, y la estimación del arte del capítulo. Con él decides: todo el capítulo, solo las zonas clave o seguir con el resto | Pendiente |
+| 11 | **Cierre de F12** con `phase-gate` | Pendiente |
+
+## Orden
+
+- **Semana 0:** 1 y 2 a la vez; después 3, y con ella 4. Sin tu visto bueno a la prueba 3
+  y a la guía 4 no se empieza la semana 1.
+- **Lo que digan los jugadores** de la vista previa (pregunta 5 de `F11-guia-capitulo.md`)
+  puede cambiar el orden de las semanas 1–3: si lo que más notan es el escenario, va antes
+  que los personajes.
+
+## Decisiones que se te piden
+
+1. **Aprobar este backlog.**
+2. **En la tarea 1:** qué se registra de la ropa chanca y qué queda como licencia.
+3. **En la tarea 3:** si el reparto vale, sobre todo para las caras.
+4. **En la tarea 4:** la guía de estilo.
+
+## Qué se recorta primero
+
+1. **El tráiler corto** de la tarea 9: basta la captura.
+2. **La luz horneada:** se queda la luz en tiempo real.
+3. **La interfaz:** solo la caja de diálogo y las barras; el título se queda.
+4. **El chanca con porra:** solo el de lanza (dos de cada tres, `0018`).
+
+**No se recortan:** los tres personajes, la apertura de Carmenca, los 60 FPS en el equipo de
+referencia y el informe de coste, que es para lo que existe la fase.
