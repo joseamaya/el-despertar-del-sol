@@ -16,14 +16,15 @@ licencia (AGENTS.md, regla 4). Hasta entonces no se toca `HISTORICAL_REFERENCES.
     aspecto.
 - **Comprobado por mí en el texto:** los pasajes de Cieza (XC y XCIII) y de Garcilaso
   (IV-XV) de la tabla.
+- **Bauer, Kellett y Aráoz, *The Chanka: Archaeological Research in Andahuaylas*
+  (Cotsen Institute, 2010):** en acceso abierto en eScholarship
+  (<https://escholarship.org/uc/item/8j84657n>). El desarrollador lo descargó; leí los
+  capítulos 1 («Understanding the Chanka») y 2 («Who were the Chanka?») y busqué en el
+  resto ropa, tocado, pelo y pintura. Lo que aporta está en la sección 2.1.
 - **No leído:**
   - Cobo y Guamán Poma.
   - La arqueología de Kurin sobre la deformación craneana en Andahuaylas: solo se pudieron
     leer sus resúmenes.
-  - **Bauer, Kellett y Aráoz, *The Chanka* (2010):** es de acceso abierto en eScholarship
-    (UCLA, <https://escholarship.org/uc/item/8j84657n>), pero el PDF pasa de 10 MB y la
-    descarga automática se bloqueó. Su capítulo 2, «Who were the Chanka?», es el que
-    importa. Ver el punto 4.
 
 ## 2. Lo que dicen las fuentes
 
@@ -37,6 +38,29 @@ licencia (AGENTS.md, regla 4). Hasta entonces no se toca `HISTORICAL_REFERENCES.
 | **Armas y escudo** | Ya registrado: lanza larga (Sarmiento XXVIII); lanzas, alabardas, hachas, porras, hondas, ayllos y rodelas (Betanzos VI) | `HISTORICAL_REFERENCES.md` |
 | **Pintura facial** | Nada en lo leído | — |
 | **Colores** | Nada en lo leído | — |
+
+### 2.1. Lo que añade *The Chanka* (2010)
+
+- **No añade fuentes nuevas sobre la ropa.** Para el aspecto de los chancas, el libro usa
+  los mismos dos pasajes: Cieza, cap. XC (trenzas finas con cordones de lana y ropa de
+  lana; cap. 2, p. 34) y Garcilaso IV-XV (la piel de puma; cap. 1, pp. 9–10). Así que lo de
+  arriba es lo que hay en las fuentes conocidas.
+- **La piel de puma, con un matiz:**
+  - Los autores dicen que el pueblo de Andahuaylas mandaba al Cusco **bailarines vestidos
+    con piel de puma**, ya en tiempo de los incas, y que la costumbre siguió en la colonia.
+    Así que es una **costumbre ritual, de fiesta**, no ropa de guerra.
+  - La imagen del guerrero chanca con piel de puma es sobre todo **moderna**: la usa la
+    fiesta del Sondor Raymi, cuya foto en el libro es de 2003, y alimenta la «mística» guerrera de
+    los chancas.
+  - Para el juego refuerza el punto 6: la piel de puma, solo en un capitán y como licencia.
+- **La arqueología no da ropa:** el trabajo de campo del libro (asentamientos y cerámica de
+  Andahuaylas) no encuentra textiles ni imágenes de cómo vestían.
+- **Las dos mitades y sus ídolos:** Hanan Chanka, de Uscovilca, y Hurin Chanka, de
+  Ancovilca. Cada mitad llevaba a la batalla su ídolo de piedra (Sarmiento, caps. XXVI y
+  XXVII; Albornoz). Ya está registrado en «Muerte de Uscovilca». En el juego podría dar dos
+  variantes de un mismo pueblo, por ejemplo dos tonos del tocado, como licencia.
+- **El origen:** los autores creen que los chancas eran del propio Andahuaylas y leen como
+  mito la salida de la laguna Choclococha. No cambia el aspecto.
 
 **Una cautela:** Cieza describe a los chancas que vio hacia 1548, y Garcilaso, fiestas
 coloniales. Ninguno describe 1438. Llevarlo a 1438 es una inferencia, y así debe quedar
@@ -82,8 +106,7 @@ incas.
 1. **Los puntos 1–4** como «Según los cronistas».
 2. **Los puntos 5–8** como «Licencia del juego», y si te vale la banda de cordones del
    punto 5.
-3. ***The Chanka* (2010):** si quieres que se lea antes de modelar al chanca. Puedo
-   descargar el PDF de eScholarship (más de 10 MB) con tu OK, o lo bajas tú y me dices
-   dónde está. Si no, el chanca se modela con lo de arriba y se revisa cuando se lea.
+3. **Si las dos mitades** (Hanan y Hurin Chanka) se distinguen en el juego, por ejemplo
+   con dos tonos del tocado, como licencia. Si no, todos los chancas igual.
 
 Con tu respuesta añado las filas a `HISTORICAL_REFERENCES.md` y paso `canon-check`.
