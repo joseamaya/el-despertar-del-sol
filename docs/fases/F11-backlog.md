@@ -60,7 +60,7 @@
 | 12 | **Prueba del desarrollador:** el capítulo de principio a fin en build exportada, cronometrado | Pendiente |
 | 13 | **Prueba de la `0.2-slice` en paralelo** (`0016`, deuda 1 de F10): falta el enlace de la encuesta y la difusión | Pendiente |
 | 13b | **Vista previa del capítulo** (`0021`, 2026-12-06): quienes jugaron la 0.2 piden el capítulo entero. Versión `0.3-capitulo-1` y guía (`F11-guia-capitulo.md`); sus tiempos y fallos sirven para las tareas 11 y 12 | En curso: falta publicar la pre-release y repartirla |
-| 14 | **Cierre de F11** con `phase-gate` | Pendiente |
+| 14 | **Cierre de F11** con `phase-gate` | Pendiente: espera una partida entera en Windows, cronometrada. Mientras, F12 empieza en paralelo (`0022`, 2026-12-07) |
 
 ## Orden propuesto
 

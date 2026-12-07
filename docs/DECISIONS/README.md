@@ -27,3 +27,4 @@ que la cite.
 | 0019 | El criterio de salida de F11 deja de pedir 90–100 minutos | Aceptada |
 | 0020 | Una fase de arte objetivo antes de la prueba con jugadores | Aceptada |
 | 0021 | El Capítulo I, como vista previa, para quienes jugaron la 0.2 | Aceptada |
+| 0022 | F12 empieza en paralelo con el cierre de F11 | Aceptada |
