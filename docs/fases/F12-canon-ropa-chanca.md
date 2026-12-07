@@ -1,7 +1,8 @@
 # F12 · El canon de la ropa chanca (tarea 1)
 
-**Fecha:** 2026-12-07 · **Estado:** propuesta. **Decides tú** qué se registra y qué queda como
-licencia (AGENTS.md, regla 4). Hasta entonces no se toca `HISTORICAL_REFERENCES.md`.
+**Fecha:** 2026-12-07 · **Estado:** **aprobada** por el desarrollador (2026-12-07), tal como
+está. Los puntos 1–8 están en `HISTORICAL_REFERENCES.md`. Las dos mitades (sección 2.1)
+no se registran: se decidirá al modelar si los chancas llevan dos tonos de tocado.
 
 ## 1. Qué se buscó y dónde
 
@@ -15,7 +16,8 @@ licencia (AGENTS.md, regla 4). Hasta entonces no se toca `HISTORICAL_REFERENCES.
   - Sarmiento, caps. XXVI–XXIX, y Cieza, *Señorío*, caps. XLIV–XLVI: no dan rasgos de
     aspecto.
 - **Comprobado por mí en el texto:** los pasajes de Cieza (XC y XCIII) y de Garcilaso
-  (IV-XV) de la tabla.
+  (IV-XV) de la tabla, y el de Betanzos (IX), que dice que Uscovilca llevaba esa ropa
+  de plumas «en la guerra».
 - **Bauer, Kellett y Aráoz, *The Chanka: Archaeological Research in Andahuaylas*
   (Cotsen Institute, 2010):** en acceso abierto en eScholarship
   (<https://escholarship.org/uc/item/8j84657n>). El desarrollador lo descargó; leí los
