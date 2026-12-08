@@ -28,9 +28,10 @@ func _ready() -> void:
 	apply(model, look)
 
 
-## Dresses `model`; dressing again replaces the previous outfit. All the pieces go in one
-## mesh skinned to the skeleton, each vertex bound to its piece's bone, so a character
-## costs one draw call for its clothes instead of one per piece (F10 task 1).
+## Dresses `model`; dressing again replaces the previous outfit, clothes from Blender
+## included. All the pieces go in one mesh skinned to the skeleton, each vertex bound to its
+## piece's bone, so a character costs one draw call for its clothes instead of one per piece
+## (F10 task 1).
 static func apply(model: Node3D, look: CharacterLook) -> void:
 	var skeleton := model.find_child(SKELETON, true, false) as Skeleton3D
 	assert(skeleton != null, "CharacterOutfit: no skeleton in %s." % model.name)
@@ -42,6 +43,11 @@ static func apply(model: Node3D, look: CharacterLook) -> void:
 		if child.name.begins_with(PREFIX):
 			skeleton.remove_child(child)
 			child.queue_free()
+	# Clothes from Blender (F12 task 5) go on after the tint: they tint the body themselves.
+	if look.clothes != null:
+		CharacterGarments.apply(model, look.clothes, look.garments)
+	else:
+		CharacterGarments.undress(skeleton)
 	if look.parts.is_empty():
 		return
 	if not _meshes.has(look):

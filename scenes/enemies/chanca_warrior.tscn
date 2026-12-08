@@ -30,14 +30,12 @@
 [ext_resource type="Script" path="res://scripts/combat/hit_flash.gd" id="27_1ip3k"]
 [ext_resource type="Script" path="res://scripts/audio/combat_audio.gd" id="29_senw4"]
 [ext_resource type="Resource" path="res://resources/audio/chanca_combat_sounds.tres" id="30_6y8sg"]
+[ext_resource type="Script" path="res://scripts/characters/character_outfit.gd" id="31_outfit"]
+[ext_resource type="Resource" path="res://resources/characters/chanca.tres" id="32_look"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vqm3c"]
 radius = 0.35
 height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y565x"]
-albedo_color = Color(0.16, 0.42, 0.52, 1)
-roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkna6"]
 albedo_color = Color(0.25, 0.17, 0.1, 1)
@@ -166,7 +164,6 @@ shape = SubResource("CapsuleShape3D_vqm3c")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="Mannequin" parent="Visual/Model/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(748187978, 2140898141) index="0" unique_id=728927965]
-material_override = SubResource("StandardMaterial3D_y565x")
 
 [node name="RightHandSocket" type="BoneAttachment3D" parent="Visual/Model/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(748187978, 2140898141) index="1" unique_id=774172538]
 bone_name = "RightHand"
@@ -338,5 +335,10 @@ hurtbox = NodePath("../Hurtbox")
 health = NodePath("../Health")
 guard = NodePath("../Guard")
 enemy_combat = NodePath("../Combat")
+
+[node name="Outfit" type="Node" parent="." node_paths=PackedStringArray("model")]
+script = ExtResource("31_outfit")
+look = ExtResource("32_look")
+model = NodePath("../Visual/Model")
 
 [editable path="Visual/Model"]

@@ -12,8 +12,6 @@ extends Node
 signal progressed(done: int, needed: int)
 signal drill_done
 
-const BODY_PATH: NodePath = ^"Visual/Model/Armature/GeneralSkeleton/Mannequin"
-
 @export var tuning: TrainingDrillTuning
 ## The warrior scene, configured as Vicaquirao by code.
 @export var trainer_scene: PackedScene
@@ -136,9 +134,9 @@ func _spawn() -> void:
 	(_trainer.get_node(^"AlertMarker") as Node3D).visible = false
 	_trainer.alert_marker = null
 	_trainer.director = null
-	(_trainer.get_node(BODY_PATH) as GeometryInstance3D).material_override = null
+	# The warrior scene dresses as a Chanka when it enters the tree: give it Vicaquirao's look.
 	if tuning.look != null:
-		CharacterOutfit.apply(_trainer.get_node(^"Visual/Model") as Node3D, tuning.look)
+		(_trainer.get_node(^"Outfit") as CharacterOutfit).look = tuning.look
 	_trainer.position = npc.global_position + Vector3.UP * 0.1
 	_trainer.rotation.y = npc.global_rotation.y + PI
 	add_child(_trainer)

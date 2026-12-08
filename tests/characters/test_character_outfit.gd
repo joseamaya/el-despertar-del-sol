@@ -3,7 +3,8 @@ extends GdUnitTestSuite
 ## tinted, pieces hung from their bones), dressing again replaces the outfit, and the
 ## game's looks only use bones the mannequin has. In Carmenca, Cusi, Vicaquirao, the
 ## comunero and the comuneros at the pass wear their looks. Since F10 task 1 the pieces are
-## one mesh skinned to their bones: one draw call per character, following the pose.
+## one mesh skinned to their bones: one draw call per character, following the pose. Since
+## F12 task 5 a look can wear clothes from Blender instead (Cusi, Vicaquirao, the Chanka).
 
 const MODEL: String = "res://assets/characters/stock/ual1_standard.glb"
 const LOOKS: String = "res://resources/characters"
@@ -63,7 +64,7 @@ func _vertices(outfit: MeshInstance3D) -> int:
 
 func test_dresses_surfaces_and_bones() -> void:
 	var model: Node3D = _model()
-	var look := load(LOOKS.path_join("cusi_yupanqui.tres")) as CharacterLook
+	var look := load(LOOKS.path_join("apo_mayta.tres")) as CharacterLook
 	CharacterOutfit.apply(model, look)
 	var body := _skeleton(model).find_child("Mannequin", false, false) as MeshInstance3D
 	var skin := body.get_surface_override_material(0) as StandardMaterial3D
@@ -82,7 +83,7 @@ func test_dresses_surfaces_and_bones() -> void:
 ## A piece sits where it hung from its bone before F10: the bone's pose times its offset.
 func test_pieces_follow_their_bones() -> void:
 	var model: Node3D = _model()
-	var look := load(LOOKS.path_join("cusi_yupanqui.tres")) as CharacterLook
+	var look := load(LOOKS.path_join("apo_mayta.tres")) as CharacterLook
 	CharacterOutfit.apply(model, look)
 	var skeleton: Skeleton3D = _skeleton(model)
 	var first: LookPart = look.parts[0]
@@ -102,11 +103,27 @@ func test_pieces_follow_their_bones() -> void:
 
 func test_dressing_again_replaces_the_outfit() -> void:
 	var model: Node3D = _model()
-	CharacterOutfit.apply(model, load(LOOKS.path_join("cusi_yupanqui.tres")) as CharacterLook)
+	CharacterOutfit.apply(model, load(LOOKS.path_join("apo_mayta.tres")) as CharacterLook)
 	var comunero := load(LOOKS.path_join("comunero.tres")) as CharacterLook
 	CharacterOutfit.apply(model, comunero)
 	assert_int(_outfits(model).size()).is_equal(1)
 	assert_int(_vertices(_outfits(model)[0])).is_equal(_look_vertices(comunero))
+
+
+## F12 task 5: a look with clothes wears them (and its trunk shape); dressing in a look
+## without them takes them off, as allies and the trainer do on a Chanka body.
+func test_clothes_go_on_and_come_off_with_the_look() -> void:
+	var model: Node3D = _model()
+	var skeleton: Skeleton3D = _skeleton(model)
+	var vicaquirao := load(LOOKS.path_join("vicaquirao.tres")) as CharacterLook
+	CharacterOutfit.apply(model, vicaquirao)
+	assert_object(skeleton.get_node_or_null(CharacterGarments.NODE)).is_not_null()
+	assert_object(skeleton.get_node_or_null(CharacterGarments.SHAPER)).is_not_null()
+	assert_int(_outfits(model).size()).is_equal(0)
+	CharacterOutfit.apply(model, load(LOOKS.path_join("comunero.tres")) as CharacterLook)
+	assert_object(skeleton.get_node_or_null(CharacterGarments.NODE)).is_null()
+	assert_object(skeleton.get_node_or_null(CharacterGarments.SHAPER)).is_null()
+	assert_int(_outfits(model).size()).is_equal(1)
 
 
 func test_every_look_uses_real_bones_and_shapes() -> void:
@@ -115,7 +132,10 @@ func test_every_look_uses_real_bones_and_shapes() -> void:
 		if not name.ends_with(".tres"):
 			continue
 		var look := load(LOOKS.path_join(name)) as CharacterLook
-		assert_array(look.parts).override_failure_message(name).is_not_empty()
+		if look.clothes != null:
+			assert_object(look.garments).override_failure_message(name).is_not_null()
+		else:
+			assert_array(look.parts).override_failure_message(name).is_not_empty()
 		for part: LookPart in look.parts:
 			(
 				assert_int(skeleton.find_bone(part.bone))
@@ -128,18 +148,16 @@ func test_every_look_uses_real_bones_and_shapes() -> void:
 func test_carmenca_characters_wear_their_looks() -> void:
 	var runner: GdUnitSceneRunner = scene_runner(SCENE)
 	await runner.simulate_frames(5)
-	var expected: Dictionary[String, String] = {
-		"Player/Visual/Model": "cusi_yupanqui.tres",
-		"Vicaquirao/Model": "vicaquirao.tres",
-		"Comunero/Model": "comunero.tres",
-	}
 	var root: Node = runner.scene()
-	for path: String in expected:
-		var model := root.get_node(path) as Node3D
-		var look := load(LOOKS.path_join(expected[path])) as CharacterLook
-		assert_int(_vertices(_outfits(model)[0])).override_failure_message(path).is_equal(
-			_look_vertices(look)
-		)
+	var model := root.get_node("Comunero/Model") as Node3D
+	var comunero := load(LOOKS.path_join("comunero.tres")) as CharacterLook
+	assert_int(_vertices(_outfits(model)[0])).is_equal(_look_vertices(comunero))
+	# Cusi and Vicaquirao wear their clothes from Blender (F12 task 5).
+	for path: String in ["Player/Visual/Model", "Vicaquirao/Model"]:
+		var skeleton: Skeleton3D = _skeleton(root.get_node(path) as Node3D)
+		var clothes := skeleton.get_node_or_null(CharacterGarments.NODE) as MeshInstance3D
+		assert_object(clothes).override_failure_message(path).is_not_null()
+		assert_int(_outfits(root.get_node(path) as Node3D).size()).is_equal(0)
 	var allies := runner.find_child("SupportAllies") as SupportAllies
 	assert_object(allies.tuning.look).is_same(load(LOOKS.path_join("comunero.tres")))
 

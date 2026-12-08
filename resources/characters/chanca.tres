@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/character_look.gd" id="1_look"]
+[ext_resource type="PackedScene" path="res://assets/characters/f12/chanca_ropa.glb" id="2_clothes"]
+[ext_resource type="Resource" path="res://resources/characters/garments/chanca_ropa.tres" id="3_garments"]
+
+[resource]
+script = ExtResource("1_look")
+skin = Color(0.54, 0.35, 0.24, 1)
+joints = Color(0.54, 0.35, 0.24, 1)
+clothes = ExtResource("2_clothes")
+garments = ExtResource("3_garments")
