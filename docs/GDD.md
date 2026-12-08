@@ -420,6 +420,8 @@ Ocres, marrones, grises de piedra, verdes secos, azules atmosféricos. Los texti
 3. Un modelo base humano con variaciones de ropa, tocado y accesorios por facción (no solo cambios de color).
 4. Arte generado por IA solo como concepto o referencia, nunca como recurso final sin revisar licencia y coherencia.
 
+**Guías:** el paisaje, en `docs/guia-visual.md` (F3); los personajes, las caras, los presupuestos y las piezas de Blender, en `docs/fases/F12-guia-estilo.md` (F12).
+
 ## 11. Sonido y música
 
 ### 11.1. Música
