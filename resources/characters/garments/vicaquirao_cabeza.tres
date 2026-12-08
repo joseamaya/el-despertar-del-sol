@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GarmentLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/garment_look.gd" id="1_garm"]
+
+[resource]
+script = ExtResource("1_garm")
+colors = Dictionary[StringName, Color]({
+&"brow": Color(0.24, 0.22, 0.21, 1),
+&"ear_spool": Color(0.85, 0.66, 0.18, 1),
+&"eye": Color(0.08, 0.06, 0.05, 1),
+&"hair": Color(0.24, 0.22, 0.21, 1),
+&"lip": Color(0.42, 0.24, 0.18, 1),
+&"llauto": Color(0.12, 0.08, 0.06, 1),
+&"llauto_accent": Color(0.55, 0.12, 0.08, 1)
+})
+skin = Color(0.55, 0.36, 0.24, 1)

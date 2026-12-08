@@ -1,30 +1,25 @@
-"""F12 task 3: the Chanka warrior's clothes and hair, skinned to the UAL1 skeleton.
+"""F12 tasks 3 and 5: the Chanka warrior's clothes, hair and face, skinned to UAL1.
 
 Canon (HISTORICAL_REFERENCES.md, F12 task 1): a wool unku (Cieza, Crónica, ch. XC), long
 hair in fine braids with wool cords that fall below the chin (ch. XC), and a band of wool
-cords wound round the head (game licence on ch. XCIII). The mantle is left for later.
-The face (style guide §5) covers the mannequin's smooth head: tools/blender/face.py.
-
-Only the clothes and the armature are exported: in Godot they hang from the skeleton of
-the UAL1 mannequin, whose 43 animations stay as they are. Weights are copied from the
-mannequin's body, so the clothes follow it. Material names are the keys of a
-GarmentLook (.tres), which gives their colours.
+cords wound round the head (game licence on ch. XCIII). The face paint is a dark band
+across the eyes (game licence, chosen by the developer, task 5). The mantle is left for
+later. Face, hair cap and band: tools/blender/head.py; skinning and export:
+tools/blender/garment_common.py.
 """
 
 import math
-import os
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-import face
+import garment_common
+import head
 import kit_common
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-UAL1 = os.path.join(ROOT, "assets", "characters", "stock", "ual1_standard.glb")
 SEED = 23
-OUT_DIR = os.path.join("assets", "characters", "f12")
+OUT_DIR = garment_common.OUT_DIR
 
 # Unku rings, from the hem up: (height, half width, front y, back y). Blender axes: the
 # body faces -Y. Measured on the mannequin with a margin of 2-3 cm.
@@ -44,52 +39,21 @@ UNKU_SIDES = 18
 BAND_RINGS = 1
 CROTCH = 0.92
 
-HEAD_CENTRE = Vector((0.0, 0.02, 1.71))
-# The hair cap's starting shape (the head reaches 1.83 m, 0.09 m wide); it is then fitted
-# over the skull, HAIR thick, by rays from SKULL_ORIGIN.
-HEAD_RADII = Vector((0.098, 0.122, 0.132))
-SKULL_ORIGIN = Vector((0.0, 0.0, 1.7))
-HAIR = 0.009
-# The band's height over the head centre: on the forehead, above the brows.
-BAND_Z = 0.058
-
 
 def build() -> None:
-    bpy.ops.import_scene.gltf(filepath=UAL1)
-    armature = bpy.data.objects["Armature"]
-    body = bpy.data.objects["Mannequin"]
-    for obj in list(bpy.context.scene.objects):
-        if obj not in (armature, body):
-            bpy.data.objects.remove(obj, do_unlink=True)
-    bpy.context.scene.frame_set(0)
-    armature.data.pose_position = "REST"
+    armature, body = garment_common.load_mannequin()
+    tree = head.body_tree(body)
     unku = _unku()
-    _skin_from_body(unku, body, armature, blend_below=CROTCH)
-    hair = _hair(face.body_tree(body))
-    _skin_rigid(hair, armature, "Head")
-    head = face.build(body, face.FaceShape())
-    _skin_from_body(head, body, armature, blend_below=0.0)
+    garment_common.skin_from_body(unku, body, armature, blend_below=CROTCH, hem=UNKU_RINGS[0][0])
+    hair = _hair(tree)
+    garment_common.skin_rigid(hair, armature, "Head")
+    face = head.build(body, head.FaceShape(paint=True))
+    garment_common.skin_from_body(face, body, armature)
     bpy.data.objects.remove(body, do_unlink=True)
 
 
 def export(path: str) -> None:
-    """The clothes and the armature only, with their skin; no animations."""
-    bpy.ops.object.select_all(action="DESELECT")
-    for obj in bpy.context.scene.objects:
-        obj.select_set(True)
-    bpy.ops.export_scene.gltf(
-        filepath=path,
-        export_format="GLB",
-        use_selection=True,
-        export_yup=True,
-        export_apply=False,
-        export_skins=True,
-        export_animations=False,
-        export_materials="EXPORT",
-        export_cameras=False,
-        export_lights=False,
-        export_extras=False,
-    )
+    garment_common.export(path)
 
 
 def _unku() -> bpy.types.Object:
@@ -123,7 +87,7 @@ def _unku() -> bpy.types.Object:
     solid = obj.modifiers.new("Solidify", "SOLIDIFY")
     solid.thickness = 0.012
     solid.offset = 1.0
-    _apply(obj, solid.name)
+    garment_common.apply_modifier(obj, solid.name)
     return obj
 
 
@@ -131,30 +95,16 @@ def _hair(tree) -> bpy.types.Object:
     """A cap of hair over the skull, braids that fall below the chin and the head band."""
     rand = kit_common.rng(SEED)
     bm = bmesh.new()
-    # Cap: a sphere fitted over the skull (a little fuller at the back), the face cut away.
-    cap = bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=9, radius=1.0)
-    for v in cap["verts"]:
-        v.co = Vector((v.co.x * HEAD_RADII.x, v.co.y * HEAD_RADII.y, v.co.z * HEAD_RADII.z)) + HEAD_CENTRE
-        d = (v.co - SKULL_ORIGIN).normalized()
-        skull = face.surface_distance(tree, SKULL_ORIGIN, d, (v.co - SKULL_ORIGIN).length - HAIR)
-        v.co = SKULL_ORIGIN + d * (skull + HAIR + 0.006 * max(0.0, d.y))
-    face_cut = [
-        v for v in cap["verts"]
-        if (v.co.z < HEAD_CENTRE.z + BAND_Z and v.co.y < HEAD_CENTRE.y - 0.03) or v.co.z < HEAD_CENTRE.z - 0.1
-    ]
-    bmesh.ops.delete(bm, geom=face_cut, context="VERTS")
-    for f in bm.faces:
-        f.material_index = 0
+    head.hair_cap(bm, tree, 0)
     # Braids: two in front of each ear, three down the back.
     starts = [(-0.085, -0.01), (-0.075, 0.03), (0.085, -0.01), (0.075, 0.03), (-0.04, 0.11), (0.0, 0.12), (0.04, 0.11)]
-    for i, (x, y) in enumerate(starts):
+    for x, y in starts:
         front = y < 0.06
-        top = Vector((x, y, HEAD_CENTRE.z - 0.02))
+        top = Vector((x, y, head.HEAD_CENTRE.z - 0.02))
         bottom = Vector((x * (1.25 if front else 0.9), y - (0.04 if front else -0.03), 1.5 if front else 1.42))
         _braid(bm, rand, top, bottom)
-    # The band sits on the forehead, over the hair, fitted to the head all round.
-    _band(bm, tree, HEAD_CENTRE.z + BAND_Z, 0.014, 2, -0.12)
-    _band(bm, tree, HEAD_CENTRE.z + BAND_Z + 0.021, 0.009, 3, -0.12)
+    head.band(bm, tree, head.HEAD_CENTRE.z + head.BAND_Z, 0.014, 2)
+    head.band(bm, tree, head.HEAD_CENTRE.z + head.BAND_Z + 0.021, 0.009, 3)
     return kit_common.new_object("Hair", bm, ["hair", "hair_cord", "cord", "cord_accent"])
 
 
@@ -181,84 +131,3 @@ def _diamond(bm, a: Vector, b: Vector, radius: float, material: int) -> None:
     )
     for f in set(bm.faces) - before:
         f.material_index = material
-
-
-def _band(bm, tree, z: float, tube: float, material: int, tilt: float) -> None:
-    """A ring of wound wool cord round the head, a little lower at the back, fitted over
-    the skull and the hair, so it neither floats nor sinks into the forehead."""
-    ring_n, tube_n = 20, 5
-    rows = []
-    for i in range(ring_n):
-        a = 2.0 * math.pi * i / ring_n
-        c, s = math.cos(a), math.sin(a)
-        out = Vector((c, s, 0.0)).normalized()
-        zi = z + tilt * max(s, 0.0) * 0.15
-        centre = Vector((0.0, HEAD_CENTRE.y, zi))
-        skull = face.surface_distance(tree, centre, out, 0.09)
-        around = out * (skull + HAIR + tube * 0.6)
-        around.z = 0.0
-        row = []
-        for j in range(tube_n):
-            b = 2.0 * math.pi * j / tube_n
-            offset = out * (math.cos(b) * tube) + Vector((0.0, 0.0, math.sin(b) * tube))
-            row.append(bm.verts.new(centre + around + offset))
-        rows.append(row)
-    faces = []
-    for i in range(ring_n):
-        k = (i + 1) % ring_n
-        for j in range(tube_n):
-            m = (j + 1) % tube_n
-            faces.append(bm.faces.new([rows[i][j], rows[k][j], rows[k][m], rows[i][m]]))
-    for f in faces:
-        f.material_index = material
-    bmesh.ops.recalc_face_normals(bm, faces=faces)
-
-
-def _skin_from_body(obj, body, armature, blend_below: float) -> None:
-    """Copies the body's bone weights to `obj` (nearest face, interpolated), then pulls the
-    part below the crotch towards the pelvis so the hem swings with the hips rather than
-    splitting between the legs."""
-    for group in body.vertex_groups:
-        obj.vertex_groups.new(name=group.name)
-    transfer = obj.modifiers.new("Weights", "DATA_TRANSFER")
-    transfer.object = body
-    transfer.use_vert_data = True
-    transfer.data_types_verts = {"VGROUP_WEIGHTS"}
-    transfer.vert_mapping = "POLYINTERP_NEAREST"
-    transfer.layers_vgroup_select_src = "ALL"
-    transfer.layers_vgroup_select_dst = "NAME"
-    _apply(obj, transfer.name)
-    pelvis = obj.vertex_groups["pelvis"]
-    for v in obj.data.vertices:
-        if v.co.z >= blend_below:
-            continue
-        keep = 0.35 + 0.65 * (v.co.z - UNKU_RINGS[0][0]) / (blend_below - UNKU_RINGS[0][0])
-        keep = max(0.35, min(1.0, keep))
-        moved = 0.0
-        for g in v.groups:
-            if obj.vertex_groups[g.group].name != "pelvis":
-                moved += g.weight * (1.0 - keep)
-                g.weight *= keep
-        pelvis.add([v.index], moved, "ADD")
-    _bind(obj, armature)
-
-
-def _skin_rigid(obj, armature, bone: str) -> None:
-    group = obj.vertex_groups.new(name=bone)
-    group.add([v.index for v in obj.data.vertices], 1.0, "REPLACE")
-    _bind(obj, armature)
-
-
-def _bind(obj, armature) -> None:
-    obj.parent = armature
-    mod = obj.modifiers.new("Armature", "ARMATURE")
-    mod.object = armature
-
-
-def _apply(obj, modifier: str) -> None:
-    bpy.ops.object.select_all(action="DESELECT")
-    bpy.context.view_layer.objects.active = obj
-    obj.select_set(True)
-    if modifier == "Weights":
-        bpy.ops.object.datalayout_transfer(modifier=modifier)
-    bpy.ops.object.modifier_apply(modifier=modifier)

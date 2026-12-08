@@ -2,7 +2,8 @@ extends GdUnitTestSuite
 ## Skinned clothes from Blender (F12 task 3): the Chanka's clothes name only colours of their
 ## GarmentLook, bind the UAL1 mannequin's own bones at its own rest pose (so its animations
 ## move them), stay within budget, and go on a mannequin as one coloured surface. The face
-## (style guide §5) takes the look's skin, so it matches the body.
+## (style guide §5) takes the look's skin, so it matches the body. The heads of Cusi and
+## Vicaquirao (task 5) follow the same rules.
 
 const UAL1: PackedScene = preload("res://assets/characters/stock/ual1_standard.glb")
 const CLOTHES: PackedScene = preload("res://assets/characters/f12/chanca_ropa.glb")
@@ -11,34 +12,51 @@ const LOOK: GarmentLook = preload("res://resources/characters/garments/chanca_ro
 const TRIANGLES: int = 3100
 ## Triangles allowed for the face alone.
 const FACE_TRIANGLES: int = 600
+## Every skinned piece from Blender and its look.
+const PIECES: Array[Array] = [
+	[CLOTHES, LOOK],
+	[
+		preload("res://assets/characters/f12/cusi_cabeza.glb"),
+		preload("res://resources/characters/garments/cusi_cabeza.tres"),
+	],
+	[
+		preload("res://assets/characters/f12/vicaquirao_cabeza.glb"),
+		preload("res://resources/characters/garments/vicaquirao_cabeza.tres"),
+	],
+]
 
 
 func test_every_material_has_a_colour_in_the_look() -> void:
-	assert_array(Array(CharacterGarments.unknown_materials(CLOTHES, LOOK))).is_empty()
+	for piece: Array in PIECES:
+		var clothes: PackedScene = piece[0]
+		var unknown: PackedStringArray = CharacterGarments.unknown_materials(clothes, piece[1])
+		assert_array(Array(unknown)).override_failure_message(clothes.resource_path).is_empty()
 
 
 func test_the_clothes_bind_the_mannequins_bones_at_its_rest() -> void:
 	var model: Node3D = auto_free(UAL1.instantiate())
 	var skeleton := model.find_child("GeneralSkeleton", true, false) as Skeleton3D
-	var skin := Skin.new()
-	CharacterGarments.clothes_mesh(CLOTHES, LOOK, skin)
-	assert_int(skin.get_bind_count()).is_greater(0)
-	for i: int in skin.get_bind_count():
-		var bone: int = skeleton.find_bone(skin.get_bind_name(i))
-		assert_int(bone).is_greater_equal(0)
-		var rest_inverse: Transform3D = skeleton.get_bone_global_rest(bone).affine_inverse()
-		var pose: Transform3D = skin.get_bind_pose(i)
-		assert_float(pose.origin.distance_to(rest_inverse.origin)).is_less(0.01)
-		assert_bool(pose.basis.is_equal_approx(rest_inverse.basis)).is_true()
+	for piece: Array in PIECES:
+		var skin := Skin.new()
+		CharacterGarments.clothes_mesh(piece[0], piece[1], skin)
+		assert_int(skin.get_bind_count()).is_greater(0)
+		for i: int in skin.get_bind_count():
+			var bone: int = skeleton.find_bone(skin.get_bind_name(i))
+			assert_int(bone).is_greater_equal(0)
+			var rest_inverse: Transform3D = skeleton.get_bone_global_rest(bone).affine_inverse()
+			var pose: Transform3D = skin.get_bind_pose(i)
+			assert_float(pose.origin.distance_to(rest_inverse.origin)).is_less(0.01)
+			assert_bool(pose.basis.is_equal_approx(rest_inverse.basis)).is_true()
 
 
 func test_the_clothes_stay_within_budget_in_one_surface() -> void:
-	var mesh: ArrayMesh = CharacterGarments.clothes_mesh(CLOTHES, LOOK, Skin.new())
-	assert_int(mesh.get_surface_count()).is_equal(1)
-	var triangles: int = (
-		(mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
-	)
-	assert_int(triangles).is_less_equal(TRIANGLES)
+	for piece: Array in PIECES:
+		var mesh: ArrayMesh = CharacterGarments.clothes_mesh(piece[0], piece[1], Skin.new())
+		assert_int(mesh.get_surface_count()).is_equal(1)
+		var triangles: int = (
+			(mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		)
+		assert_int(triangles).is_less_equal(TRIANGLES)
 
 
 func test_dressing_a_mannequin_hangs_the_clothes_from_its_skeleton_once() -> void:
@@ -66,18 +84,20 @@ func test_the_body_takes_the_looks_skin() -> void:
 	assert_that(tint.albedo_color).is_equal(LOOK.skin)
 
 
-func test_the_face_takes_the_looks_skin_and_stays_within_budget() -> void:
-	var root: Node = auto_free(CLOTHES.instantiate())
-	var face := root.find_child("Face", true, false) as MeshInstance3D
-	assert_object(face).is_not_null()
-	var triangles: int = 0
-	var skin_surfaces: int = 0
-	for s: int in face.mesh.get_surface_count():
-		var arrays: Array = face.mesh.surface_get_arrays(s)
-		triangles += (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
-		var material: Material = face.mesh.surface_get_material(s)
-		if material.resource_name == CharacterGarments.SKIN:
-			skin_surfaces += 1
-			assert_that(CharacterGarments.color_for(material, LOOK)).is_equal(LOOK.skin)
-	assert_int(skin_surfaces).is_equal(1)
-	assert_int(triangles).is_less_equal(FACE_TRIANGLES)
+func test_each_face_takes_the_looks_skin_and_stays_within_budget() -> void:
+	for piece: Array in PIECES:
+		var look: GarmentLook = piece[1]
+		var root: Node = auto_free((piece[0] as PackedScene).instantiate())
+		var face := root.find_child("Face", true, false) as MeshInstance3D
+		assert_object(face).is_not_null()
+		var triangles: int = 0
+		var skin_surfaces: int = 0
+		for s: int in face.mesh.get_surface_count():
+			var arrays: Array = face.mesh.surface_get_arrays(s)
+			triangles += (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+			var material: Material = face.mesh.surface_get_material(s)
+			if material.resource_name == CharacterGarments.SKIN:
+				skin_surfaces += 1
+				assert_that(CharacterGarments.color_for(material, look)).is_equal(look.skin)
+		assert_int(skin_surfaces).is_equal(1)
+		assert_int(triangles).is_less_equal(FACE_TRIANGLES)
