@@ -1,13 +1,16 @@
 extends GdUnitTestSuite
 ## Skinned clothes from Blender (F12 task 3): the Chanka's clothes name only colours of their
 ## GarmentLook, bind the UAL1 mannequin's own bones at its own rest pose (so its animations
-## move them), stay within budget, and go on a mannequin as one coloured surface.
+## move them), stay within budget, and go on a mannequin as one coloured surface. The face
+## (style guide §5) takes the look's skin, so it matches the body.
 
 const UAL1: PackedScene = preload("res://assets/characters/stock/ual1_standard.glb")
 const CLOTHES: PackedScene = preload("res://assets/characters/f12/chanca_ropa.glb")
 const LOOK: GarmentLook = preload("res://resources/characters/garments/chanca_ropa.tres")
-## Triangles allowed for the Chanka's clothes and hair.
-const TRIANGLES: int = 2500
+## Triangles allowed for the Chanka's clothes, hair and face (style guide §6: 2500 + 600).
+const TRIANGLES: int = 3100
+## Triangles allowed for the face alone.
+const FACE_TRIANGLES: int = 600
 
 
 func test_every_material_has_a_colour_in_the_look() -> void:
@@ -61,3 +64,20 @@ func test_the_body_takes_the_looks_skin() -> void:
 	var body := model.find_child("Mannequin", true, false) as MeshInstance3D
 	var tint := body.get_surface_override_material(0) as StandardMaterial3D
 	assert_that(tint.albedo_color).is_equal(LOOK.skin)
+
+
+func test_the_face_takes_the_looks_skin_and_stays_within_budget() -> void:
+	var root: Node = auto_free(CLOTHES.instantiate())
+	var face := root.find_child("Face", true, false) as MeshInstance3D
+	assert_object(face).is_not_null()
+	var triangles: int = 0
+	var skin_surfaces: int = 0
+	for s: int in face.mesh.get_surface_count():
+		var arrays: Array = face.mesh.surface_get_arrays(s)
+		triangles += (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		var material: Material = face.mesh.surface_get_material(s)
+		if material.resource_name == CharacterGarments.SKIN:
+			skin_surfaces += 1
+			assert_that(CharacterGarments.color_for(material, LOOK)).is_equal(LOOK.skin)
+	assert_int(skin_surfaces).is_equal(1)
+	assert_int(triangles).is_less_equal(FACE_TRIANGLES)

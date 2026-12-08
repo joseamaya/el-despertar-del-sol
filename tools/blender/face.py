@@ -1,0 +1,221 @@
+"""A low poly face that covers the UAL1 mannequin's smooth head (F12, style guide §5).
+
+The face is a shell fitted to the mannequin: rays from inside the head find its surface,
+and each vertex sits a few millimetres outside it, so the mannequin never shows through.
+Only the front is built (the hair cap covers the top, the back and the sides). The shell
+is pushed outwards at the brow, cheekbones, chin and jaw. The nose is a wedge, and eyes,
+brows, mouth and face paint are thin pieces laid on the shell, each of its own material
+and coloured by the GarmentLook: painted details without textures (style guide §2).
+
+A FaceShape tunes the proportions, so the same face serves every character (the Chanka
+now; Cusi and Vicaquirao in week 1).
+"""
+
+import math
+from dataclasses import dataclass
+
+import bmesh
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+import kit_common
+
+# Ray origin, inside the mannequin's head (Blender axes; the body faces -Y).
+CENTRE = Vector((0.0, 0.0, 1.69))
+# How far outside the mannequin's surface the shell sits.
+OFFSET = 0.004
+SEGMENTS = 32
+RINGS = 22
+# What is kept of the sphere of directions: the front, from under the chin to the band.
+KEEP_BACK = 0.3  # direction y below this (a little past the cheeks)
+KEEP_TOP = 0.62  # direction z below this (under the head band)
+KEEP_BOTTOM = -0.62  # direction z above this (the neck stays open)
+# Painted pieces lie this far over the shell; the eyes and brows over the paint.
+PAINT_LIFT = 0.0012
+FEATURE_LIFT = 0.0022
+
+MATERIALS = ["skin", "eye", "brow", "lip", "paint_band", "paint_cheek"]
+SKIN, EYE, BROW, LIP, PAINT_BAND, PAINT_CHEEK = range(6)
+
+
+@dataclass
+class FaceShape:
+    """Proportions, in metres. Heights are absolute (the mannequin's eyes are at ~1.715)."""
+
+    eye_z: float = 1.716
+    eye_x: float = 0.03
+    eye_w: float = 0.022
+    eye_h: float = 0.008
+    nose: float = 0.018  # how far the tip stands out
+    nose_z: float = 1.676  # the tip
+    nose_w: float = 0.026
+    brow: float = 0.006
+    cheek: float = 0.005
+    chin: float = 0.007
+    mouth_z: float = 1.645
+    mouth_w: float = 0.032
+    jaw: float = 0.0  # widening of the lower face (older, heavier faces)
+
+
+def body_tree(body) -> BVHTree:
+    """The mannequin's surface in world space, to fit pieces to it."""
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bm.transform(body.matrix_world)
+    tree = BVHTree.FromBMesh(bm)
+    bm.free()
+    return tree
+
+
+def surface_distance(tree: BVHTree, origin: Vector, direction: Vector, fallback: float) -> float:
+    hit = tree.ray_cast(origin, direction)[0]
+    return (hit - origin).length if hit is not None else fallback
+
+
+def build(body, shape: FaceShape) -> "bpy.types.Object":
+    """The face object, fitted to `body` (the mannequin mesh, in rest pose)."""
+    tree = body_tree(body)
+    bm = bmesh.new()
+    _shell(bm, tree, shape)
+    shell = BVHTree.FromBMesh(bm)
+    _nose(bm, shell, shape)
+    for side in (-1.0, 1.0):
+        _eye(bm, shell, shape, side)
+        _brow(bm, shell, shape, side)
+        for x in (0.043, 0.055):
+            _strip(bm, shell, [(side * x, shape.eye_z - 0.022), (side * x, shape.mouth_z + 0.002)], 0.0075,
+                   PAINT_CHEEK, PAINT_LIFT)
+    _strip(bm, shell, [(x * 0.01, shape.eye_z) for x in range(-8, 9)], 0.022, PAINT_BAND, PAINT_LIFT)
+    _strip(bm, shell, [(-shape.mouth_w * 0.5, shape.mouth_z + 0.001), (0.0, shape.mouth_z - 0.001),
+                       (shape.mouth_w * 0.5, shape.mouth_z + 0.001)], 0.0045, LIP, FEATURE_LIFT)
+    return kit_common.new_object("Face", bm, MATERIALS)
+
+
+def _shell(bm, tree: BVHTree, shape: FaceShape) -> None:
+    verts = []
+    for r in range(1, RINGS):
+        polar = math.pi * r / RINGS
+        row = []
+        for s in range(SEGMENTS):
+            az = 2.0 * math.pi * s / SEGMENTS
+            d = Vector((math.sin(polar) * math.sin(az), -math.sin(polar) * math.cos(az), math.cos(polar)))
+            if not (d.y < KEEP_BACK and KEEP_BOTTOM < d.z < KEEP_TOP):
+                row.append(None)
+                continue
+            p = CENTRE + d * (surface_distance(tree, CENTRE, d, 0.1) + OFFSET)
+            row.append(bm.verts.new(p + _bumps(p, d, shape)))
+        verts.append(row)
+    faces = []
+    for r in range(len(verts) - 1):
+        for s in range(SEGMENTS):
+            k = (s + 1) % SEGMENTS
+            quad = [verts[r][s], verts[r + 1][s], verts[r + 1][k], verts[r][k]]
+            if all(v is not None for v in quad):
+                face = bm.faces.new(quad)
+                face.material_index = SKIN
+                face.smooth = True
+                faces.append(face)
+    _outwards(bm, faces)
+
+
+def _bump(value: float, centre: float, half: float) -> float:
+    """1 at `centre`, falling smoothly to 0 at `half` away."""
+    t = abs(value - centre) / half
+    return 0.0 if t >= 1.0 else 0.5 + 0.5 * math.cos(math.pi * t)
+
+
+def _bumps(p: Vector, d: Vector, shape: FaceShape) -> Vector:
+    """How far a point of the shell moves to shape the face (outwards only)."""
+    front = max(0.0, -d.y)
+    out = Vector((d.x, d.y, 0.0)).normalized() if abs(d.x) + abs(d.y) > 1e-6 else Vector()
+    move = Vector()
+    move.y -= shape.brow * _bump(p.z, shape.eye_z + 0.017, 0.012) * _bump(p.x, 0.0, 0.07) * front**2
+    move += out * shape.cheek * _bump(p.z, shape.eye_z - 0.022, 0.018) * _bump(abs(p.x), 0.052, 0.025)
+    move.y -= shape.chin * _bump(p.z, shape.mouth_z - 0.028, 0.02) * _bump(p.x, 0.0, 0.03) * front**2
+    move += out * shape.jaw * _bump(p.z, shape.mouth_z - 0.01, 0.04) * min(1.0, abs(p.x) / 0.05)
+    return move
+
+
+def _on(shell: BVHTree, x: float, z: float, lift: float) -> tuple[Vector, Vector]:
+    """The point of the shell seen from the front at (x, z), lifted along its normal."""
+    hit, normal, _i, _d = shell.ray_cast(Vector((x, -0.4, z)), Vector((0.0, 1.0, 0.0)))
+    if hit is None:
+        hit, normal = Vector((x, -0.1, z)), Vector((0.0, -1.0, 0.0))
+    if normal.y > 0.0:
+        normal = -normal
+    return hit + normal * lift, normal
+
+
+def _strip(bm, shell: BVHTree, path: list, width: float, material: int, lift: float) -> None:
+    """A flat ribbon along `path` (front x, z points), `width` across, laid on the shell."""
+    pts = [Vector((x, 0.0, z)) for x, z in path]
+    rows = []
+    for i, p in enumerate(pts):
+        a = pts[max(i - 1, 0)]
+        b = pts[min(i + 1, len(pts) - 1)]
+        along = (b - a).normalized()
+        across = Vector((-along.z, 0.0, along.x)) * (width * 0.5)
+        rows.append([bm.verts.new(_on(shell, q.x, q.z, lift)[0]) for q in (p - across, p + across)])
+    faces = [bm.faces.new([rows[i][0], rows[i + 1][0], rows[i + 1][1], rows[i][1]]) for i in range(len(rows) - 1)]
+    for f in faces:
+        f.material_index = material
+    _outwards(bm, faces)
+
+
+def _eye(bm, shell: BVHTree, shape: FaceShape, side: float) -> None:
+    """An almond: six points round the eye, fanned from its centre."""
+    cx, cz = side * shape.eye_x, shape.eye_z
+    w, h = shape.eye_w * 0.5, shape.eye_h * 0.5
+    ring = [(-w, 0.0), (-w * 0.35, h), (w * 0.45, h * 0.8), (w, 0.0), (w * 0.4, -h * 0.75), (-w * 0.4, -h * 0.8)]
+    centre = bm.verts.new(_on(shell, cx, cz, FEATURE_LIFT)[0])
+    vs = [bm.verts.new(_on(shell, cx + side * dx, cz + dz, FEATURE_LIFT)[0]) for dx, dz in ring]
+    faces = [bm.faces.new([centre, vs[i], vs[(i + 1) % len(vs)]]) for i in range(len(vs))]
+    for f in faces:
+        f.material_index = EYE
+    _outwards(bm, faces)
+
+
+def _brow(bm, shell: BVHTree, shape: FaceShape, side: float) -> None:
+    """A brow, thicker at the inner end and a little arched."""
+    z = shape.eye_z + 0.014
+    x0, x1 = side * (shape.eye_x - shape.eye_w * 0.55), side * (shape.eye_x + shape.eye_w * 0.6)
+    path = [(x0, z), ((x0 + x1) * 0.5, z + 0.003), (x1, z - 0.001)]
+    _strip(bm, shell, path, 0.0045, BROW, FEATURE_LIFT)
+
+
+def _nose(bm, shell: BVHTree, shape: FaceShape) -> None:
+    """A wedge from between the eyes to the tip, with flat sides: a low poly nose."""
+    top, top_n = _on(shell, 0.0, shape.eye_z - 0.004, 0.0)
+    base_z = shape.nose_z - 0.008
+    tip = _on(shell, 0.0, shape.nose_z, 0.0)[0] + Vector((0.0, -shape.nose, 0.0))
+    under = _on(shell, 0.0, base_z, 0.0)[0] + Vector((0.0, -shape.nose * 0.35, 0.0))
+    half = shape.nose_w * 0.5
+    left = _on(shell, -half, base_z, 0.0)[0]
+    right = _on(shell, half, base_z, 0.0)[0]
+    bridge_l = _on(shell, -0.006, shape.eye_z - 0.004, 0.0)[0]
+    bridge_r = _on(shell, 0.006, shape.eye_z - 0.004, 0.0)[0]
+    # Sunk a little into the shell where it meets it, so no gap shows.
+    sink = Vector((0.0, 0.002, 0.0))
+    v = [bm.verts.new(p) for p in (top + top_n * 0.001, tip, bridge_l + sink, bridge_r + sink, left + sink,
+                                   right + sink, under)]
+    t, tp, bl, br, lf, rt, un = v
+    faces = [
+        bm.faces.new([bl, tp, t]),
+        bm.faces.new([t, tp, br]),
+        bm.faces.new([bl, lf, tp]),
+        bm.faces.new([tp, rt, br]),
+        bm.faces.new([lf, un, tp]),
+        bm.faces.new([tp, un, rt]),
+    ]
+    for f in faces:
+        f.material_index = SKIN
+    _outwards(bm, faces, Vector((0.0, -1.0, 0.0)))
+
+
+def _outwards(bm, faces: list, facing: Vector | None = None) -> None:
+    """Makes `faces` point away from the head (or along `facing`)."""
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+    for f in faces:
+        want = facing if facing is not None else f.calc_center_median() - CENTRE
+        if f.normal.dot(want) < 0.0:
+            f.normal_flip()
