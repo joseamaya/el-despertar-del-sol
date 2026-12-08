@@ -8,3 +8,5 @@ extends Resource
 @export var colors: Dictionary[StringName, Color] = {}
 ## Tint of the mannequin's body under the clothes (skin) and of its joints.
 @export var skin: Color = Color(0.55, 0.38, 0.27)
+## The character's build (trunk width and depth); none keeps the mannequin's.
+@export var body: BodyShape

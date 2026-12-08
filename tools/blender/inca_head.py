@@ -6,14 +6,13 @@ XXIII): the Inca's lineage wore the hair cropped one finger long and a llautu of
 colours wound four or five times round the head; honoured vassals, a black llautu of one
 colour and longer hair, never as short as the Inca's. Only the Inca's nobles wear ear spools.
 
-It goes on top of the character's look of today (CharacterOutfit) until their clothes are
-modelled too.
+Each character's piece (pieces/cusi_ropa.py, pieces/vicaquirao_ropa.py) adds it to their
+clothes.
 """
 
 from dataclasses import dataclass, field
 
 import bmesh
-import bpy
 
 import garment_common
 import head
@@ -36,8 +35,8 @@ class IncaHead:
     ears_cut_to: float = 0.03  # over HEAD_CENTRE: above the ear (cropped) or mid-ear
 
 
-def build(spec: IncaHead) -> None:
-    armature, body = garment_common.load_mannequin()
+def add(spec: IncaHead, armature, body) -> None:
+    """Adds the head's hair, llautu, ear spools and face, bound to `armature`."""
     tree = head.body_tree(body)
     bm = bmesh.new()
     head.hair_cap(bm, tree, HAIR, low=-0.065, ears=spec.ears_cut_to, hair=spec.hair)
@@ -52,4 +51,3 @@ def build(spec: IncaHead) -> None:
     garment_common.skin_rigid(hair, armature, "Head")
     face = head.build(body, spec.face)
     garment_common.skin_from_body(face, body, armature)
-    bpy.data.objects.remove(body, do_unlink=True)

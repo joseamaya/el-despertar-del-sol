@@ -16,12 +16,12 @@ const FACE_TRIANGLES: int = 600
 const PIECES: Array[Array] = [
 	[CLOTHES, LOOK],
 	[
-		preload("res://assets/characters/f12/cusi_cabeza.glb"),
-		preload("res://resources/characters/garments/cusi_cabeza.tres"),
+		preload("res://assets/characters/f12/cusi_ropa.glb"),
+		preload("res://resources/characters/garments/cusi_ropa.tres"),
 	],
 	[
-		preload("res://assets/characters/f12/vicaquirao_cabeza.glb"),
-		preload("res://resources/characters/garments/vicaquirao_cabeza.tres"),
+		preload("res://assets/characters/f12/vicaquirao_ropa.glb"),
+		preload("res://resources/characters/garments/vicaquirao_ropa.tres"),
 	],
 ]
 

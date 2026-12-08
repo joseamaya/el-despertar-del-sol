@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://df0gjv0wfbcxd"
-path="res://.godot/imported/vicaquirao_cabeza.glb-9ceb5a62e4a408c5f09d3127d4c4ea93.scn"
+uid="uid://dabbbanibbiwr"
+path="res://.godot/imported/vicaquirao_ropa.glb-7fb23350e8ea1ad1421d55b902f4f37c.scn"
 
 [deps]
 
-source_file="res://assets/characters/f12/vicaquirao_cabeza.glb"
-dest_files=["res://.godot/imported/vicaquirao_cabeza.glb-9ceb5a62e4a408c5f09d3127d4c4ea93.scn"]
+source_file="res://assets/characters/f12/vicaquirao_ropa.glb"
+dest_files=["res://.godot/imported/vicaquirao_ropa.glb-7fb23350e8ea1ad1421d55b902f4f37c.scn"]
 
 [params]
 
