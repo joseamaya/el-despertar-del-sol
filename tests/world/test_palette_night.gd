@@ -7,8 +7,9 @@ const NIGHT: Array[String] = [
 	"res://resources/style/palette_noche_cerrada.tres",
 	"res://resources/style/palette_noche_plateada.tres",
 ]
+## Carmenca's amanecer_calido left this list in F12 task 7: it has glow and a smaller sun
+## halo on purpose (test_palette_materials checks it).
 const DAY: Array[String] = [
-	"res://resources/style/palette_amanecer_calido.tres",
 	"res://resources/style/palette_altura_fria.tres",
 	"res://resources/style/palette_contraste.tres",
 ]

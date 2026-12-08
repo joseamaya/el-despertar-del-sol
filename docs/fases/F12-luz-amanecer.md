@@ -1,8 +1,8 @@
 # F12 · La luz del amanecer en Carmenca (semana 2, tarea 7)
 
-**Fecha:** 2026-12-08 · **Estado:** tres versiones listas; **eliges tú** (dirección
-artística). Carmenca sigue con su luz de hoy hasta que elijas: la que escojas pasa a
-`palette_amanecer_calido.tres`.
+**Fecha:** 2026-12-08 · **Estado:** hecha, pendiente de tu prueba en el juego.
+**Elegiste la A · De frente** (2026-12-08), con el sol que sube: ahora es
+`palette_amanecer_calido.tres`, la luz de Carmenca. B y C se conservan como alternativas.
 
 ## 1. Las tres versiones
 
@@ -61,10 +61,15 @@ toman al segundo de cargar, con el sol todavía al principio de su subida (§3).
   cuesta nada: la sombra del sol se dibuja en cada fotograma de todos modos.
 - **Un arreglo:** la luz de relleno pintaba un segundo sol, oscuro, en el cielo. Ninguna
   paleta la usaba hasta ahora; ahora solo ilumina.
-- **Tres paletas nuevas:** `palette_amanecer_frente.tres`, `palette_amanecer_rasante.tres` y
+- **La A pasa a `palette_amanecer_calido.tres`.** Esa paleta solo la usa Carmenca (y dos
+  escenas de prueba), así que los demás niveles no cambian.
+- **B y C se quedan como alternativas:** `palette_amanecer_rasante.tres` y
   `palette_primera_luz.tres`. Se pueden probar en cualquier nivel con
-  `--palette=res://resources/style/palette_amanecer_frente.tres` (`level_capture`,
+  `--palette=res://resources/style/palette_amanecer_rasante.tres` (`level_capture`,
   `scene_benchmark`).
+- **La prueba de F11 que vigila que las paletas de día no cambien** ya no incluye la de
+  Carmenca, que ahora tiene brillo a propósito; una prueba nueva comprueba la versión
+  elegida.
 - **`LightmapGI`: no se hace.** El escenario se construye al cargar, así que no se puede
   hornear sin cambiar el montaje, y es lo segundo de la lista de recortes.
 
@@ -108,7 +113,7 @@ salen hasta un 40 % peor en todas.
 - **la luz de relleno** no se dibuja en el cielo;
 - **las tres paletas nuevas** cargan.
 
-**Toda la suite:** 737 pruebas, en verde salvo las dos de resistencia de siempre, que fallan
+**Toda la suite:** 738 pruebas, en verde salvo las dos de resistencia de siempre, que fallan
 a veces con la suite entera y pasan solas. `gdlint` y `gdformat --check`, sin errores.
 
 ## 6. Lo que no se pudo verificar
@@ -120,13 +125,27 @@ a veces con la suite entera y pasan solas. `gdlint` y `gdformat --check`, sin er
 - **En Windows:** nada medido.
 - **De noche:** las paletas de noche de las misiones no se tocan, y por defecto no cambian.
 
-## 7. Lo que tienes que hacer
+## 7. Con la A en Carmenca
 
-**Elegir A, B o C** (o pedir una mezcla, por ejemplo A con las sombras frías de B). También,
-si el sol que sube se queda. Con eso la paso a `palette_amanecer_calido.tres`, repito las
-capturas y el benchmark, y cierro la tarea.
+`scene_benchmark` con la luz nueva ya en Carmenca:
 
-**Coste hasta aquí:** unas 2 horas de agente:
+| | Kit de Blender, luz de antes (tarea 6) | Luz A |
+| --- | --- | --- |
+| **Paseo entero:** FPS medios / 1 % más lento | 123 / 60 | 98 / 69 |
+| Draw calls máx. · primitivas máx. | 140 · 0,74 M | 140 · 0,74 M |
+| **Zona 3, dos pasadas:** FPS medios / 1 % más lento | 122 / 54 | 98 / 65 · 98 / 67 |
+| Draw calls máx. · primitivas máx. | 203 · 0,84 M | 210 · 0,85 M |
+
+- **Bajan los FPS medios,** por el brillo y por la curva AgX, pero el 1 % más lento sube y
+  casi ningún fotograma pasa de 16,7 ms (0–0,1 %). Por encima de 60 FPS en todo.
+- **Unos 7 draw calls más,** los de la pasada del brillo.
+
+## 8. Lo que tienes que hacer
+
+**Probarlo en el juego,** en Carmenca: la apertura mirando al Cusco con el sol subiendo, y si
+la imagen te parece demasiado oscura o saturada en la zona de combate.
+
+**Coste:** unas 2,3 horas de agente:
 
 | Parte | Horas |
 | --- | --- |
@@ -134,3 +153,4 @@ capturas y el benchmark, y cierro la tarea.
 | Campos de la paleta, el sol que sube y el arreglo del relleno | 0,4 |
 | Tres versiones con dos vueltas de exposición y saturación | 0,6 |
 | Benchmark (tres tandas), pruebas y este documento | 0,7 |
+| Pasar la A a Carmenca, pruebas y benchmark final | 0,3 |

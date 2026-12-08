@@ -1,6 +1,8 @@
 extends GdUnitTestSuite
 ## Unit: materials, environment and sun built from a PaletteTuning.
 
+const CARMENCA_PALETTE: String = "res://resources/style/palette_amanecer_calido.tres"
+
 
 func test_vertex_and_far_roles_use_vertex_colour() -> void:
 	var p := PaletteTuning.new()
@@ -70,7 +72,7 @@ func test_shadow_splits_choose_the_cascade_mode() -> void:
 ## Carmenca walk budget (F3 task 10, docs/rendimiento/2026-11-carmenca-recorrido.md):
 ## 2 cascades and 8 m side cells keep it under 1.2 M primitives.
 func test_carmenca_keeps_the_walk_budget_options() -> void:
-	var p := load("res://resources/style/palette_amanecer_calido.tres") as PaletteTuning
+	var p := load(CARMENCA_PALETTE) as PaletteTuning
 	var layout := load("res://resources/levels/carmenca_layout.tres") as SectorLayout
 	assert_int(p.shadow_splits).is_equal(2)
 	assert_float(layout.side_cell).is_equal(8.0)
@@ -82,7 +84,6 @@ func test_every_palette_resource_loads() -> void:
 		"amanecer_calido",
 		"altura_fria",
 		"contraste",
-		"amanecer_frente",
 		"amanecer_rasante",
 		"primera_luz",
 	]:
@@ -174,3 +175,13 @@ func test_the_sun_rises_to_its_elevation() -> void:
 	assert_float(sun.rotation_degrees.x).is_equal_approx(-10.0, 0.01)
 	# The azimuth does not move.
 	assert_float(sun.rotation_degrees.y).is_equal_approx(p.sun_azimuth_deg, 0.01)
+
+
+func test_carmenca_has_the_chosen_dawn() -> void:
+	# F12 task 7, version A: low sun ahead towards Cusco, glow, AgX and a sunrise.
+	var p := load(CARMENCA_PALETTE) as PaletteTuning
+	assert_float(p.sun_elevation_deg).is_equal_approx(8.0, 0.01)
+	assert_bool(p.glow_enabled).is_true()
+	assert_int(p.tonemapper).is_equal(Environment.TONE_MAPPER_AGX)
+	assert_float(p.sunrise_deg).is_greater(0.0)
+	assert_float(p.fill_energy).is_equal(0.0)
