@@ -1,4 +1,7 @@
-"""A low poly face that covers the UAL1 mannequin's smooth head (F12, style guide §5).
+"""Heads over the UAL1 mannequin's smooth head (F12, style guide §5): a low poly face, a
+hair cap, a band wound round the head (the Chanka's cords, the Inca llauto) and ear spools.
+
+The face:
 
 The face is a shell fitted to the mannequin: rays from inside the head find its surface,
 and each vertex sits a few millimetres outside it, so the mannequin never shows through.
@@ -7,18 +10,29 @@ is pushed outwards at the brow, cheekbones, chin and jaw. The nose is a wedge, a
 brows, mouth and face paint are thin pieces laid on the shell, each of its own material
 and coloured by the GarmentLook: painted details without textures (style guide §2).
 
-A FaceShape tunes the proportions, so the same face serves every character (the Chanka
-now; Cusi and Vicaquirao in week 1).
+A FaceShape tunes the proportions, so the same face serves every character.
+
+The hair cap and the band are fitted over the skull the same way, so neither lets the
+mannequin show through, floats, or sinks into the forehead.
 """
 
 import math
 from dataclasses import dataclass
 
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 import kit_common
+
+# Hair and bands (Blender axes). The skull is measured by rays from SKULL_ORIGIN.
+HEAD_CENTRE = Vector((0.0, 0.02, 1.71))
+SKULL_ORIGIN = Vector((0.0, 0.0, 1.7))
+# The cap's starting shape (the head reaches 1.83 m, 0.09 m wide), before it is fitted.
+CAP_RADII = Vector((0.098, 0.122, 0.132))
+HAIR = 0.009
+# The band's height over HEAD_CENTRE: on the forehead, above the brows.
+BAND_Z = 0.058
 
 # Ray origin, inside the mannequin's head (Blender axes; the body faces -Y).
 CENTRE = Vector((0.0, 0.0, 1.69))
@@ -55,6 +69,7 @@ class FaceShape:
     mouth_z: float = 1.645
     mouth_w: float = 0.032
     jaw: float = 0.0  # widening of the lower face (older, heavier faces)
+    paint: bool = False  # the Chanka's face paint pieces
 
 
 def body_tree(body) -> BVHTree:
@@ -82,10 +97,12 @@ def build(body, shape: FaceShape) -> "bpy.types.Object":
     for side in (-1.0, 1.0):
         _eye(bm, shell, shape, side)
         _brow(bm, shell, shape, side)
-        for x in (0.043, 0.055):
-            _strip(bm, shell, [(side * x, shape.eye_z - 0.022), (side * x, shape.mouth_z + 0.002)], 0.0075,
-                   PAINT_CHEEK, PAINT_LIFT)
-    _strip(bm, shell, [(x * 0.01, shape.eye_z) for x in range(-8, 9)], 0.022, PAINT_BAND, PAINT_LIFT)
+        if shape.paint:
+            for x in (0.043, 0.055):
+                path = [(side * x, shape.eye_z - 0.022), (side * x, shape.mouth_z + 0.002)]
+                _strip(bm, shell, path, 0.0075, PAINT_CHEEK, PAINT_LIFT)
+    if shape.paint:
+        _strip(bm, shell, [(x * 0.01, shape.eye_z) for x in range(-8, 9)], 0.022, PAINT_BAND, PAINT_LIFT)
     _strip(bm, shell, [(-shape.mouth_w * 0.5, shape.mouth_z + 0.001), (0.0, shape.mouth_z - 0.001),
                        (shape.mouth_w * 0.5, shape.mouth_z + 0.001)], 0.0045, LIP, FEATURE_LIFT)
     return kit_common.new_object("Face", bm, MATERIALS)
@@ -219,3 +236,68 @@ def _outwards(bm, faces: list, facing: Vector | None = None) -> None:
         want = facing if facing is not None else f.calc_center_median() - CENTRE
         if f.normal.dot(want) < 0.0:
             f.normal_flip()
+
+
+def hair_cap(bm, tree: BVHTree, material: int, low: float = -0.1, ears: bool = False) -> None:
+    """A cap of hair fitted over the skull, HAIR thick (a little fuller at the back), with
+    the face cut away up to the band. `low` is how far below HEAD_CENTRE it reaches at the
+    back (short hair: higher); with `ears`, it is cut away round the ears too."""
+    before = set(bm.faces)
+    cap = bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=9, radius=1.0)
+    for v in cap["verts"]:
+        v.co = Vector((v.co.x * CAP_RADII.x, v.co.y * CAP_RADII.y, v.co.z * CAP_RADII.z)) + HEAD_CENTRE
+        d = (v.co - SKULL_ORIGIN).normalized()
+        skull = surface_distance(tree, SKULL_ORIGIN, d, (v.co - SKULL_ORIGIN).length - HAIR)
+        v.co = SKULL_ORIGIN + d * (skull + HAIR + 0.006 * max(0.0, d.y))
+    cut = []
+    for v in cap["verts"]:
+        z = v.co.z - HEAD_CENTRE.z
+        face_side = z < BAND_Z and v.co.y < HEAD_CENTRE.y - 0.03
+        ear = ears and abs(v.co.x) > 0.06 and -0.07 < z < 0.03 and v.co.y < HEAD_CENTRE.y + 0.03
+        if face_side or ear or z < low:
+            cut.append(v)
+    bmesh.ops.delete(bm, geom=cut, context="VERTS")
+    for f in set(bm.faces) - before:
+        f.material_index = material
+
+
+def band(bm, tree: BVHTree, z: float, tube: float, material: int, tilt: float = -0.12) -> None:
+    """A ring of wound cord round the head at height `z`, a little lower at the back, fitted
+    over the skull and the hair."""
+    ring_n, tube_n = 20, 5
+    rows = []
+    for i in range(ring_n):
+        a = 2.0 * math.pi * i / ring_n
+        c, s = math.cos(a), math.sin(a)
+        out = Vector((c, s, 0.0)).normalized()
+        zi = z + tilt * max(s, 0.0) * 0.15
+        centre = Vector((0.0, HEAD_CENTRE.y, zi))
+        around = out * (surface_distance(tree, centre, out, 0.09) + HAIR + tube * 0.6)
+        row = []
+        for j in range(tube_n):
+            b = 2.0 * math.pi * j / tube_n
+            offset = out * (math.cos(b) * tube) + Vector((0.0, 0.0, math.sin(b) * tube))
+            row.append(bm.verts.new(centre + around + offset))
+        rows.append(row)
+    faces = []
+    for i in range(ring_n):
+        k = (i + 1) % ring_n
+        for j in range(tube_n):
+            m = (j + 1) % tube_n
+            faces.append(bm.faces.new([rows[i][j], rows[k][j], rows[k][m], rows[i][m]]))
+    for f in faces:
+        f.material_index = material
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+
+
+def ear_spool(bm, tree: BVHTree, side: float, material: int, radius: float = 0.024) -> None:
+    """A noble's ear spool: a short disc in the ear lobe, standing out from the head."""
+    origin = Vector((0.0, 0.0, 1.69))
+    out = Vector((side, 0.0, 0.0))
+    at = origin + out * (surface_distance(tree, origin, out, 0.087) + OFFSET + 0.004)
+    matrix = Matrix.Translation(at) @ Matrix.Rotation(math.pi * 0.5, 4, "Y")
+    before = set(bm.faces)
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=True, segments=10, radius1=radius, radius2=radius,
+                          depth=0.008, matrix=matrix)
+    for f in set(bm.faces) - before:
+        f.material_index = material
