@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://clofdb7chdpqi"
-path="res://.godot/imported/cusi_cabeza.glb-4792fcfde03f1d1e613816adc14741c2.scn"
+uid="uid://jnsa17wirreg"
+path="res://.godot/imported/cusi_ropa.glb-3e26a9309c008f320a63912f28f00032.scn"
 
 [deps]
 
-source_file="res://assets/characters/f12/cusi_cabeza.glb"
-dest_files=["res://.godot/imported/cusi_cabeza.glb-4792fcfde03f1d1e613816adc14741c2.scn"]
+source_file="res://assets/characters/f12/cusi_ropa.glb"
+dest_files=["res://.godot/imported/cusi_ropa.glb-3e26a9309c008f320a63912f28f00032.scn"]
 
 [params]
 

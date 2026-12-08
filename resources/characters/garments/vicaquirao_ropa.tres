@@ -5,14 +5,14 @@
 [resource]
 script = ExtResource("1_garm")
 colors = Dictionary[StringName, Color]({
-&"brow": Color(0.11, 0.095, 0.09, 1),
-&"ear_spool": Color(0.85, 0.66, 0.18, 1),
+&"manta": Color(0.36, 0.25, 0.15, 1),
+&"manta_band": Color(0.55, 0.12, 0.08, 1),
+&"unku": Color(0.6, 0.42, 0.18, 1),
+&"unku_band": Color(0.55, 0.12, 0.08, 1),
+&"brow": Color(0.24, 0.22, 0.21, 1),
 &"eye": Color(0.08, 0.06, 0.05, 1),
-&"hair": Color(0.11, 0.095, 0.09, 1),
+&"hair": Color(0.24, 0.22, 0.21, 1),
 &"lip": Color(0.42, 0.24, 0.18, 1),
-&"llautu": Color(0.2, 0.05, 0.04, 1),
-&"llautu_2": Color(0.86, 0.66, 0.16, 1),
-&"llautu_3": Color(0.08, 0.06, 0.05, 1),
-&"llautu_4": Color(0.86, 0.82, 0.72, 1)
+&"llautu": Color(0.1, 0.08, 0.07, 1)
 })
 skin = Color(0.55, 0.36, 0.24, 1)
