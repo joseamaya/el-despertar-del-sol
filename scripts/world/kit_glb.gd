@@ -4,14 +4,16 @@ extends RefCounted
 ## imported .glb into one vertex-coloured ArrayMesh, like the pieces KitWalls builds in
 ## code, so it costs one draw call and SectorBuilder can merge it. Each material of the
 ## .glb is named after a PaletteTuning colour (stone_light, ichu...): the colour comes
-## from the palette, not from the file, so the night palettes still apply.
+## from the palette, not from the file, so the night palettes still apply. A material named
+## "a|b|t" mixes palette colour a towards b by t (F12 task 6: stones in more than two tones).
+## A .glb can hold several variants of a piece as top-level objects; `only` takes one.
 
 ## Colour of a surface whose material names no palette colour: impossible to miss.
 const MISSING: Color = Color.MAGENTA
 
 
 ## One surface with vertex colours from `palette` and the VERTEX palette material.
-static func mesh_from(scene: PackedScene, palette: PaletteTuning) -> ArrayMesh:
+static func mesh_from(scene: PackedScene, palette: PaletteTuning, only: String = "") -> ArrayMesh:
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	var verts := PackedVector3Array()
@@ -19,7 +21,7 @@ static func mesh_from(scene: PackedScene, palette: PaletteTuning) -> ArrayMesh:
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
 	var root: Node = scene.instantiate()
-	for item: Array in _surfaces(root):
+	for item: Array in _surfaces(root, only):
 		var xf: Transform3D = item[0]
 		var mesh: Mesh = item[1]
 		var s: int = item[2]
@@ -55,8 +57,24 @@ static func mesh_from(scene: PackedScene, palette: PaletteTuning) -> ArrayMesh:
 static func color_for(material: Material, palette: PaletteTuning) -> Color:
 	if material == null:
 		return MISSING
-	var value: Variant = palette.get(StringName(material.resource_name))
-	return value as Color if value is Color else MISSING
+	var parts: PackedStringArray = material.resource_name.split("|")
+	if parts.size() == 3 and parts[2].is_valid_float():
+		var a: Color = _palette_colour(parts[0], palette)
+		var b: Color = _palette_colour(parts[1], palette)
+		if a == MISSING or b == MISSING:
+			return MISSING
+		return a.lerp(b, parts[2].to_float())
+	return _palette_colour(material.resource_name, palette)
+
+
+## Names of the top-level objects of `scene`: the variants of a piece.
+static func variants(scene: PackedScene) -> PackedStringArray:
+	var out := PackedStringArray()
+	var root: Node = scene.instantiate()
+	for child: Node in root.get_children():
+		out.append(String(child.name))
+	root.free()
+	return out
 
 
 ## Material names in `scene` that are not a palette colour (empty when the piece is
@@ -74,11 +92,22 @@ static func unknown_materials(scene: PackedScene, palette: PaletteTuning) -> Pac
 	return out
 
 
-## [transform from the root, mesh, surface index] for every mesh surface under `root`.
-static func _surfaces(root: Node) -> Array[Array]:
+## [transform from the root, mesh, surface index] for every mesh surface under `root`, or
+## only under its child named `only`.
+static func _surfaces(root: Node, only: String = "") -> Array[Array]:
 	var out: Array[Array] = []
-	_collect(root, Transform3D.IDENTITY, out)
+	if only.is_empty():
+		_collect(root, Transform3D.IDENTITY, out)
+	else:
+		var child := root.get_node_or_null(only)
+		assert(child != null, "KitGlb: no variant %s." % only)
+		_collect(child, Transform3D.IDENTITY, out)
 	return out
+
+
+static func _palette_colour(field: String, palette: PaletteTuning) -> Color:
+	var value: Variant = palette.get(StringName(field))
+	return value as Color if value is Color else MISSING
 
 
 static func _collect(node: Node, parent: Transform3D, out: Array[Array]) -> void:

@@ -68,7 +68,10 @@ static func _corral(
 static func _crag(root: Node3D, layout: SectorLayout, p: PaletteTuning, c: Vector3, i: int) -> void:
 	# Crags stand on the steep sides: sink them so no part floats over the corridor.
 	var at := Vector3(c.x, layout.height_at(c.x, c.y) - c.z * 0.3, c.y)
-	SectorBuilder.add_mesh(root, "Crag%d" % i, KitBuildings.crag(c.z, 70 + i, p), p, at)
+	var mesh: ArrayMesh = (
+		BlenderKit.crag(c.z, 70 + i, p) if layout.target_art else KitBuildings.crag(c.z, 70 + i, p)
+	)
+	SectorBuilder.add_mesh(root, "Crag%d" % i, mesh, p, at)
 	var body := SectorBuilder.static_body(root, "CragBody%d" % i)
 	body.position = at + Vector3.UP * c.z * 0.5
 	var col := CollisionShape3D.new()
@@ -107,9 +110,12 @@ static func _scatter_rocks(root: Node3D, layout: SectorLayout, p: PaletteTuning)
 		col.shape = sphere
 		body.add_child(col)
 	for size: int in 3:
-		_multimesh(
-			root, "Rocks%d" % size, KitBuildings.loose_rock(size, 90 + size, p), by_size[size], p
+		var rock: ArrayMesh = (
+			BlenderKit.loose_rock(size, 90 + size, p)
+			if layout.target_art
+			else KitBuildings.loose_rock(size, 90 + size, p)
 		)
+		_multimesh(root, "Rocks%d" % size, rock, by_size[size], p)
 
 
 ## Loose rocks by size (small, medium, large), as transforms. Pure data, deterministic
@@ -207,7 +213,8 @@ static func _edge_path(root: Node3D, layout: SectorLayout, p: PaletteTuning) -> 
 					Vector3.ONE * rng.randf_range(0.8, 1.25)
 				)
 				transforms.append(Transform3D(basis, at))
-	_multimesh(root, "PathEdge", KitWalls.pebble(5, p), transforms, p)
+	var pebble: ArrayMesh = BlenderKit.pebble(5, p) if layout.target_art else KitWalls.pebble(5, p)
+	_multimesh(root, "PathEdge", pebble, transforms, p)
 
 
 static func _multimesh(
