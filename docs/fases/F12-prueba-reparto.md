@@ -1,7 +1,8 @@
 # F12 · La prueba del reparto (tarea 3)
 
-**Fecha:** 2026-12-07 · **Estado:** hecha, **pendiente de tu decisión**: si el reparto vale
-(`DECISIONS/0020`, «Pendiente»).
+**Fecha:** 2026-12-07 · **Estado:** hecha y **decidida** por el desarrollador (2026-12-07):
+el reparto vale, y para las caras se prueba el camino (a), una cabeza propia por script, en
+la semana 1 (`DECISIONS/0020`). El aspecto se fija en la guía de estilo (tarea 4).
 Base: `F12-backlog.md`, tarea 3; la tubería de la tarea 2 (`F12-tuberia-blender.md`) y el
 canon de la tarea 1 (`F12-canon-ropa-chanca.md`).
 
