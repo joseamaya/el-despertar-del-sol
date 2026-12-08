@@ -1,6 +1,9 @@
 # F12 · Las cabezas de Cusi y Vicaquirao (semana 1, tarea 5)
 
-**Fecha:** 2026-12-07 · **Estado:** hecha, **pendiente de tu decisión** (sección 6).
+**Fecha:** 2026-12-07 · **Estado:** hecha. El canon del pelo y el llautu está **decidido** por el
+desarrollador (2026-12-07): los puntos 1–3 de la sección 5.1, y Vicaquirao sin linaje inca
+(opción b). Está registrado en `HISTORICAL_REFERENCES.md` y las cabezas ya lo siguen. Queda
+lo de la sección 6.
 Base: la cara del chanca (`F12-cabeza-chanca.md`), que decidiste seguir el 2026-12-07, y la
 guía de estilo (`F12-guia-estilo.md`, §4 y §5).
 
@@ -10,7 +13,7 @@ uno con su carácter, antes de modelar su ropa.
 ## 1. Las cabezas
 
 De izquierda a derecha: Cusi hoy, Cusi con la cabeza nueva, Vicaquirao hoy y Vicaquirao con
-la cabeza nueva. Arriba de frente; abajo de perfil.
+la cabeza nueva. Arriba de frente, en medio de perfil y abajo de espaldas.
 
 ![Cusi y Vicaquirao, hoy y con la cabeza nueva](../img/f12/caras-incas.png)
 
@@ -25,15 +28,16 @@ la cabeza nueva. Arriba de frente; abajo de perfil.
 | | Cusi | Vicaquirao |
 | --- | --- | --- |
 | **Cara** | Joven: cejas y mentón suaves, nariz fina | Veterano: cejas marcadas, nariz ancha, pómulos, mentón y mandíbula más fuertes, ojos más estrechos |
-| **Llauto** (GDD §5.1) | Tres vueltas finas de cordón: granate, amarillo y granate | Igual, en casi negro y rojo |
+| **Llautu** (GDD §5.1; Garcilaso, I-XXII) | Cuatro vueltas de trenza fina: granate, amarillo, negro y blanco | Cuatro vueltas, todo negro: el de los vasallos |
 | **Orejeras de oro** | Sí (fila de las orejeras, F9) | No (guía, decisión 9.4) |
-| **Pelo** | Corto, negro (ver §5) | Corto, con canas (guía §4, propuesta; ver §5) |
-| **Triángulos** | 1092 (cara 324, el resto pelo, llauto y orejeras) | 1012 |
+| **Pelo** | Muy corto, de un dedo, negro (linaje del Inca) | Más largo, hasta media oreja (vasallo), con canas (propuesta de diseño) |
+| **Triángulos** | 1292 (cara 324, el resto pelo, llautu y orejeras) | 1220 |
 
 - **Los colores** son los de su aspecto de hoy (guía §3), en `cusi_cabeza.tres` y
   `vicaquirao_cabeza.tres`.
-- **El llauto** empezó como una banda gruesa y, con el pelo encima, parecía un bombín. Con
-  tres vueltas finas apiladas se lee como una cinta enrollada.
+- **El llautu** empezó como una banda gruesa y, con el pelo encima, parecía un bombín. Con
+  vueltas finas apiladas se lee como la guirnalda que describe Garcilaso.
+- **Sin borla:** la de Cusi sería la del heredero, y en 1438 el heredero es Urco.
 
 ## 3. La silueta, a 15 m
 
@@ -54,7 +58,7 @@ De izquierda a derecha: el chanca, Cusi y Vicaquirao.
   - la cara;
   - el gorro de pelo ajustado al cráneo, con un corte opcional en las orejas y en la nuca para
     el pelo corto;
-  - la banda enrollada, que sirve para la del chanca y para el llauto;
+  - la banda enrollada, que sirve para la del chanca y para el llautu;
   - las orejeras.
   - La pintura facial solo sale si se pide (`FaceShape(paint=True)`).
 - **`tools/blender/garment_common.py`:** cargar el maniquí, copiar sus pesos, atar las piezas
@@ -64,9 +68,9 @@ De izquierda a derecha: el chanca, Cusi y Vicaquirao.
 - **El chanca sale igual** tras la reorganización: los mismos 2308 triángulos.
 
 **En el juego todavía no se ven.** En las capturas, la cabeza nueva va encima del aspecto de
-hoy, quitando el llauto y las orejeras de piezas. Integrarlo es parte de vestirlos.
+hoy, quitando el llautu (pieza `Llauto`) y las orejeras de piezas. Integrarlo es parte de vestirlos.
 
-**Coste:** unas 1,5 horas de agente, con dos vueltas, la del llauto y la de un fallo del
+**Coste:** unas 1,5 horas de agente, con dos vueltas, la del llautu y la de un fallo del
 script de captura (salían en pose T). Apunta tus horas de revisión para el informe de la
 tarea 10.
 
@@ -115,12 +119,18 @@ linaje del Inca.
 Con tu respuesta añado las filas a `HISTORICAL_REFERENCES.md`, ajusto las cabezas y paso
 `canon-check`.
 
+**canon-check:**
+- **Ya registradas:** las cuatro filas nuevas (pelo de Cusi, llautu de Cusi, Vicaquirao y la
+  borla) y la de las orejeras (F9).
+- **Del GDD §5.1:** el llautu y las orejeras de Cusi.
+- **Sin contenido histórico:** las canas de Vicaquirao, que son una propuesta de diseño.
+- **Grafía:** `llautu`, la de Garcilaso. El GDD escribe «llauto», que es la misma prenda.
+
 ## 6. Lo que tienes que decidir
 
-1. **El canon de la sección 5.1:** los puntos 1 a 3, y la opción de Vicaquirao.
-2. **Las caras:** si te valen así, o quieres más diferencia entre Cusi y Vicaquirao (por
+1. **Las caras:** si te valen así, o quieres más diferencia entre Cusi y Vicaquirao (por
    ejemplo, una cicatriz o arrugas en Vicaquirao).
-3. **El siguiente paso:** su ropa en Blender, el unku, la manta y la bolsa, para que dejen
+2. **El siguiente paso:** su ropa en Blender, el unku, la manta y la bolsa, para que dejen
    de ser bloques y se distingan en silueta.
 
 **Lo flojo:**
