@@ -124,8 +124,8 @@ suite entera y pasan solas (`test_sprinting_spends_stamina_at_tuned_rate` y
   se ve a veces una pajarita oscura (las facetas del centro abombado). A distancia de juego
   no se nota; de cerca, sí.
 - **Los apus:** con la bruma y a 3–5 km, el cambio casi no se ve y cuestan 4 800 triángulos
-  más. Se pueden dejar en código si prefieres; también se les podría poner nieve, pero eso
-  es dirección artística y no lo he tocado.
+  más. **Decidiste mantenerlos** (2026-12-08). Nieve no llevan: sería dirección artística y
+  no la he tocado.
 - **Los peñones** son ahora más redondos que los de código, que eran más afilados. Es
   cuestión de gusto.
 - **La escalera:** cada peldaño baja 1,8 m. Con terrazas de más de 1,8 m de desnivel
@@ -134,8 +134,7 @@ suite entera y pasan solas (`test_sprinting_spends_stamina_at_tuned_rate` y
 ## 7. Lo que tienes que hacer
 
 **Probarlo en el juego,** en Carmenca. Fíjate en las terrazas y la linde de cerca, en las
-casas y en los peñones del paso. Dime si los apus se quedan y si los peñones te gustan
-redondos.
+casas y en los peñones del paso. Dime si los peñones te gustan redondos.
 
 **Coste:** unas 4 horas de agente, para la estimación de la tarea 10:
 
