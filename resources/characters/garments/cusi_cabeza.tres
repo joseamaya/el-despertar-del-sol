@@ -10,7 +10,9 @@ colors = Dictionary[StringName, Color]({
 &"eye": Color(0.08, 0.06, 0.05, 1),
 &"hair": Color(0.11, 0.095, 0.09, 1),
 &"lip": Color(0.42, 0.24, 0.18, 1),
-&"llauto": Color(0.2, 0.05, 0.04, 1),
-&"llauto_accent": Color(0.86, 0.66, 0.16, 1)
+&"llautu": Color(0.2, 0.05, 0.04, 1),
+&"llautu_2": Color(0.86, 0.66, 0.16, 1),
+&"llautu_3": Color(0.08, 0.06, 0.05, 1),
+&"llautu_4": Color(0.86, 0.82, 0.72, 1)
 })
 skin = Color(0.55, 0.36, 0.24, 1)

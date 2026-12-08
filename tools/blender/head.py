@@ -1,5 +1,5 @@
 """Heads over the UAL1 mannequin's smooth head (F12, style guide §5): a low poly face, a
-hair cap, a band wound round the head (the Chanka's cords, the Inca llauto) and ear spools.
+hair cap, a band wound round the head (the Chanka's cords, the Inca llautu) and ear spools.
 
 The face:
 
@@ -238,22 +238,25 @@ def _outwards(bm, faces: list, facing: Vector | None = None) -> None:
             f.normal_flip()
 
 
-def hair_cap(bm, tree: BVHTree, material: int, low: float = -0.1, ears: bool = False) -> None:
-    """A cap of hair fitted over the skull, HAIR thick (a little fuller at the back), with
+def hair_cap(
+    bm, tree: BVHTree, material: int, low: float = -0.1, ears: float | None = None, hair: float = HAIR
+) -> None:
+    """A cap of hair fitted over the skull, `hair` thick (a little fuller at the back), with
     the face cut away up to the band. `low` is how far below HEAD_CENTRE it reaches at the
-    back (short hair: higher); with `ears`, it is cut away round the ears too."""
+    back. With `ears`, it is cut away round the ears up to that height over HEAD_CENTRE
+    (above the ear: short hair; at mid-ear: hair to mid-ear)."""
     before = set(bm.faces)
     cap = bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=9, radius=1.0)
     for v in cap["verts"]:
         v.co = Vector((v.co.x * CAP_RADII.x, v.co.y * CAP_RADII.y, v.co.z * CAP_RADII.z)) + HEAD_CENTRE
         d = (v.co - SKULL_ORIGIN).normalized()
-        skull = surface_distance(tree, SKULL_ORIGIN, d, (v.co - SKULL_ORIGIN).length - HAIR)
-        v.co = SKULL_ORIGIN + d * (skull + HAIR + 0.006 * max(0.0, d.y))
+        skull = surface_distance(tree, SKULL_ORIGIN, d, (v.co - SKULL_ORIGIN).length - hair)
+        v.co = SKULL_ORIGIN + d * (skull + hair + 0.006 * max(0.0, d.y))
     cut = []
     for v in cap["verts"]:
         z = v.co.z - HEAD_CENTRE.z
         face_side = z < BAND_Z and v.co.y < HEAD_CENTRE.y - 0.03
-        ear = ears and abs(v.co.x) > 0.06 and -0.07 < z < 0.03 and v.co.y < HEAD_CENTRE.y + 0.03
+        ear = ears is not None and abs(v.co.x) > 0.06 and -0.07 < z < ears and v.co.y < HEAD_CENTRE.y + 0.03
         if face_side or ear or z < low:
             cut.append(v)
     bmesh.ops.delete(bm, geom=cut, context="VERTS")
@@ -261,7 +264,7 @@ def hair_cap(bm, tree: BVHTree, material: int, low: float = -0.1, ears: bool = F
         f.material_index = material
 
 
-def band(bm, tree: BVHTree, z: float, tube: float, material: int, tilt: float = -0.12) -> None:
+def band(bm, tree: BVHTree, z: float, tube: float, material: int, tilt: float = -0.12, hair: float = HAIR) -> None:
     """A ring of wound cord round the head at height `z`, a little lower at the back, fitted
     over the skull and the hair."""
     ring_n, tube_n = 20, 5
@@ -272,7 +275,7 @@ def band(bm, tree: BVHTree, z: float, tube: float, material: int, tilt: float = 
         out = Vector((c, s, 0.0)).normalized()
         zi = z + tilt * max(s, 0.0) * 0.15
         centre = Vector((0.0, HEAD_CENTRE.y, zi))
-        around = out * (surface_distance(tree, centre, out, 0.09) + HAIR + tube * 0.6)
+        around = out * (surface_distance(tree, centre, out, 0.09) + hair + tube * 0.6)
         row = []
         for j in range(tube_n):
             b = 2.0 * math.pi * j / tube_n

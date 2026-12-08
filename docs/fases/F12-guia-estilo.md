@@ -79,8 +79,8 @@ por personaje y se guarda en `docs/img/f12/`.
 
 | Quién | Qué lo distingue | Canon |
 | --- | --- | --- |
-| **Cusi** | Unku de élite con franja, llauto, orejeras de oro y champi al cinto. La rodela redonda (huallcanca) | GDD §5.1; `HISTORICAL_REFERENCES.md`, filas de la huallcanca y de las orejeras |
-| **Vicaquirao** | Más ancho y pesado que Cusi: un veterano. Llauto oscuro, unku ocre y, en el pelo, canas | GDD §5.2; las canas, propuesta mía (sin canon) |
+| **Cusi** | Unku de élite con franja, pelo muy corto, llautu de cuatro colores en cuatro vueltas, orejeras de oro y champi al cinto; sin borla. La rodela redonda (huallcanca) | GDD §5.1; `HISTORICAL_REFERENCES.md`, filas de la huallcanca y de las orejeras |
+| **Vicaquirao** | Más ancho y pesado que Cusi: un veterano. Llautu negro de un color, pelo hasta media oreja con canas, unku ocre | GDD §5.2; las canas, propuesta mía (sin canon) |
 | **Guerrero chanca** | Siete trenzas finas con cordones, la banda de cordones en la frente y el unku azul verdoso hasta encima de la rodilla. Sin llauto ni orejeras | `F12-canon-ropa-chanca.md`, puntos 1, 2 y 5 |
 | **Capitán chanca** (fuera de F12) | La piel de puma, como licencia | Punto 6 del canon |
 | **Uscovilca** (fuera de F12) | Ropa de plumas y plumajes | Punto 4 del canon |
