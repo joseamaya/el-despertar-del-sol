@@ -8,3 +8,7 @@ extends Resource
 ## The mannequin's joint surface: reads as clothing under the pieces.
 @export var joints: Color = Color(0.18, 0.12, 0.1)
 @export var parts: Array[LookPart] = []
+## Skinned clothes modelled in Blender (F12 task 5): when set, the character wears them, in
+## the colours of `garments`, along with any parts (accessories).
+@export var clothes: PackedScene
+@export var garments: GarmentLook

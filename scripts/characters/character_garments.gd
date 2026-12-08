@@ -25,11 +25,7 @@ static var _skins: Dictionary[String, Skin] = {}
 static func apply(model: Node3D, clothes: PackedScene, look: GarmentLook) -> MeshInstance3D:
 	var skeleton := model.find_child(SKELETON, true, false) as Skeleton3D
 	assert(skeleton != null, "CharacterGarments: no skeleton in %s." % model.name)
-	for old_name: String in [NODE, SHAPER]:
-		var old: Node = skeleton.get_node_or_null(old_name)
-		if old != null:
-			skeleton.remove_child(old)
-			old.queue_free()
+	undress(skeleton)
 	if look.body != null:
 		var shaper := TrunkShaper.new()
 		shaper.name = SHAPER
@@ -61,6 +57,15 @@ static func apply(model: Node3D, clothes: PackedScene, look: GarmentLook) -> Mes
 	garments.skin = skin
 	garments.skeleton = garments.get_path_to(skeleton)
 	return garments
+
+
+## Takes off clothes and trunk shaping put on by `apply`, if any.
+static func undress(skeleton: Skeleton3D) -> void:
+	for old_name: String in [NODE, SHAPER]:
+		var old: Node = skeleton.get_node_or_null(old_name)
+		if old != null:
+			skeleton.remove_child(old)
+			old.queue_free()
 
 
 ## Every skinned surface of `clothes` in one mesh, coloured from `look`, with its bone

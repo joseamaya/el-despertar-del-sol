@@ -1,7 +1,9 @@
 extends GdUnitTestSuite
 ## The people of the hub (F9 task 5): Apo Mayta and the three curacas stand at their
 ## markers, dressed. They differ by what they wear and on their heads, not only by colour
-## (GDD §10.5), and only the Inca nobles wear ear spools.
+## (GDD §10.5), and only the Inca nobles wear ear spools. Cusi and Vicaquirao wear clothes
+## from Blender (F12 task 5): their outline is their clothes, and Cusi's ear spools are in
+## his head.
 
 const SCENE: String = "res://scenes/levels/centro.tscn"
 const CURACAS: Array[String] = ["curaca_valle", "curaca_quilescachis", "curaca_camino"]
@@ -21,6 +23,8 @@ func _look(file: String) -> CharacterLook:
 ## Names of the pieces a look wears on `bone`, plus every piece other than the unku.
 func _outline(look: CharacterLook) -> PackedStringArray:
 	var out := PackedStringArray()
+	if look.clothes != null:
+		out.append(look.clothes.resource_path)
 	for part: LookPart in look.parts:
 		out.append("%s:%s:%d:%s" % [part.bone, part.name, part.shape, part.size])
 	out.sort()
@@ -64,11 +68,21 @@ func test_they_differ_by_more_than_colour() -> void:
 func test_only_the_inca_nobles_wear_ear_spools() -> void:
 	for file: String in ["apo_mayta", "cusi_yupanqui"]:
 		assert_bool(_has_ears(_look(file))).override_failure_message(file).is_true()
-	for file: String in CURACAS:
+	for file: String in CURACAS + ["vicaquirao"]:
 		assert_bool(_has_ears(_look(file))).override_failure_message(file).is_false()
 
 
 func _has_ears(look: CharacterLook) -> bool:
+	if look.clothes != null:
+		var root: Node = look.clothes.instantiate()
+		var found: bool = false
+		for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+			var mesh: Mesh = (node as MeshInstance3D).mesh
+			for s: int in mesh.get_surface_count():
+				var material: Material = mesh.surface_get_material(s)
+				found = found or (material != null and material.resource_name == "ear_spool")
+		root.free()
+		return found
 	for part: LookPart in look.parts:
 		if part.name.begins_with("Ear"):
 			return true
@@ -94,5 +108,8 @@ func test_they_stand_at_their_markers_dressed() -> void:
 		var model := npc.find_child("Model", false, false) as Node3D
 		var outfit: Array[Node] = model.find_children(
 			CharacterOutfit.PIECES, "MeshInstance3D", true, false
+		)
+		outfit.append_array(
+			model.find_children(CharacterGarments.NODE, "MeshInstance3D", true, false)
 		)
 		assert_int(outfit.size()).override_failure_message(String(node)).is_greater(0)

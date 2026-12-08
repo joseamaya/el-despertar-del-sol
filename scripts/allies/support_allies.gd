@@ -13,7 +13,6 @@ extends Node3D
 signal allies_arrived
 
 const HITBOX_PATH: NodePath = ^"Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Mace/Hitbox"
-const BODY_PATH: NodePath = ^"Visual/Model/Armature/GeneralSkeleton/Mannequin"
 
 @export var tuning: SupportAlliesTuning
 ## The warrior scene, configured as a comunero by code.
@@ -131,10 +130,9 @@ func _spawn(index: int, count: int, look: CharacterLook) -> EnemyController:
 	# No "!" over the player's side.
 	(ally.get_node(^"AlertMarker") as Node3D).visible = false
 	ally.alert_marker = null
-	# The warrior scene tints its body; the comunero's look tints both surfaces.
-	(ally.get_node(BODY_PATH) as GeometryInstance3D).material_override = null
+	# The warrior scene dresses as a Chanka when it enters the tree: give it this look instead.
 	if look != null:
-		CharacterOutfit.apply(ally.get_node(^"Visual/Model") as Node3D, look)
+		(ally.get_node(^"Outfit") as CharacterOutfit).look = look
 	ally.director = null
 	ally.position = _spawn_point(index, count)
 	add_child(ally)

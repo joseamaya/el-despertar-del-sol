@@ -175,7 +175,11 @@ func test_hit_react_when_not_attacking_but_attack_goes_on_when_hit() -> void:
 	_w.combat.set_cooldown(99.0)
 	await _frames(10)
 	_hit_enemy(5.0)
-	assert_bool((_w.get_node("HitFlash") as HitFlash).is_flashing()).is_true()
+	var flash := _w.get_node("HitFlash") as HitFlash
+	assert_bool(flash.is_flashing()).is_true()
+	# The Chanka's clothes (F12 task 5) flash with his body.
+	var clothes := flash.mesh.get_parent().get_node(^"Garments") as MeshInstance3D
+	assert_object(clothes.material_override).is_same(flash.mesh.material_override)
 	_w.combat.start(_attack("chanca_golpe"))
 	await _frames(5)
 	_hit_enemy(5.0)

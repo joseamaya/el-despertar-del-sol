@@ -64,6 +64,9 @@ func test_training_follows_the_opening_and_he_spars() -> void:
 	assert_bool(_npc.visible).is_false()
 	assert_object(_drill.trainer().perception.target).is_same(_player)
 	assert_int(_slice.objective_count()).is_equal(step.count)
+	# He wears his own clothes and build (F12 task 5), not the Chanka's he is built on.
+	var skeleton := _drill.trainer().find_child("GeneralSkeleton", true, false) as Skeleton3D
+	assert_object(skeleton.get_node_or_null(CharacterGarments.SHAPER)).is_not_null()
 
 
 func test_real_blocks_count_and_his_blows_do_no_harm() -> void:
