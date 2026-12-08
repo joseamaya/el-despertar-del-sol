@@ -1,6 +1,8 @@
-# F12 · Guía de estilo del arte objetivo (tarea 4, borrador)
+# F12 · Guía de estilo del arte objetivo (tarea 4)
 
-**Fecha:** 2026-12-07 · **Estado:** **borrador, pendiente de tu decisión** (sección 9).
+**Fecha:** 2026-12-07 · **Estado:** **aceptada** por el desarrollador (2026-12-07), con las
+recomendaciones de la sección 9. Quedan abiertas la pintura facial chanca (9.3) y las
+orejeras de Vicaquirao (9.4).
 Base: GDD §10, la prueba del reparto (`F12-prueba-reparto.md`), el canon de la ropa chanca
 (`F12-canon-ropa-chanca.md`) y `DECISIONS/0020` (caras por el camino (a)).
 
@@ -169,7 +171,7 @@ Las reglas de la tubería (`F12-tuberia-blender.md`) siguen igual:
 - **Los colores:** azul verdoso en los incas, y rojo o amarillo en los chancas, porque
   confunden las facciones.
 
-## 9. Lo que tienes que decidir
+## 9. Decisiones
 
 1. **El nivel de detalle:**
    - como la prueba del reparto (**recomiendo este**);
@@ -195,4 +197,12 @@ Las reglas de la tubería (`F12-tuberia-blender.md`) siguen igual:
      triángulos la cara se rompe en planos.
 6. **La prueba de la silueta** de la sección 4, como criterio para aceptar cada personaje.
 
-Con tu respuesta paso esto a «aceptada», lo enlazo desde el GDD §10 y empieza la semana 1.
+**Decidido (2026-12-07):**
+- **9.1:** el nivel de detalle de la prueba del reparto.
+- **9.2:** los tocapus, con geometría (a).
+- **9.5:** la cabeza, con sombreado suave (a).
+- **9.6:** la prueba de la silueta es criterio para aceptar cada personaje.
+
+**Abierto:**
+- **9.3:** la pintura facial se elige con las capturas de la semana 1.
+- **9.4:** Vicaquirao sigue sin orejeras mientras no se decida.
