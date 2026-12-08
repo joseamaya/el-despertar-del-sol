@@ -6,7 +6,8 @@
 **Qué se probó:** vestir a los dos incas de la muestra en Blender, con la misma tubería que el
 chanca, y ver si así se distinguen en silueta.
 
-**Decidido** (2026-12-08): Vicaquirao, con el cuerpo un 33 % más ancho (sección 3).
+**Decidido** (2026-12-08): Vicaquirao, con el cuerpo un 33 % más ancho (sección 3), y las dos
+filas del registro (sección 5).
 
 ## 1. Cómo se ven
 
@@ -87,21 +88,24 @@ Elegiste un cuerpo más ancho (guía §4) en vez de una manta más ancha, y entr
 - **Los hombros:** al deshacer el ensanche en la clavícula, la silueta solo crecía un 4 %.
 Apunta tus horas de revisión para el informe de la tarea 10.
 
-## 5. Para el registro (pendiente de ti)
+## 5. En el registro
 
-No las he añadido a `HISTORICAL_REFERENCES.md`:
+**Añadidas** a `HISTORICAL_REFERENCES.md` con tu OK (2026-12-08):
 
-1. **La faja de tocapus en la cintura del unku de Cusi.**
-   - Etiqueta propuesta: «Licencia del juego», sin fuente consultada para 1438.
-   - Los tocapus son documentados en unkus incas; la posición y los colores, no.
-2. **La manta de Vicaquirao, anudada en el pecho.**
-   - Etiqueta propuesta: «Interpretación de diseño con prendas documentadas».
-   - Es la misma etiqueta que la ropa de Apo Mayta (F9, tarea 5).
+1. **La faja de tocapus en la cintura del unku de Cusi:** «Licencia del juego», sin fuente
+   consultada. La faja, su posición y sus colores son del juego.
+2. **La manta de Vicaquirao, anudada en el pecho:** «Interpretación de diseño con prendas
+   documentadas», la misma etiqueta que la ropa de Apo Mayta (F9, tarea 5).
+
+**canon-check:**
+- **Ya registrado:** el pelo, el llautu y las orejeras (tarea anterior).
+- **Sin contenido histórico:** el cuerpo ancho de Vicaquirao, que es dirección artística
+  (guía §4).
+- **Sin textos visibles nuevos.**
 
 ## 6. Lo que tienes que decidir
 
 1. **La ropa:** si te vale así.
-2. **Las filas del registro** de la sección 5.
 
 **Lo flojo:**
 - **El borde de arriba del unku** forma un escalón en los hombros.
