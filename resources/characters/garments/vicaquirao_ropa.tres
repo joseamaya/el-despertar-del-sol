@@ -1,10 +1,20 @@
 [gd_resource type="Resource" script_class="GarmentLook" format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/garment_look.gd" id="1_garm"]
+[ext_resource type="Script" path="res://scripts/characters/body_shape.gd" id="2_body"]
+
+[sub_resource type="Resource" id="Resource_body"]
+script = ExtResource("2_body")
+width = 1.1
+depth = 1.09
 
 [resource]
 script = ExtResource("1_garm")
 colors = Dictionary[StringName, Color]({
+&"manta": Color(0.36, 0.25, 0.15, 1),
+&"manta_band": Color(0.55, 0.12, 0.08, 1),
+&"unku": Color(0.6, 0.42, 0.18, 1),
+&"unku_band": Color(0.55, 0.12, 0.08, 1),
 &"brow": Color(0.24, 0.22, 0.21, 1),
 &"eye": Color(0.08, 0.06, 0.05, 1),
 &"hair": Color(0.24, 0.22, 0.21, 1),
@@ -12,3 +22,4 @@ colors = Dictionary[StringName, Color]({
 &"llautu": Color(0.1, 0.08, 0.07, 1)
 })
 skin = Color(0.55, 0.36, 0.24, 1)
+body = SubResource("Resource_body")

@@ -8,6 +8,7 @@ extends RefCounted
 const SKELETON: String = "GeneralSkeleton"
 const BODY: String = "Mannequin"
 const NODE: String = "Garments"
+const SHAPER: String = "TrunkShaper"
 ## Material of the face that takes the look's skin colour.
 const SKIN: String = "skin"
 ## Colour of a surface whose material is not in the look: impossible to miss.
@@ -19,14 +20,21 @@ static var _skins: Dictionary[String, Skin] = {}
 
 
 ## Dresses `model` with `clothes`; dressing again replaces them. Tints the body with the
-## look's skin. Returns the clothes' MeshInstance3D.
+## look's skin and, if the look has a body, shapes its trunk. Returns the clothes'
+## MeshInstance3D.
 static func apply(model: Node3D, clothes: PackedScene, look: GarmentLook) -> MeshInstance3D:
 	var skeleton := model.find_child(SKELETON, true, false) as Skeleton3D
 	assert(skeleton != null, "CharacterGarments: no skeleton in %s." % model.name)
-	var old: Node = skeleton.get_node_or_null(NODE)
-	if old != null:
-		skeleton.remove_child(old)
-		old.queue_free()
+	for old_name: String in [NODE, SHAPER]:
+		var old: Node = skeleton.get_node_or_null(old_name)
+		if old != null:
+			skeleton.remove_child(old)
+			old.queue_free()
+	if look.body != null:
+		var shaper := TrunkShaper.new()
+		shaper.name = SHAPER
+		shaper.shape = look.body
+		skeleton.add_child(shaper)
 	var body := skeleton.find_child(BODY, false, false) as MeshInstance3D
 	if body != null:
 		var tint := _material()
