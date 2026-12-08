@@ -9,6 +9,7 @@ import random
 
 import bmesh
 import bpy
+from mathutils import Vector
 
 
 def reset_scene() -> None:
@@ -66,3 +67,26 @@ def triangle_count() -> int:
             obj.data.calc_loop_triangles()
             total += len(obj.data.loop_triangles)
     return total
+
+
+def add_box(bm: bmesh.types.BMesh, lo: Vector, hi: Vector, material: int, jitter: float = 0.0,
+            rand: random.Random | None = None, flat_bottom: bool = True) -> list:
+    """A closed box from `lo` to `hi` (Blender axes, Z up), its corners nudged by up to
+    `jitter`; the bottom stays flat so it sits on the ground. Returns its six faces."""
+    corners = []
+    for cz in (lo.z, hi.z):
+        for cy in (lo.y, hi.y):
+            for cx in (lo.x, hi.x):
+                nudge = Vector((0.0, 0.0, 0.0))
+                if jitter > 0.0 and rand is not None:
+                    nudge = Vector((rand.uniform(-1, 1), rand.uniform(-1, 1), rand.uniform(-1, 1))) * jitter
+                    if flat_bottom and cz == lo.z:
+                        nudge.z = 0.0
+                corners.append(bm.verts.new(Vector((cx, cy, cz)) + nudge))
+    faces = []
+    for idx in [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]:
+        face = bm.faces.new([corners[i] for i in idx])
+        face.material_index = material
+        faces.append(face)
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+    return faces

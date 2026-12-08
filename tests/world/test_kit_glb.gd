@@ -7,6 +7,9 @@ const PALETTE: PaletteTuning = preload("res://resources/style/palette_amanecer_c
 const PIRCA: String = "res://assets/environment/kit/pirca_tramo.glb"
 ## Triangles allowed for the 2 m pirca test piece (the code kit's pirca is in this range).
 const PIRCA_TRIANGLES: int = 400
+const HOUSE: String = "res://assets/environment/kit/casa_ichu.glb"
+## The ichu house of F12 task 3 (the code kit's house has about 1 100).
+const HOUSE_TRIANGLES: int = 3000
 
 
 func test_colours_come_from_the_palette_by_material_name() -> void:
@@ -59,6 +62,23 @@ func test_the_pirca_test_piece_keeps_its_size_and_budget() -> void:
 		light = light or _near(c, PALETTE.stone_light)
 		dark = dark or _near(c, PALETTE.stone_dark)
 	assert_bool(light and dark).is_true()
+
+
+func test_the_ichu_house_fits_the_code_kits_lot_and_budget() -> void:
+	var scene: PackedScene = load(HOUSE) as PackedScene
+	assert_array(Array(KitGlb.unknown_materials(scene, PALETTE))).is_empty()
+	var mesh: ArrayMesh = KitGlb.mesh_from(scene, PALETTE)
+	var box: AABB = mesh.get_aabb()
+	# Walls of 4.5 x 3.6 m (KitBuildings.house) plus the thick roof and its overhang.
+	assert_float(box.size.x).is_between(5.3, 5.9)
+	assert_float(box.size.z).is_between(5.0, 5.6)
+	assert_float(box.size.y).is_between(4.0, 4.8)
+	assert_float(box.position.y).is_equal_approx(0.0, 0.01)
+	assert_float(box.get_center().x).is_equal_approx(0.0, 0.1)
+	var triangles: int = (
+		(mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+	)
+	assert_int(triangles).is_less_equal(HOUSE_TRIANGLES)
 
 
 ## Vertex colours are stored with 8 bits per channel.
