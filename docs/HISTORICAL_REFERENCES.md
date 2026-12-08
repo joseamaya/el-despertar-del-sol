@@ -37,7 +37,7 @@ Columna vertebral: Juan de Betanzos, *Suma y narración de los incas* (1551).
 | Elemento | Licencia | Dónde se decide |
 | --- | --- | --- |
 | Quipucamayoc narrador (nombre por definir) | Personaje inventado | GDD §5.2 |
-| Pintura facial chanca | Inventada pero coherente; discreta, porque las trenzas y el tocado ya separan la silueta. Ninguna fuente leída la menciona | GDD §5.3; F12, tarea 1 |
+| Pintura facial chanca: una franja oscura, casi negra, de lado a lado de la cara a la altura de los ojos, en el guerrero raso | **Licencia del juego.** Inventada pero coherente; discreta, porque las trenzas y el tocado ya separan la silueta. Ninguna fuente leída la menciona. La forma y el color los eligió el desarrollador (2026-12-07) entre tres opciones: es la única que se lee a la distancia de combate | GDD §5.3; F12, tarea 1; forma, F12, tarea 5 (`fases/F12-cabeza-chanca.md`) |
 | Ropa chanca: unku y manto de lana | **Según los cronistas:** Cieza, *Crónica del Perú*, 1.ª parte, cap. XC («andan vestidos con mantas y camisetas de lana»). Cieza los describe hacia 1548; llevarlo a 1438 es inferencia | F12, tarea 1 (`fases/F12-canon-ropa-chanca.md`) |
 | Pelo chanca: largo, en trenzas finas, con cordones de lana que caen bajo la barba | **Según los cronistas:** Cieza, *Crónica del Perú*, 1.ª parte, cap. XC. Misma cautela de época. Recogido también en Bauer, Kellett y Aráoz, *The Chanka* (2010), cap. 2 | F12, tarea 1 |
 | Cada nación se distingue por lo que lleva en la cabeza | **Según los cronistas:** Cieza, *Crónica del Perú*, 1.ª parte, cap. XCIII (en el Cusco se conocían «con las señales que en las cabezas se ponían»). No dice cuál era la chanca | F12, tarea 1 |

@@ -1,6 +1,8 @@
 # F12 · La cabeza del chanca (semana 1, primera prueba de las caras)
 
-**Fecha:** 2026-12-07 · **Estado:** hecha, **pendiente de tu decisión** (sección 6).
+**Fecha:** 2026-12-07 · **Estado:** hecha. Pintura **decidida** por el desarrollador
+(2026-12-07): (a), la franja oscura en los ojos, registrada en `HISTORICAL_REFERENCES.md`.
+Queda pendiente si la cara convence para Cusi y Vicaquirao (sección 6).
 Base: `DECISIONS/0020` (caras por el camino (a)) y la guía de estilo (`F12-guia-estilo.md`,
 §5). Es el primer paso de la tarea 5 del backlog.
 
@@ -67,7 +69,7 @@ mejilla, (c) sin pintura.
 - En `CharacterGarments`, el material `skin` de la cara toma el tono de piel del `GarmentLook`,
   el mismo que el cuerpo, así que nunca desentonan.
 - En `chanca_ropa.tres` se añaden los colores de ojos, cejas y boca.
-- La pintura está por ahora del color de la piel: es la opción (c) hasta que elijas.
+- La pintura de franja (a) va en casi negro, `#241c1a`; la de mejillas queda del color de la piel, es decir, oculta.
 
 ## 4. Coste
 
