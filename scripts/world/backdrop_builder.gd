@@ -20,7 +20,7 @@ static func build(
 	root.name = "Backdrop"
 	_build_valley(root, b, layout, p, eye)
 	var houses: PackedVector3Array = _build_town(root, b, layout, p, eye)
-	_build_apus(root, b, p)
+	_build_apus(root, b, layout, p)
 	_build_smoke(root, b, layout, p)
 	# The sun in the sector's local frame, for the shading baked into far colours.
 	var facing := Basis(Vector3.UP, deg_to_rad(layout.facing_deg))
@@ -258,14 +258,21 @@ static func _tint_by_distance(
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 
 
-static func _build_apus(root: Node3D, b: BackdropLayout, p: PaletteTuning) -> void:
+static func _build_apus(
+	root: Node3D, b: BackdropLayout, layout: SectorLayout, p: PaletteTuning
+) -> void:
 	var i: int = 0
 	for a: Vector4 in b.apus:
 		var dir := Vector3(sin(deg_to_rad(a.x)), 0, -cos(deg_to_rad(a.x)))
 		var at: Vector3 = dir * a.y + Vector3(0, b.floor_height + b.hills_max * 0.5, 0)
 		# The palette's mountain colour already carries the atmosphere: no extra haze.
 		var colour: Color = p.mountain
-		var node := _far_mesh(root, "Apu%d" % i, LowPolyTerrain.mountain(b.seed + i, colour), p)
+		var mesh: ArrayMesh = (
+			BlenderKit.mountain(b.seed + i, p)
+			if layout.target_art
+			else LowPolyTerrain.mountain(b.seed + i, colour)
+		)
+		var node := _far_mesh(root, "Apu%d" % i, mesh, p)
 		node.position = at
 		node.scale = Vector3(a.z, a.w, a.z)
 		i += 1

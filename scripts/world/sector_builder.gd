@@ -82,7 +82,12 @@ static func _build_terrace_wall(
 	var drop: float = step.z - step.y
 	var length: float = (layout.corridor_half_width(z_low) + drop / layout.side_grade + 1.0) * 2.0
 	var t: float = layout.wall_thickness
-	var mesh: ArrayMesh = KitWalls.terrace_wall(length, drop, t, int(z_low * 10.0), palette)
+	var seed: int = int(z_low * 10.0)
+	var mesh: ArrayMesh = (
+		BlenderKit.terrace_wall(length, drop, t, seed, palette)
+		if layout.target_art
+		else KitWalls.terrace_wall(length, drop, t, seed, palette)
+	)
 	var centre := Vector3(0.0, step.y, z_low - t * 0.5)
 	add_mesh(root, "Terrace_%d" % int(z_low), mesh, palette, centre - Vector3(length * 0.5, 0, 0))
 	add_box_collider(root, centre + Vector3(0, drop * 0.5, 0), Vector3(length, drop, t))
@@ -97,8 +102,11 @@ static func _build_stairs(root: Node3D, layout: SectorLayout, palette: PaletteTu
 			continue
 		var drop: float = step.z - step.y
 		var run: float = ceili(drop / STEP_RISE) * STEP_RUN
-		var stairs: ArrayMesh = KitWalls.stairs(
-			drop, STAIR_WIDTH, STEP_RISE, STEP_RUN, int(step.x) + 77, palette
+		var seed: int = int(step.x) + 77
+		var stairs: ArrayMesh = (
+			BlenderKit.stairs(drop, STAIR_WIDTH, STEP_RISE, STEP_RUN, seed, palette)
+			if layout.target_art
+			else KitWalls.stairs(drop, STAIR_WIDTH, STEP_RISE, STEP_RUN, seed, palette)
 		)
 		add_mesh(root, "Stairs_%d" % int(step.x), stairs, palette, Vector3(x, step.y, step.x))
 		var bottom := Vector3(x, step.y, step.x + run)
@@ -155,7 +163,12 @@ static func _build_boundary(
 	var base: float = minf(layout.height_at(a.x, a.y), layout.height_at(b.x, b.y)) - 0.3
 	var top: float = maxf(layout.height_at(a.x, a.y), layout.height_at(b.x, b.y))
 	var h: float = top - base + layout.boundary_height
-	var mesh: ArrayMesh = KitWalls.boundary_wall(length, h, int(w.x * 7.0 + w.y), palette)
+	var seed: int = int(w.x * 7.0 + w.y)
+	var mesh: ArrayMesh = (
+		BlenderKit.boundary_wall(length, h, seed, palette)
+		if layout.target_art
+		else KitWalls.boundary_wall(length, h, seed, palette)
+	)
 	var node := add_mesh(root, "Boundary", mesh, palette, Vector3(a.x, base, a.y))
 	var angle: float = atan2(-(b.y - a.y), b.x - a.x)
 	node.rotation.y = angle
@@ -181,9 +194,12 @@ static func _build_houses(root: Node3D, layout: SectorLayout, palette: PaletteTu
 		house.rotation.y = deg_to_rad(h.z)
 		root.add_child(house)
 		add_box_collider(house, Vector3(0, size.y * 0.5, 0), size)
-		parts.append(
-			[KitBuildings.house(size, 30 + index, palette, closed, stone), house.transform]
+		var mesh: ArrayMesh = (
+			BlenderKit.house(size, 30 + index, palette, closed, stone)
+			if layout.target_art
+			else KitBuildings.house(size, 30 + index, palette, closed, stone)
 		)
+		parts.append([mesh, house.transform])
 	add_mesh(root, "Houses", KitWalls.merge(parts), palette, Vector3.ZERO)
 
 
