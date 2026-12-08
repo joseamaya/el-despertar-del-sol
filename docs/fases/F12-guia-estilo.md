@@ -1,8 +1,8 @@
 # F12 · Guía de estilo del arte objetivo (tarea 4)
 
 **Fecha:** 2026-12-07 · **Estado:** **aceptada** por el desarrollador (2026-12-07), con las
-recomendaciones de la sección 9. Quedan abiertas la pintura facial chanca (9.3) y las
-orejeras de Vicaquirao (9.4).
+recomendaciones de la sección 9. La pintura facial chanca (9.3) se decidió el mismo día:
+la franja en los ojos. Queda abierta la de las orejeras de Vicaquirao (9.4).
 Base: GDD §10, la prueba del reparto (`F12-prueba-reparto.md`), el canon de la ropa chanca
 (`F12-canon-ropa-chanca.md`) y `DECISIONS/0020` (caras por el camino (a)).
 
@@ -204,5 +204,5 @@ Las reglas de la tubería (`F12-tuberia-blender.md`) siguen igual:
 - **9.6:** la prueba de la silueta es criterio para aceptar cada personaje.
 
 **Abierto:**
-- **9.3:** la pintura facial se elige con las capturas de la semana 1.
+- **9.3:** decidido el 2026-12-07, con las capturas de la semana 1: (a), la franja oscura a la altura de los ojos (`F12-cabeza-chanca.md`).
 - **9.4:** Vicaquirao sigue sin orejeras mientras no se decida.

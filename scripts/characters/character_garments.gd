@@ -8,6 +8,8 @@ extends RefCounted
 const SKELETON: String = "GeneralSkeleton"
 const BODY: String = "Mannequin"
 const NODE: String = "Garments"
+## Material of the face that takes the look's skin colour.
+const SKIN: String = "skin"
 ## Colour of a surface whose material is not in the look: impossible to miss.
 const MISSING: Color = Color.MAGENTA
 
@@ -99,10 +101,13 @@ static func clothes_mesh(clothes: PackedScene, look: GarmentLook, skin: Skin) ->
 	return mesh
 
 
-## The look's colour for a material, or MISSING.
+## The look's colour for a material, or MISSING. A material named SKIN (the face) takes
+## the look's skin, so face and body always match.
 static func color_for(material: Material, look: GarmentLook) -> Color:
 	if material == null:
 		return MISSING
+	if material.resource_name == SKIN:
+		return look.skin
 	return look.colors.get(StringName(material.resource_name), MISSING)
 
 

@@ -3,6 +3,7 @@
 Canon (HISTORICAL_REFERENCES.md, F12 task 1): a wool unku (Cieza, Crónica, ch. XC), long
 hair in fine braids with wool cords that fall below the chin (ch. XC), and a band of wool
 cords wound round the head (game licence on ch. XCIII). The mantle is left for later.
+The face (style guide §5) covers the mannequin's smooth head: tools/blender/face.py.
 
 Only the clothes and the armature are exported: in Godot they hang from the skeleton of
 the UAL1 mannequin, whose 43 animations stay as they are. Weights are copied from the
@@ -17,6 +18,7 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+import face
 import kit_common
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -43,8 +45,13 @@ BAND_RINGS = 1
 CROTCH = 0.92
 
 HEAD_CENTRE = Vector((0.0, 0.02, 1.71))
-# A little over the skull, so the hair shows (the head reaches 1.83 m, 0.09 m wide).
-HEAD_RADII = Vector((0.112, 0.125, 0.135))
+# The hair cap's starting shape (the head reaches 1.83 m, 0.09 m wide); it is then fitted
+# over the skull, HAIR thick, by rays from SKULL_ORIGIN.
+HEAD_RADII = Vector((0.098, 0.122, 0.132))
+SKULL_ORIGIN = Vector((0.0, 0.0, 1.7))
+HAIR = 0.009
+# The band's height over the head centre: on the forehead, above the brows.
+BAND_Z = 0.058
 
 
 def build() -> None:
@@ -58,8 +65,10 @@ def build() -> None:
     armature.data.pose_position = "REST"
     unku = _unku()
     _skin_from_body(unku, body, armature, blend_below=CROTCH)
-    hair = _hair()
+    hair = _hair(face.body_tree(body))
     _skin_rigid(hair, armature, "Head")
+    head = face.build(body, face.FaceShape())
+    _skin_from_body(head, body, armature, blend_below=0.0)
     bpy.data.objects.remove(body, do_unlink=True)
 
 
@@ -118,17 +127,20 @@ def _unku() -> bpy.types.Object:
     return obj
 
 
-def _hair() -> bpy.types.Object:
+def _hair(tree) -> bpy.types.Object:
     """A cap of hair over the skull, braids that fall below the chin and the head band."""
     rand = kit_common.rng(SEED)
     bm = bmesh.new()
-    # Cap: a scaled sphere, with the face cut away.
+    # Cap: a sphere fitted over the skull (a little fuller at the back), the face cut away.
     cap = bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=9, radius=1.0)
     for v in cap["verts"]:
         v.co = Vector((v.co.x * HEAD_RADII.x, v.co.y * HEAD_RADII.y, v.co.z * HEAD_RADII.z)) + HEAD_CENTRE
+        d = (v.co - SKULL_ORIGIN).normalized()
+        skull = face.surface_distance(tree, SKULL_ORIGIN, d, (v.co - SKULL_ORIGIN).length - HAIR)
+        v.co = SKULL_ORIGIN + d * (skull + HAIR + 0.006 * max(0.0, d.y))
     face_cut = [
         v for v in cap["verts"]
-        if (v.co.z < HEAD_CENTRE.z + 0.035 and v.co.y < HEAD_CENTRE.y - 0.03) or v.co.z < HEAD_CENTRE.z - 0.1
+        if (v.co.z < HEAD_CENTRE.z + BAND_Z and v.co.y < HEAD_CENTRE.y - 0.03) or v.co.z < HEAD_CENTRE.z - 0.1
     ]
     bmesh.ops.delete(bm, geom=face_cut, context="VERTS")
     for f in bm.faces:
@@ -140,9 +152,9 @@ def _hair() -> bpy.types.Object:
         top = Vector((x, y, HEAD_CENTRE.z - 0.02))
         bottom = Vector((x * (1.25 if front else 0.9), y - (0.04 if front else -0.03), 1.5 if front else 1.42))
         _braid(bm, rand, top, bottom)
-    # The band sits on the brow, over the hair: the cap's width at that height plus a little.
-    _band(bm, HEAD_CENTRE + Vector((0.0, 0.0, 0.035)), 1.0, 0.018, 2, -0.12)
-    _band(bm, HEAD_CENTRE + Vector((0.0, 0.0, 0.062)), 0.95, 0.011, 3, -0.12)
+    # The band sits on the forehead, over the hair, fitted to the head all round.
+    _band(bm, tree, HEAD_CENTRE.z + BAND_Z, 0.014, 2, -0.12)
+    _band(bm, tree, HEAD_CENTRE.z + BAND_Z + 0.021, 0.009, 3, -0.12)
     return kit_common.new_object("Hair", bm, ["hair", "hair_cord", "cord", "cord_accent"])
 
 
@@ -171,16 +183,20 @@ def _diamond(bm, a: Vector, b: Vector, radius: float, material: int) -> None:
         f.material_index = material
 
 
-def _band(bm, centre: Vector, scale: float, tube: float, material: int, tilt: float) -> None:
-    """A ring of wound wool cord round the head, a little lower at the back."""
+def _band(bm, tree, z: float, tube: float, material: int, tilt: float) -> None:
+    """A ring of wound wool cord round the head, a little lower at the back, fitted over
+    the skull and the hair, so it neither floats nor sinks into the forehead."""
     ring_n, tube_n = 20, 5
     rows = []
     for i in range(ring_n):
         a = 2.0 * math.pi * i / ring_n
         c, s = math.cos(a), math.sin(a)
-        around = Vector((c * HEAD_RADII.x * scale, s * HEAD_RADII.y * scale, 0.0))
-        around.z = tilt * max(s, 0.0) * 0.15
         out = Vector((c, s, 0.0)).normalized()
+        zi = z + tilt * max(s, 0.0) * 0.15
+        centre = Vector((0.0, HEAD_CENTRE.y, zi))
+        skull = face.surface_distance(tree, centre, out, 0.09)
+        around = out * (skull + HAIR + tube * 0.6)
+        around.z = 0.0
         row = []
         for j in range(tube_n):
             b = 2.0 * math.pi * j / tube_n
