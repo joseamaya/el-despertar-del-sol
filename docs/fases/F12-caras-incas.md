@@ -1,6 +1,6 @@
 # F12 · Las cabezas de Cusi y Vicaquirao (semana 1, tarea 5)
 
-**Fecha:** 2026-12-07 · **Estado:** hecha, **pendiente de tu decisión** (sección 5).
+**Fecha:** 2026-12-07 · **Estado:** hecha, **pendiente de tu decisión** (sección 6).
 Base: la cara del chanca (`F12-cabeza-chanca.md`), que decidiste seguir el 2026-12-07, y la
 guía de estilo (`F12-guia-estilo.md`, §4 y §5).
 
@@ -27,7 +27,7 @@ la cabeza nueva. Arriba de frente; abajo de perfil.
 | **Cara** | Joven: cejas y mentón suaves, nariz fina | Veterano: cejas marcadas, nariz ancha, pómulos, mentón y mandíbula más fuertes, ojos más estrechos |
 | **Llauto** (GDD §5.1) | Tres vueltas finas de cordón: granate, amarillo y granate | Igual, en casi negro y rojo |
 | **Orejeras de oro** | Sí (fila de las orejeras, F9) | No (guía, decisión 9.4) |
-| **Pelo** | Corto, negro | Corto, con canas (guía §4, propuesta) |
+| **Pelo** | Corto, negro (ver §5) | Corto, con canas (guía §4, propuesta; ver §5) |
 | **Triángulos** | 1092 (cara 324, el resto pelo, llauto y orejeras) | 1012 |
 
 - **Los colores** son los de su aspecto de hoy (guía §3), en `cusi_cabeza.tres` y
@@ -70,14 +70,54 @@ hoy, quitando el llauto y las orejeras de piezas. Integrarlo es parte de vestirl
 script de captura (salían en pose T). Apunta tus horas de revisión para el informe de la
 tarea 10.
 
-## 5. Lo que tienes que decidir
+## 5. El pelo y el tocado de los incas: lo que dicen las fuentes
 
-1. **El pelo corto de los incas.** Es una propuesta mía, sin canon registrado:
-   - **(a)** lo dejo como propuesta y busco en las crónicas cómo llevaban el pelo los incas
-     antes de registrarlo. **Lo recomiendo,** por la regla 4 de `AGENTS.md`: no se inventan
-     datos históricos;
-   - **(b)** lo registras ya como licencia del juego;
-   - **(c)** otro peinado.
+Buscado a petición tuya (2026-12-07).
+- **Lo leído:** Garcilaso, *Comentarios reales*, lib. I, caps. XXII («Insignias favorables
+  que el Inca dió a los suyos») y XXIII («Otras insignias mas favorables»), en la ed. de
+  1800 de Wikisource.
+- **Comprobado por mí en el texto:** los pasajes de la tabla.
+- **No leído:** Cobo y Guamán Poma.
+
+| Elemento | Qué dice | Fuente |
+| --- | --- | --- |
+| **Pelo del Inca y su linaje** | Manco Cápac y sus descendientes «andaban tresquilados, y no traian mas de un dedo de cabello», cortado con navajas de pedernal | Garcilaso, I-XXII |
+| **Insignias reales** | El llautu, el trasquilado y las orejas horadadas eran «insignias de la persona real» | Garcilaso, I-XXII |
+| **El llautu del Inca** | Una trenza «de muchas colores», de un dedo de ancho y algo menos de grueso, que daba «quatro ó cinco bueltas» a la cabeza, como una guirnalda | Garcilaso, I-XXII |
+| **El llautu de los vasallos** | Se les concedió, pero «de un color solo y que fuese negro» | Garcilaso, I-XXII |
+| **El pelo de los vasallos** | Cada nación con su forma de pelo, para distinguirse: coleta a la oreja, a media oreja o más corta, pero nadie tan corto como el Inca | Garcilaso, I-XXII |
+| **Las orejeras de los vasallos** | Agujero que no llegase a la mitad del del Inca, y cosas distintas en él según la nación | Garcilaso, I-XXIII |
+| **La borla** | La del Inca, colorada, de sien a sien; la del príncipe heredero, amarilla y menor | Garcilaso, I-XXIII |
+
+**Una cautela:** Garcilaso escribe en 1609 y atribuye las insignias a Manco Cápac, un
+origen mítico. Llevarlo a 1438 es una inferencia, como con Cieza y los chancas.
+
+### 5.1. Lo que propongo
+
+**Para registrar como «Según los cronistas»:**
+1. **Cusi, del linaje del Inca, lleva el pelo muy corto,** de un dedo. Es lo que ya tiene la
+   cabeza nueva (9 mm), así que no cambia nada.
+2. **El llautu de Cusi, una trenza de muchos colores en cuatro o cinco vueltas.** Cambiaría
+   la cabeza nueva, que tiene tres vueltas y dos colores, por cuatro o cinco vueltas de
+   colores alternos. Los colores concretos serían licencia; propongo los de su aspecto de
+   hoy, granate y amarillo, con negro y blanco.
+3. **Cusi sin borla en el Capítulo I.** La borla colorada es del Inca, y la amarilla del
+   heredero, que es Urco. Encaja con lo que ya está en la guía (§8: nada de lujo imperial).
+
+**Depende de ti: el pelo y el llautu de Vicaquirao.** Las fuentes leídas no dicen si es del
+linaje del Inca.
+- **(a)** **Si es de linaje inca:** pelo muy corto y llautu de colores, como Cusi.
+- **(b)** **Si no lo es:** llautu negro de un solo color y pelo algo más largo, por ejemplo a
+  media oreja. Es lo que dice Garcilaso de los vasallos honrados. Encaja con que hoy no
+  lleve orejeras.
+- Lo recomiendo, pero no me toca decidirlo: es canon (regla 4).
+
+Con tu respuesta añado las filas a `HISTORICAL_REFERENCES.md`, ajusto las cabezas y paso
+`canon-check`.
+
+## 6. Lo que tienes que decidir
+
+1. **El canon de la sección 5.1:** los puntos 1 a 3, y la opción de Vicaquirao.
 2. **Las caras:** si te valen así, o quieres más diferencia entre Cusi y Vicaquirao (por
    ejemplo, una cicatriz o arrugas en Vicaquirao).
 3. **El siguiente paso:** su ropa en Blender, el unku, la manta y la bolsa, para que dejen
