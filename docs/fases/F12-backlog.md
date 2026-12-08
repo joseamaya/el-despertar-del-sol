@@ -1,6 +1,6 @@
 # F12 · Arte objetivo — backlog
 
-**Estado:** propuesto (2026-12-07), pendiente de que lo apruebe el desarrollador. Empieza en
+**Estado:** aprobado por el desarrollador (2026-12-07, merge del #162). Empieza en
 paralelo con el cierre de F11 (`DECISIONS/0022`).
 
 - **Criterio de salida (GDD §15, `DECISIONS/0020`):** Cusi, Vicaquirao, el guerrero chanca,
@@ -33,8 +33,8 @@ reparte (`0021`).
 | # | Tarea | Estado |
 | --- | --- | --- |
 | **Semana 0** | | |
-| 1 | **El canon de la ropa chanca:** buscar lo que dicen las fuentes de su ropa, tocado, armas y colores (Bauer, Kellett y Aráoz, *The Chanka*, 2010, si se puede consultar; si no, las crónicas ya leídas). Propuesta de lo que se registra como «Según los cronistas» y lo que queda como licencia, con `canon-check`. **Decides tú** | **Propuesta** (2026-12-07): `F12-canon-ropa-chanca.md`. Unku y manto de lana, trenzas finas con cordones (Cieza XC) y tocado por nación (Cieza XCIII); la forma del tocado, la piel de puma del capitán y los colores, licencia. *The Chanka* (2010), leído: no añade fuentes sobre la ropa y confirma la piel de puma como costumbre de fiesta. Falta tu decisión |
-| 2 | **La tubería de Blender:** un script sin ventana que genera una pieza, la exporta a `.glb` y la importa en Godot; dónde viven los scripts (`tools/blender/`) y los `.glb` (Git LFS); cómo se vuelven a generar y qué se prueba (medidas, polígonos, que encaje con el esqueleto). La CI no necesita Blender: usa los `.glb` guardados | Pendiente |
+| 1 | **El canon de la ropa chanca:** buscar lo que dicen las fuentes de su ropa, tocado, armas y colores (Bauer, Kellett y Aráoz, *The Chanka*, 2010, si se puede consultar; si no, las crónicas ya leídas). Propuesta de lo que se registra como «Según los cronistas» y lo que queda como licencia, con `canon-check`. **Decides tú** | **Hecha** (2026-12-07, aprobada): `F12-canon-ropa-chanca.md` y ocho filas en `HISTORICAL_REFERENCES.md`. Unku y manto de lana, trenzas finas con cordones (Cieza XC) y tocado por nación (Cieza XCIII); la forma del tocado, la piel de puma del capitán y los colores, licencia. *The Chanka* (2010), leído: no añade fuentes sobre la ropa y confirma la piel de puma como costumbre de fiesta. |
+| 2 | **La tubería de Blender:** un script sin ventana que genera una pieza, la exporta a `.glb` y la importa en Godot; dónde viven los scripts (`tools/blender/`) y los `.glb` (Git LFS); cómo se vuelven a generar y qué se prueba (medidas, polígonos, que encaje con el esqueleto). La CI no necesita Blender: usa los `.glb` guardados | **Hecha** (2026-12-07): `F12-tuberia-blender.md`. Materiales con nombre de color de la paleta; `KitGlb` los funde en una malla con colores de vértice (una llamada de dibujo). Pirca de prueba, 312 triángulos, igual byte a byte en cada generación |
 | 3 | **La prueba del reparto:** una casa con techo de ichu y el chanca vestido sobre el esqueleto de UAL1, junto a lo de hoy, con capturas en el juego, polígonos, draw calls y FPS. Con ella decides si el reparto vale (`0020`, «Pendiente») | Pendiente |
 | 4 | **La guía de estilo (borrador):** referencias, paleta con valores, polígonos por personaje y por pieza, colores planos o textura pintada, siluetas por facción, cómo se ven las caras. Sale de la prueba 3. **Decides tú**; se enlaza desde el GDD §10 | Pendiente |
 | **Semana 1** | | |
