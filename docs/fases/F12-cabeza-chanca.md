@@ -41,7 +41,7 @@ mejilla, (c) sin pintura.
 
 ## 3. Cómo está hecha
 
-`tools/blender/face.py`, un módulo que servirá también para Cusi y Vicaquirao:
+`tools/blender/head.py` (se llamaba `face.py` en esta tarea; ver `F12-caras-incas.md`), un módulo que sirve también para Cusi y Vicaquirao:
 
 - **Una capa sobre la cara del maniquí:**
   - se lanzan rayos desde dentro de la cabeza, y cada vértice queda 4 mm por fuera, así que
