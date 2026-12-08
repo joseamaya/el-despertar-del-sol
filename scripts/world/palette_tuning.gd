@@ -64,6 +64,10 @@ extends Resource
 @export_range(1.0, 89.0, 0.5, "suffix:°") var sun_elevation_deg: float = 14.0
 ## Compass direction the light comes from, around the Y axis.
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var sun_azimuth_deg: float = 60.0
+## F12 task 7: the sun rises this much while the level opens, ending at its elevation
+## (0: it stays put). Shadows are drawn every frame anyway: it costs nothing.
+@export_range(0.0, 20.0, 0.5, "suffix:°") var sunrise_deg: float = 0.0
+@export_range(1.0, 300.0, 1.0, "suffix:s") var sunrise_seconds: float = 60.0
 @export var ambient_color: Color = Color(0.55, 0.6, 0.7)
 @export_range(0.0, 2.0, 0.05) var ambient_energy: float = 0.5
 ## Share of the ambient light taken from the sky instead of `ambient_color` (0..1). The
@@ -90,3 +94,14 @@ extends Resource
 @export_range(0.0, 2.0, 0.05) var glow_intensity: float = 0.4
 @export_range(0.0, 1.0, 0.01) var glow_bloom: float = 0.05
 @export_range(0.0, 4.0, 0.05) var glow_threshold: float = 1.0
+
+@export_group("Grade")
+## F12 task 7: how the image is graded. The defaults leave it as before the task.
+## Tone curve: Filmic (as before) or AgX, which keeps the warm highlights from going yellow.
+@export_enum("Filmic:2", "AgX:4") var tonemapper: int = 2
+@export_range(0.25, 4.0, 0.05) var exposure: float = 1.0
+## Contrast and saturation of the final image (1: untouched). Cheap on Mobile.
+@export_range(0.5, 2.0, 0.01) var contrast: float = 1.0
+@export_range(0.0, 2.0, 0.01) var saturation: float = 1.0
+## How much the fog glows towards the sun: the valley mist lit from behind (0: none).
+@export_range(0.0, 1.0, 0.01) var fog_sun_scatter: float = 0.0

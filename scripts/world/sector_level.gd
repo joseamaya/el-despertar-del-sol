@@ -137,6 +137,7 @@ func _build_light() -> void:
 	# In world space, not in the rotated sector: the palette azimuth is a real compass
 	# direction (60° = from the east-south-east, a dawn sun).
 	add_child(sun)
+	PaletteMaterials.rise_sun(palette, sun)
 	var fill: DirectionalLight3D = PaletteMaterials.fill_light(palette)
 	if fill != null:
 		add_child(fill)

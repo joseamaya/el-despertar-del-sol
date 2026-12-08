@@ -65,7 +65,8 @@ static func environment_for(palette: PaletteTuning) -> Environment:
 	env.ambient_light_color = palette.ambient_color
 	env.ambient_light_sky_contribution = palette.ambient_sky_contribution
 	env.ambient_light_energy = palette.ambient_energy
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_mode = palette.tonemapper as Environment.ToneMapper
+	env.tonemap_exposure = palette.exposure
 	env.fog_enabled = true
 	env.fog_light_color = palette.fog_color
 	env.fog_density = palette.fog_density
@@ -76,6 +77,10 @@ static func environment_for(palette: PaletteTuning) -> Environment:
 	env.glow_intensity = palette.glow_intensity
 	env.glow_bloom = palette.glow_bloom
 	env.glow_hdr_threshold = palette.glow_threshold
+	env.fog_sun_scatter = palette.fog_sun_scatter
+	env.adjustment_enabled = palette.contrast != 1.0 or palette.saturation != 1.0
+	env.adjustment_contrast = palette.contrast
+	env.adjustment_saturation = palette.saturation
 	return env
 
 
@@ -95,6 +100,24 @@ static func apply_sun(palette: PaletteTuning, sun: DirectionalLight3D) -> void:
 			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		_:
 			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+
+
+## Starts the sun `sunrise_deg` lower and raises it to its elevation over
+## `sunrise_seconds` (a dawn under way). The sun must be in the tree. Null without a rise.
+static func rise_sun(palette: PaletteTuning, sun: DirectionalLight3D) -> Tween:
+	if palette.sunrise_deg <= 0.0:
+		return null
+	sun.rotation_degrees.x = -maxf(palette.sun_elevation_deg - palette.sunrise_deg, 1.0)
+	var tween: Tween = sun.create_tween()
+	(
+		tween
+		. tween_property(
+			sun, "rotation_degrees:x", -palette.sun_elevation_deg, palette.sunrise_seconds
+		)
+		. set_trans(Tween.TRANS_SINE)
+		. set_ease(Tween.EASE_OUT)
+	)
+	return tween
 
 
 ## Direction towards the sun (unit vector, world space) for the palette.
@@ -118,5 +141,7 @@ static func fill_light(palette: PaletteTuning) -> DirectionalLight3D:
 		-palette.fill_elevation_deg, palette.sun_azimuth_deg + 180.0, 0.0
 	)
 	fill.shadow_enabled = false
+	# Light only: as a sky light it would draw a second, dark sun disc in the sky.
+	fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	fill.light_specular = 0.0
 	return fill
