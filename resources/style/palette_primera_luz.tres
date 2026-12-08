@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PaletteTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/palette_tuning.gd" id="1_oaqe0"]
+
+[resource]
+script = ExtResource("1_oaqe0")
+ground_mix = 0.5
+shadow_splits = 2
+sky_top = Color(0.36, 0.42, 0.62, 1)
+sky_horizon = Color(0.92, 0.66, 0.6, 1)
+fog_color = Color(0.8, 0.7, 0.68, 1)
+fog_density = 0.002
+fog_height = -40.0
+fog_height_density = 0.06
+sun_color = Color(1, 0.62, 0.45, 1)
+sun_energy = 1.0
+sun_elevation_deg = 5.0
+sun_azimuth_deg = 70.0
+sun_halo_deg = 35.0
+ambient_color = Color(0.62, 0.56, 0.6, 1)
+ambient_energy = 0.6
+fill_color = Color(0.6, 0.62, 0.78, 1)
+fill_energy = 0.25
+fog_sun_scatter = 0.5
+glow_enabled = true
+glow_intensity = 0.4
+tonemapper = 4
+saturation = 1.1
+exposure = 1.25
+contrast = 1.05
+sunrise_deg = 3.0

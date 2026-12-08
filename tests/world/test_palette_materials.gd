@@ -78,7 +78,14 @@ func test_carmenca_keeps_the_walk_budget_options() -> void:
 
 
 func test_every_palette_resource_loads() -> void:
-	for name: String in ["amanecer_calido", "altura_fria", "contraste"]:
+	for name: String in [
+		"amanecer_calido",
+		"altura_fria",
+		"contraste",
+		"amanecer_frente",
+		"amanecer_rasante",
+		"primera_luz",
+	]:
 		var p := load("res://resources/style/palette_%s.tres" % name) as PaletteTuning
 		assert_object(p).is_not_null()
 
@@ -89,6 +96,8 @@ func test_fill_light_is_off_by_default_and_never_casts_shadows() -> void:
 	p.fill_energy = 0.3
 	var fill := PaletteMaterials.fill_light(p)
 	assert_bool(fill.shadow_enabled).is_false()
+	# Not a sky light: it would draw a second, dark sun disc (F12 task 7).
+	assert_int(fill.sky_mode).is_equal(DirectionalLight3D.SKY_MODE_LIGHT_ONLY)
 	# Opposite the sun in azimuth.
 	assert_float(fill.rotation_degrees.y).is_equal_approx(p.sun_azimuth_deg + 180.0, 0.01)
 	fill.free()
@@ -116,3 +125,52 @@ func test_glow_and_sky_ambient_follow_the_palette() -> void:
 	assert_bool(env.glow_enabled).is_true()
 	assert_float(env.glow_intensity).is_equal_approx(0.2, 0.001)
 	assert_float(env.ambient_light_sky_contribution).is_equal_approx(0.3, 0.001)
+
+
+func test_the_grade_defaults_leave_the_image_as_before() -> void:
+	var env: Environment = PaletteMaterials.environment_for(PaletteTuning.new())
+	assert_int(env.tonemap_mode).is_equal(Environment.TONE_MAPPER_FILMIC)
+	assert_float(env.tonemap_exposure).is_equal_approx(1.0, 0.001)
+	assert_bool(env.adjustment_enabled).is_false()
+	assert_float(env.fog_sun_scatter).is_equal_approx(0.0, 0.001)
+
+
+func test_the_grade_follows_the_palette() -> void:
+	var p := PaletteTuning.new()
+	p.tonemapper = Environment.TONE_MAPPER_AGX
+	p.exposure = 1.3
+	p.contrast = 1.1
+	p.saturation = 1.15
+	p.fog_sun_scatter = 0.4
+	var env: Environment = PaletteMaterials.environment_for(p)
+	assert_int(env.tonemap_mode).is_equal(Environment.TONE_MAPPER_AGX)
+	assert_float(env.tonemap_exposure).is_equal_approx(1.3, 0.001)
+	assert_bool(env.adjustment_enabled).is_true()
+	assert_float(env.adjustment_contrast).is_equal_approx(1.1, 0.001)
+	assert_float(env.adjustment_saturation).is_equal_approx(1.15, 0.001)
+	assert_float(env.fog_sun_scatter).is_equal_approx(0.4, 0.001)
+
+
+func test_the_sun_stays_put_without_a_sunrise() -> void:
+	var p := PaletteTuning.new()
+	var sun: DirectionalLight3D = auto_free(DirectionalLight3D.new())
+	add_child(sun)
+	PaletteMaterials.apply_sun(p, sun)
+	assert_object(PaletteMaterials.rise_sun(p, sun)).is_null()
+	assert_float(sun.rotation_degrees.x).is_equal_approx(-p.sun_elevation_deg, 0.01)
+
+
+func test_the_sun_rises_to_its_elevation() -> void:
+	var p := PaletteTuning.new()
+	p.sun_elevation_deg = 10.0
+	p.sunrise_deg = 4.0
+	p.sunrise_seconds = 0.3
+	var sun: DirectionalLight3D = auto_free(DirectionalLight3D.new())
+	add_child(sun)
+	PaletteMaterials.apply_sun(p, sun)
+	var tween: Tween = PaletteMaterials.rise_sun(p, sun)
+	assert_float(sun.rotation_degrees.x).is_equal_approx(-6.0, 0.01)
+	await tween.finished
+	assert_float(sun.rotation_degrees.x).is_equal_approx(-10.0, 0.01)
+	# The azimuth does not move.
+	assert_float(sun.rotation_degrees.y).is_equal_approx(p.sun_azimuth_deg, 0.01)
