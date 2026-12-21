@@ -1,10 +1,10 @@
 class_name MenuParts
 extends RefCounted
 ## Controls shared by the menus (pause, title, settings; F4 task 8, F8 task 2): labels,
-## buttons and the dark panel, with the same sizes and colours. Every text goes through
-## tr().
+## buttons and the dark panel, with the same sizes and colours, dressed with tocapus
+## (F12 task 8). Every text goes through tr().
 
-const PANEL := Color(0.1, 0.075, 0.06, 0.95)
+const MARGIN: int = 32
 
 
 static func label(key: StringName, size: int, colour: Color) -> Label:
@@ -20,6 +20,7 @@ static func button(key: StringName) -> Button:
 	out.text = TranslationServer.translate(key)
 	out.add_theme_font_size_override(&"font_size", 26)
 	out.custom_minimum_size = Vector2(0.0, 52.0)
+	TocapuParts.dress_button(out)
 	return out
 
 
@@ -30,15 +31,8 @@ static func panel(root: Control, width: float) -> VBoxContainer:
 	root.add_child(centre)
 	var box := PanelContainer.new()
 	box.custom_minimum_size = Vector2(width, 0.0)
-	var style := StyleBoxFlat.new()
-	style.bg_color = PANEL
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(32)
-	box.add_theme_stylebox_override(&"panel", style)
 	centre.add_child(box)
-	var pages := VBoxContainer.new()
-	box.add_child(pages)
-	return pages
+	return TocapuParts.banded(box, 0, MARGIN)
 
 
 ## The build's version line, for testers' reports (F5 task 5).

@@ -16,6 +16,9 @@ const STAMINA_WARN_BLINKS: int = 3
 const STAMINA_WARN_BLINK_TIME: float = 0.08
 ## How long a new objective stays up out of combat (in combat it stays).
 const OBJECTIVE_TIME: float = 7.0
+## The tocapu beside the player's bars: as tall as both (see hud.tscn), and its gap.
+const CAP_SIDE: float = 38.0
+const CAP_GAP: float = 10.0
 ## Banner text of each SliceStep.Act, in order.
 const ACT_KEYS: Array[StringName] = [
 	&"SLICE_ACT_OPENING",
@@ -83,6 +86,7 @@ func _ready() -> void:
 	message_panel.visible = false
 	target_panel.visible = false
 	_build_objective()
+	_dress_bars()
 	reticle.visible = false
 	if arena != null:
 		arena.player_defeated.connect(_show_message.bind(&"HUD_DEFEAT"))
@@ -140,6 +144,13 @@ func _update_target() -> void:
 		if not camera.is_position_behind(point):
 			reticle.position = camera.unproject_position(point)
 			reticle.visible = true
+
+
+## A stone frame on each bar and one tocapu beside the player's (F12 task 8).
+func _dress_bars() -> void:
+	for bar: Control in [health_bar, stamina_bar, target_posture_bar, target_health_bar]:
+		TocapuParts.frame(bar)
+	TocapuParts.cap(health_bar, CAP_SIDE, CAP_GAP)
 
 
 func is_showing_objective() -> bool:

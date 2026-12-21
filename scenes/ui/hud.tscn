@@ -53,7 +53,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/margin_left = 24
+theme_override_constants/margin_left = 72
 theme_override_constants/margin_bottom = 24
 
 [node name="Bars" type="VBoxContainer" parent="Root/PlayerBars" unique_id=1735225137]
