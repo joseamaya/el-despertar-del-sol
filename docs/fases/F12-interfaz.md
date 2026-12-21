@@ -1,7 +1,8 @@
 # F12 · La interfaz con tocapus (semana 3, tarea 8)
 
-**Fecha:** 2026-12-21 · **Estado:** hecha, pendiente de tu prueba en el juego y de dos
-decisiones (§5). Mientras no elijas, queda la variante **cuadros**.
+**Fecha:** 2026-12-21 · **Estado:** hecha, pendiente de tu prueba en el juego y de la
+fila del canon (§5). **Elegiste cuadros** (2026-12-21); anidado y escalonado se conservan
+como alternativas en `UiStyle`.
 
 ## 1. Qué cambia
 
@@ -84,7 +85,7 @@ Cambiar de variante es un campo (`motif`) de `resources/ui/ui_style.tres`.
 
 ## 5. Lo que decides tú
 
-1. **La variante del dibujo:** cuadros, anidado o escalonado.
+1. **La variante del dibujo:** decidido, cuadros (2026-12-21).
 2. **El registro en el canon.** Propongo esta fila en `HISTORICAL_REFERENCES.md`; no la he
    añadido:
 
