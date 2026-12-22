@@ -1,8 +1,8 @@
 # F13 · Apo Mayta (tarea 7)
 
 **Fecha:** 2026-12-22 · **Estado:** hecho, pendiente de tu prueba en el juego. **Elegiste
-los colores B, lana y granate** (2026-12-22). Faltan por aprobar las dos filas del registro
-(§3).
+los colores B, lana y granate** (2026-12-22). Las dos filas del registro (§3),
+añadidas con tu visto bueno.
 
 ## 1. Cómo se ve
 
@@ -47,10 +47,9 @@ corto son del linaje del Inca, y el negro de un color, de los vasallos. El regis
 Apo Mayta de noble inca (las orejeras, F9), y eso encaja con B. Ninguna fuente leída describe
 su ropa.
 
-**Filas propuestas para `HISTORICAL_REFERENCES.md`,** pendientes de tu visto bueno:
+**Filas añadidas a `HISTORICAL_REFERENCES.md`** con tu visto bueno (2026-12-22):
 1. «Apo Mayta, noble inca: pelo muy corto y llautu de cuatro colores (granate, amarillo,
-   negro y lana clara)» — licencia
-   del juego apoyada en Garcilaso, I-XXII, y en la fila de las orejeras.
+   negro y lana clara)» — licencia del juego apoyada en Garcilaso, I-XXII, y en la fila de las orejeras.
 2. «Manta de Apo Mayta: bajo el brazo izquierdo y anudada en el hombro derecho» —
    interpretación de diseño con prendas documentadas, sin fuente consultada; revisar con
    especialista.
