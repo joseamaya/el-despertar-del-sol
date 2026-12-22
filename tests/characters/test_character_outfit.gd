@@ -11,6 +11,7 @@ const LOOKS: String = "res://resources/characters"
 ## A look of pieces, fixed here: the game's own move to clothes from Blender (F14).
 const PIECES: String = "res://tests/characters/fixtures/piece_look.tres"
 const SCENE: String = "res://scenes/levels/carmenca.tscn"
+const WARRIOR: String = "res://scenes/enemies/chanca_warrior.tscn"
 
 
 func _model() -> Node3D:
@@ -160,6 +161,43 @@ func test_carmenca_characters_wear_their_looks() -> void:
 		assert_int(_outfits(root.get_node(path) as Node3D).size()).is_equal(0)
 	var allies := runner.find_child("SupportAllies") as SupportAllies
 	assert_object(allies.tuning.look).is_same(load(LOOKS.path_join("comunero.tres")))
+
+
+## The weapons shown on `model`.
+func _weapons(model: Node3D) -> Array[WeaponModel]:
+	var out: Array[WeaponModel] = []
+	for node: Node in _skeleton(model).find_children("*", "MeshInstance3D", true, false):
+		if node is WeaponModel:
+			out.append(node as WeaponModel)
+	return out
+
+
+## F14 task 3: a look can bring its weapon, in the right hand and only while it is worn.
+func test_the_look_brings_its_weapon() -> void:
+	var model: Node3D = _model()
+	var armed := load(LOOKS.path_join("armed_comunero.tres")) as CharacterLook
+	assert_object(armed.weapon).is_not_null()
+	CharacterOutfit.apply(model, armed)
+	CharacterOutfit.apply(model, armed)
+	assert_int(_weapons(model).size()).is_equal(1)
+	var held: WeaponModel = _weapons(model)[0]
+	assert_object(held.mesh).is_same(WeaponModel.mesh_for(armed.weapon))
+	var socket := held.get_parent() as BoneAttachment3D
+	assert_str(socket.bone_name).is_equal("RightHand")
+	CharacterOutfit.apply(model, load(LOOKS.path_join("comunero.tres")) as CharacterLook)
+	assert_int(_weapons(model).size()).is_equal(0)
+
+
+## F14 task 3: an armed ally wears a warrior's body, whose hand already holds the Chanka
+## club: the champi takes its place instead of overlapping it.
+func test_the_look_replaces_the_weapon_of_the_scene() -> void:
+	var warrior := auto_free((load(WARRIOR) as PackedScene).instantiate()) as EnemyController
+	var armed := load(LOOKS.path_join("armed_comunero.tres")) as CharacterLook
+	(warrior.get_node(^"Outfit") as CharacterOutfit).look = armed
+	add_child(warrior)
+	var weapons: Array[WeaponModel] = _weapons(warrior.get_node(^"Visual/Model") as Node3D)
+	assert_int(weapons.size()).is_equal(1)
+	assert_object(weapons[0].mesh).is_same(WeaponModel.mesh_for(armed.weapon))
 
 
 ## F10 task 1: the mannequin is imported with levels of detail, so far characters cost a

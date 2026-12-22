@@ -12,3 +12,5 @@ extends Resource
 ## the colours of `garments`, along with any parts (accessories).
 @export var clothes: PackedScene
 @export var garments: GarmentLook
+## The weapon in the right hand; none leaves the one the scene gives, if any.
+@export var weapon: WeaponLook

@@ -9,6 +9,11 @@ const BODY: String = "Mannequin"
 const PREFIX: String = "Outfit_"
 ## The node holding all the pieces.
 const PIECES: String = PREFIX + "Pieces"
+## The socket holding the look's weapon when the scene has none of its own.
+const WEAPON: String = PREFIX + "Weapon"
+const WEAPON_BONE: StringName = &"RightHand"
+## Where the hand grips, as in the warriors' scenes.
+const WEAPON_GRIP: Vector3 = Vector3(0.0, 0.08, 0.0)
 
 ## Built once per look and shared by everyone who wears it (F11 task 8: dressing five allies
 ## and three Chancas in one frame rebuilt the same mesh eight times, a ~30 ms hitch as a fight
@@ -48,6 +53,8 @@ static func apply(model: Node3D, look: CharacterLook) -> void:
 		CharacterGarments.apply(model, look.clothes, look.garments)
 	else:
 		CharacterGarments.undress(skeleton)
+	if look.weapon != null:
+		_arm(skeleton, look.weapon)
 	if look.parts.is_empty():
 		return
 	if not _meshes.has(look):
@@ -61,6 +68,25 @@ static func apply(model: Node3D, look: CharacterLook) -> void:
 	skeleton.add_child(outfit)
 	outfit.skin = _skins[look]
 	outfit.skeleton = outfit.get_path_to(skeleton)
+
+
+## Puts `weapon` in the right hand: in the place of the scene's own weapon, or in a new socket.
+static func _arm(skeleton: Skeleton3D, weapon: WeaponLook) -> void:
+	for node: Node in skeleton.find_children("*", "BoneAttachment3D", false, false):
+		if (node as BoneAttachment3D).bone_name != String(WEAPON_BONE):
+			continue
+		for held: Node in node.find_children("*", "MeshInstance3D", true, false):
+			if held is WeaponModel:
+				(held as WeaponModel).look = weapon
+				return
+	var socket := BoneAttachment3D.new()
+	socket.name = WEAPON
+	socket.bone_name = WEAPON_BONE
+	var model := WeaponModel.new()
+	model.look = weapon
+	model.position = WEAPON_GRIP
+	socket.add_child(model)
+	skeleton.add_child(socket)
 
 
 ## The pieces of `look` in one mesh, posed at the skeleton's rest, coloured per vertex and

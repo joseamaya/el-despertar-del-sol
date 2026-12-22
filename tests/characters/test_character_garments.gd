@@ -43,6 +43,22 @@ const PIECES: Array[Array] = [
 		preload("res://assets/characters/f12/comunero_ropa.glb"),
 		preload("res://resources/characters/garments/comunero_ropa.tres"),
 	],
+	[
+		preload("res://assets/characters/f12/armado_ropa.glb"),
+		preload("res://resources/characters/garments/armado_ropa.tres"),
+	],
+	[
+		preload("res://assets/characters/f12/leal_ropa.glb"),
+		preload("res://resources/characters/garments/leal_ropa.tres"),
+	],
+	[
+		preload("res://assets/characters/f12/anciano_ropa.glb"),
+		preload("res://resources/characters/garments/anciano_ropa.tres"),
+	],
+	[
+		preload("res://assets/characters/f12/refugiado_ropa.glb"),
+		preload("res://resources/characters/garments/refugiado_ropa.tres"),
+	],
 ]
 
 
