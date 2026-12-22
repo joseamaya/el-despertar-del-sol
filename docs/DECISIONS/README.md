@@ -29,3 +29,4 @@ que la cite.
 | 0021 | El Capítulo I, como vista previa, para quienes jugaron la 0.2 | Aceptada |
 | 0022 | F12 empieza en paralelo con el cierre de F11 | Aceptada |
 | 0023 | El arte objetivo llega a las zonas clave del Capítulo I | Aceptada |
+| 0024 | La gente y el kit de Blender, en el resto del Capítulo I | Aceptada |

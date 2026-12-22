@@ -1,7 +1,6 @@
 # 0024 · La gente y el kit de Blender, en el resto del Capítulo I
 
-**Fecha:** 2026-12-22 · **Estado:** aceptada (decidida por el desarrollador); falta decidir en
-qué fase va
+**Fecha:** 2026-12-22 · **Estado:** aceptada (decidida por el desarrollador)
 
 ## Contexto
 - **Lo que pedía `0023`:** con lo medido en el centro, decidir si el arte objetivo sigue por el
@@ -21,14 +20,16 @@ qué fase va
 **Quedan fuera:** la luz nueva de cada nivel, y las piezas que siguen en código (canal, corral,
 poza, huaca, maíz, ichu, arbusto y llama).
 
+**Va en una fase propia:** F14 · Gente y kit, de una semana. La prueba de la demo pasa a F15
+(cambia lo que decía `0023`).
+
 ## Consecuencias
 - **Va antes de la prueba de la demo,** para que los probadores no juzguen el arte provisional.
 - **La ropa de mujer** pide canon y decisión propios, como la chanca (`0020`).
 - **Los FPS de esos niveles** con el kit están sin medir: se miden al encenderlo.
 
-## Pendiente
-- **La fase:** una propia o dentro de F14. Con eso se cambian el GDD §15 y `AGENTS.md`, al cerrar
-  F13. No se empieza antes.
+- **El GDD §15** ya recoge las dos fases. `AGENTS.md` cambia de fase al cerrar F13; F14 no se
+  empieza antes, y empieza por su backlog, para aprobar.
 
 ## Cuándo revisarla
 Después de la prueba de la demo: si los probadores echan en falta la luz o las piezas que quedan
