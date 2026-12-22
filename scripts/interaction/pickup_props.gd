@@ -33,12 +33,13 @@ func is_lying(marker: StringName) -> bool:
 func _build() -> void:
 	for i: int in markers.size():
 		var marker: StringName = markers[i]
+		var mesh: ArrayMesh = (
+			BlenderKit.prop(kind, seed + i, level.palette)
+			if level.layout.target_art
+			else KitProps.piece(kind, seed + i, level.palette)
+		)
 		var piece: MeshInstance3D = SectorBuilder.add_mesh(
-			self,
-			String(marker),
-			KitProps.piece(kind, seed + i, level.palette),
-			level.palette,
-			Vector3.ZERO
+			self, String(marker), mesh, level.palette, Vector3.ZERO
 		)
 		piece.global_position = level.marker_position(marker)
 		piece.rotation.y = float(i) * 1.3

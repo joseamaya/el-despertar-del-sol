@@ -30,7 +30,12 @@ static func build(root: Node3D, layout: SectorLayout, palette: PaletteTuning) ->
 		i += 1
 	for shrine: Vector3 in layout.shrines:
 		var xf: Transform3D = _place(layout, shrine)
-		parts.append([KitBuildings.standing_huaca(400 + i, palette), xf])
+		var mesh: ArrayMesh = (
+			BlenderKit.standing_huaca(palette)
+			if layout.target_art
+			else KitBuildings.standing_huaca(400 + i, palette)
+		)
+		parts.append([mesh, xf])
 		_shrine_colliders(root, xf)
 		i += 1
 	if not parts.is_empty():

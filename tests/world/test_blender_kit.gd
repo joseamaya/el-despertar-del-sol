@@ -21,6 +21,8 @@ const VARIANTS: Dictionary[String, Array] = {
 	"puerta_tapiada": ["p0", "p1", "p2"],
 	"jamba": ["j0", "j1", "j2"],
 	"orilla": ["o0", "o1", "o2"],
+	"objetos": ["fogon", "olla0", "olla1", "fardo0", "fardo1", "cesto", "asiento0", "asiento1"],
+	"adoratorio": ["piedra", "cerco", "ofrendas"],
 }
 ## Triangles allowed per variant prefix (the code piece's cost in brackets):
 ## a 2 m terrace module (263), a 2 m x 1 m boundary module plus its cap (696), a step
@@ -43,6 +45,13 @@ const BUDGETS: Dictionary[String, int] = {
 	"puerta_tapiada/p": 260,
 	"jamba/j": 400,
 	"orilla/o": 90,
+	"objetos/f": 400,
+	"objetos/o": 400,
+	"objetos/c": 400,
+	"objetos/a": 400,
+	"adoratorio/p": 400,
+	"adoratorio/c": 1500,
+	"adoratorio/o": 400,
 }
 ## The two house sizes of the layouts.
 const SMALL: Vector3 = Vector3(4.5, 2.2, 3.6)
@@ -169,6 +178,30 @@ func test_a_gate_post_reaches_its_height_and_covers_the_walls_end() -> void:
 		# Thicker than the 0.5 m boundary wall it ends, and inside its 0.8 m collider.
 		assert_float(box.size.z).is_between(0.75, 0.95)
 		assert_float(box.size.x).is_between(0.55, 0.8)
+
+
+func test_props_are_small_and_on_the_ground_like_the_code_ones() -> void:
+	for kind: int in KitProps.Kind.size():
+		var label: String = KitProps.Kind.keys()[kind]
+		for seed: int in 4:
+			var box: AABB = BlenderKit.prop(kind as KitProps.Kind, seed, PALETTE).get_aabb()
+			assert_float(box.position.y).override_failure_message(label).is_between(-0.1, 0.02)
+			assert_float(box.end.y).override_failure_message(label).is_between(0.05, 0.6)
+			var wide: float = maxf(box.size.x, box.size.z)
+			assert_float(wide).override_failure_message(label).is_between(0.3, 1.2)
+
+
+func test_the_shrine_leaves_its_opening_free_and_its_stone_fills_its_collider() -> void:
+	# SectorTown's collider for the rock is 1.4 m wide and 3 m high.
+	var stone: AABB = BlenderKit.piece("adoratorio", "piedra", PALETTE).get_aabb()
+	assert_float(stone.end.y).is_between(2.8, 3.2)
+	assert_float(stone.end.x).is_between(0.5, 0.85)
+	assert_float(stone.position.x).is_between(-1.35, -0.7)
+	# The ring opens to +Z, as SectorTown's colliders do.
+	var ring: ArrayMesh = BlenderKit.piece("adoratorio", "cerco", PALETTE)
+	for v: Vector3 in ring.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array:
+		assert_bool(v.z > 0.0 and absf(v.x) < 0.7).is_false()
+		assert_float(Vector2(v.x, v.z).length()).is_between(2.1, 3.05)
 
 
 func test_rocks_and_crag_are_about_the_code_pieces_size() -> void:
