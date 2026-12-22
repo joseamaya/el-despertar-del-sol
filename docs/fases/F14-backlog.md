@@ -45,7 +45,7 @@ de prueba; comparte la distribución del prólogo, así que recibirá el kit con
 | **La gente** | | |
 | 2 | **El comunero,** base de los cinco hombres: unku, manta, cabeza y pelo, con dos versiones de color en capturas. **Se revisa antes de seguir** | Hecho, con los colores B, elegidos el 2026-12-22 (`F14-comunero.md`) |
 | 3 | **Los otros cuatro hombres:** comunero armado, guerrero leal, anciano y refugiado, como variantes del comunero. El armado y el leal usan el champi y el escudo de F13 si el canon de la tarea 1 no dice otra cosa | Hecho, pendiente de tu revisión (`F14-hombres.md`) |
-| 4 | **La refugiada:** ropa de mujer completa, con la cabeza y el pelo nuevos, y la silueta sobre el maniquí de hoy. Dos versiones en capturas. **Eliges tú** | Pendiente |
+| 4 | **La refugiada:** ropa de mujer completa, con la cabeza y el pelo nuevos, y la silueta sobre el maniquí de hoy. Dos versiones en capturas. **Eliges tú** | Hecha, con los colores B puestos; pendiente de que elijas (`F14-refugiada.md`) |
 | 5 | **Medir el centro** en el peor caso del Apoyo con la gente nueva, frente a lo de F13. Si pasa del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) o baja de 60 FPS, niveles de detalle para la ropa | Pendiente |
 | **El kit** | | |
 | 6 | **Encender el kit en el prólogo y Susurpuquio,** con capturas antes y después. En el prólogo, arreglar el cerro que flota sobre el horizonte, ya que se toca el nivel | Pendiente |

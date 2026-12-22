@@ -59,6 +59,10 @@ const PIECES: Array[Array] = [
 		preload("res://assets/characters/f12/refugiado_ropa.glb"),
 		preload("res://resources/characters/garments/refugiado_ropa.tres"),
 	],
+	[
+		preload("res://assets/characters/f12/refugiada_ropa.glb"),
+		preload("res://resources/characters/garments/refugiada_ropa.tres"),
+	],
 ]
 
 
