@@ -11,21 +11,21 @@ depth = 0.97
 [resource]
 script = ExtResource("1_garm")
 colors = Dictionary[StringName, Color]({
-&"unku": Color(0.18, 0.3, 0.32, 1),
-&"unku_band": Color(0.86, 0.66, 0.16, 1),
+&"unku": Color(0.8, 0.74, 0.6, 1),
+&"unku_band": Color(0.12, 0.1, 0.08, 1),
 &"waist_1": Color(0.86, 0.66, 0.16, 1),
 &"waist_2": Color(0.12, 0.1, 0.08, 1),
-&"manta": Color(0.55, 0.4, 0.2, 1),
-&"manta_band": Color(0.12, 0.1, 0.08, 1),
+&"manta": Color(0.36, 0.13, 0.16, 1),
+&"manta_band": Color(0.86, 0.66, 0.16, 1),
 &"brow": Color(0.15, 0.13, 0.12, 1),
 &"ear_spool": Color(0.85, 0.66, 0.18, 1),
 &"eye": Color(0.08, 0.06, 0.05, 1),
 &"hair": Color(0.15, 0.13, 0.12, 1),
 &"lip": Color(0.4, 0.23, 0.17, 1),
-&"llautu": Color(0.12, 0.08, 0.06, 1),
-&"llautu_2": Color(0.12, 0.08, 0.06, 1),
-&"llautu_3": Color(0.12, 0.08, 0.06, 1),
-&"llautu_4": Color(0.12, 0.08, 0.06, 1)
+&"llautu": Color(0.36, 0.13, 0.16, 1),
+&"llautu_2": Color(0.86, 0.66, 0.16, 1),
+&"llautu_3": Color(0.12, 0.1, 0.08, 1),
+&"llautu_4": Color(0.8, 0.74, 0.6, 1)
 })
 skin = Color(0.52, 0.35, 0.24, 1)
 body = SubResource("Resource_body")

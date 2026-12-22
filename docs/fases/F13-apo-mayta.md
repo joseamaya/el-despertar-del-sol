@@ -1,7 +1,8 @@
 # F13 · Apo Mayta (tarea 7)
 
-**Fecha:** 2026-12-22 · **Estado:** vestido y puesto en el centro; **falta que elijas los
-colores, A o B.** De momento lleva A, los suyos de F9. Los curacas esperan a tu revisión.
+**Fecha:** 2026-12-22 · **Estado:** hecho, pendiente de tu prueba en el juego. **Elegiste
+los colores B, lana y granate** (2026-12-22). Faltan por aprobar las dos filas del registro
+(§3).
 
 ## 1. Cómo se ve
 
@@ -27,11 +28,11 @@ En la plaza, con la luz del centro (A a la izquierda, B a la derecha):
 | **Cabeza** | Cara mayor y afilada, pelo muy corto, llautu de cuatro vueltas y orejeras de oro |
 | **Triángulos** | 2 844 (máximo 3 100), en una sola llamada de dibujo, como antes |
 
-## 3. Decides tú
+## 3. Los colores y el canon
 
-**Los colores:**
+**Las dos versiones.** Elegida: la B.
 
-| | A · Los de F9 | B · Mi recomendación |
+| | A · Los de F9 | B · La elegida |
 | --- | --- | --- |
 | Unku | Azul verdoso oscuro, franja amarilla | Lana clara, franja negra |
 | Manta | Ocre, franja negra | Granate, franja amarilla |
@@ -46,8 +47,9 @@ corto son del linaje del Inca, y el negro de un color, de los vasallos. El regis
 Apo Mayta de noble inca (las orejeras, F9), y eso encaja con B. Ninguna fuente leída describe
 su ropa.
 
-**Filas propuestas para `HISTORICAL_REFERENCES.md`,** que añades tú o apruebas:
-1. «Apo Mayta, noble inca: pelo muy corto y llautu [de cuatro colores | casi negro]» — licencia
+**Filas propuestas para `HISTORICAL_REFERENCES.md`,** pendientes de tu visto bueno:
+1. «Apo Mayta, noble inca: pelo muy corto y llautu de cuatro colores (granate, amarillo,
+   negro y lana clara)» — licencia
    del juego apoyada en Garcilaso, I-XXII, y en la fila de las orejeras.
 2. «Manta de Apo Mayta: bajo el brazo izquierdo y anudada en el hombro derecho» —
    interpretación de diseño con prendas documentadas, sin fuente consultada; revisar con
@@ -70,4 +72,4 @@ su ropa.
 
 ## 6. Tu revisión
 
-Colores: _(A o B)_ · Horas de revisión: _(apúntalas aquí)_
+Colores: B · Horas de revisión: _(apúntalas aquí)_
