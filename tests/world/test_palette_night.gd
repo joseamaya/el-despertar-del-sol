@@ -11,6 +11,7 @@ const NIGHT: Array[String] = [
 ## halo on purpose (test_palette_materials checks it).
 const DAY: Array[String] = [
 	"res://resources/style/palette_altura_fria.tres",
+	"res://resources/style/palette_amanecer_suave.tres",
 	"res://resources/style/palette_contraste.tres",
 ]
 

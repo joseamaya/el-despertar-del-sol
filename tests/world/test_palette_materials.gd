@@ -82,6 +82,7 @@ func test_carmenca_keeps_the_walk_budget_options() -> void:
 func test_every_palette_resource_loads() -> void:
 	for name: String in [
 		"amanecer_calido",
+		"amanecer_suave",
 		"altura_fria",
 		"contraste",
 		"amanecer_rasante",
@@ -175,6 +176,17 @@ func test_the_sun_rises_to_its_elevation() -> void:
 	assert_float(sun.rotation_degrees.x).is_equal_approx(-10.0, 0.01)
 	# The azimuth does not move.
 	assert_float(sun.rotation_degrees.y).is_equal_approx(p.sun_azimuth_deg, 0.01)
+
+
+func test_only_a_rising_sun_shrinks_the_sky_reflections() -> void:
+	# F13: redrawn every frame while the sun moves; a still sun keeps the full size (the
+	# spring's water mirrors the sky).
+	var p := PaletteTuning.new()
+	var still: Environment = PaletteMaterials.environment_for(p)
+	assert_int(still.sky.radiance_size).is_equal(Sky.RADIANCE_SIZE_256)
+	p.sunrise_deg = 4.0
+	var rising: Environment = PaletteMaterials.environment_for(p)
+	assert_int(rising.sky.radiance_size).is_equal(Sky.RADIANCE_SIZE_64)
 
 
 func test_carmenca_has_the_chosen_dawn() -> void:

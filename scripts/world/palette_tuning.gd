@@ -65,7 +65,8 @@ extends Resource
 ## Compass direction the light comes from, around the Y axis.
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var sun_azimuth_deg: float = 60.0
 ## F12 task 7: the sun rises this much while the level opens, ending at its elevation
-## (0: it stays put). Shadows are drawn every frame anyway: it costs nothing.
+## (0: it stays put). A moving sun redraws the sky's reflections every frame:
+## PaletteMaterials.environment_for makes them smaller to keep it cheap.
 @export_range(0.0, 20.0, 0.5, "suffix:°") var sunrise_deg: float = 0.0
 @export_range(1.0, 300.0, 1.0, "suffix:s") var sunrise_seconds: float = 60.0
 @export var ambient_color: Color = Color(0.55, 0.6, 0.7)

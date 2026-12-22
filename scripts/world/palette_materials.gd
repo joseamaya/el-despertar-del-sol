@@ -58,6 +58,11 @@ static func environment_for(palette: PaletteTuning) -> Environment:
 	sky_mat.sun_angle_max = palette.sun_halo_deg
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
+	# A moving sun redraws the sky's reflections every frame: with the default 256 px it
+	# costs ~4 ms on the reference GPU; at 64 px, under 1 (docs/rendimiento, F13 base).
+	# The scenery is matte, so the smaller map does not show. A still sun keeps the default.
+	if palette.sunrise_deg > 0.0:
+		sky.radiance_size = Sky.RADIANCE_SIZE_64
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky

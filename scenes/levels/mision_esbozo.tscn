@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/levels/carmenca.tscn" id="1_carmenca"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_layout.tres" id="2_layout"]
+[ext_resource type="Resource" path="res://resources/style/palette_amanecer_suave.tres" id="80_palette"]
 [ext_resource type="Resource" path="res://resources/slice/mision_esbozo.tres" id="3_slice"]
 [ext_resource type="Resource" path="res://resources/levels/esbozo_people.tres" id="4_people"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
@@ -10,6 +11,7 @@
 
 [node name="SectorLevel" parent="."]
 layout = ExtResource("2_layout")
+palette = ExtResource("80_palette")
 
 [node name="SliceDirector" parent="."]
 sequence = ExtResource("3_slice")
