@@ -1,6 +1,6 @@
 # F14 · Gente y kit — backlog
 
-**Estado:** propuesto; pendiente de aprobación del desarrollador.
+**Estado:** aprobado por el desarrollador (2026-12-22).
 
 - **Criterio de salida (GDD §15, `DECISIONS/0024`):** los seis aspectos de gente que faltan y el
   kit de Blender en el prólogo, las cuatro misiones y Susurpuquio, con la luz de hoy, en build
