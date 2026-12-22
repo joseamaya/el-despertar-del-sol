@@ -49,8 +49,7 @@ En la rama `docs/cierre-f13`, con todo F13 (hasta #190), el 2026-12-22:
 - **Lint y formato:** sin problemas en los 360 archivos versionados.
 - **Importación y builds:** desde una copia limpia, sin errores. Linux (78 MB) y Windows (112 MB).
   La de Linux arranca en headless sin errores. La de Windows no se ha ejecutado.
-- **CI de `main`:** en marcha en el merge de #189 al escribir esta nota; el último resultado
-  completo que consta en verde es el de #185. #189 y #190 pasan la suya entera, con las dos
+- **CI de `main`:** en verde en el merge de #188; en marcha en el de #189 al escribir esta nota. #189 y #190 pasan la suya entera, con las dos
   exportaciones. **#190 está sin mezclar:** va antes que este PR.
 
 ## Rendimiento
