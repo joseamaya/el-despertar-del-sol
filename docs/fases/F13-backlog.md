@@ -45,9 +45,9 @@ refugiados, la música y los efectos. Siguen como hoy (`0023`).
 | **Los nobles incas** | | |
 | 7 | **Apo Mayta:** ropa y cabeza sobre el maniquí, con su tocado. Se revisa antes de seguir con los curacas | Hecho, con los colores B, elegidos el 2026-12-22; pendiente de tu prueba (`F13-apo-mayta.md`) |
 | 8 | **Los tres curacas:** cada uno con su tocado ya registrado. Aquí se mide cuánto cuesta una variante | Hecho, sin coste medible en FPS; pendiente de tu revisión (`F13-curacas.md`) |
-| 9 | **Niveles de detalle para la ropa,** si la tarea 6 o la 8 dejan el centro cerca del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) | No hace falta según la medida de la tarea 8 (223 llamadas y 0,85 M); falta que lo confirmes |
+| 9 | **Niveles de detalle para la ropa,** si la tarea 6 o la 8 dejan el centro cerca del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) | No hace falta según la medida de la tarea 8 (223 llamadas y 0,85 M). Cerrada sin hacer, por decisión tuya (2026-12-22) |
 | **Las armas** | | |
-| 10 | **La porra y la lanza chancas** y **la maza y el escudo de Cusi,** en Blender, según lo que decidas en la tarea 3. Sin tocar las cajas de golpe ni los valores de combate | Pendiente |
+| 10 | **La porra y la lanza chancas** y **la maza y el escudo de Cusi,** en Blender, según lo que decidas en la tarea 3. Sin tocar las cajas de golpe ni los valores de combate | Hecho; las cajas de golpe no se han movido. Pendiente de tu prueba (`F13-armas.md`) |
 | **Cierre** | | |
 | 11 | **La estimación revisada** del resto del capítulo, con las horas de esta fase y las tuyas de revisión | Pendiente |
 | 12 | **Cierre de F13** con `phase-gate`: build exportada y tu partida en el centro | Pendiente |

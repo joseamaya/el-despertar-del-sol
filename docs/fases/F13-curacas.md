@@ -41,7 +41,7 @@ combate ante los curacas, que usa los mismos aspectos.
   Lo común está en `curaca.py`; los tocados, en `headdress.py`; la bolsa, en `clothes.py`. Los
   tres llevaron 11 minutos de reloj del agente, con capturas, medidas y pruebas.
 - **La tarea 9 (niveles de detalle) no hace falta** con estas cifras: quedan 127 llamadas de
-  dibujo y 0,35 M primitivas de margen. Propongo cerrarla sin hacer; lo decides tú.
+  dibujo y 0,35 M primitivas de margen. Cerrada sin hacer, por decisión tuya (2026-12-22).
 
 ## 4. Para que lo mires
 
