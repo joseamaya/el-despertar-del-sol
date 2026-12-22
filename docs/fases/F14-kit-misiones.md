@@ -16,22 +16,18 @@ Antes a la izquierda, ahora a la derecha. De arriba abajo: provisiones, presos, 
 - Las peñas son de cima redonda, como la del manantial de Susurpuquio.
 - En las capturas de estos niveles los cerros del fondo no flotan: no hizo falta tocar el terreno.
 
-## 2. Las puertas en sombra casi no se ven
+## 2. Las puertas, con el interior oscuro
 
-![Una puerta en sombra, antes y ahora](../img/f14/puertas-en-sombra.jpg)
+![Dos puertas en sombra, antes y ahora](../img/f14/puertas-en-sombra.jpg)
 
-En la disputa el sol queda detrás de las casas grandes. Con la fachada en sombra, el interior tiene
-su mismo tono y solo se distingue el dintel. Las casas de antes tenían jambas de piedra clara que
-marcaban el hueco. Las puertas están abiertas igual: es solo cómo se ven.
+Con la fachada en sombra, el interior de las casas del kit tenía su mismo tono y la puerta no se
+distinguía. Elegiste el **interior oscuro** (2026-12-22), con el tono que ya tenían las casas lejanas.
 
-Es la casa del kit que ya usan el centro y Carmenca, así que un arreglo se vería en todos los
-niveles. No la he cambiado: es dirección artística. Opciones:
+- Vale para las casas de adobe y las de piedra, así que cambia también en el centro y en Carmenca.
+- Por fuera no cambia nada: ni la forma ni las piedras. Son seis triángulos más por casa de adobe.
+- Una prueba nueva mira por la puerta de cada casa y exige que lo que se ve sea oscuro.
 
-- **Interior oscuro:** el hueco se lee como puerta desde cualquier lado. Ya lo hacen las casas lejanas.
-- **Jambas de piedra:** como las casas de antes.
-- **Dejarla como está.**
-
-Pasan las 783 pruebas; lint y formato, limpios.
+Pasan las 784 pruebas; lint y formato, limpios.
 
 ## 3. Lo que no se pudo verificar
 
@@ -40,4 +36,4 @@ Pasan las 783 pruebas; lint y formato, limpios.
 
 ## 4. Tu revisión
 
-Las puertas: _(interior oscuro / jambas / como están)_ · Horas de revisión: _(apúntalas aquí)_
+Las puertas: interior oscuro (2026-12-22) · Horas de revisión: _(apúntalas aquí)_
