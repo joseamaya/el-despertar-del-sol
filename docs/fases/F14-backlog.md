@@ -44,11 +44,11 @@ de prueba; comparte la distribución del prólogo, así que recibirá el kit con
 | 1 | **El canon de la ropa de la gente,** con `canon-check` y fuentes leídas: la ropa de mujer (anacu, lliclla, chumpi, tupu, pelo), y lo que falta de la de hombre (comunero, anciano, leal, q'epi). Propuesta de filas para el registro y de lo que queda como licencia. **Decides tú** | Hecha: aprobado el 2026-12-22, con la lliclla a media pierna y la manta de Apo Mayta al hombro izquierdo (`F14-canon-gente.md`) |
 | **La gente** | | |
 | 2 | **El comunero,** base de los cinco hombres: unku, manta, cabeza y pelo, con dos versiones de color en capturas. **Se revisa antes de seguir** | Hecho, con los colores B, elegidos el 2026-12-22 (`F14-comunero.md`) |
-| 3 | **Los otros cuatro hombres:** comunero armado, guerrero leal, anciano y refugiado, como variantes del comunero. El armado y el leal usan el champi y el escudo de F13 si el canon de la tarea 1 no dice otra cosa | Pendiente |
-| 4 | **La refugiada:** ropa de mujer completa, con la cabeza y el pelo nuevos, y la silueta sobre el maniquí de hoy. Dos versiones en capturas. **Eliges tú** | Pendiente |
-| 5 | **Medir el centro** en el peor caso del Apoyo con la gente nueva, frente a lo de F13. Si pasa del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) o baja de 60 FPS, niveles de detalle para la ropa | Pendiente |
+| 3 | **Los otros cuatro hombres:** comunero armado, guerrero leal, anciano y refugiado, como variantes del comunero. El armado y el leal usan el champi y el escudo de F13 si el canon de la tarea 1 no dice otra cosa | Hecho, pendiente de tu revisión (`F14-hombres.md`) |
+| 4 | **La refugiada:** ropa de mujer completa, con la cabeza y el pelo nuevos, y la silueta sobre el maniquí de hoy. Dos versiones en capturas. **Eliges tú** | Hecha, con los colores B, elegidos el 2026-12-22 (`F14-refugiada.md`) |
+| 5 | **Medir el centro** en el peor caso del Apoyo con la gente nueva, frente a lo de F13. Si pasa del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) o baja de 60 FPS, niveles de detalle para la ropa | Hecha: 122–132 FPS, 219 draw calls y 0,90 M primitivas; no hacen falta niveles de detalle (`../rendimiento/2026-12-gente-f14.md`) |
 | **El kit** | | |
-| 6 | **Encender el kit en el prólogo y Susurpuquio,** con capturas antes y después. En el prólogo, arreglar el cerro que flota sobre el horizonte, ya que se toca el nivel | Pendiente |
+| 6 | **Encender el kit en el prólogo y Susurpuquio,** con capturas antes y después. En el prólogo, arreglar el cerro que flota sobre el horizonte, ya que se toca el nivel | Hecho, pendiente de tu revisión (`F14-kit-prologo-susurpuquio.md`) |
 | 7 | **Encender el kit en las cuatro misiones** (provisiones, presos, disputa y combate), con capturas antes y después | Pendiente |
 | 8 | **Medir los seis niveles** al 83 %, y comprobar que nada estorba: colisiones, caminos y puntos de cada misión, con las pruebas que ya hay | Pendiente |
 | **Cierre** | | |

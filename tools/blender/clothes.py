@@ -27,6 +27,8 @@ UNKU_RINGS = [
 ]
 CROTCH = 0.92
 THICKNESS = 0.012
+# Where a load on the back starts: just behind the unku.
+LOAD_BACK = 0.16
 
 
 def ring_at(rings: list, z: float) -> tuple:
@@ -65,7 +67,7 @@ def unku(rings: list, sides: int, materials: list, material_at, name: str = "Unk
     centre = face.calc_center_median()
     if face.normal.dot(Vector((centre.x, centre.y, 0.0))) < 0.0:
         bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
-    return _solid(kit_common.new_object(name, bm, materials))
+    return solid(kit_common.new_object(name, bm, materials))
 
 
 # The manta, from the collar down: (height, [(x, y) of the right half, from its front edge
@@ -82,12 +84,12 @@ MANTA_COLUMNS = 17
 KNOT = Vector((0.0, -0.185, 1.415))
 
 
-def manta(materials: list, band_rows: int = 1, name: str = "Manta"):
+def manta(materials: list, band_rows: int = 1, name: str = "Manta", shape: list = MANTA_RINGS, knot_at: Vector = KNOT):
     """A wool mantle over the shoulders and down the back, its two front corners knotted on
-    the chest. Material 0 is the cloth; material 1, a band along the hem."""
+    the chest at `knot_at`. Material 0 is the cloth; material 1, a band along the hem."""
     bm = bmesh.new()
     rows = []
-    for z, half in MANTA_RINGS:
+    for z, half in shape:
         path = [Vector((x, y)) for x, y in half] + [Vector((-x, y)) for x, y in reversed(half[:-1])]
         rows.append([bm.verts.new(Vector((p.x, p.y, z))) for p in _resample(path, MANTA_COLUMNS)])
     count = len(rows)
@@ -97,13 +99,13 @@ def manta(materials: list, band_rows: int = 1, name: str = "Manta"):
             # Rows run from the collar down: the band is at the bottom.
             face.material_index = 1 if r >= count - 1 - band_rows else 0
     # The front corners, drawn in to the knot.
-    knot_hi = bm.verts.new(KNOT + Vector((0.0, 0.0, 0.03)))
-    knot_lo = bm.verts.new(KNOT + Vector((0.0, 0.0, -0.03)))
+    knot_hi = bm.verts.new(knot_at + Vector((0.0, 0.0, 0.03)))
+    knot_lo = bm.verts.new(knot_at + Vector((0.0, 0.0, -0.03)))
     for c in (0, MANTA_COLUMNS - 1):
         bm.faces.new([rows[0][c], rows[1][c], knot_lo, knot_hi]).material_index = 0
     knot = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.028)
     for v in knot["verts"]:
-        v.co = Vector((v.co.x, v.co.y * 0.7, v.co.z)) + KNOT
+        v.co = Vector((v.co.x, v.co.y * 0.7, v.co.z)) + knot_at
     for f in {f for v in knot["verts"] for f in v.link_faces}:
         f.material_index = 0
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
@@ -111,7 +113,7 @@ def manta(materials: list, band_rows: int = 1, name: str = "Manta"):
         out = f.calc_center_median() - Vector((0.0, 0.02, f.calc_center_median().z))
         if f.normal.dot(out) < 0.0:
             f.normal_flip()
-    return _solid(kit_common.new_object(name, bm, materials))
+    return solid(kit_common.new_object(name, bm, materials))
 
 
 # The wrap (a manta worn under the right arm): how far it stands off the unku, its columns and
@@ -166,35 +168,116 @@ def wrap(rings: list, materials: list, knot: Vector, hem: tuple, name: str = "Ma
         out = at - knot if (at - knot).length < 0.032 else Vector((at.x, at.y - 0.01, max(0.0, at.z - 1.4)))
         if f.normal.dot(out) < 0.0:
             f.normal_flip()
-    return _solid(kit_common.new_object(name, bm, materials))
+    return solid(kit_common.new_object(name, bm, materials))
+
+
+def strap(bm, rings: list, material: int) -> None:
+    """A band from the left hip across the chest and the back to the right shoulder."""
+    columns = 24
+    band = []
+    for c in range(columns):
+        a = 2.0 * math.pi * c / columns
+        z = 0.93 + 0.53 * (0.5 - 0.5 * math.cos(a)) ** 0.9
+        band.append([bm.verts.new(over(rings, a, z + dz, THICKNESS + 0.004)) for dz in (-0.018, 0.018)])
+    for c in range(columns):
+        k = (c + 1) % columns
+        f = bm.faces.new([band[c][0], band[k][0], band[k][1], band[c][1]])
+        f.material_index = material
+        _face_out(f, Vector((0.0, 0.0, f.calc_center_median().z)))
+
+
+def closed_front(rings: list, materials: list, low: float, name: str = "MantaFront"):
+    """The two ends of a mantle worn closed, hanging over the chest down to `low`, inside the
+    arms. Goes under `manta`, whose corners cover its top. Material 1 is its hem band."""
+    bm = bmesh.new()
+    for side in (-1.0, 1.0):
+        rows = []
+        for z in (1.45, 1.36, 1.25, 1.12, low + 0.05, low):
+            # From a little past the middle, so the two ends overlap, to the side.
+            angles = [math.radians(270.0 + side * d) for d in (-4.0, 14.0, 34.0, 56.0)]
+            rows.append([bm.verts.new(over(rings, a, z, 0.02 + 0.004 * side)) for a in angles])
+        for k in range(len(rows) - 1):
+            for c in range(3):
+                f = bm.faces.new([rows[k][c], rows[k][c + 1], rows[k + 1][c + 1], rows[k + 1][c]])
+                f.material_index = 1 if k == len(rows) - 2 else 0
+                _face_out(f, Vector((0.0, 0.05, f.calc_center_median().z)))
+    return solid(kit_common.new_object(name, bm, materials))
+
+
+def load(materials: list, seed: int = 4, out: float = 0.0, knot_z: float = 1.37) -> tuple:
+    """A q'epi: a bundle of belongings in a mantle on the back, its two ends over the
+    shoulders and knotted on the chest, as mothers carried their children (Cobo, XIV-VI).
+    Returns (bundle, ties): the bundle is rigid; the ties follow the shoulders. Material 0 is
+    the cloth; 1, its woven stripes. `out` moves it away from the body, over a mantle, and
+    `knot_z` is the knot's height."""
+    rand = kit_common.rng(seed)
+    bm = bmesh.new()
+    sides = 12
+    # (height, half width, how far it stands out behind the back)
+    outline = [(1.0, 0.07, 0.07), (1.04, 0.15, 0.17), (1.14, 0.2, 0.24), (1.17, 0.205, 0.25), (1.33, 0.2, 0.235), (1.36, 0.185, 0.22), (1.48, 0.1, 0.13)]
+    rows = []
+    for z, half_w, deep in outline:
+        row = []
+        for i in range(sides):
+            a = 2.0 * math.pi * i / sides
+            k = 1.0 + rand.uniform(-0.09, 0.09)
+            row.append(bm.verts.new((math.cos(a) * half_w * k, LOAD_BACK + out + deep * 0.5 + math.sin(a) * deep * 0.5 * k, z)))
+        rows.append(row)
+    for r in range(len(rows) - 1):
+        for i in range(sides):
+            j = (i + 1) % sides
+            f = bm.faces.new([rows[r][i], rows[r][j], rows[r + 1][j], rows[r + 1][i]])
+            f.material_index = 1 if r in (2, 4) else 0
+    for row in (rows[0], rows[-1]):
+        bm.faces.new(row)
+    middle = Vector((0.0, LOAD_BACK + out + 0.12, 1.24))
+    for f in bm.faces:
+        _face_out(f, middle)
+    bundle = kit_common.new_object("Qepi", bm, materials)
+    bm = bmesh.new()
+    for side in (-1.0, 1.0):
+        up = out * 0.25
+        path = [(0.1, 0.25 + out, 1.44), (0.115, 0.16 + out, 1.525 + up), (0.11, 0.04, 1.555 + up), (0.105, -0.07 - up, 1.525 + up), (0.08, -0.145 - up, 1.45), (0.0, -0.192 - up, knot_z + 0.005)]
+        rows = []
+        for i, (x, y, z) in enumerate(path):
+            half = 0.045 if i < len(path) - 1 else 0.02
+            rows.append([bm.verts.new((side * (x + d), y, z - abs(d) * 0.2)) for d in (-half, 0.0, half)])
+        for k in range(len(rows) - 1):
+            for c in range(2):
+                f = bm.faces.new([rows[k][c], rows[k][c + 1], rows[k + 1][c + 1], rows[k + 1][c]])
+                _face_out(f, Vector((0.0, 0.03, 1.36)))
+    _knot(bm, Vector((0.0, -0.2 - out * 0.25, knot_z)))
+    return bundle, solid(kit_common.new_object("QepiTies", bm, materials))
+
+
+def over(rings: list, a: float, z: float, off: float) -> tuple:
+    """The point at angle `a` and height `z`, `off` metres outside the clothes `rings`."""
+    _z, half_w, y_front, y_back = ring_at(rings, z)
+    c, s = math.cos(a), math.sin(a)
+    x = (half_w + off) * math.copysign(abs(c) ** 0.7, c)
+    y = (y_front + y_back) * 0.5 + ((y_back - y_front) * 0.5 + off) * math.copysign(abs(s) ** 0.7, s)
+    return (x, y, z)
+
+
+def _face_out(face, middle: Vector) -> None:
+    face.normal_update()
+    if face.normal.dot(face.calc_center_median() - middle) < 0.0:
+        face.normal_flip()
+
+
+def _knot(bm, at: Vector) -> None:
+    ball = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.028)
+    for v in ball["verts"]:
+        v.co = Vector((v.co.x, v.co.y * 0.7, v.co.z)) + at
+    for f in {f for v in ball["verts"] for f in v.link_faces}:
+        _face_out(f, at)
 
 
 def bag(rings: list, materials: list, name: str = "Chuspa"):
     """A woven bag on the left hip, its strap across the chest and the back to the right
     shoulder. Material 0 is the cloth; 1, the stripes. `rings` are the unku's under it."""
     bm = bmesh.new()
-    columns = 24
-    strap = []
-    for c in range(columns):
-        a = 2.0 * math.pi * c / columns
-        z = 0.93 + 0.53 * (0.5 - 0.5 * math.cos(a)) ** 0.9
-        pair = []
-        for dz in (-0.018, 0.018):
-            _z, half_w, y_front, y_back = ring_at(rings, z + dz)
-            c_, s = math.cos(a), math.sin(a)
-            off = THICKNESS + 0.004
-            x = (half_w + off) * math.copysign(abs(c_) ** 0.7, c_)
-            y = (y_front + y_back) * 0.5 + ((y_back - y_front) * 0.5 + off) * math.copysign(abs(s) ** 0.7, s)
-            pair.append(bm.verts.new((x, y, z + dz)))
-        strap.append(pair)
-    for c in range(columns):
-        k = (c + 1) % columns
-        f = bm.faces.new([strap[c][0], strap[k][0], strap[k][1], strap[c][1]])
-        f.material_index = 1
-        f.normal_update()
-        at = f.calc_center_median()
-        if f.normal.dot(Vector((at.x, at.y, 0.0))) < 0.0:
-            f.normal_flip()
+    strap(bm, rings, 1)
     # The bag: three rows of cloth, the middle one striped, fuller at the bottom.
     rows = []
     for z, half, thick in ((0.93, 0.06, 0.018), (0.875, 0.07, 0.028), (0.82, 0.075, 0.034), (0.75, 0.066, 0.02)):
@@ -220,6 +303,37 @@ def skin(obj, body, armature) -> None:
     """Weights from the body, the hem swinging with the hips."""
     lowest = min(v.co.z for v in obj.data.vertices)
     garment_common.skin_from_body(obj, body, armature, blend_below=CROTCH, hem=lowest)
+
+
+# Where a long skirt starts to follow the legs, where it does so fully, and the knee.
+SKIRT = (0.95, 0.66)
+SKIRT_LEGS = 0.92
+KNEE = (0.62, 0.42)
+
+
+def skin_long(obj, body, armature) -> None:
+    """Weights for cloth that reaches the calves: each half goes with its leg, thigh and calf,
+    and the middle with both, so the shins stay inside at every step and the cloth folds over
+    the knees when she sits. They depend only on the place, so layers do not cross."""
+    garment_common.skin_from_body(obj, body, armature)
+    groups = obj.vertex_groups
+    for v in obj.data.vertices:
+        legs = _ease(SKIRT[0], SKIRT[1], v.co.z)
+        if legs <= 0.0:
+            continue
+        for g in v.groups:
+            g.weight *= 1.0 - legs
+        left = _ease(-0.11, 0.11, v.co.x)
+        calf = _ease(KNEE[0], KNEE[1], v.co.z)
+        groups["pelvis"].add([v.index], legs * (1.0 - SKIRT_LEGS), "ADD")
+        for side, share in (("_l", left), ("_r", 1.0 - left)):
+            groups["thigh" + side].add([v.index], legs * SKIRT_LEGS * share * (1.0 - calf), "ADD")
+            groups["calf" + side].add([v.index], legs * SKIRT_LEGS * share * calf, "ADD")
+
+
+def _ease(start: float, end: float, value: float) -> float:
+    t = max(0.0, min(1.0, (value - start) / (end - start)))
+    return t * t * (3.0 - 2.0 * t)
 
 
 def _resample(path: list, count: int) -> list:
@@ -248,7 +362,7 @@ def loosen(obj, off: float) -> None:
         v.co += away.normalized() * (off * 0.65 if v.co.y < -0.1 else off)
 
 
-def _solid(obj):
+def solid(obj):
     solid = obj.modifiers.new("Solidify", "SOLIDIFY")
     solid.thickness = THICKNESS
     solid.offset = 1.0

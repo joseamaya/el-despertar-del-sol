@@ -86,10 +86,12 @@ static func hazed(
 static func _build_valley(
 	root: Node3D, b: BackdropLayout, layout: SectorLayout, p: PaletteTuning, eye: Vector3
 ) -> void:
-	var cells := Vector2i(int(b.size.x / b.cell), int(b.size.y / b.cell))
+	var rows_behind: int = ceili(b.behind / b.cell)
+	var size := Vector2(b.size.x, b.size.y + rows_behind * b.cell)
+	var cells := Vector2i(int(size.x / b.cell), int(size.y / b.cell))
 	# Align a row of vertices with the sector's lower edge so the two grounds meet there.
-	var rows_up: float = ceilf((b.slope_start_z + layout.size.y * 0.5) / b.cell)
-	var centre := Vector2(0.0, b.slope_start_z - rows_up * b.cell + b.size.y * 0.5)
+	var rows_up: float = ceilf((b.slope_start_z + layout.size.y * 0.5) / b.cell) + rows_behind
+	var centre := Vector2(0.0, b.slope_start_z - rows_up * b.cell + size.y * 0.5)
 	var heights := func(xz: Vector2) -> float:
 		return height_at(b, layout, xz.x + centre.x, xz.y + centre.y)
 	var colours := func(xz: Vector2, tint: Color) -> Color:
@@ -98,7 +100,7 @@ static func _build_valley(
 		var at := Vector3(world.x, height_at(b, layout, world.x, world.y), world.y)
 		return hazed(b, p, base, eye, at)
 	var mesh: ArrayMesh = LowPolyTerrain.ground_grid(
-		b.size, cells, heights, p.earth, p.dry_grass, b.seed, colours
+		size, cells, heights, p.earth, p.dry_grass, b.seed, colours
 	)
 	var node := _far_mesh(root, "Valley", mesh, p)
 	node.position = Vector3(centre.x, 0, centre.y)

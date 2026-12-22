@@ -49,6 +49,60 @@ func test_far_scenery_casts_no_shadow_and_ignores_fog() -> void:
 			assert_bool((geo.material_override as StandardMaterial3D).disable_fog).is_true()
 
 
+## F14 task 6: one walks these levels away from the valley, so their ground goes on that way
+## and every apu stands on it; without it the ones ahead floated over the horizon.
+func test_apus_stand_on_the_ground_behind_the_sector() -> void:
+	for level: String in ["prologo", "susurpuquio"]:
+		var b := load("res://resources/levels/%s_backdrop.tres" % level) as BackdropLayout
+		var l := load("res://resources/levels/%s_layout.tres" % level) as SectorLayout
+		var root: Node3D = auto_free(BackdropBuilder.build(b, l, _level.palette, Vector3.ZERO))
+		var valley := root.get_node(^"Valley") as MeshInstance3D
+		var ground: AABB = valley.transform * valley.get_aabb()
+		var ahead: int = 0
+		for i: int in b.apus.size():
+			var apu := root.get_node("Apu%d" % i) as MeshInstance3D
+			if apu.position.z > -l.size.y * 0.5:
+				continue
+			ahead += 1
+			# The ground reaches the foot nearest to the sector, and is higher than it there.
+			var foot: Vector3 = apu.position * (1.0 - b.apus[i].z / b.apus[i].y)
+			assert_float(ground.position.z).is_less(foot.z)
+			var height: float = BackdropBuilder.height_at(b, l, foot.x, foot.z)
+			(
+				assert_float(height)
+				. override_failure_message("%s: apu %d floats" % [level, i])
+				. is_greater(apu.position.y)
+			)
+		assert_int(ahead).is_greater(0)
+
+
+## F14 task 6: the Chankas' camp fires on the hills are seen from where Cusi looks at them:
+## no ground comes between.
+func test_the_camp_fires_are_in_sight_from_the_spring() -> void:
+	var b := load("res://resources/levels/susurpuquio_backdrop.tres") as BackdropLayout
+	var l := load("res://resources/levels/susurpuquio_layout.tres") as SectorLayout
+	var stand: Vector2 = l.points[&"Mirador"]
+	var eye := Vector3(stand.x, l.height_at(stand.x, stand.y) + 1.7, stand.y)
+	assert_int(b.fires.size()).is_greater(0)
+	for fire: Vector3 in b.fires:
+		var at := Vector3(fire.x, BackdropBuilder.height_at(b, l, fire.x, fire.y), fire.y)
+		at.y += fire.z * 0.5
+		for i: int in range(1, 98):
+			var p: Vector3 = eye.lerp(at, i / 100.0)
+			if absf(p.x) < l.size.x * 0.5 and absf(p.z) < l.size.y * 0.5:
+				continue
+			assert_float(p.y).override_failure_message("fire at %s is hidden" % fire).is_greater(
+				BackdropBuilder.height_at(b, l, p.x, p.z)
+			)
+
+
+## Levels that do not ask for ground behind keep the one they had.
+func test_ground_behind_is_only_for_those_who_ask() -> void:
+	var valley := _backdrop().get_node(^"Valley") as MeshInstance3D
+	assert_float(_level.backdrop.behind).is_equal(0.0)
+	assert_float(valley.get_aabb().size.z).is_equal_approx(_level.backdrop.size.y, 0.1)
+
+
 func test_smoke_columns_and_apus_are_there() -> void:
 	var b: BackdropLayout = _level.backdrop
 	var smoke: int = 0
