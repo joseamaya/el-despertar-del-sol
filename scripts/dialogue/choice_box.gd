@@ -10,7 +10,7 @@ const ACTION_CONFIRM: StringName = &"interact"
 const ACTIONS_UP: Array[StringName] = [&"ui_up", &"move_forward"]
 const ACTIONS_DOWN: Array[StringName] = [&"ui_down", &"move_back"]
 const MARGIN: int = 48
-const PANEL_HEIGHT: int = 170
+const PANEL_HEIGHT: int = 190
 const COLOUR_ON := Color(0.95, 0.75, 0.35)
 const COLOUR_OFF := Color(0.8, 0.76, 0.7)
 
@@ -114,21 +114,14 @@ func _build() -> void:
 	_panel.offset_right = -MARGIN
 	_panel.offset_top = -PANEL_HEIGHT - MARGIN * 0.5
 	_panel.offset_bottom = -MARGIN * 0.5
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.06, 0.05, 0.82)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(18)
-	_panel.add_theme_stylebox_override(&"panel", style)
 	add_child(_panel)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override(&"separation", 8)
-	_panel.add_child(column)
+	var column: VBoxContainer = TocapuParts.banded(_panel)
 	_speaker = _label(26, COLOUR_ON)
 	_list = VBoxContainer.new()
 	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_hint = _label(18, COLOUR_OFF)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	column.add_child(_speaker)
+	column.add_child(TocapuParts.plate(_speaker))
 	column.add_child(_list)
 	column.add_child(_hint)
 

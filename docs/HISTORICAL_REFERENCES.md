@@ -92,6 +92,7 @@ Columna vertebral: Juan de Betanzos, *Suma y narración de los incas* (1551).
 | Cusi sin borla en el Capítulo I | **Según los cronistas:** Garcilaso, lib. I, cap. XXIII (la borla colorada es del Inca; la del príncipe heredero, amarilla y menor). En 1438 el heredero es Urco | F12, tarea 5 |
 | Unku de Cusi: rojo, con una faja de tocapus en la cintura (cuatro filas de cuadros amarillos, negros y de lana clara) y franja amarilla en el borde | **Licencia del juego,** sin fuente consultada: la faja, su posición y sus colores. Los colores del unku vienen de su aspecto de F9. Revisar con especialista | F12, tarea 5 (`fases/F12-ropa-incas.md`) |
 | Manta de Vicaquirao: de lana marrón, sobre los hombros y la espalda hasta la rodilla, con franja roja en el borde y los dos picos anudados en el pecho | Interpretación de diseño con prendas documentadas, como la ropa de Apo Mayta (F9, tarea 5); la forma, el nudo y los colores, provisionales. Revisar con especialista | F12, tarea 5 (`fases/F12-ropa-incas.md`) |
+| Bandas de tocapus en la interfaz (diálogos, barras, menús y título): cuadros amarillos, negros y de lana clara sobre rojo, los colores del unku de Cusi | **Licencia del juego:** adorno de la interfaz que repite la faja del unku de Cusi; no reproduce tocapus de piezas reales. Revisar con especialista | F12, tarea 8 (`fases/F12-interfaz.md`) |
 
 ## Lo que no se cambia (GDD §3.5)
 

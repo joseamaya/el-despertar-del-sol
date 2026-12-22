@@ -12,6 +12,8 @@ const GOLD := Color(0.96, 0.83, 0.54)
 const TEXT := Color(0.96, 0.93, 0.88)
 const DIM := Color(0.7, 0.65, 0.58)
 const BACKGROUND := Color(0.07, 0.05, 0.04)
+## The bands of tocapus above and below the name (F12 task 8).
+const BAND_HEIGHT: float = 22.0
 ## Darkens the picture behind the texts.
 const SHADE := Color(0.05, 0.035, 0.025, 0.6)
 
@@ -115,12 +117,14 @@ func _build() -> void:
 	column.custom_minimum_size = Vector2(520.0, 0.0)
 	column.add_theme_constant_override(&"separation", 12)
 	centre.add_child(column)
+	column.add_child(TocapuParts.band(BAND_HEIGHT))
 	var title: Label = MenuParts.label(&"TITLE_NAME", 96, GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 	var subtitle: Label = MenuParts.label(&"TITLE_SUBTITLE", 40, TEXT)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(subtitle)
+	column.add_child(TocapuParts.band(BAND_HEIGHT))
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0.0, 48.0)
 	column.add_child(gap)
