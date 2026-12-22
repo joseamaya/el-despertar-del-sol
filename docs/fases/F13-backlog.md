@@ -49,7 +49,7 @@ refugiados, la música y los efectos. Siguen como hoy (`0023`).
 | **Las armas** | | |
 | 10 | **La porra y la lanza chancas** y **la maza y el escudo de Cusi,** en Blender, según lo que decidas en la tarea 3. Sin tocar las cajas de golpe ni los valores de combate | Hecho; las cajas de golpe no se han movido. Pendiente de tu prueba (`F13-armas.md`) |
 | **Cierre** | | |
-| 11 | **La estimación revisada** del resto del capítulo, con las horas de esta fase y las tuyas de revisión | Pendiente |
+| 11 | **La estimación revisada** del resto del capítulo, con las horas de esta fase y las tuyas de revisión | Hecha: F13 llevó unas 3,5 h de reloj del agente. Falta que decidas el alcance del resto y tus horas (`F13-estimacion.md`) |
 | 12 | **Cierre de F13** con `phase-gate`: build exportada y tu partida en el centro | Pendiente |
 
 ## Orden

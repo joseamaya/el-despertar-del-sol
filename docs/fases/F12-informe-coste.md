@@ -3,6 +3,9 @@
 **Fecha:** 2026-12-21 · **Estado:** decidido (2026-12-21): **las zonas clave,** la opción
 B (`DECISIONS/0023`). Faltan tus horas de revisión (§2) y lo de las armas (§6).
 
+**Revisado en F13:** la estimación del §4 queda sustituida por `F13-estimacion.md`, con
+tiempos de reloj.
+
 **Para qué sirve:** con las horas que costó la muestra, estimar lo que costaría llevar el
 arte objetivo al resto del Capítulo I, y decidir si se hace entero, solo en las zonas
 clave o se sigue con el resto del plan.
