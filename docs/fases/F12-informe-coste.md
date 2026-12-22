@@ -1,7 +1,7 @@
 # F12 · El informe de coste del arte objetivo (semana 3, tarea 10)
 
-**Fecha:** 2026-12-21 · **Estado:** borrador para tu decisión (§6). Faltan tus horas de
-revisión (§2).
+**Fecha:** 2026-12-21 · **Estado:** decidido (2026-12-21): **las zonas clave,** la opción
+B (`DECISIONS/0023`). Faltan tus horas de revisión (§2) y lo de las armas (§6).
 
 **Para qué sirve:** con las horas que costó la muestra, estimar lo que costaría llevar el
 arte objetivo al resto del Capítulo I, y decidir si se hace entero, solo en las zonas
@@ -141,7 +141,7 @@ centro y lo propio de él (3), su luz (1) y las armas (2), con margen.
 
 ## 6. Lo que decides tú
 
-1. **A, B o C.**
+1. **A, B o C:** decidido, la B (2026-12-21, `DECISIONS/0023`).
 2. **Tus horas de revisión** de la muestra, para completar el §2.
 3. **Si las armas** entran ahora (están en A y en B) o se quedan fuera.
 
