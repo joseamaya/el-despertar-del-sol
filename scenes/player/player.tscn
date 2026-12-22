@@ -32,31 +32,12 @@
 [ext_resource type="Resource" path="res://resources/equipment/huallcanca_rodela.tres" id="31_shield"]
 [ext_resource type="Resource" path="res://resources/tuning/player_response.tres" id="32_response"]
 [ext_resource type="Script" path="res://scripts/combat/block_facing.gd" id="27_facing"]
+[ext_resource type="Script" path="res://scripts/characters/weapon_model.gd" id="90_weapon"]
+[ext_resource type="Resource" path="res://resources/equipment/champi.tres" id="91_champi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lvxji"]
 radius = 0.35
 height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6cv16"]
-albedo_color = Color(0.45, 0.32, 0.2, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_j4nxn"]
-material = SubResource("StandardMaterial3D_6cv16")
-top_radius = 0.025
-bottom_radius = 0.03
-height = 0.7
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28m0y"]
-albedo_color = Color(0.6, 0.6, 0.62, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_uniwh"]
-material = SubResource("StandardMaterial3D_28m0y")
-radius = 0.11
-height = 0.22
-
-[sub_resource type="PrismMesh" id="PrismMesh_iqsei"]
-material = SubResource("StandardMaterial3D_28m0y")
-size = Vector3(0.07, 0.11, 0.07)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tffgl"]
 radius = 0.2
@@ -164,37 +145,9 @@ look = ExtResource("31_shield")
 [node name="Champi" type="Node3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket" unique_id=1102359388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 
-[node name="Handle" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=1027358842]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.22, 0, 0)
-mesh = SubResource("CylinderMesh_j4nxn")
-
-[node name="Head" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=1397786549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0, 0)
-mesh = SubResource("SphereMesh_uniwh")
-
-[node name="Spike0" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=411914956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0.13, 0)
-mesh = SubResource("PrismMesh_iqsei")
-
-[node name="Spike1" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=253353683]
-transform = Transform3D(1, 0, 0, 0, 0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0.57, 0.065, 0.112583295)
-mesh = SubResource("PrismMesh_iqsei")
-
-[node name="Spike2" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=1617566331]
-transform = Transform3D(1, 0, 0, 0, -0.50000006, -0.8660254, 0, 0.8660254, -0.50000006, 0.57, -0.065, 0.112583295)
-mesh = SubResource("PrismMesh_iqsei")
-
-[node name="Spike3" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=187023099]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0.57, -0.13, 1.5920408e-17)
-mesh = SubResource("PrismMesh_iqsei")
-
-[node name="Spike4" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=1914391620]
-transform = Transform3D(1, 0, 0, 0, -0.4999999, 0.86602545, 0, -0.86602545, -0.4999999, 0.57, -0.065, -0.112583295)
-mesh = SubResource("PrismMesh_iqsei")
-
-[node name="Spike5" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=1964308866]
-transform = Transform3D(1, 0, 0, 0, 0.4999999, 0.86602545, 0, -0.86602545, 0.4999999, 0.57, 0.065, -0.112583295)
-mesh = SubResource("PrismMesh_iqsei")
+[node name="Model" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=1027358850]
+script = ExtResource("90_weapon")
+look = ExtResource("91_champi")
 
 [node name="Hitbox" type="Node3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Champi" unique_id=587198781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0, 0)

@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="ShieldLook" format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/shield_look.gd" id="1_look"]
+[ext_resource type="Resource" path="res://resources/equipment/huallcanca.tres" id="2_weapon"]
 
 [resource]
 script = ExtResource("1_look")
+weapon = ExtResource("2_weapon")
 shape = 0
 width = 0.5
 height = 0.5

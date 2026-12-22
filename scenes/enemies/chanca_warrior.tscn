@@ -32,27 +32,12 @@
 [ext_resource type="Resource" path="res://resources/audio/chanca_combat_sounds.tres" id="30_6y8sg"]
 [ext_resource type="Script" path="res://scripts/characters/character_outfit.gd" id="31_outfit"]
 [ext_resource type="Resource" path="res://resources/characters/chanca.tres" id="32_look"]
+[ext_resource type="Script" path="res://scripts/characters/weapon_model.gd" id="33_weapon"]
+[ext_resource type="Resource" path="res://resources/equipment/porra.tres" id="34_porra"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vqm3c"]
 radius = 0.35
 height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkna6"]
-albedo_color = Color(0.25, 0.17, 0.1, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_48e6k"]
-material = SubResource("StandardMaterial3D_qkna6")
-top_radius = 0.028
-bottom_radius = 0.032
-height = 0.72
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5y7kw"]
-albedo_color = Color(0.3, 0.3, 0.33, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_5nk0x"]
-material = SubResource("StandardMaterial3D_5y7kw")
-radius = 0.13
-height = 0.26
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bmodo"]
 radius = 0.2
@@ -171,13 +156,9 @@ bone_name = "RightHand"
 [node name="Mace" type="Node3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket" unique_id=1485334105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 
-[node name="Handle" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Mace" unique_id=685016263]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.22, 0, 0)
-mesh = SubResource("CylinderMesh_48e6k")
-
-[node name="Head" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Mace" unique_id=2037940199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0, 0)
-mesh = SubResource("SphereMesh_5nk0x")
+[node name="Model" type="MeshInstance3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Mace" unique_id=685016270]
+script = ExtResource("33_weapon")
+look = ExtResource("34_porra")
 
 [node name="Hitbox" type="Node3D" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Mace" unique_id=1065800401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0, 0)

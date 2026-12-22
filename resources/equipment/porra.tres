@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/weapon_look.gd" id="1_look"]
+[ext_resource type="PackedScene" path="res://assets/equipment/porra.glb" id="2_model"]
+
+[resource]
+script = ExtResource("1_look")
+model = ExtResource("2_model")
+colors = Dictionary[StringName, Color]({
+&"cord": Color(0.55, 0.44, 0.3, 1),
+&"stone": Color(0.36, 0.36, 0.38, 1),
+&"wood": Color(0.25, 0.17, 0.1, 1)
+})
+roughness = 0.9

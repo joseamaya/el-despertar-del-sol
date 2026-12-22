@@ -64,8 +64,7 @@ func test_lancer_scene_has_the_spear_and_no_mace() -> void:
 	assert_object(pose.combat).is_same(lancer.combat)
 	assert_object(pose.body).is_same(lancer)
 	var mace: Node3D = lancer.find_children("Mace", "Node3D", true, false)[0]
-	assert_bool((mace.get_node(^"Handle") as Node3D).visible).is_false()
-	assert_bool((mace.get_node(^"Head") as Node3D).visible).is_false()
+	assert_bool((mace.get_node(^"Model") as Node3D).visible).is_false()
 
 
 func test_the_spear_goes_forward_level_with_the_thrust() -> void:
