@@ -1,7 +1,9 @@
 # F13 · El kit encendido en el centro y su luz (tarea 6)
 
-**Fecha:** 2026-12-22 · **Estado:** el kit está encendido; **falta que elijas la luz.** Hasta
-entonces el centro sigue con la de hoy, `palette_amanecer_suave.tres`.
+**Fecha:** 2026-12-22 · **Estado:** hecha, pendiente de tu prueba en el juego. **Elegiste
+la B · Lateral** (2026-12-22): el centro lleva `palette_centro_lateral.tres`. A y C se
+conservan como alternativas; «Hoy» es la luz anterior, `palette_amanecer_suave.tres`, que
+sigue en el prólogo.
 
 ## 1. Las tres versiones
 
@@ -38,13 +40,14 @@ Todas con el kit de Blender y las mismas cámaras.
 
 En ninguna sube el sol: así no se paga el sobrecoste de Carmenca.
 
-**Mi recomendación: B.** Es la que mejor enseña las piedras y los techos del kit, y la piedra
+**Lo que recomendé: B.** Es la que mejor enseña las piedras y los techos del kit, y la piedra
 de la guerra queda al sol. En contra: el camino de entrada queda en sombra, y el sol sale más
 a la izquierda que en Carmenca. C es la más clara, aunque se parece a la mañana de la misión de
 combate. A es la más continua con Carmenca, pero la que menos cambia.
 
 Los archivos son `palette_centro_dorada.tres`, `palette_centro_lateral.tres` y
-`palette_centro_manana.tres`. Para verlas en el juego, se cambia la paleta de `centro.tscn`.
+`palette_centro_manana.tres`. Para ver otra en
+capturas: `--palette=res://resources/style/palette_centro_manana.tres` (`level_capture`).
 
 ## 2. Rendimiento
 
@@ -56,9 +59,13 @@ Mobile, 3D al 83 %, desde el proyecto. Había otros programas abiertos, con la C
 | Kit de Blender | 121 · 129 | 82 · 91 | 233 | 0,86 M |
 | Kit de código | 86 · 94 | 5 · 5 | 233 | 0,88 M |
 
-| El camino, con la luz A (la más cara) | FPS medio | 1 % bajo | Draw calls máx. | Primitivas máx. |
+| El camino, kit de Blender | FPS medio | 1 % bajo | Draw calls máx. | Primitivas máx. |
 | --- | --- | --- | --- | --- |
-| Kit de Blender, 1 pasada | 117 | 81 | 223 | 0,84 M |
+| **B · Lateral, la elegida** | 123 · 125 | 79 · 86 | 223 | 0,84 M |
+| A · Dorada | 125 · 119 | 87 · 67 | 223 | 0,84 M |
+
+Las cuatro pasadas del camino, alternadas y con la CPU por debajo del 8 %. Otra pasada de B,
+sin esperar a que la CPU estuviera libre, dio 95 FPS.
 
 - **Cumple:** por encima de 60 FPS, sin fotogramas de más de 16,7 ms, y dentro del presupuesto
   (≤ 350 draw calls, ≤ 1,2 M primitivas).
@@ -71,6 +78,7 @@ Mobile, 3D al 83 %, desde el proyecto. Había otros programas abiertos, con la C
 
 ## 3. Qué cambia en el código
 
+- `centro.tscn`: la paleta. Una prueba comprueba que es la elegida y que el sol no se mueve.
 - `centro_layout.tres`: `target_art`. La prueba que vigila qué niveles lo llevan ya incluye el
   centro.
 - `--code-art` (`LookPreset`): enseña un nivel con el kit de código, para comparar el coste.
@@ -78,8 +86,8 @@ Mobile, 3D al 83 %, desde el proyecto. Había otros programas abiertos, con la C
 ## 4. Lo que no se pudo verificar
 
 - **La build exportada** a 60 FPS: se comprueba en el cierre de la fase.
-- **Una partida** en el centro con el kit y cada luz.
+- **Una partida** en el centro con el kit y esta luz.
 
 ## 5. Tu revisión
 
-Luz elegida: _(A, B o C)_ · Horas de revisión: _(apúntalas aquí)_
+Luz elegida: B · Horas de revisión: _(apúntalas aquí)_
