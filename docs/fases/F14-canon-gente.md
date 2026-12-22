@@ -1,7 +1,8 @@
 # F14 · El canon de la ropa de la gente (tarea 1)
 
-**Fecha:** 2026-12-22 · **Estado:** propuesta, pendiente de decisión del desarrollador. No se ha
-tocado `HISTORICAL_REFERENCES.md`.
+**Fecha:** 2026-12-22 · **Estado:** **aprobada** por el desarrollador (2026-12-22), con A1
+(la lliclla, a media pierna) y B1 (la manta de Apo Mayta, al hombro izquierdo). Las filas están en
+`HISTORICAL_REFERENCES.md`.
 
 ## 1. Qué se buscó y dónde
 
@@ -125,10 +126,8 @@ los enseres en una huida.
 
 **Errores:** ninguno que rompa el GDD §3.5.
 
-## 6. Lo que se te pide
+## 6. Lo que se decidió (2026-12-22)
 
 1. **Los puntos 1–4** como «Según los cronistas» y **los 5–10** como «Licencia del juego».
-2. **La lliclla:** A1 o A2.
-3. **La manta de Apo Mayta:** B1 o B2.
-
-Con tu sí, añado las filas al registro y empiezo por el comunero (tarea 2).
+2. **La lliclla:** A1, hasta media pierna.
+3. **La manta de Apo Mayta:** B1, al hombro izquierdo.
