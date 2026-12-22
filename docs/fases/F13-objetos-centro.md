@@ -1,13 +1,13 @@
 # F13 · Los objetos sueltos y el adoratorio (tarea 5)
 
-**Fecha:** 2026-12-22 · **Estado:** hechos, pendientes de tu revisión y de una decisión: la
-piedra de la guerra (§2). **En Carmenca ya se ven,** porque tiene el kit de Blender encendido.
+**Fecha:** 2026-12-22 · **Estado:** hechos, pendientes de tu revisión. La piedra de la
+guerra nueva, aprobada (§2). **En Carmenca ya se ven,** porque tiene el kit de Blender encendido.
 En el centro se encienden en la tarea 6.
 
 ## 1. Cómo se ven
 
 A la izquierda, la pieza de código; a la derecha, la de Blender. De arriba abajo: fogón y
-olla; fardo y cesto; asiento, y las segundas variantes de olla y fardo; el adoratorio.
+olla; fardo y cesto; asiento, y las segundas variantes de olla y fardo; el adoratorio, todavía con la piedra de código (la nueva, en §2).
 
 ![Objetos](../img/f13/objetos-piezas.jpg)
 
@@ -22,24 +22,22 @@ La plaza del centro, con el kit de código y con el de Blender:
 | Fardo: manta con una banda tejida, anudada arriba | 2 | 134 | 36 |
 | Cesto volcado con mazorcas | 1 | 390 | 116 |
 | Asiento: piedra plana | 2 | 34 | 90 |
-| Adoratorio: cerco de pirca y ofrendas (con las piedras de código) | 1 | 1 932 | 4 822 |
+| Adoratorio: la piedra de la guerra, el cerco de pirca y las ofrendas | 1 | 1 852 | 4 822 |
 
 Miden lo mismo que las de código y la abertura del cerco sigue donde está su colisión. Los
 fardos que se recogen en la misión también cambian donde el kit esté encendido.
 
-## 2. Decides tú: la piedra de la guerra
+## 2. La piedra de la guerra
 
-El único adoratorio del centro **es** la piedra de la guerra. He hecho el cerco y las
-ofrendas; **las dos piedras siguen siendo las de código,** porque el backlog pide tu visto
-bueno. Esta es la propuesta: a la izquierda, la piedra de ahora; a la derecha, la nueva.
+El único adoratorio del centro **es** la piedra de la guerra. **El desarrollador aprobó la
+forma nueva el 2026-12-22.** A la izquierda, la piedra de código; a la derecha, la nueva:
 
-![Propuesta](../img/f13/piedra-guerra-propuesta.jpg)
+![Piedra](../img/f13/piedra-guerra-propuesta.jpg)
 
-- La nueva es de una pieza, sin las dos puntas de arriba ni las caras hundidas, y casi igual
-  de alta (unos 3 m).
-- Es solo la forma: no cambian la ofrenda, la visión ni el sitio. Cieza no describe la piedra;
-  su forma ya está registrada como licencia del juego.
-- El boceto no está en el repositorio: se añade si dices que sí.
+- Es de una pieza, sin las dos puntas de arriba ni las caras hundidas, y casi igual de alta
+  (unos 3 m). La piedra menor sigue apoyada en ella.
+- Cambia solo la forma: siguen igual la ofrenda, la visión, el sitio y la colisión. Cieza no
+  describe la piedra; su forma ya está registrada como licencia del juego.
 
 ## 3. Canon
 
@@ -52,9 +50,9 @@ bueno. Esta es la propuesta: a la izquierda, la piedra de ahora; a la derecha, l
 
 ## 4. Coste
 
-Triángulos del escenario del centro que cambian con el kit: 331 010 → 301 945 (−9 %).
+Triángulos del escenario del centro que cambian con el kit: 331 010 → 301 865 (−9 %).
 Los objetos sueltos pasan de 1 686 a 2 941 y la piedra de la plaza con las jambas, de 5 512 a
-5 760. No se añaden draw calls: los objetos se funden en una malla, como antes.
+5 680. No se añaden draw calls: los objetos se funden en una malla, como antes.
 
 ## 5. Un fallo del kit, arreglado
 

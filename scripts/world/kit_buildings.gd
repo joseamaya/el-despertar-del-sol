@@ -165,16 +165,6 @@ static func huaca(seed: int, p: PaletteTuning) -> ArrayMesh:
 ## pirca and with the same offerings as the slice's huaca, so the two read as kin but not
 ## as copies. Its form is licence of the game.
 static func standing_huaca(seed: int, p: PaletteTuning) -> ArrayMesh:
-	var parts: Array[Array] = [
-		[standing_stones(seed, p), Transform3D.IDENTITY],
-		[KitWalls.corral(2.6, 0.55, 50.0, seed + 5, p), Transform3D.IDENTITY],
-		[_offerings(seed, p), Transform3D.IDENTITY],
-	]
-	return KitWalls.merge(parts)
-
-
-## The two stones of `standing_huaca` alone.
-static func standing_stones(seed: int, p: PaletteTuning) -> ArrayMesh:
 	var stone: Color = p.huaca_stone.darkened(0.08)
 	var lean := Basis(Vector3.BACK, deg_to_rad(18.0))
 	var parts: Array[Array] = [
@@ -183,6 +173,8 @@ static func standing_stones(seed: int, p: PaletteTuning) -> ArrayMesh:
 			LowPolyMesh.rock(0.4, 1.6, seed + 1, stone.lightened(0.06), 0.25),
 			Transform3D(lean, Vector3(-0.75, 0, -0.25))
 		],
+		[KitWalls.corral(2.6, 0.55, 50.0, seed + 5, p), Transform3D.IDENTITY],
+		[_offerings(seed, p), Transform3D.IDENTITY],
 	]
 	return KitWalls.merge(parts)
 

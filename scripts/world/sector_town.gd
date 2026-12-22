@@ -31,7 +31,7 @@ static func build(root: Node3D, layout: SectorLayout, palette: PaletteTuning) ->
 	for shrine: Vector3 in layout.shrines:
 		var xf: Transform3D = _place(layout, shrine)
 		var mesh: ArrayMesh = (
-			BlenderKit.standing_huaca(400 + i, palette)
+			BlenderKit.standing_huaca(palette)
 			if layout.target_art
 			else KitBuildings.standing_huaca(400 + i, palette)
 		)

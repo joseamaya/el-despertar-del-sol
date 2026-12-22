@@ -22,7 +22,7 @@ const VARIANTS: Dictionary[String, Array] = {
 	"jamba": ["j0", "j1", "j2"],
 	"orilla": ["o0", "o1", "o2"],
 	"objetos": ["fogon", "olla0", "olla1", "fardo0", "fardo1", "cesto", "asiento0", "asiento1"],
-	"adoratorio": ["cerco", "ofrendas"],
+	"adoratorio": ["piedra", "cerco", "ofrendas"],
 }
 ## Triangles allowed per variant prefix (the code piece's cost in brackets):
 ## a 2 m terrace module (263), a 2 m x 1 m boundary module plus its cap (696), a step
@@ -49,6 +49,7 @@ const BUDGETS: Dictionary[String, int] = {
 	"objetos/o": 400,
 	"objetos/c": 400,
 	"objetos/a": 400,
+	"adoratorio/p": 400,
 	"adoratorio/c": 1500,
 	"adoratorio/o": 400,
 }
@@ -190,11 +191,12 @@ func test_props_are_small_and_on_the_ground_like_the_code_ones() -> void:
 			assert_float(wide).override_failure_message(label).is_between(0.3, 1.2)
 
 
-func test_the_shrine_leaves_its_opening_free_and_keeps_the_stones() -> void:
-	var shrine: ArrayMesh = BlenderKit.standing_huaca(400, PALETTE)
-	assert_float(shrine.get_aabb().end.y).is_equal_approx(
-		KitBuildings.standing_huaca(400, PALETTE).get_aabb().end.y, 0.05
-	)
+func test_the_shrine_leaves_its_opening_free_and_its_stone_fills_its_collider() -> void:
+	# SectorTown's collider for the rock is 1.4 m wide and 3 m high.
+	var stone: AABB = BlenderKit.piece("adoratorio", "piedra", PALETTE).get_aabb()
+	assert_float(stone.end.y).is_between(2.8, 3.2)
+	assert_float(stone.end.x).is_between(0.5, 0.85)
+	assert_float(stone.position.x).is_between(-1.35, -0.7)
 	# The ring opens to +Z, as SectorTown's colliders do.
 	var ring: ArrayMesh = BlenderKit.piece("adoratorio", "cerco", PALETTE)
 	for v: Vector3 in ring.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array:

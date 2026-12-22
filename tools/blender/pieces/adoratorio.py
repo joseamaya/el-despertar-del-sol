@@ -1,7 +1,8 @@
-"""F13 task 5: what surrounds a huaca (KitBuildings.standing_huaca): "cerco", the low ring of
-pirca, 2.6 m in radius and about 0.55 m high with a 50 degree opening to -Y (Godot +Z), and
-"ofrendas", three little piles of stones and two bowls before the rock. The rock itself is not
-here. Ring and opening match SectorTown's colliders. Its form is licence of the game.
+"""F13 task 5: the hub's huaca, the war stone (KitBuildings.standing_huaca), in three objects:
+"piedra", a tall undressed block about 3 m high with a smaller one leaning on it; "cerco", the
+low ring of pirca, 2.6 m in radius and about 0.55 m high with a 50 degree opening to -Y (Godot
++Z); and "ofrendas", three little piles of stones and two bowls before the rock. Ring, opening
+and rock match SectorTown's colliders. Its form is licence of the game.
 """
 
 import math
@@ -22,9 +23,45 @@ GAP = len(stone.TONES)
 MATERIALS = stone.TONES + [stone.GAPS]
 
 
+# The standing stone's outline: (share of the height, share of the width).
+OUTLINE = ((0.0, 1.0), (0.2, 1.1), (0.5, 1.0), (0.78, 0.84), (1.0, 0.4))
+ROCK_MATERIALS = ["huaca_stone", "huaca_stone|stone_light|0.4", "huaca_stone|stone_dark|0.5"]
+
+
 def build() -> None:
+    _stones()
     _ring(kit_common.rng(SEED))
     _offerings(kit_common.rng(SEED + 1))
+
+
+def _stones() -> None:
+    bm = bmesh.new()
+    _block(bm, kit_common.rng(9), Vector((0.0, 0.0, -0.05)), Vector((0.62, 0.42, 3.1)), 0.04)
+    _block(bm, kit_common.rng(5), Vector((-0.8, 0.2, -0.05)), Vector((0.36, 0.3, 1.35)), 0.24)
+    kit_common.new_object("piedra", bm, ROCK_MATERIALS)
+
+
+def _block(bm, rand, at: Vector, size: Vector, lean: float) -> None:
+    """A single undressed stone, `size` being its half widths and its height, leaning to +X."""
+    verts = []
+    for t, k in OUTLINE:
+        for i in range(6):
+            a = math.tau * i / 6 + t * 0.5
+            x = math.cos(a) * size.x * k * rand.uniform(0.78, 1.12)
+            y = math.sin(a) * size.y * k * rand.uniform(0.78, 1.12)
+            # The foot is level; the top only wears down.
+            uneven = rand.uniform(-0.09, 0.0) if t == 1.0 else rand.uniform(-0.05, 0.05) * (t > 0.0)
+            z = size.z * (t + uneven)
+            verts.append(bm.verts.new(at + Vector((x + lean * z, y, z))))
+    before = set(bm.faces)
+    hull = bmesh.ops.convex_hull(bm, input=verts)
+    inside = {v for v in hull["geom_unused"] + hull["geom_interior"] if isinstance(v, bmesh.types.BMVert)}
+    if inside:
+        bmesh.ops.delete(bm, geom=list(inside), context="VERTS")
+    faces = [f for f in bm.faces if f not in before]
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+    for f in faces:
+        f.material_index = 1 if f.normal.z > 0.35 else (2 if rand.random() < 0.35 else 0)
 
 
 def _ring(rand) -> None:

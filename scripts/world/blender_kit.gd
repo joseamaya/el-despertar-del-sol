@@ -144,14 +144,10 @@ static func prop(kind: KitProps.Kind, seed: int, p: PaletteTuning) -> ArrayMesh:
 	return _pick("objetos", PROPS[kind], _rng(seed), p)
 
 
-## The hub's shrine like KitBuildings.standing_huaca: the ring and the offerings from
-## Blender, the standing stones still in code.
-static func standing_huaca(seed: int, p: PaletteTuning) -> ArrayMesh:
-	var parts: Array[Array] = [
-		[KitBuildings.standing_stones(seed, p), Transform3D.IDENTITY],
-		[piece("adoratorio", "", p), Transform3D.IDENTITY],
-	]
-	return KitWalls.merge(parts)
+## The hub's shrine like KitBuildings.standing_huaca: the war stone, its ring of pirca and
+## the offerings. There is one in the chapter, so it has no variants.
+static func standing_huaca(p: PaletteTuning) -> ArrayMesh:
+	return piece("adoratorio", "", p)
 
 
 ## A loose rock like KitBuildings.loose_rock (size 0, 1 or 2).
