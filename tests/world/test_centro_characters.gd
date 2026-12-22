@@ -1,9 +1,9 @@
 extends GdUnitTestSuite
 ## The people of the hub (F9 task 5): Apo Mayta and the three curacas stand at their
 ## markers, dressed. They differ by what they wear and on their heads, not only by colour
-## (GDD §10.5), and only the Inca nobles wear ear spools. Cusi and Vicaquirao wear clothes
-## from Blender (F12 task 5): their outline is their clothes, and Cusi's ear spools are in
-## his head.
+## (GDD §10.5), and only the Inca nobles wear ear spools. Cusi, Vicaquirao (F12 task 5) and
+## Apo Mayta (F13 task 7) wear clothes from Blender: their outline is their clothes, and
+## their llautu and ear spools are in their heads.
 
 const SCENE: String = "res://scenes/levels/centro.tscn"
 const CURACAS: Array[String] = ["curaca_valle", "curaca_quilescachis", "curaca_camino"]
@@ -33,6 +33,8 @@ func _outline(look: CharacterLook) -> PackedStringArray:
 
 func _head(look: CharacterLook) -> PackedStringArray:
 	var out := PackedStringArray()
+	if look.clothes != null and _clothes_have(look, "llautu"):
+		out.append(look.clothes.resource_path)
 	for part: LookPart in look.parts:
 		if part.bone == &"Head" and not part.name.begins_with("Ear"):
 			out.append("%s:%d:%s" % [part.name, part.shape, part.size])
@@ -74,19 +76,24 @@ func test_only_the_inca_nobles_wear_ear_spools() -> void:
 
 func _has_ears(look: CharacterLook) -> bool:
 	if look.clothes != null:
-		var root: Node = look.clothes.instantiate()
-		var found: bool = false
-		for node: Node in root.find_children("*", "MeshInstance3D", true, false):
-			var mesh: Mesh = (node as MeshInstance3D).mesh
-			for s: int in mesh.get_surface_count():
-				var material: Material = mesh.surface_get_material(s)
-				found = found or (material != null and material.resource_name == "ear_spool")
-		root.free()
-		return found
+		return _clothes_have(look, "ear_spool")
 	for part: LookPart in look.parts:
 		if part.name.begins_with("Ear"):
 			return true
 	return false
+
+
+## Whether the look's clothes from Blender have a surface of that material.
+func _clothes_have(look: CharacterLook, material_name: String) -> bool:
+	var root: Node = look.clothes.instantiate()
+	var found: bool = false
+	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = (node as MeshInstance3D).mesh
+		for s: int in mesh.get_surface_count():
+			var material: Material = mesh.surface_get_material(s)
+			found = found or (material != null and material.resource_name == material_name)
+	root.free()
+	return found
 
 
 func test_they_stand_at_their_markers_dressed() -> void:

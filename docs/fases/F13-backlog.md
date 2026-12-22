@@ -43,7 +43,7 @@ refugiados, la música y los efectos. Siguen como hoy (`0023`).
 | 5 | **Los objetos sueltos y el adoratorio:** fogón, olla, fardo, cesto, asiento y el adoratorio. La piedra de la guerra, solo si la apruebas: sale en la visión | Hechos, pendientes de tu revisión; la piedra de la guerra nueva, aprobada el 2026-12-22 (`F13-objetos-centro.md`) |
 | 6 | **Encender el kit en el centro** (`target_art`) y **su luz,** con dos o tres versiones en capturas, como en Carmenca. **Eliges tú.** Medido en el peor caso del Apoyo | Hecha: el kit encendido y medido, con la luz B · Lateral, elegida el 2026-12-22 (`F13-luz-centro.md`) |
 | **Los nobles incas** | | |
-| 7 | **Apo Mayta:** ropa y cabeza sobre el maniquí, con su tocado. Se revisa antes de seguir con los curacas | Pendiente |
+| 7 | **Apo Mayta:** ropa y cabeza sobre el maniquí, con su tocado. Se revisa antes de seguir con los curacas | Vestido y puesto en el centro; falta tu revisión y que elijas los colores (`F13-apo-mayta.md`) |
 | 8 | **Los tres curacas:** cada uno con su tocado ya registrado. Aquí se mide cuánto cuesta una variante | Pendiente |
 | 9 | **Niveles de detalle para la ropa,** si la tarea 6 o la 8 dejan el centro cerca del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) | Pendiente |
 | **Las armas** | | |
