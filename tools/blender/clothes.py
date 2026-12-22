@@ -169,6 +169,53 @@ def wrap(rings: list, materials: list, knot: Vector, hem: tuple, name: str = "Ma
     return _solid(kit_common.new_object(name, bm, materials))
 
 
+def bag(rings: list, materials: list, name: str = "Chuspa"):
+    """A woven bag on the left hip, its strap across the chest and the back to the right
+    shoulder. Material 0 is the cloth; 1, the stripes. `rings` are the unku's under it."""
+    bm = bmesh.new()
+    columns = 24
+    strap = []
+    for c in range(columns):
+        a = 2.0 * math.pi * c / columns
+        z = 0.93 + 0.53 * (0.5 - 0.5 * math.cos(a)) ** 0.9
+        pair = []
+        for dz in (-0.018, 0.018):
+            _z, half_w, y_front, y_back = ring_at(rings, z + dz)
+            c_, s = math.cos(a), math.sin(a)
+            off = THICKNESS + 0.004
+            x = (half_w + off) * math.copysign(abs(c_) ** 0.7, c_)
+            y = (y_front + y_back) * 0.5 + ((y_back - y_front) * 0.5 + off) * math.copysign(abs(s) ** 0.7, s)
+            pair.append(bm.verts.new((x, y, z + dz)))
+        strap.append(pair)
+    for c in range(columns):
+        k = (c + 1) % columns
+        f = bm.faces.new([strap[c][0], strap[k][0], strap[k][1], strap[c][1]])
+        f.material_index = 1
+        f.normal_update()
+        at = f.calc_center_median()
+        if f.normal.dot(Vector((at.x, at.y, 0.0))) < 0.0:
+            f.normal_flip()
+    # The bag: three rows of cloth, the middle one striped, fuller at the bottom.
+    rows = []
+    for z, half, thick in ((0.93, 0.06, 0.018), (0.875, 0.07, 0.028), (0.82, 0.075, 0.034), (0.75, 0.066, 0.02)):
+        x0 = ring_at(rings, z)[1] + THICKNESS + 0.004
+        rows.append([bm.verts.new((x, y - 0.03, z)) for x, y in ((x0, -half), (x0 + thick * 2.0, -half * 0.8), (x0 + thick * 2.0, half * 0.8), (x0, half))])
+    faces = []
+    for r in range(3):
+        for i in range(4):
+            j = (i + 1) % 4
+            f = bm.faces.new([rows[r][i], rows[r][j], rows[r + 1][j], rows[r + 1][i]])
+            f.material_index = 1 if r == 1 else 0
+            faces.append(f)
+    faces += [bm.faces.new(rows[0]), bm.faces.new(rows[3])]
+    middle = sum((v.co for row in rows for v in row), Vector()) / 16.0
+    for f in faces:
+        f.normal_update()
+        if f.normal.dot(f.calc_center_median() - middle) < 0.0:
+            f.normal_flip()
+    return kit_common.new_object(name, bm, materials)
+
+
 def skin(obj, body, armature) -> None:
     """Weights from the body, the hem swinging with the hips."""
     lowest = min(v.co.z for v in obj.data.vertices)

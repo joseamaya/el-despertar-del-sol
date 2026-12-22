@@ -1,9 +1,9 @@
 extends GdUnitTestSuite
 ## The people of the hub (F9 task 5): Apo Mayta and the three curacas stand at their
 ## markers, dressed. They differ by what they wear and on their heads, not only by colour
-## (GDD §10.5), and only the Inca nobles wear ear spools. Cusi, Vicaquirao (F12 task 5) and
-## Apo Mayta (F13 task 7) wear clothes from Blender: their outline is their clothes, and
-## their llautu and ear spools are in their heads.
+## (GDD §10.5), and only the Inca nobles wear ear spools. They all wear
+## clothes from Blender (F12 task 5; F13 tasks 7 and 8): their outline is their clothes, and
+## their headdresses and ear spools are in their heads.
 
 const SCENE: String = "res://scenes/levels/centro.tscn"
 const CURACAS: Array[String] = ["curaca_valle", "curaca_quilescachis", "curaca_camino"]
@@ -14,6 +14,9 @@ const NODES: Dictionary[StringName, StringName] = {
 	&"CuracaCamino": &"Curaca_camino",
 	&"Vicaquirao": &"Mentor",
 }
+## Materials of the headdresses from Blender: Apo Mayta's many-coloured llautu and the
+## curacas' turban, tall hat and feathers.
+const HEADDRESSES: PackedStringArray = ["llautu_4", "turban", "hat", "feather"]
 
 
 func _look(file: String) -> CharacterLook:
@@ -33,8 +36,9 @@ func _outline(look: CharacterLook) -> PackedStringArray:
 
 func _head(look: CharacterLook) -> PackedStringArray:
 	var out := PackedStringArray()
-	if look.clothes != null and _clothes_have(look, "llautu"):
-		out.append(look.clothes.resource_path)
+	for material: String in HEADDRESSES:
+		if look.clothes != null and _clothes_have(look, material):
+			out.append(material)
 	for part: LookPart in look.parts:
 		if part.bone == &"Head" and not part.name.begins_with("Ear"):
 			out.append("%s:%d:%s" % [part.name, part.shape, part.size])
