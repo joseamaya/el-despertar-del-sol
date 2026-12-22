@@ -6,7 +6,12 @@ extends MeshInstance3D
 ## Built once per look (saved looks only: their paths name them).
 static var _meshes: Dictionary[String, ArrayMesh] = {}
 
-@export var look: WeaponLook
+## Changing it once in the tree changes the weapon shown.
+@export var look: WeaponLook:
+	set(value):
+		look = value
+		if is_node_ready():
+			mesh = mesh_for(look)
 
 
 func _ready() -> void:

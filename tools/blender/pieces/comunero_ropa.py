@@ -7,7 +7,10 @@ import garment_common
 import head
 
 OUT_DIR = garment_common.OUT_DIR
-WHO = commoner.Commoner(face=head.FaceShape(nose=0.019, nose_w=0.03, cheek=0.008, chin=0.006))
+WHO = commoner.Commoner(
+    face=head.FaceShape(nose=0.019, nose_w=0.03, cheek=0.008, chin=0.006),
+    manta=True,
+)
 
 
 def build() -> None:
