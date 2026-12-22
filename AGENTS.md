@@ -9,8 +9,8 @@ manda el GDD y se avisa al desarrollador.
 **F13 · Arte de las zonas clave** (1 semana). Criterio de salida: el centro del Cusco con el
 kit de Blender y su luz, Apo Mayta y los tres curacas, y las armas, con el arte final, en
 build exportada a 60 FPS en el equipo de referencia; y la estimación del resto del capítulo
-revisada con esas horas (GDD §15, `docs/DECISIONS/0023`). Backlog, pendiente de
-aprobar: `docs/fases/F13-backlog.md`. Si se pasa un 50 % de la estimación, se recorta alcance.
+revisada con esas horas (GDD §15, `docs/DECISIONS/0023`). Backlog:
+`docs/fases/F13-backlog.md`. Si se pasa un 50 % de la estimación, se recorta alcance.
 **F11 sigue abierta solo para su cierre** (`docs/DECISIONS/0022`): falta una partida entera
 en Windows, cronometrada. Con ella, `phase-gate` y la nota de cierre. Un fallo que impida
 terminar el capítulo tiene prioridad sobre F13.

@@ -1,6 +1,6 @@
 # F13 · Arte de las zonas clave — backlog
 
-**Estado:** propuesta, pendiente de tu aprobación.
+**Estado:** aprobado por el desarrollador (2026-12-21).
 
 - **Criterio de salida (GDD §15, `DECISIONS/0023`):** el centro del Cusco con el kit de
   Blender y su luz, Apo Mayta y los tres curacas, y las armas, con el arte final, en build
