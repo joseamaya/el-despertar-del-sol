@@ -1,7 +1,7 @@
 # F14 · La refugiada (tarea 4)
 
-**Fecha:** 2026-12-22 · **Estado:** hecha y puesta en el juego con los colores B; pendiente de que
-elijas.
+**Fecha:** 2026-12-22 · **Estado:** hecha y puesta en el juego, con los colores B, elegidos por el
+desarrollador. Pendiente de tu prueba en una partida.
 
 ## 1. Cómo se ve
 
@@ -14,9 +14,11 @@ En el juego, A a la izquierda y B a la derecha: en el prólogo y arrodillada en 
 
 ![En el juego](../img/f14/refugiada-juego.jpg)
 
-## 2. Los colores: elige una
+## 2. Los colores
 
-| | A · Anacu marrón | B · Anacu claro (recomendada) |
+**Elegida: la B.**
+
+| | A · Anacu marrón | B · Anacu claro (elegida) |
 | --- | --- | --- |
 | Anacu | Marrón | Lana clara, borde marrón |
 | Lliclla | Clara, borde rojo | Marrón oscuro, borde ocre |
@@ -63,4 +65,4 @@ Pasan las 780 pruebas; lint y formato, limpios.
 
 ## 6. Tu revisión
 
-Versión elegida: _(A o B)_ · Horas de revisión: _(apúntalas aquí)_
+Versión elegida: B · Horas de revisión: _(apúntalas aquí)_
