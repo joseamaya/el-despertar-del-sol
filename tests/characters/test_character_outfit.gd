@@ -64,7 +64,7 @@ func _vertices(outfit: MeshInstance3D) -> int:
 
 func test_dresses_surfaces_and_bones() -> void:
 	var model: Node3D = _model()
-	var look := load(LOOKS.path_join("curaca_valle.tres")) as CharacterLook
+	var look := load(LOOKS.path_join("elder.tres")) as CharacterLook
 	CharacterOutfit.apply(model, look)
 	var body := _skeleton(model).find_child("Mannequin", false, false) as MeshInstance3D
 	var skin := body.get_surface_override_material(0) as StandardMaterial3D
@@ -83,7 +83,7 @@ func test_dresses_surfaces_and_bones() -> void:
 ## A piece sits where it hung from its bone before F10: the bone's pose times its offset.
 func test_pieces_follow_their_bones() -> void:
 	var model: Node3D = _model()
-	var look := load(LOOKS.path_join("curaca_valle.tres")) as CharacterLook
+	var look := load(LOOKS.path_join("elder.tres")) as CharacterLook
 	CharacterOutfit.apply(model, look)
 	var skeleton: Skeleton3D = _skeleton(model)
 	var first: LookPart = look.parts[0]
@@ -103,7 +103,7 @@ func test_pieces_follow_their_bones() -> void:
 
 func test_dressing_again_replaces_the_outfit() -> void:
 	var model: Node3D = _model()
-	CharacterOutfit.apply(model, load(LOOKS.path_join("curaca_valle.tres")) as CharacterLook)
+	CharacterOutfit.apply(model, load(LOOKS.path_join("elder.tres")) as CharacterLook)
 	var comunero := load(LOOKS.path_join("comunero.tres")) as CharacterLook
 	CharacterOutfit.apply(model, comunero)
 	assert_int(_outfits(model).size()).is_equal(1)

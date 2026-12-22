@@ -3,7 +3,8 @@ extends GdUnitTestSuite
 ## GarmentLook, bind the UAL1 mannequin's own bones at its own rest pose (so its animations
 ## move them), stay within budget, and go on a mannequin as one coloured surface. The face
 ## (style guide §5) takes the look's skin, so it matches the body. The heads of Cusi and
-## Vicaquirao (task 5) and Apo Mayta (F13 task 7) follow the same rules.
+## Vicaquirao (task 5), Apo Mayta and the curacas (F13 tasks 7 and 8) follow the
+## same rules.
 
 const UAL1: PackedScene = preload("res://assets/characters/stock/ual1_standard.glb")
 const CLOTHES: PackedScene = preload("res://assets/characters/f12/chanca_ropa.glb")
@@ -26,6 +27,18 @@ const PIECES: Array[Array] = [
 		preload("res://resources/characters/garments/vicaquirao_ropa.tres"),
 	],
 	[APO, APO_LOOK],
+	[
+		preload("res://assets/characters/f12/curaca_valle_ropa.glb"),
+		preload("res://resources/characters/garments/curaca_valle_ropa.tres"),
+	],
+	[
+		preload("res://assets/characters/f12/curaca_quilescachis_ropa.glb"),
+		preload("res://resources/characters/garments/curaca_quilescachis_ropa.tres"),
+	],
+	[
+		preload("res://assets/characters/f12/curaca_camino_ropa.glb"),
+		preload("res://resources/characters/garments/curaca_camino_ropa.tres"),
+	],
 ]
 
 
@@ -107,9 +120,14 @@ func test_each_face_takes_the_looks_skin_and_stays_within_budget() -> void:
 
 
 ## Sleeveless clothes that follow the upper arm spring up in spikes when it comes down.
-func test_apo_maytas_clothes_do_not_follow_the_arms() -> void:
+func test_the_hubs_clothes_do_not_follow_the_arms() -> void:
+	for piece: Array in PIECES.slice(PIECES.find([APO, APO_LOOK])):
+		_assert_off_the_arms(piece[0], piece[1])
+
+
+func _assert_off_the_arms(clothes: PackedScene, look: GarmentLook) -> void:
 	var skin := Skin.new()
-	var data: Array = CharacterGarments.clothes_mesh(APO, APO_LOOK, skin).surface_get_arrays(0)
+	var data: Array = CharacterGarments.clothes_mesh(clothes, look, skin).surface_get_arrays(0)
 	var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
 	var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
 	var on_arms: float = 0.0
