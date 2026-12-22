@@ -1,7 +1,7 @@
 # F14 · El comunero (tarea 2)
 
-**Fecha:** 2026-12-22 · **Estado:** hecho y puesto en el juego con los colores B; pendiente de que
-elijas la versión. **Sin tu visto bueno no empiezo con sus cuatro variantes.**
+**Fecha:** 2026-12-22 · **Estado:** hecho y puesto en el juego, con los colores B, elegidos por el
+desarrollador. Pendiente de tu prueba en una partida.
 
 ## 1. Cómo se ve
 
@@ -25,9 +25,11 @@ Sale en Carmenca, el centro y la disputa, y son también los presos, los que esc
 del combate. Todo según el canon de la tarea 1 (`F14-canon-gente.md`). Cobo no dice que la manta se
 anude en el pecho: es la misma que ya llevan Vicaquirao y un curaca.
 
-## 3. Los colores: elige una
+## 3. Los colores
 
-| | A · Marrones | B · Lana clara (recomendada) |
+**Elegida: la B.**
+
+| | A · Marrones | B · Lana clara (elegida) |
 | --- | --- | --- |
 | Unku | Marrón | Gris claro cálido, borde marrón |
 | Manta | Marrón oscuro | Marrón oscuro, borde claro |
@@ -36,8 +38,6 @@ anude en el pecho: es la misma que ya llevan Vicaquirao y un curaca.
 - **B** se lee bien a distancia y contrasta con el azul verdoso de los chancas, que importa cuando
   peleas junto a ellos. Se acerca algo al unku claro de Apo Mayta, que se distingue por el granate y
   el largo.
-
-**Una alternativa,** si te gustan las dos: B para el comunero y A para el refugiado (tarea 3).
 
 ## 4. Además, en esta rama
 
@@ -66,4 +66,4 @@ anude en el pecho: es la misma que ya llevan Vicaquirao y un curaca.
 
 ## 7. Tu revisión
 
-Versión elegida: _(A o B)_ · Horas de revisión: _(apúntalas aquí)_
+Versión elegida: B · Horas de revisión: _(apúntalas aquí)_
