@@ -9,8 +9,8 @@ manda el GDD y se avisa al desarrollador.
 **F14 · Gente y kit** (1 semana). Criterio de salida: los seis aspectos de gente que faltan
 (comunero, comunero armado, guerrero leal, anciano, refugiado y refugiada) y el kit de Blender
 en el prólogo, las cuatro misiones y Susurpuquio, con la luz de hoy, en build exportada a
-60 FPS en el equipo de referencia (GDD §15, `docs/DECISIONS/0024`). Empieza por su backlog,
-para aprobar. Si se pasa un 50 % de la estimación, se recorta alcance.
+60 FPS en el equipo de referencia (GDD §15, `docs/DECISIONS/0024`). Backlog:
+`docs/fases/F14-backlog.md`. Si se pasa un 50 % de la estimación, se recorta alcance.
 **F11 sigue abierta solo para su cierre** (`docs/DECISIONS/0022`): falta una partida entera
 en Windows, cronometrada. Con ella, `phase-gate` y la nota de cierre. Un fallo que impida
 terminar el capítulo tiene prioridad sobre F14.
