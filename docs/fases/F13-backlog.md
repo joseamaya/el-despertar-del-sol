@@ -1,6 +1,6 @@
 # F13 · Arte de las zonas clave — backlog
 
-**Estado:** aprobado por el desarrollador (2026-12-21).
+**Estado:** aprobado por el desarrollador (2026-12-21); fase cerrada el 2026-12-22.
 
 - **Criterio de salida (GDD §15, `DECISIONS/0023`):** el centro del Cusco con el kit de
   Blender y su luz, Apo Mayta y los tres curacas, y las armas, con el arte final, en build
@@ -50,7 +50,7 @@ refugiados, la música y los efectos. Siguen como hoy (`0023`).
 | 10 | **La porra y la lanza chancas** y **la maza y el escudo de Cusi,** en Blender, según lo que decidas en la tarea 3. Sin tocar las cajas de golpe ni los valores de combate | Hecho; las cajas de golpe no se han movido. Pendiente de tu prueba (`F13-armas.md`) |
 | **Cierre** | | |
 | 11 | **La estimación revisada** del resto del capítulo, con las horas de esta fase y las tuyas de revisión | Hecha: F13 llevó unas 3,5 h de reloj del agente. El resto, con la gente y el kit (`DECISIONS/0024`). Faltan tus horas (`F13-estimacion.md`) |
-| 12 | **Cierre de F13** con `phase-gate`: build exportada y tu partida en el centro | Pendiente |
+| 12 | **Cierre de F13** con `phase-gate`: build exportada y tu partida en el centro | Hecha el 2026-12-22 (`F13-zonas-clave.md`) |
 
 ## Orden
 

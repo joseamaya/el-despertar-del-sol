@@ -3,7 +3,7 @@
 Action-RPG histórico en tercera persona ambientado en el Cusco de c. 1438.
 Diseño completo en [`docs/GDD.md`](docs/GDD.md). Reglas de trabajo en [`AGENTS.md`](AGENTS.md).
 
-**Estado:** Fase 13 · Arte de las zonas clave. Fase 12 (arte objetivo) cerrada: Cusi, Vicaquirao, el chanca, la apertura de Carmenca con su luz y la interfaz llevan el arte final (`0.4-arte-objetivo`). La Fase 11 espera su cierre: una partida entera en Windows. Fases 0–10 cerradas: el vertical slice está jugable y publicado (`0.2-slice`, en prueba con jugadores en paralelo), y el Capítulo I tiene menú, partida guardada, prólogo, Carmenca con lanceros y patrullas, un centro del Cusco de 1438 donde se habla con los curacas, las tres misiones de Apoyo en cualquier orden y el combate visible ante los curacas (`docs/capitulo-1.md`).
+**Estado:** Fase 14 · Gente y kit. Fases 12 y 13 (arte objetivo y zonas clave) cerradas: Cusi, Vicaquirao, el chanca, Apo Mayta, los tres curacas, las armas, Carmenca y el centro del Cusco con su luz y la interfaz llevan el arte final. La Fase 11 espera su cierre: una partida entera en Windows. Fases 0–10 cerradas: el vertical slice está jugable y publicado (`0.2-slice`, en prueba con jugadores en paralelo), y el Capítulo I tiene menú, partida guardada, prólogo, Carmenca con lanceros y patrullas, un centro del Cusco de 1438 donde se habla con los curacas, las tres misiones de Apoyo en cualquier orden y el combate visible ante los curacas (`docs/capitulo-1.md`).
 
 ## Requisitos
 
