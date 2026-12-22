@@ -41,7 +41,7 @@ de prueba; comparte la distribución del prólogo, así que recibirá el kit con
 | # | Tarea | Estado |
 | --- | --- | --- |
 | **Antes de modelar** | | |
-| 1 | **El canon de la ropa de la gente,** con `canon-check` y fuentes leídas: la ropa de mujer (anacu, lliclla, chumpi, tupu, pelo), y lo que falta de la de hombre (comunero, anciano, leal, q'epi). Propuesta de filas para el registro y de lo que queda como licencia. **Decides tú** | Pendiente |
+| 1 | **El canon de la ropa de la gente,** con `canon-check` y fuentes leídas: la ropa de mujer (anacu, lliclla, chumpi, tupu, pelo), y lo que falta de la de hombre (comunero, anciano, leal, q'epi). Propuesta de filas para el registro y de lo que queda como licencia. **Decides tú** | Propuesta, pendiente de tu decisión (`F14-canon-gente.md`) |
 | **La gente** | | |
 | 2 | **El comunero,** base de los cinco hombres: unku, manta, cabeza y pelo, con dos versiones de color en capturas. **Se revisa antes de seguir** | Pendiente |
 | 3 | **Los otros cuatro hombres:** comunero armado, guerrero leal, anciano y refugiado, como variantes del comunero. El armado y el leal usan el champi y el escudo de F13 si el canon de la tarea 1 no dice otra cosa | Pendiente |
