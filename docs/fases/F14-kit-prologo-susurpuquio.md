@@ -44,4 +44,4 @@ Pasan las 783 pruebas; lint y formato, limpios.
 
 ## 5. Tu revisión
 
-La peña del manantial: _(se queda redonda / la quiero en punta)_ · Horas de revisión: _(apúntalas aquí)_
+La peña del manantial: se queda redonda (2026-12-22) · Horas de revisión: _(apúntalas aquí)_
