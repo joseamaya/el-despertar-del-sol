@@ -57,6 +57,23 @@ def skin_from_body(obj, body, armature, blend_below: float = 0.0, hem: float = 0
     bind(obj, armature)
 
 
+def keep_off_the_arms(obj, share: float = 1.0) -> None:
+    """Moves `share` of the arms' weights to the collarbone of their side. In the T pose the
+    shoulder of a sleeveless garment lies next to the upper arm and takes its weights, so it
+    springs up in a spike when the arm comes down."""
+    names = {g.index: g.name for g in obj.vertex_groups}
+    for v in obj.data.vertices:
+        moved = {}
+        for g in v.groups:
+            name = names[g.group]
+            if name.startswith(("upperarm", "lowerarm", "hand")):
+                side = "_l" if "_l" in name else "_r"
+                moved[side] = moved.get(side, 0.0) + g.weight * share
+                g.weight *= 1.0 - share
+        for side, weight in moved.items():
+            obj.vertex_groups["clavicle" + side].add([v.index], weight, "ADD")
+
+
 def skin_rigid(obj, armature, bone: str) -> None:
     """Every vertex of `obj` follows `bone` alone."""
     group = obj.vertex_groups.new(name=bone)

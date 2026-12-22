@@ -114,6 +114,61 @@ def manta(materials: list, band_rows: int = 1, name: str = "Manta"):
     return _solid(kit_common.new_object(name, bm, materials))
 
 
+# The wrap (a manta worn under the left arm): how far it stands off the unku, its columns and
+# rows, and the angle left open on the right side. Angles as in `unku`: 0 is the left side
+# (+X), 90 the back, 180 the right side, 270 the front.
+WRAP_OFF = 0.022
+WRAP_COLUMNS = 22
+WRAP_ROWS = 6
+WRAP_OPEN_DEG = 24.0
+
+
+def wrap(rings: list, materials: list, knot: Vector, hem: tuple, name: str = "Manta"):
+    """A mantle wrapped round the body under the left arm, its two top corners tied on the
+    right shoulder at `knot` and open down the right side. `rings` are the unku's under it;
+    `hem` its height (front, back). Material 0 is the cloth; 1, a band along the hem."""
+    bm = bmesh.new()
+    rows = []
+    for r in range(WRAP_ROWS + 1):
+        row = []
+        for c in range(WRAP_COLUMNS + 1):
+            u = c / WRAP_COLUMNS
+            a = math.radians(180.0 + WRAP_OPEN_DEG + (360.0 - 2.0 * WRAP_OPEN_DEG) * u)
+            # 0 at the shoulder's two corners, 1 under the left arm.
+            across = 0.5 + 0.5 * math.cos(a)
+            top = 1.47 - 0.2 * across**0.8
+            back = 0.5 + 0.5 * math.sin(a)
+            low = hem[0] + (hem[1] - hem[0]) * back
+            # The last row is the band.
+            t = r / (WRAP_ROWS - 1) if r < WRAP_ROWS else 1.0
+            z = top + (low + 0.05 - top) * t if r < WRAP_ROWS else low
+            _z, half_w, y_front, y_back = ring_at(rings, z)
+            off = WRAP_OFF + 0.012 * t
+            c_, s = math.cos(a), math.sin(a)
+            x = (half_w + off) * math.copysign(abs(c_) ** 0.7, c_)
+            y = (y_front + y_back) * 0.5 + ((y_back - y_front) * 0.5 + off) * math.copysign(abs(s) ** 0.7, s)
+            row.append(bm.verts.new(Vector((x, y, z))))
+        rows.append(row)
+    for r in range(WRAP_ROWS):
+        for c in range(WRAP_COLUMNS):
+            face = bm.faces.new([rows[r][c], rows[r][c + 1], rows[r + 1][c + 1], rows[r + 1][c]])
+            face.material_index = 1 if r == WRAP_ROWS - 1 else 0
+    # The two corners, drawn up over the shoulder to the knot.
+    for c, k in ((0, 1), (WRAP_COLUMNS, WRAP_COLUMNS - 1)):
+        tie = bm.verts.new(knot)
+        bm.faces.new([rows[0][c], rows[0][k], tie])
+    ball = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.03)
+    for v in ball["verts"]:
+        v.co = Vector((v.co.x, v.co.y, v.co.z * 0.7)) + knot
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    for f in bm.faces:
+        at = f.calc_center_median()
+        out = at - knot if (at - knot).length < 0.032 else Vector((at.x, at.y - 0.01, max(0.0, at.z - 1.4)))
+        if f.normal.dot(out) < 0.0:
+            f.normal_flip()
+    return _solid(kit_common.new_object(name, bm, materials))
+
+
 def skin(obj, body, armature) -> None:
     """Weights from the body, the hem swinging with the hips."""
     lowest = min(v.co.z for v in obj.data.vertices)

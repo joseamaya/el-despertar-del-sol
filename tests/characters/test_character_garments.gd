@@ -3,11 +3,13 @@ extends GdUnitTestSuite
 ## GarmentLook, bind the UAL1 mannequin's own bones at its own rest pose (so its animations
 ## move them), stay within budget, and go on a mannequin as one coloured surface. The face
 ## (style guide §5) takes the look's skin, so it matches the body. The heads of Cusi and
-## Vicaquirao (task 5) follow the same rules.
+## Vicaquirao (task 5) and Apo Mayta (F13 task 7) follow the same rules.
 
 const UAL1: PackedScene = preload("res://assets/characters/stock/ual1_standard.glb")
 const CLOTHES: PackedScene = preload("res://assets/characters/f12/chanca_ropa.glb")
 const LOOK: GarmentLook = preload("res://resources/characters/garments/chanca_ropa.tres")
+const APO: PackedScene = preload("res://assets/characters/f12/apo_mayta_ropa.glb")
+const APO_LOOK: GarmentLook = preload("res://resources/characters/garments/apo_mayta_ropa.tres")
 ## Triangles allowed for the Chanka's clothes, hair and face (style guide §6: 2500 + 600).
 const TRIANGLES: int = 3100
 ## Triangles allowed for the face alone.
@@ -23,6 +25,7 @@ const PIECES: Array[Array] = [
 		preload("res://assets/characters/f12/vicaquirao_ropa.glb"),
 		preload("res://resources/characters/garments/vicaquirao_ropa.tres"),
 	],
+	[APO, APO_LOOK],
 ]
 
 
@@ -101,3 +104,16 @@ func test_each_face_takes_the_looks_skin_and_stays_within_budget() -> void:
 				assert_that(CharacterGarments.color_for(material, look)).is_equal(look.skin)
 		assert_int(skin_surfaces).is_equal(1)
 		assert_int(triangles).is_less_equal(FACE_TRIANGLES)
+
+
+## Sleeveless clothes that follow the upper arm spring up in spikes when it comes down.
+func test_apo_maytas_clothes_do_not_follow_the_arms() -> void:
+	var skin := Skin.new()
+	var data: Array = CharacterGarments.clothes_mesh(APO, APO_LOOK, skin).surface_get_arrays(0)
+	var bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
+	var on_arms: float = 0.0
+	for i: int in bones.size():
+		if String(skin.get_bind_name(bones[i])).ends_with("Arm"):
+			on_arms = maxf(on_arms, weights[i])
+	assert_float(on_arms).is_less(0.01)
