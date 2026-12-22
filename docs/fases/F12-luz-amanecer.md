@@ -59,10 +59,14 @@ toman al segundo de cargar, con el sol todavía al principio de su subida (§3).
   `PaletteMaterials.rise_sun` empieza el sol esos grados más abajo y lo sube hasta su altura
   en ese tiempo, 60 s, lo que dura la apertura. `SectorLevel` lo llama al montar la luz. No
   cuesta nada: la sombra del sol se dibuja en cada fotograma de todos modos.
+  **Corrección (2026-12-22):** sí cuesta, unos 25 FPS mientras el sol se mueve
+  (`docs/rendimiento/2026-12-base-f13.md`).
 - **Un arreglo:** la luz de relleno pintaba un segundo sol, oscuro, en el cielo. Ninguna
   paleta la usaba hasta ahora; ahora solo ilumina.
 - **La A pasa a `palette_amanecer_calido.tres`.** Esa paleta solo la usa Carmenca (y dos
   escenas de prueba), así que los demás niveles no cambian.
+  **Corrección (2026-12-22):** no era cierto. El centro y el prólogo heredan de la escena de
+  Carmenca y recibieron también esta luz (`docs/rendimiento/2026-12-base-f13.md`).
 - **B y C se quedan como alternativas:** `palette_amanecer_rasante.tres` y
   `palette_primera_luz.tres`. Se pueden probar en cualquier nivel con
   `--palette=res://resources/style/palette_amanecer_rasante.tres` (`level_capture`,

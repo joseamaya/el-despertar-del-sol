@@ -36,7 +36,7 @@ refugiados, la música y los efectos. Siguen como hoy (`0023`).
 | --- | --- | --- |
 | **Antes de modelar** | | |
 | 1 | **Las dos pruebas de resistencia** que fallan en la batería completa en local: buscar la causa y arreglarla, o dejar escrito por qué no se puede. Deuda de F12 | Hecha: una suite cambiaba el ajuste de resistencia compartido; 758 de 758 en local (PR #180) |
-| 2 | **Medir el centro y Carmenca con la máquina libre,** como base para comparar: `scene_benchmark` al 83 %, tres pasadas. Te aviso antes: abre ventanas y pide que no haya otras sesiones en marcha | Pendiente |
+| 2 | **Medir el centro y Carmenca con la máquina libre,** como base para comparar: `scene_benchmark` al 83 %, tres pasadas. Te aviso antes: abre ventanas y pide que no haya otras sesiones en marcha | Hecha (`docs/rendimiento/2026-12-base-f13.md`): el centro da unos 80 FPS, frente a los 115 de F10, por la luz de Carmenca que heredó. Arreglo propuesto, pendiente de tu decisión |
 | 3 | **El canon de las armas:** qué dicen las fuentes de la forma de la porra y la lanza chancas y de la maza de Cusi, con `canon-check`. Propuesta de lo que se registra y lo que queda como licencia. **Decides tú** | Hecha: aprobado el 2026-12-22, con el escudo redondo (`F13-canon-armas.md`) |
 | **El centro** | | |
 | 4 | **Las piezas que le faltan al kit:** las casas grande, cerrada y de piedra, la jamba de entrada, el canal y la casa lejana. Con capturas junto a las de hoy | Pendiente |
