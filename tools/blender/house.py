@@ -160,6 +160,14 @@ def roof(bm, rand, house: House, material: int) -> None:
                 ragged = (rand.uniform(0.05, 0.11) if i % 2 else rand.uniform(0.0, 0.03)) if 0 < i < segments else 0.03
                 hem.append(point(x, u1 + ragged, -rand.uniform(0.02, 0.08)))
             _thick_strip(bm, top, hem, normal, THATCH, material, course == COURSES - 1)
+        # The underside of the whole slope, seen beneath the overhang at the gables.
+        eave = side * span
+        under = [Vector((x, y, ridge + 0.05 - slope * abs(y))) for x, y in [(x0, 0.0), (x0, eave), (x1, eave), (x1, 0.0)]]
+        f = bm.faces.new([bm.verts.new(p) for p in (under if side < 0.0 else reversed(under))])
+        f.material_index = material
+        f.normal_update()
+        if f.normal.z > 0.0:
+            f.normal_flip()
     # A ceiling under the thatch, or the sky shows through the door.
     ceiling = [Vector((x, y, house.wall_top)) for x, y in [(-hx, -hy), (-hx, hy), (hx, hy), (hx, -hy)]]
     bm.faces.new([bm.verts.new(p) for p in ceiling]).material_index = material
@@ -173,7 +181,8 @@ def _verge_roll(bm, x: float, side: float, ridge: float, slope: float, span: flo
     """A roll of ichu down the gable edge of one slope, so the end shows thickness."""
     before = set(bm.faces)
     normal = Vector((0.0, side * slope, 1.0)).normalized()
-    top = Vector((x, 0.0, ridge)) + normal * (THATCH * 0.6)
+    # Up to the middle, where both rolls meet: no sky between them and the ridge.
+    top = Vector((x, 0.0, ridge + THATCH * 0.6 / normal.z))
     low = Vector((x, side * span, ridge - slope * span)) + normal * (THATCH * 0.6)
     axis = low - top
     mid = (top + low) * 0.5

@@ -40,7 +40,12 @@ static func _traces(root: Node3D, layout: SectorLayout, p: PaletteTuning) -> voi
 		var kind := int(prop.w) as KitProps.Kind
 		var at := Vector3(prop.x, layout.height_at(prop.x, prop.y), prop.y)
 		var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(prop.z)), at)
-		parts.append([KitProps.piece(kind, 90 + k, p), xf])
+		var mesh: ArrayMesh = (
+			BlenderKit.prop(kind, 90 + k, p)
+			if layout.target_art
+			else KitProps.piece(kind, 90 + k, p)
+		)
+		parts.append([mesh, xf])
 		if kind == KitProps.Kind.HEARTH and layout.hearth_smoke_height > 0.0:
 			var h: float = layout.hearth_smoke_height
 			var smoke := BackdropBuilder.smoke_column(h, p.smoke, 3.0 + k, 0.15, 0.4)

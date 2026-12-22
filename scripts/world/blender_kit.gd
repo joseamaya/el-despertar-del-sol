@@ -24,6 +24,14 @@ const BIG_FROM: float = 5.75
 const WALLED_DOOR_INSET: float = 0.08
 const POST_HEIGHT: float = 1.7
 const POST_THICKNESS: float = 0.85
+## Variant prefixes in objetos.glb.
+const PROPS: Dictionary[KitProps.Kind, String] = {
+	KitProps.Kind.HEARTH: "fogon",
+	KitProps.Kind.POT: "olla",
+	KitProps.Kind.BUNDLE: "fardo",
+	KitProps.Kind.BASKET: "cesto",
+	KitProps.Kind.SEAT: "asiento",
+}
 const ROCK_RADII: Array[float] = [0.25, 0.55, 1.1]
 const PEBBLE_RADIUS: float = 0.16
 
@@ -129,6 +137,21 @@ static func wall_end(height: float, thickness: float, seed: int, p: PaletteTunin
 ## Loose stones for a stream's bank, about 0.8 m long.
 static func bank_stones(seed: int, p: PaletteTuning) -> ArrayMesh:
 	return _pick("orilla", "o", _rng(seed), p)
+
+
+## Something left behind by those who fled, like KitProps.piece.
+static func prop(kind: KitProps.Kind, seed: int, p: PaletteTuning) -> ArrayMesh:
+	return _pick("objetos", PROPS[kind], _rng(seed), p)
+
+
+## The hub's shrine like KitBuildings.standing_huaca: the ring and the offerings from
+## Blender, the standing stones still in code.
+static func standing_huaca(seed: int, p: PaletteTuning) -> ArrayMesh:
+	var parts: Array[Array] = [
+		[KitBuildings.standing_stones(seed, p), Transform3D.IDENTITY],
+		[piece("adoratorio", "", p), Transform3D.IDENTITY],
+	]
+	return KitWalls.merge(parts)
 
 
 ## A loose rock like KitBuildings.loose_rock (size 0, 1 or 2).
