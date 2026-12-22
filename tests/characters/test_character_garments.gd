@@ -3,8 +3,8 @@ extends GdUnitTestSuite
 ## GarmentLook, bind the UAL1 mannequin's own bones at its own rest pose (so its animations
 ## move them), stay within budget, and go on a mannequin as one coloured surface. The face
 ## (style guide §5) takes the look's skin, so it matches the body. The heads of Cusi and
-## Vicaquirao (task 5), Apo Mayta and the curacas (F13 tasks 7 and 8) follow the
-## same rules.
+## Vicaquirao (task 5), Apo Mayta and the curacas (F13 tasks 7 and 8) and the
+## common people (F14) follow the same rules.
 
 const UAL1: PackedScene = preload("res://assets/characters/stock/ual1_standard.glb")
 const CLOTHES: PackedScene = preload("res://assets/characters/f12/chanca_ropa.glb")
@@ -38,6 +38,10 @@ const PIECES: Array[Array] = [
 	[
 		preload("res://assets/characters/f12/curaca_camino_ropa.glb"),
 		preload("res://resources/characters/garments/curaca_camino_ropa.tres"),
+	],
+	[
+		preload("res://assets/characters/f12/comunero_ropa.glb"),
+		preload("res://resources/characters/garments/comunero_ropa.tres"),
 	],
 ]
 

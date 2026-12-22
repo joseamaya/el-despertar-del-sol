@@ -114,8 +114,8 @@ def manta(materials: list, band_rows: int = 1, name: str = "Manta"):
     return _solid(kit_common.new_object(name, bm, materials))
 
 
-# The wrap (a manta worn under the left arm): how far it stands off the unku, its columns and
-# rows, and the angle left open on the right side. Angles as in `unku`: 0 is the left side
+# The wrap (a manta worn under the right arm): how far it stands off the unku, its columns and
+# rows, and the angle left open on the left side. Angles as in `unku`: 0 is the left side
 # (+X), 90 the back, 180 the right side, 270 the front.
 WRAP_OFF = 0.022
 WRAP_COLUMNS = 22
@@ -124,8 +124,8 @@ WRAP_OPEN_DEG = 24.0
 
 
 def wrap(rings: list, materials: list, knot: Vector, hem: tuple, name: str = "Manta"):
-    """A mantle wrapped round the body under the left arm, its two top corners tied on the
-    right shoulder at `knot` and open down the right side. `rings` are the unku's under it;
+    """A mantle wrapped round the body under the right arm, its two top corners tied on the
+    left shoulder at `knot` and open down the left side (Cobo, XIV-II). `rings` are the unku's under it;
     `hem` its height (front, back). Material 0 is the cloth; 1, a band along the hem."""
     bm = bmesh.new()
     rows = []
@@ -133,9 +133,9 @@ def wrap(rings: list, materials: list, knot: Vector, hem: tuple, name: str = "Ma
         row = []
         for c in range(WRAP_COLUMNS + 1):
             u = c / WRAP_COLUMNS
-            a = math.radians(180.0 + WRAP_OPEN_DEG + (360.0 - 2.0 * WRAP_OPEN_DEG) * u)
-            # 0 at the shoulder's two corners, 1 under the left arm.
-            across = 0.5 + 0.5 * math.cos(a)
+            a = math.radians(WRAP_OPEN_DEG + (360.0 - 2.0 * WRAP_OPEN_DEG) * u)
+            # 0 at the shoulder's two corners, 1 under the right arm.
+            across = 0.5 - 0.5 * math.cos(a)
             top = 1.47 - 0.2 * across**0.8
             back = 0.5 + 0.5 * math.sin(a)
             low = hem[0] + (hem[1] - hem[0]) * back
@@ -238,6 +238,14 @@ def _resample(path: list, count: int) -> list:
                 out.append(path[k].lerp(path[k + 1], t))
                 break
     return out
+
+
+def loosen(obj, off: float) -> None:
+    """Moves the cloth away from the body's axis by `off` metres."""
+    for v in obj.data.vertices:
+        away = Vector((v.co.x, v.co.y - 0.01, 0.0))
+        # Less at the front, where the knot would stand off the chest.
+        v.co += away.normalized() * (off * 0.65 if v.co.y < -0.1 else off)
 
 
 def _solid(obj):

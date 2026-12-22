@@ -8,6 +8,8 @@ extends GdUnitTestSuite
 
 const MODEL: String = "res://assets/characters/stock/ual1_standard.glb"
 const LOOKS: String = "res://resources/characters"
+## A look of pieces, fixed here: the game's own move to clothes from Blender (F14).
+const PIECES: String = "res://tests/characters/fixtures/piece_look.tres"
 const SCENE: String = "res://scenes/levels/carmenca.tscn"
 
 
@@ -64,7 +66,7 @@ func _vertices(outfit: MeshInstance3D) -> int:
 
 func test_dresses_surfaces_and_bones() -> void:
 	var model: Node3D = _model()
-	var look := load(LOOKS.path_join("elder.tres")) as CharacterLook
+	var look := load(PIECES) as CharacterLook
 	CharacterOutfit.apply(model, look)
 	var body := _skeleton(model).find_child("Mannequin", false, false) as MeshInstance3D
 	var skin := body.get_surface_override_material(0) as StandardMaterial3D
@@ -83,7 +85,7 @@ func test_dresses_surfaces_and_bones() -> void:
 ## A piece sits where it hung from its bone before F10: the bone's pose times its offset.
 func test_pieces_follow_their_bones() -> void:
 	var model: Node3D = _model()
-	var look := load(LOOKS.path_join("elder.tres")) as CharacterLook
+	var look := load(PIECES) as CharacterLook
 	CharacterOutfit.apply(model, look)
 	var skeleton: Skeleton3D = _skeleton(model)
 	var first: LookPart = look.parts[0]
@@ -103,11 +105,12 @@ func test_pieces_follow_their_bones() -> void:
 
 func test_dressing_again_replaces_the_outfit() -> void:
 	var model: Node3D = _model()
-	CharacterOutfit.apply(model, load(LOOKS.path_join("elder.tres")) as CharacterLook)
-	var comunero := load(LOOKS.path_join("comunero.tres")) as CharacterLook
-	CharacterOutfit.apply(model, comunero)
+	CharacterOutfit.apply(model, load(PIECES) as CharacterLook)
+	var other := (load(PIECES) as CharacterLook).duplicate() as CharacterLook
+	other.parts = other.parts.slice(0, 1)
+	CharacterOutfit.apply(model, other)
 	assert_int(_outfits(model).size()).is_equal(1)
-	assert_int(_vertices(_outfits(model)[0])).is_equal(_look_vertices(comunero))
+	assert_int(_vertices(_outfits(model)[0])).is_equal(_look_vertices(other))
 
 
 ## F12 task 5: a look with clothes wears them (and its trunk shape); dressing in a look
@@ -120,7 +123,7 @@ func test_clothes_go_on_and_come_off_with_the_look() -> void:
 	assert_object(skeleton.get_node_or_null(CharacterGarments.NODE)).is_not_null()
 	assert_object(skeleton.get_node_or_null(CharacterGarments.SHAPER)).is_not_null()
 	assert_int(_outfits(model).size()).is_equal(0)
-	CharacterOutfit.apply(model, load(LOOKS.path_join("comunero.tres")) as CharacterLook)
+	CharacterOutfit.apply(model, load(PIECES) as CharacterLook)
 	assert_object(skeleton.get_node_or_null(CharacterGarments.NODE)).is_null()
 	assert_object(skeleton.get_node_or_null(CharacterGarments.SHAPER)).is_null()
 	assert_int(_outfits(model).size()).is_equal(1)
@@ -149,11 +152,8 @@ func test_carmenca_characters_wear_their_looks() -> void:
 	var runner: GdUnitSceneRunner = scene_runner(SCENE)
 	await runner.simulate_frames(5)
 	var root: Node = runner.scene()
-	var model := root.get_node("Comunero/Model") as Node3D
-	var comunero := load(LOOKS.path_join("comunero.tres")) as CharacterLook
-	assert_int(_vertices(_outfits(model)[0])).is_equal(_look_vertices(comunero))
-	# Cusi and Vicaquirao wear their clothes from Blender (F12 task 5).
-	for path: String in ["Player/Visual/Model", "Vicaquirao/Model"]:
+	# Clothes from Blender: Cusi and Vicaquirao (F12 task 5), the comunero (F14 task 2).
+	for path: String in ["Player/Visual/Model", "Vicaquirao/Model", "Comunero/Model"]:
 		var skeleton: Skeleton3D = _skeleton(root.get_node(path) as Node3D)
 		var clothes := skeleton.get_node_or_null(CharacterGarments.NODE) as MeshInstance3D
 		assert_object(clothes).override_failure_message(path).is_not_null()
@@ -173,8 +173,9 @@ func test_the_mannequin_is_imported_with_lods() -> void:
 ## once: dressing five allies and three Chancas in one frame was a ~30 ms hitch); another look
 ## gets its own.
 func test_the_same_look_is_built_once_and_shared() -> void:
-	var look := load(LOOKS + "/comunero.tres") as CharacterLook
-	var other := load(LOOKS + "/elder.tres") as CharacterLook
+	var look := load(PIECES) as CharacterLook
+	var other := look.duplicate() as CharacterLook
+	other.parts = other.parts.slice(0, 1)
 	var a: Node3D = _model()
 	var b: Node3D = _model()
 	var c: Node3D = _model()

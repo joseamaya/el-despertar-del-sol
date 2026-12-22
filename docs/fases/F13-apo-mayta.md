@@ -23,7 +23,7 @@ En la plaza, con la luz del centro (A a la izquierda, B a la derecha):
 | | |
 | --- | --- |
 | **Unku** | Más largo que los otros, por debajo de la rodilla, con dos franjas en la cintura |
-| **Manta** | Pasa por debajo del brazo izquierdo y se anuda en el hombro derecho; el lado derecho queda abierto |
+| **Manta** | Pasa por debajo del brazo derecho y se anuda en el hombro izquierdo; el lado izquierdo queda abierto. Corregido en F14 según Cobo (`F14-canon-gente.md`); las capturas de esta nota son anteriores |
 | **Cuerpo** | Tronco un 9 % más estrecho y menos hondo que el del maniquí: alto y delgado, frente a Cusi, atlético, y Vicaquirao, ancho |
 | **Cabeza** | Cara mayor y afilada, pelo muy corto, llautu de cuatro vueltas y orejeras de oro |
 | **Triángulos** | 2 844 (máximo 3 100), en una sola llamada de dibujo, como antes |

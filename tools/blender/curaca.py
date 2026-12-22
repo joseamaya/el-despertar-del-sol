@@ -9,7 +9,6 @@ from typing import Callable
 
 import bmesh
 import bpy
-from mathutils import Vector
 
 import clothes
 import garment_common
@@ -46,7 +45,7 @@ def build(who: Curaca) -> None:
         parts.append(clothes.bag(rings, ["bag", "bag_band"]))
     if who.manta:
         manta = clothes.manta(["manta", "manta_band"])
-        _loosen(manta, MANTA_OFF)
+        clothes.loosen(manta, MANTA_OFF)
         parts.append(manta)
     for part in parts:
         clothes.skin(part, body, armature)
@@ -61,10 +60,3 @@ def build(who: Curaca) -> None:
     garment_common.skin_from_body(face, body, armature)
     bpy.data.objects.remove(body, do_unlink=True)
 
-
-def _loosen(obj, off: float) -> None:
-    """Moves the cloth away from the body's axis by `off` metres."""
-    for v in obj.data.vertices:
-        away = Vector((v.co.x, v.co.y - 0.01, 0.0))
-        # Less at the front, where the knot would stand off the chest.
-        v.co += away.normalized() * (off * 0.65 if v.co.y < -0.1 else off)

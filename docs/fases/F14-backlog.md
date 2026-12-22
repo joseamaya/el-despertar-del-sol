@@ -43,7 +43,7 @@ de prueba; comparte la distribución del prólogo, así que recibirá el kit con
 | **Antes de modelar** | | |
 | 1 | **El canon de la ropa de la gente,** con `canon-check` y fuentes leídas: la ropa de mujer (anacu, lliclla, chumpi, tupu, pelo), y lo que falta de la de hombre (comunero, anciano, leal, q'epi). Propuesta de filas para el registro y de lo que queda como licencia. **Decides tú** | Hecha: aprobado el 2026-12-22, con la lliclla a media pierna y la manta de Apo Mayta al hombro izquierdo (`F14-canon-gente.md`) |
 | **La gente** | | |
-| 2 | **El comunero,** base de los cinco hombres: unku, manta, cabeza y pelo, con dos versiones de color en capturas. **Se revisa antes de seguir** | Pendiente |
+| 2 | **El comunero,** base de los cinco hombres: unku, manta, cabeza y pelo, con dos versiones de color en capturas. **Se revisa antes de seguir** | Hecho, con los colores B puestos; pendiente de que elijas (`F14-comunero.md`) |
 | 3 | **Los otros cuatro hombres:** comunero armado, guerrero leal, anciano y refugiado, como variantes del comunero. El armado y el leal usan el champi y el escudo de F13 si el canon de la tarea 1 no dice otra cosa | Pendiente |
 | 4 | **La refugiada:** ropa de mujer completa, con la cabeza y el pelo nuevos, y la silueta sobre el maniquí de hoy. Dos versiones en capturas. **Eliges tú** | Pendiente |
 | 5 | **Medir el centro** en el peor caso del Apoyo con la gente nueva, frente a lo de F13. Si pasa del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) o baja de 60 FPS, niveles de detalle para la ropa | Pendiente |
