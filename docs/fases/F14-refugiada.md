@@ -60,8 +60,9 @@ Pasan las 780 pruebas; lint y formato, limpios.
 ## 5. Lo que no se pudo verificar
 
 - **Una partida.** La he visto en capturas, no en movimiento continuo.
-- **Los FPS.** Está casi en el máximo de triángulos y es la figura que más se repite. Se miden en la
-  tarea 5.
+
+**Los FPS** se midieron después, en la tarea 5: 122–132 de media en el centro
+(`../rendimiento/2026-12-gente-f14.md`).
 
 ## 6. Tu revisión
 
