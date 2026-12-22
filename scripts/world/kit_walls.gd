@@ -194,14 +194,37 @@ static func pebble(seed: int, p: PaletteTuning) -> ArrayMesh:
 	return LowPolyMesh.rock(0.16, 0.7, seed, p.stone_light.lerp(p.stone_dark, 0.4), 0.3)
 
 
-## Merges meshes, each with its transform, into one mesh (one draw call).
+## Merges meshes, each with its transform, into one mesh (one draw call). SurfaceTool loses
+## the triangles without indices (code pieces) when it appends a mesh that has them (Blender
+## pieces): in a mix, the indexed ones are unrolled first.
 static func merge(parts: Array[Array]) -> ArrayMesh:
+	var indexed: int = 0
+	var filled: int = 0
+	for part: Array in parts:
+		var mesh: ArrayMesh = part[0]
+		if mesh.get_surface_count() > 0:
+			filled += 1
+			indexed += 1 if _is_indexed(mesh) else 0
+	var mixed: bool = indexed > 0 and indexed < filled
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for part: Array in parts:
 		var mesh: ArrayMesh = part[0]
 		if mesh.get_surface_count() > 0:
+			if mixed and _is_indexed(mesh):
+				mesh = _unrolled(mesh)
 			st.append_from(mesh, 0, part[1] as Transform3D)
+	return st.commit()
+
+
+static func _is_indexed(mesh: ArrayMesh) -> bool:
+	return mesh.surface_get_array_index_len(0) > 0
+
+
+static func _unrolled(mesh: ArrayMesh) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.create_from(mesh, 0)
+	st.deindex()
 	return st.commit()
 
 

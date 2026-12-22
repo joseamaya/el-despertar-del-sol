@@ -7,6 +7,7 @@ extends RefCounted
 ##   --no-local-light    a NightProbe in the level puts no light at the spring
 ##   --vision-light      a SpringPool starts with the vision's light on (F11 task 3a)
 ##   --inner-light=E     and with light E inside its water
+##   --target-art        the scenery from the Blender kit, on a level still on the code kit
 
 
 ## Reads the flags above from `args` and applies them to `scene`. Call before the scene
@@ -17,6 +18,7 @@ static func apply(scene: Node, args: PackedStringArray) -> void:
 	var no_light: bool = false
 	var vision_light: bool = false
 	var inner_light: float = -1.0
+	var target_art: bool = false
 	for arg: String in args:
 		if arg.begins_with("--palette="):
 			palette_path = arg.trim_prefix("--palette=")
@@ -28,6 +30,8 @@ static func apply(scene: Node, args: PackedStringArray) -> void:
 			vision_light = true
 		elif arg.begins_with("--inner-light="):
 			inner_light = arg.trim_prefix("--inner-light=").to_float()
+		elif arg == "--target-art":
+			target_art = true
 	var level := scene.find_child("SectorLevel", true, false) as SectorLevel
 	if level != null and (palette_path != "" or no_glow):
 		var palette: PaletteTuning = (
@@ -37,6 +41,9 @@ static func apply(scene: Node, args: PackedStringArray) -> void:
 		if no_glow:
 			palette.glow_enabled = false
 		level.palette = palette
+	if level != null and target_art:
+		level.layout = level.layout.duplicate() as SectorLayout
+		level.layout.target_art = true
 	var probe := scene.find_child("NightProbe", true, false) as NightProbe
 	if probe != null and no_light:
 		probe.local_light = false

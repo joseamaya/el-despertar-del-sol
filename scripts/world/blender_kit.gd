@@ -4,7 +4,6 @@ extends RefCounted
 ## same pieces, signatures and frames as KitWalls, KitBuildings and LowPolyTerrain, so the
 ## builders swap one for the other. Modules of tools/blender/pieces/ tile and stretch to
 ## each length and height, and come back as one merged mesh, as the code pieces do.
-## Closed and stone houses have no Blender piece yet: they stay in code.
 
 const PATH: String = "res://assets/environment/kit/%s.glb"
 ## Length of a wall module, and the size each piece was modelled at.
@@ -16,8 +15,15 @@ const BOUNDARY_ROW: float = 1.0
 const BOUNDARY_CAP: float = 0.18
 const STEP_WIDTH: float = 1.8
 const STEP_RUN: float = 0.3
-## Lot of casa_ichu.glb: the code kit's house size.
+## Lots of the houses (SectorLayout's `house_size` and `big_house_size`), and the width from
+## which a house is the big one.
 const HOUSE_LOT: Vector3 = Vector3(4.5, 2.2, 3.6)
+const BIG_HOUSE_LOT: Vector3 = Vector3(7.0, 2.6, 4.2)
+const BIG_FROM: float = 5.75
+## How far the stones of a walled-up door sit behind the wall's face.
+const WALLED_DOOR_INSET: float = 0.08
+const POST_HEIGHT: float = 1.7
+const POST_THICKNESS: float = 0.85
 const ROCK_RADII: Array[float] = [0.25, 0.55, 1.1]
 const PEBBLE_RADIUS: float = 0.16
 
@@ -84,14 +90,45 @@ static func stairs(
 	return KitWalls.merge(parts)
 
 
-## A house like KitBuildings.house: the ichu house of F12 task 3, fitted to `size`.
+## A house like KitBuildings.house, fitted to `size`: adobe or `stone`, normal or big, and
+## `closed` with the stones that wall up its door.
 static func house(
 	size: Vector3, seed: int, p: PaletteTuning, closed: bool = false, stone: bool = false
 ) -> ArrayMesh:
-	if closed or stone:
-		return KitBuildings.house(size, seed, p, closed, stone)
-	var scale: Vector3 = size / HOUSE_LOT
-	return KitWalls.merge([[piece("casa_ichu", "", p), Transform3D(Basis.from_scale(scale))]])
+	var big: bool = size.x >= BIG_FROM
+	var body: ArrayMesh
+	if stone:
+		body = piece("casa_piedra", "grande" if big else "normal", p)
+	elif big:
+		body = _pick("casa_grande", "g", _rng(seed), p)
+	else:
+		body = piece("casa_ichu", "", p)
+	var basis := Basis.from_scale(size / (BIG_HOUSE_LOT if big else HOUSE_LOT))
+	var parts: Array[Array] = [[body, Transform3D(basis)]]
+	if closed:
+		var at := Vector3(0, 0, size.z * 0.5 - WALLED_DOOR_INSET)
+		parts.append([_pick("puerta_tapiada", "p", _rng(seed), p), Transform3D(basis, at)])
+	return KitWalls.merge(parts)
+
+
+## The house seen from afar, like KitBuildings.far_house.
+static func far_house(size: Vector3, seed: int, p: PaletteTuning) -> ArrayMesh:
+	var basis := Basis.from_scale(size / HOUSE_LOT)
+	return KitWalls.merge([[_pick("casa_lejana", "l", _rng(seed), p), Transform3D(basis)]])
+
+
+## A gate post like KitWalls.wall_end.
+static func wall_end(height: float, thickness: float, seed: int, p: PaletteTuning) -> ArrayMesh:
+	# KitWalls.wall_end also stands a little proud of the wall it ends.
+	var scale := Vector3(1, height / POST_HEIGHT, thickness * 1.15 / POST_THICKNESS)
+	return KitWalls.merge(
+		[[_pick("jamba", "j", _rng(seed), p), Transform3D(Basis.from_scale(scale))]]
+	)
+
+
+## Loose stones for a stream's bank, about 0.8 m long.
+static func bank_stones(seed: int, p: PaletteTuning) -> ArrayMesh:
+	return _pick("orilla", "o", _rng(seed), p)
 
 
 ## A loose rock like KitBuildings.loose_rock (size 0, 1 or 2).

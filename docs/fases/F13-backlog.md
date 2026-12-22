@@ -39,7 +39,7 @@ refugiados, la música y los efectos. Siguen como hoy (`0023`).
 | 2 | **Medir el centro y Carmenca con la máquina libre,** como base para comparar: `scene_benchmark` al 83 %, tres pasadas. Te aviso antes: abre ventanas y pide que no haya otras sesiones en marcha | Hecha (`docs/rendimiento/2026-12-base-f13.md`): el centro da unos 80 FPS, frente a los 115 de F10, por la luz de Carmenca que heredó. Arreglado: paleta propia para el centro y el prólogo, y el sol que sube ya casi no cuesta |
 | 3 | **El canon de las armas:** qué dicen las fuentes de la forma de la porra y la lanza chancas y de la maza de Cusi, con `canon-check`. Propuesta de lo que se registra y lo que queda como licencia. **Decides tú** | Hecha: aprobado el 2026-12-22, con el escudo redondo (`F13-canon-armas.md`) |
 | **El centro** | | |
-| 4 | **Las piezas que le faltan al kit:** las casas grande, cerrada y de piedra, la jamba de entrada, el canal y la casa lejana. Con capturas junto a las de hoy | Pendiente |
+| 4 | **Las piezas que le faltan al kit:** las casas grande, cerrada y de piedra, la jamba de entrada, el canal y la casa lejana. Con capturas junto a las de hoy | Hechas, pendientes de tu revisión (`F13-kit-centro.md`) |
 | 5 | **Los objetos sueltos y el adoratorio:** fogón, olla, fardo, cesto, asiento y el adoratorio. La piedra de la guerra, solo si la apruebas: sale en la visión | Pendiente |
 | 6 | **Encender el kit en el centro** (`target_art`) y **su luz,** con dos o tres versiones en capturas, como en Carmenca. **Eliges tú.** Medido en el peor caso del Apoyo | Pendiente |
 | **Los nobles incas** | | |
