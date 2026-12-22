@@ -46,3 +46,13 @@ func test_target_art_shows_the_blender_kit_without_touching_the_layout() -> void
 	LookPreset.apply(scene, PackedStringArray(["--target-art"]))
 	assert_bool(level.layout.target_art).is_true()
 	assert_bool(shared.target_art).is_equal(before)
+
+
+func test_code_art_shows_the_code_kit_without_touching_the_layout() -> void:
+	var path: String = "res://scenes/levels/centro.tscn"
+	var scene: Node = auto_free((load(path) as PackedScene).instantiate())
+	var level := scene.find_child("SectorLevel", true, false) as SectorLevel
+	var shared: SectorLayout = level.layout
+	LookPreset.apply(scene, PackedStringArray(["--code-art"]))
+	assert_bool(level.layout.target_art).is_false()
+	assert_bool(shared.target_art).is_true()
