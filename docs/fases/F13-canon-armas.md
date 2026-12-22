@@ -1,7 +1,8 @@
 # F13 · El canon de las armas (tarea 3)
 
-**Fecha:** 2026-12-22 · **Estado:** propuesta, pendiente de decisión del desarrollador.
-Nada de esto está todavía en `HISTORICAL_REFERENCES.md`.
+**Fecha:** 2026-12-22 · **Estado:** **aprobada** por el desarrollador (2026-12-22), con el
+escudo redondo (opción A). Los puntos 1–6 y la cita de Xerez sobre los cascos están en
+`HISTORICAL_REFERENCES.md`.
 
 ## 1. Qué se buscó y dónde
 
@@ -110,11 +111,11 @@ interpretación se sostiene, porque sigue sin ser 1438, pero propongo añadir la
 
 **Errores:** ninguno que rompa el GDD §3.5.
 
-## 6. Lo que tienes que decidir
+## 6. Lo que se decidió (2026-12-22)
 
 1. **Los puntos 1–3** como «Según los cronistas».
 2. **Los puntos 4–6** como «Licencia del juego», con las cabezas más pequeñas.
-3. **El escudo:** A (redondo) o B (alargado).
+3. **El escudo:** A, redondo.
 4. **La cita de Xerez** en la fila de los cascos.
 
-Con tu respuesta añado las filas a `HISTORICAL_REFERENCES.md`. El modelado es la tarea 10.
+Aprobado todo. El modelado es la tarea 10; allí se ven en pantalla las cabezas más pequeñas.
