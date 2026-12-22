@@ -5,12 +5,6 @@ extends GdUnitTestSuite
 ## scenery costs fewer triangles than with the code kit.
 
 const PALETTE: PaletteTuning = preload("res://resources/style/palette_amanecer_calido.tres")
-const TARGET_ART: Array[String] = [
-	"carmenca_layout.tres",
-	"centro_layout.tres",
-	"prologo_layout.tres",
-	"susurpuquio_layout.tres",
-]
 const CARMENCA: String = "res://resources/levels/carmenca_layout.tres"
 const BACKDROP: String = "res://resources/levels/carmenca_backdrop.tres"
 ## Variants each .glb must hold.
@@ -229,15 +223,15 @@ func test_apus_are_normalised_like_the_code_mountain() -> void:
 	assert_object(BlenderKit.mountain(4, PALETTE)).is_not_same(BlenderKit.mountain(4, PALETTE))
 
 
-## F12: Carmenca. F13: the hub. F14: the prologue and Susurpuquio, and the missions to come.
-func test_only_the_levels_done_so_far_have_the_target_art() -> void:
+## F12: Carmenca. F13: the hub. F14: the prologue, Susurpuquio and the four missions.
+func test_every_level_has_the_target_art() -> void:
 	for path: String in DirAccess.get_files_at("res://resources/levels"):
 		if not path.ends_with("_layout.tres"):
 			continue
 		var layout := load("res://resources/levels/" + path) as SectorLayout
 		if layout == null:
 			continue
-		assert_bool(layout.target_art).override_failure_message(path).is_equal(path in TARGET_ART)
+		assert_bool(layout.target_art).override_failure_message(path).is_true()
 
 
 func test_carmencas_scenery_costs_fewer_triangles_than_with_the_code_kit() -> void:
