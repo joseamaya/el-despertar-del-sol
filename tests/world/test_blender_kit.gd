@@ -223,7 +223,7 @@ func test_apus_are_normalised_like_the_code_mountain() -> void:
 	assert_object(BlenderKit.mountain(4, PALETTE)).is_not_same(BlenderKit.mountain(4, PALETTE))
 
 
-func test_only_carmenca_has_the_target_art() -> void:
+func test_only_carmenca_and_the_hub_have_the_target_art() -> void:
 	for path: String in DirAccess.get_files_at("res://resources/levels"):
 		if not path.ends_with("_layout.tres"):
 			continue
@@ -231,7 +231,7 @@ func test_only_carmenca_has_the_target_art() -> void:
 		if layout == null:
 			continue
 		assert_bool(layout.target_art).override_failure_message(path).is_equal(
-			path == "carmenca_layout.tres"
+			path in ["carmenca_layout.tres", "centro_layout.tres"]
 		)
 
 
