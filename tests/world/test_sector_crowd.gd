@@ -57,7 +57,11 @@ func test_everyone_is_there_on_the_ground_and_cheap() -> void:
 			var g := node as GeometryInstance3D
 			assert_int(g.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 			assert_float(g.visibility_range_end).is_greater(0.0)
-		var outfit: Node = body.find_child(CharacterOutfit.PREFIX + "*", true, false)
+		# Clothes from Blender (F14), or pieces while a look has none.
+		var worn: String = (
+			CharacterGarments.NODE if people[i].look.clothes != null else CharacterOutfit.PIECES
+		)
+		var outfit: Node = body.find_child(worn, true, false)
 		assert_object(outfit).override_failure_message("person %d look" % i).is_not_null()
 		var anim := body.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		var playing: StringName = anim.current_animation

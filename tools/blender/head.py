@@ -264,6 +264,55 @@ def hair_cap(
         f.material_index = material
 
 
+def straight_cut(bm, tree: BVHTree, material: int, low: float, fringe: float, hair: float) -> None:
+    """Hair cut straight all round, under the band: down to `low` at the sides and the back,
+    over the ears, and to `fringe` on the forehead (heights over HEAD_CENTRE). It hangs from
+    the widest of the head, so it does not follow the neck in."""
+    columns, rows = 20, 4
+    top = BAND_Z + 0.027
+    before = set(bm.faces)
+
+    def at(i: int, z: float, off: float) -> Vector:
+        a = 2.0 * math.pi * (i + 0.5) / columns
+        out = Vector((math.cos(a), math.sin(a), 0.0))
+        axis = Vector((0.0, HEAD_CENTRE.y, HEAD_CENTRE.z))
+        wide = min(surface_distance(tree, axis, out, 0.09), 0.115)
+        up = Vector((0.0, 0.0, z))
+        own = surface_distance(tree, axis + up, out, wide)
+        return axis + up + out * (max(own, wide * 0.94) + off)
+
+    lows = []
+    for i in range(columns):
+        middle = 2.0 * math.pi * (i + 1.0) / columns
+        lows.append(fringe if math.sin(middle) < -0.6 else low)
+    for i in range(columns):
+        k = (i + 1) % columns
+        zs = [top + (lows[i] - top) * r / rows for r in range(rows + 1)]
+        outer = [[bm.verts.new(at(c, z, hair)) for z in zs] for c in (i, k)]
+        for r in range(rows):
+            bm.faces.new([outer[0][r], outer[1][r], outer[1][r + 1], outer[0][r + 1]])
+        inner = [bm.verts.new(at(c, zs[-1], 0.002)) for c in (i, k)]
+        bm.faces.new([outer[0][-1], outer[1][-1], inner[1], inner[0]])
+        # The edge that frames the face, where the sides meet the fringe.
+        for side, near in ((0, (i - 1) % columns), (1, k)):
+            if lows[near] > lows[i]:
+                edge = [bm.verts.new(at((i, k)[side], z, 0.002)) for z in zs]
+                for r in range(rows):
+                    bm.faces.new([outer[side][r], outer[side][r + 1], edge[r + 1], edge[r]])
+    faces = [f for f in bm.faces if f not in before]
+    for f in faces:
+        f.material_index = material
+        f.normal_update()
+        mid = f.calc_center_median()
+        out = Vector((mid.x, mid.y - HEAD_CENTRE.y, 0.0))
+        if abs(f.normal.z) > 0.8:
+            out = Vector((0.0, 0.0, -1.0))
+        elif abs(f.normal.normalized().dot(out.normalized())) < 0.5:
+            out = Vector((0.0, -1.0, 0.0))
+        if f.normal.dot(out) < 0.0:
+            f.normal_flip()
+
+
 def band(bm, tree: BVHTree, z: float, tube: float, material: int, tilt: float = -0.12, hair: float = HAIR) -> None:
     """A ring of wound cord round the head at height `z`, a little lower at the back, fitted
     over the skull and the hair."""
