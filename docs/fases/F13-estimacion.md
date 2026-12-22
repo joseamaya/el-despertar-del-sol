@@ -1,7 +1,7 @@
 # F13 · La estimación revisada del arte del capítulo (tarea 11)
 
-**Fecha:** 2026-12-22 · **Estado:** hecha; **falta que decidas el alcance** (§5) y tus horas
-de revisión (§3). Revisa la de `F12-informe-coste.md` (§4), como pedía `DECISIONS/0023`.
+**Fecha:** 2026-12-22 · **Estado:** hecha. **Elegiste la B, gente y kit** (`DECISIONS/0024`).
+Faltan la fase en que va y tus horas de revisión (§3). Revisa la de `F12-informe-coste.md` (§4), como pedía `DECISIONS/0023`.
 
 **En corto:** el trabajo del agente cuesta mucho menos de lo estimado. Lo que marca el ritmo
 son tus decisiones y tus partidas.
@@ -104,8 +104,8 @@ nivel puede esperar a lo que digan ellos.
 **Pero primero, tu partida.** Seguir sumando arte sobre cuatro PR sin jugar encarece cualquier
 corrección. Propongo este orden: juegas el centro y un combate, cerramos F13, y entonces la B.
 
-**Decides tú:** A, B o C; y si va como fase propia o dentro de F14. Con eso se escribe la
-decisión `0024` y se cambia el GDD.
+**Decidido (2026-12-22):** la B, en `DECISIONS/0024`. **Falta decidir** si va como fase propia o
+dentro de F14; con eso se cambia el GDD al cerrar F13.
 
 ## 6. Lo que no está verificado
 
