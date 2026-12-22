@@ -22,8 +22,11 @@ THATCH = 0.34
 COURSES = 3
 
 # Material slots of an adobe house, in order: PaletteTuning colour names.
-MATERIALS = ["stone_light", "stone_dark", "adobe", "ichu"]
-STONE_LIGHT, STONE_DARK, ADOBE, ICHU = range(4)
+# The shade inside (F14 task 7): past stone_dark on the way from stone_light, so that the door
+# reads as an opening also when the front is in shadow. The far house uses it too.
+SHADE = "stone_light|stone_dark|1.9"
+MATERIALS = ["stone_light", "stone_dark", "adobe", "ichu", SHADE]
+STONE_LIGHT, STONE_DARK, ADOBE, ICHU, INSIDE = range(5)
 
 
 @dataclass
@@ -49,8 +52,32 @@ def adobe_house(name: str, house: House, seed: int) -> None:
     hx, hy = house.width * 0.5, house.depth * 0.5
     _footing(bm, rand, hx, hy, house)
     _walls(bm, rand, hx, hy, house.wall_top)
-    roof(bm, rand, house, ICHU)
+    _shade_inside(bm, hx, hy, INSIDE)
+    _lining(bm, hx, hy, house.wall_top, INSIDE)
+    roof(bm, rand, house, ICHU, INSIDE)
     kit_common.new_object(name, bm, MATERIALS)
+
+
+def _shade_inside(bm, hx: float, hy: float, material: int) -> None:
+    """The faces that look into the room take the shade; the door's reveals do not."""
+    x, y = hx - WALL + 0.05, hy - WALL + 0.05
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if abs(c.x) < x and abs(c.y) < y:
+            f.material_index = material
+
+
+def _lining(bm, hx: float, hy: float, top: float, material: int) -> None:
+    """Smooth walls just before the footing's stones, or light shows between them."""
+    x, y = hx - WALL - 0.05, hy - WALL - 0.05
+    ring = [(-x, -hy + WALL), (-x, y), (x, y), (x, -hy + WALL)]
+    for a, b in zip(ring, ring[1:]):
+        pts = [Vector((*a, 0.0)), Vector((*b, 0.0)), Vector((*b, top)), Vector((*a, top))]
+        f = bm.faces.new([bm.verts.new(p) for p in pts])
+        f.material_index = material
+        f.normal_update()
+        if f.normal.dot(f.calc_center_median()) > 0.0:  # into the room
+            f.normal_flip()
 
 
 def _footing(bm, rand, hx: float, hy: float, house: House) -> None:
@@ -134,7 +161,7 @@ def _gable(bm, x0: float, x1: float, hy: float, wall_top: float, material: int =
     bmesh.ops.recalc_face_normals(bm, faces=faces)
 
 
-def roof(bm, rand, house: House, material: int) -> None:
+def roof(bm, rand, house: House, material: int, ceiling_material: int) -> None:
     """Two slopes of thatch in overlapping courses, and the rolled ridge on top."""
     hx, hy, segments = house.width * 0.5, house.depth * 0.5, house.segments
     ridge = house.wall_top + RISE
@@ -170,7 +197,7 @@ def roof(bm, rand, house: House, material: int) -> None:
             f.normal_flip()
     # A ceiling under the thatch, or the sky shows through the door.
     ceiling = [Vector((x, y, house.wall_top)) for x, y in [(-hx, -hy), (-hx, hy), (hx, hy), (hx, -hy)]]
-    bm.faces.new([bm.verts.new(p) for p in ceiling]).material_index = material
+    bm.faces.new([bm.verts.new(p) for p in ceiling]).material_index = ceiling_material
     _ridge_roll(bm, x0 - 0.05, x1 + 0.05, ridge + THATCH + 0.12, material)
     for x in (x0, x1):
         for side in (-1.0, 1.0):
@@ -231,8 +258,8 @@ def _ridge_roll(bm, x0: float, x1: float, z: float, material: int) -> None:
 
 
 # Material slots of a stone house: the wall stones' tones, the gaps between them and the roof.
-STONE_MATERIALS = stone.TONES + [stone.GAPS, "ichu"]
-GAP, STONE_ICHU = len(stone.TONES), len(stone.TONES) + 1
+STONE_MATERIALS = stone.TONES + [stone.GAPS, "ichu", SHADE]
+GAP, STONE_ICHU, STONE_INSIDE = (len(stone.TONES) + i for i in range(3))
 # How far the dark core sits behind the face of the stones.
 INSET = 0.05
 
@@ -266,7 +293,8 @@ def stone_house(name: str, house: House, seed: int, course: tuple, widths: tuple
             if v not in before:
                 v.co = turn @ v.co
     _door_stones(bm, rand, hy, half_door, jamb)
-    roof(bm, rand, house, STONE_ICHU)
+    _shade_inside(bm, hx, hy, STONE_INSIDE)
+    roof(bm, rand, house, STONE_ICHU, STONE_INSIDE)
     bm.normal_update()
     kit_common.new_object(name, bm, STONE_MATERIALS)
 
