@@ -11,6 +11,9 @@ extends Resource
 ## Size of the valley ground mesh (x, z) and its cell size.
 @export var size: Vector2 = Vector2(5200, 5200)
 @export_range(10.0, 200.0, 1.0, "suffix:m") var cell: float = 40.0
+## How far the ground goes on behind the sector (-Z), for levels where one walks that way:
+## without it nothing stands under the apus there. 0: only downhill.
+@export_range(0.0, 6000.0, 40.0, "suffix:m") var behind: float = 0.0
 ## Distance from the town centre where the surrounding hills start to rise, and their
 ## grade and maximum height above the floor.
 @export_range(100.0, 4000.0, 10.0, "suffix:m") var hills_start: float = 1300.0

@@ -33,7 +33,7 @@ Solo el escenario. La escena (rezar, el cristal, la figura y el final) es de la 
 - **El fondo propio** (`susurpuquio_backdrop.tres`):
   - **atrás y abajo, el Cusco:** 14 casas con una luz en la puerta, en una sola malla
     (`lit_houses`). El resto del pueblo, a oscuras;
-  - **al frente, en los cerros, cinco fuegos chancas** (`fires`), a 2–2,5 km;
+  - **al frente, en los cerros, cinco fuegos chancas** (`fires`), a 2–2,5 km (a 1,5 km desde F14);
   - **sin humo**: así las columnas claras de la tarea 2 no aparecen de noche;
   - los campos nuevos de `BackdropLayout` valen 0 por defecto: los fondos de día no cambian.
 - **La ladera cae hacia el valle** lo justo para que, desde la fuente, el Cusco asome por
