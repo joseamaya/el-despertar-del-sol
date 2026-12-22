@@ -15,7 +15,7 @@
 **Las zonas clave** (la opción B del informe, §5):
 - el centro del Cusco, con las piezas del kit que pide y su luz;
 - los nobles incas: Apo Mayta y los tres curacas;
-- las armas, si el desarrollador las confirma (ver «Pendiente»).
+- las armas: la porra, la lanza y las de Cusi.
 
 Las misiones, el prólogo, Susurpuquio y el resto de personajes siguen con el arte de hoy.
 
@@ -23,14 +23,16 @@ Las misiones, el prólogo, Susurpuquio y el resto de personajes siguen con el ar
 - **Con lo que se mida aquí** (una variante, un segundo nivel y su luz) se revisa la
   estimación del resto del capítulo.
 - **El salto de estilo** entre el centro y las misiones se acepta por ahora.
-- **No se empieza dentro de F12:** F12 se cierra antes, con su criterio de salida (la
-  muestra jugada en build exportada).
+- **No se empezó dentro de F12:** F12 se cerró antes, con la muestra jugada en build
+  exportada.
 
-## Pendiente (lo decide el desarrollador)
-- **Dónde entra en el plan.** Propuesta: una fase propia después de F12, y la prueba de la
-  demo pasa a la siguiente. El GDD §15 y `AGENTS.md` no se han tocado.
-- **Las armas:** si entran en esta tanda.
-- **Sus horas de revisión** de la muestra, para completar el informe.
+## Decidido al cerrar F12 (2026-12-21)
+- **Es la fase F13 · Arte de las zonas clave,** de una semana; la prueba de la demo pasa a
+  F14 (GDD §15, `AGENTS.md`).
+- **Las armas entran.**
+
+## Pendiente
+- **Las horas de revisión del desarrollador** de la muestra, para completar el informe.
 
 ## Cuándo revisarla
 Al terminar el centro: con sus horas medidas, si se sigue con el resto del capítulo.

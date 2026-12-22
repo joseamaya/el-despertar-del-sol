@@ -593,7 +593,8 @@ Con unas 20 horas por semana, el vertical slice estaba estimado en unas 23 seman
 | F10 · Las misiones de Apoyo | 3 sem | Las 3 misiones se juegan en cualquier orden; el Apoyo cambia el centro y el combate visible |
 | F11 · Susurpuquio y cierre | 2 sem | El Capítulo I se juega completo en build exportada, Windows y Linux, con su duración medida (`DECISIONS/0019`) |
 | F12 · Arte objetivo | 3 sem | Cusi, Vicaquirao, el guerrero chanca, la apertura de Carmenca con su luz y la interfaz, con el arte final, en build exportada a 60 FPS; y una estimación del arte del capítulo hecha con horas medidas (`DECISIONS/0020`) |
-| F13 · Prueba de la demo | 2 sem | Demo probada por 5–10 personas y decidido: publicar, ajustar o recortar |
+| F13 · Arte de las zonas clave | 1 sem | El centro del Cusco con el kit de Blender y su luz, Apo Mayta y los tres curacas, y las armas, con el arte final, en build exportada a 60 FPS; y la estimación del resto del capítulo revisada con esas horas (`DECISIONS/0023`) |
+| F14 · Prueba de la demo | 2 sem | Demo probada por 5–10 personas y decidido: publicar, ajustar o recortar |
 
 Si el combate no convence al cerrar la Fase 2, se itera ahí antes de producir escenario; nunca se avanza a la Fase 3 con un combate dudoso.
 
