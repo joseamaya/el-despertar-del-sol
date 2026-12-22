@@ -49,6 +49,7 @@ def wall_stone(bm, rand, x0: float, x1: float, z0: float, z1: float, front, mate
         f = bm.faces.new([ring[i], ring[(i + 1) % 8], centre])
         f.material_index = material
         f.smooth = True
+        f.normal_update()  # a new face has no normal yet
         if f.normal.dot(out) < 0.0:
             f.normal_flip()
 

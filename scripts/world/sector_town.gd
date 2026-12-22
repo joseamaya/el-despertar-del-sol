@@ -17,8 +17,11 @@ static func build(root: Node3D, layout: SectorLayout, palette: PaletteTuning) ->
 	var i: int = 0
 	for post: Vector3 in layout.gate_posts:
 		var xf: Transform3D = _place(layout, post)
-		var mesh: ArrayMesh = KitWalls.wall_end(
-			layout.gate_post_height, POST_THICKNESS, 300 + i, palette
+		var height: float = layout.gate_post_height
+		var mesh: ArrayMesh = (
+			BlenderKit.wall_end(height, POST_THICKNESS, 300 + i, palette)
+			if layout.target_art
+			else KitWalls.wall_end(height, POST_THICKNESS, 300 + i, palette)
 		)
 		parts.append([mesh, xf])
 		var size := Vector3(0.8, layout.gate_post_height, POST_THICKNESS)
@@ -44,9 +47,12 @@ static func _build_outskirts(root: Node3D, layout: SectorLayout, palette: Palett
 	var parts: Array[Array] = []
 	var i: int = 0
 	for house: Vector3 in layout.outskirts:
-		parts.append(
-			[KitBuildings.far_house(layout.house_size, 500 + i, palette), _place(layout, house)]
+		var mesh: ArrayMesh = (
+			BlenderKit.far_house(layout.house_size, 500 + i, palette)
+			if layout.target_art
+			else KitBuildings.far_house(layout.house_size, 500 + i, palette)
 		)
+		parts.append([mesh, _place(layout, house)])
 		i += 1
 	var node: MeshInstance3D = SectorBuilder.add_mesh(
 		root, "Outskirts", KitWalls.merge(parts), palette, Vector3.ZERO
@@ -83,6 +89,7 @@ static func _build_streams(root: Node3D, layout: SectorLayout, palette: PaletteT
 	rng.seed = 77
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var stones: Array[Array] = []
 	var half: float = layout.stream_width * 0.35
 	for line: PackedVector2Array in layout.streams:
 		for i: int in line.size() - 1:
@@ -106,10 +113,20 @@ static func _build_streams(root: Node3D, layout: SectorLayout, palette: PaletteT
 						)
 						var r: float = rng.randf_range(0.12, 0.3)
 						var tint: Color = palette.stone_light.lerp(palette.stone_dark, rng.randf())
-						var rock: ArrayMesh = LowPolyMesh.rock(r, 0.7, rng.randi(), tint, 0.3)
+						var rock_seed: int = rng.randi()
 						var y: float = layout.height_at(at.x, at.y) - r * 0.3
-						st.append_from(rock, 0, Transform3D(Basis(), Vector3(at.x, y, at.y)))
+						var xf := Transform3D(Basis(), Vector3(at.x, y, at.y))
+						var rock: ArrayMesh
+						if layout.target_art:
+							rock = BlenderKit.bank_stones(rock_seed, palette)
+							# Along the bank, more or less.
+							var turn: float = atan2(-(b.y - a.y), b.x - a.x) + r * 2.0
+							xf.basis = Basis(Vector3.UP, turn).scaled(Vector3.ONE * (0.7 + r * 2.0))
+						else:
+							rock = LowPolyMesh.rock(r, 0.7, rock_seed, tint, 0.3)
+						stones.append([rock, xf])
+	stones.append([st.commit(), Transform3D.IDENTITY])
 	var node: MeshInstance3D = SectorBuilder.add_mesh(
-		root, "Streams", st.commit(), palette, Vector3.ZERO
+		root, "Streams", KitWalls.merge(stones), palette, Vector3.ZERO
 	)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
