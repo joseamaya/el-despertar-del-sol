@@ -30,6 +30,11 @@ El GDD solo daba a Cusi el champi (§6.3, §14.2).
    (Garcilaso). La forma redonda, el tamaño, los colores y la banda de cuadros son
    licencia del juego.
 
+## Revisión (F13, 2026-12-22)
+Leído Cobo (lib. XIV, cap. IX): el escudo de mano era alargado, y la rodela pequeña y
+redonda iba a la espalda. El desarrollador mantiene la forma redonda, como licencia. Los
+materiales pasan a ser los de Cobo (`docs/fases/F13-canon-armas.md`).
+
 ## Consecuencias
 - **GDD §6.3 y §14.2** añaden la huallcanca.
 - **Los guerreros chancas siguen sin escudo.** Dárselo es otra tarea y otra decisión; para
