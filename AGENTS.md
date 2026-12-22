@@ -6,14 +6,14 @@ manda el GDD y se avisa al desarrollador.
 
 ## Fase actual
 
-**F12 · Arte objetivo** (3 semanas y la semana 0). Criterio de salida: Cusi, Vicaquirao, el
-guerrero chanca, la apertura de Carmenca con su luz y la interfaz, con el arte final, en
-build exportada a 60 FPS en el equipo de referencia; y una estimación del arte del capítulo
-con horas medidas (GDD §15, `docs/DECISIONS/0020`). Backlog: `docs/fases/F12-backlog.md`.
-Si se pasa un 50 % de la estimación, se recorta alcance.
+**F13 · Arte de las zonas clave** (1 semana). Criterio de salida: el centro del Cusco con el
+kit de Blender y su luz, Apo Mayta y los tres curacas, y las armas, con el arte final, en
+build exportada a 60 FPS en el equipo de referencia; y la estimación del resto del capítulo
+revisada con esas horas (GDD §15, `docs/DECISIONS/0023`). El backlog está por escribir y
+aprobar. Si se pasa un 50 % de la estimación, se recorta alcance.
 **F11 sigue abierta solo para su cierre** (`docs/DECISIONS/0022`): falta una partida entera
 en Windows, cronometrada. Con ella, `phase-gate` y la nota de cierre. Un fallo que impida
-terminar el capítulo tiene prioridad sobre F12.
+terminar el capítulo tiene prioridad sobre F13.
 En paralelo: la prueba de la `0.2-slice` (`0016`) y la vista previa `0.3-capitulo-1` (`0021`).
 Solo se trabaja en el alcance de la fase actual. Nada de la fase siguiente se adelanta.
 Fases cerradas: F0 (`docs/fases/F0-preproduccion.md`), F1 (`docs/fases/F1-movimiento-y-camara.md`),
@@ -21,7 +21,8 @@ F2 (`docs/fases/F2-combate.md`), F3 (`docs/fases/F3-escenario-carmenca.md`),
 F4 (`docs/fases/F4-integracion-del-slice.md`), F5 (`docs/fases/F5-prueba-externa.md`),
 F6 (`docs/fases/F6-ajuste-del-combate.md`),
 F7 (`docs/fases/F7-preproduccion-capitulo-1.md`), F8 (`docs/fases/F8-base-del-capitulo.md`),
-F9 (`docs/fases/F9-centro-y-lancero.md`), F10 (`docs/fases/F10-misiones-de-apoyo.md`).
+F9 (`docs/fases/F9-centro-y-lancero.md`), F10 (`docs/fases/F10-misiones-de-apoyo.md`),
+F12 (`docs/fases/F12-arte-objetivo.md`).
 Al cambiar de fase, el desarrollador actualiza esta sección.
 
 ## Stack fijado

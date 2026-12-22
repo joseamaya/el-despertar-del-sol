@@ -1,7 +1,9 @@
 # F12 · Arte objetivo — nota de cierre
 
-**Fechas:** 2026-12-07 – 2026-12-21 · **Estado:** pendiente de confirmación del
-desarrollador. **No está lista para cerrarse:** ver «Lo que falta para cerrar».
+**Fechas:** 2026-12-07 – 2026-12-21 · **Estado:** cerrada
+
+El desarrollador la dio por cumplida el 2026-12-21: jugó la apertura de Carmenca en la
+build exportada de Linux, «va bien», con el contador por encima de 60 FPS.
 
 ## Criterio de salida (GDD §15, `DECISIONS/0020`)
 
@@ -11,25 +13,22 @@ hecha con horas medidas.»
 
 | Parte | Evidencia | Estado |
 | --- | --- | --- |
-| Cusi, Vicaquirao y el chanca con el arte final | En el juego desde #172, con sus 43 animaciones; el chanca de porra y el de lanza llevan la misma ropa | Hecho; falta tu prueba en el juego |
-| La apertura de Carmenca con su luz | Kit de Blender (#173) y la luz A (#174) | Hecho; falta tu prueba |
-| La interfaz | Bandas de tocapu, variante «cuadros» (#175) | Hecho; falta tu prueba |
-| En build exportada | `0.4-arte-objetivo`, Linux y Windows (#176). La de Linux arranca sin errores | **Sin jugar:** nadie ha jugado el ejecutable exportado |
-| A 60 FPS en el equipo de referencia | Ver «Rendimiento» | **Sin confirmar:** las medidas de hoy no son limpias |
+| Cusi, Vicaquirao y el chanca con el arte final | En el juego desde #172, con sus 43 animaciones; el chanca de porra y el de lanza llevan la misma ropa | Hecho; visto por el desarrollador en la build |
+| La apertura de Carmenca con su luz | Kit de Blender (#173) y la luz A (#174) | Hecho; visto en la build |
+| La interfaz | Bandas de tocapu, variante «cuadros» (#175) | Hecho; visto en la build |
+| En build exportada | `0.4-arte-objetivo` (#176). **El desarrollador jugó la de Linux** el 2026-12-21: «va bien» | Cumplido en Linux; Windows, sin ejecutar |
+| A 60 FPS en el equipo de referencia | **El desarrollador vio el contador por encima de 60** al jugar. `scene_benchmark` no dio una medida limpia (ver «Rendimiento») | Cumplido por su lectura |
 | La estimación con horas medidas | `F12-informe-coste.md` (#177) | Hecha; faltan tus horas de revisión |
 
 **Duración:** tres días de sesiones (7, 8 y 21 de diciembre) dentro de 15 días de
 calendario, frente a las 3 semanas y la semana 0 estimadas. No hubo que recortar.
 
-## Lo que falta para cerrar
+## Lo que se decidió al cerrar
 
-1. **Tu partida de la apertura de Carmenca en la build exportada,** en Linux y, si puedes,
-   en Windows, con el contador de FPS. Es el criterio de salida, y lo confirmas tú.
-2. **Una medida limpia de los 60 FPS.** Hoy la máquina estuvo ocupada por otras sesiones
-   tuyas durante todas las pasadas (ver «Rendimiento»). Vale tu lectura del contador al
-   jugar, o repetir `scene_benchmark` con la máquina libre.
-3. **Dos pruebas que fallan en la batería completa en local** (ver «Verificación»).
-   Decides si bloquean el cierre o pasan como deuda.
+1. **El criterio de salida, cumplido** por la partida del desarrollador en Linux.
+2. **Las dos pruebas que fallan en local** (ver «Verificación») pasan como deuda a F13.
+3. **La fase siguiente es F13 · Arte de las zonas clave** (`DECISIONS/0023`); la prueba de
+   la demo pasa a F14.
 
 ## Qué se hizo
 
@@ -133,19 +132,23 @@ entre 2 y 20):
 
 ## No verificado
 
-- El ejecutable exportado, jugado, en Linux y en Windows.
-- Los 60 FPS con la máquina libre, y con el ejecutable de lanzamiento.
+- El ejecutable exportado de Windows: no se ha ejecutado.
+- Los 60 FPS medidos con `scene_benchmark` y la máquina libre: solo consta la lectura del
+  contador por el desarrollador.
 - El tráiler de la muestra, visto entero y con sonido.
 - La interfaz en resoluciones distintas de 1920×1080.
 - Vicaquirao en las misiones y en el centro, mirado nivel a nivel.
 - Tus horas de revisión: no hay ninguna apuntada.
 
-## Pasa a la fase siguiente
+## Pasa a F13
 
 - **F11 sigue abierta** (`0022`): falta la partida entera en Windows, cronometrada.
-- **Las zonas clave** (`0023`): el centro, los nobles incas y, si lo confirmas, las armas.
-  Falta decidir dónde entra en el plan; el GDD §15 y `AGENTS.md` no se han tocado.
-- **Las dos pruebas de resistencia** que fallan en la batería completa en local.
+- **Las zonas clave** (`0023`): el centro, los nobles incas y las armas. Es F13.
+- **Las dos pruebas de resistencia** que fallan en la batería completa en local: deuda
+  aceptada por el desarrollador al cerrar.
+- **Una medida limpia de Carmenca** con `scene_benchmark` y la máquina libre.
+- **Las horas de revisión del desarrollador,** sin apuntar; en F13 conviene apuntarlas por
+  pieza.
 - **Niveles de detalle para la ropa:** hoy no tiene, y el centro lleva más gente.
 - **`scripts/ui/hud.gd`,** en 326 líneas, por encima de las ~300 de `AGENTS.md`.
 - **Las orejeras de Vicaquirao** (guía de estilo, 9.4), sin decidir.
