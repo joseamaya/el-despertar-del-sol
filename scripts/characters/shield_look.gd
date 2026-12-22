@@ -6,6 +6,10 @@ extends Resource
 
 enum Shape { ROUND, RECT }
 
+## The board from Blender (F13 task 10). None: it is built from simple shapes with the sizes
+## and colours below.
+@export var weapon: WeaponLook
+
 @export var shape: Shape = Shape.ROUND
 ## ROUND: diameter. RECT: width.
 @export_range(0.1, 1.5, 0.01, "suffix:m") var width: float = 0.5

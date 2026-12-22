@@ -43,3 +43,11 @@ func test_cusi_carries_the_round_huallcanca() -> void:
 	assert_object(shield).is_not_null()
 	assert_int(shield.look.shape).is_equal(ShieldLook.Shape.ROUND)
 	assert_str(String(shield.get_parent().get("bone_name"))).is_equal("LeftLowerArm")
+
+
+func test_a_look_with_a_model_shows_only_the_model() -> void:
+	var shield := auto_free(Shield.new()) as Shield
+	shield.look = load("res://resources/equipment/huallcanca_rodela.tres") as ShieldLook
+	add_child(shield)
+	assert_int(shield.get_child_count()).is_equal(1)
+	assert_object(shield.get_child(0)).is_instanceof(WeaponModel)

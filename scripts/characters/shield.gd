@@ -1,7 +1,8 @@
 class_name Shield
 extends Node3D
-## A shield built from simple shapes, like the champi (F6 task 4): a board with a rim, a
-## band of small squares across the face and, if set, a cloth hanging below. Its face
+## A shield on the forearm (F6 task 4): the board from Blender that its look names (F13 task
+## 10) or, without one, simple shapes: a board with a rim, a band of small squares across the
+## face and, if set, a cloth hanging below. Its face
 ## looks along local +Z. Placed on the forearm by `look.mount_*`.
 
 const MOTIF_SQUARES: int = 4
@@ -20,6 +21,12 @@ func rebuild() -> void:
 		child.free()
 	position = look.mount_position
 	rotation_degrees = look.mount_rotation_deg
+	if look.weapon != null:
+		var board := WeaponModel.new()
+		board.name = "Board"
+		board.look = look.weapon
+		add_child(board)
+		return
 	var half_h: float = (look.width if look.shape == ShieldLook.Shape.ROUND else look.height) * 0.5
 	_part("Rim", _board(0.0), look.rim_color, Vector3(0, 0, -look.thickness * 0.5))
 	_part("Face", _board(look.rim), look.face_color, Vector3.ZERO)

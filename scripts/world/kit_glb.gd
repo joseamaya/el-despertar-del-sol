@@ -14,6 +14,16 @@ const MISSING: Color = Color.MAGENTA
 
 ## One surface with vertex colours from `palette` and the VERTEX palette material.
 static func mesh_from(scene: PackedScene, palette: PaletteTuning, only: String = "") -> ArrayMesh:
+	var out: ArrayMesh = merged(scene, color_for.bind(palette), only)
+	out.surface_set_material(
+		0, PaletteMaterials.material_for(palette, PaletteMaterials.Role.VERTEX)
+	)
+	return out
+
+
+## Every surface of `scene` in one, without a material; `color_of` gives the colour of each
+## of its materials (Material -> Color).
+static func merged(scene: PackedScene, color_of: Callable, only: String = "") -> ArrayMesh:
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	var verts := PackedVector3Array()
@@ -26,7 +36,7 @@ static func mesh_from(scene: PackedScene, palette: PaletteTuning, only: String =
 		var mesh: Mesh = item[1]
 		var s: int = item[2]
 		var data: Array = mesh.surface_get_arrays(s)
-		var color: Color = color_for(_material(mesh, s), palette)
+		var color: Color = color_of.call(_material(mesh, s))
 		var base: int = verts.size()
 		for v: Vector3 in data[Mesh.ARRAY_VERTEX] as PackedVector3Array:
 			verts.append(xf * v)
@@ -47,9 +57,6 @@ static func mesh_from(scene: PackedScene, palette: PaletteTuning, only: String =
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	out.surface_set_material(
-		0, PaletteMaterials.material_for(palette, PaletteMaterials.Role.VERTEX)
-	)
 	return out
 
 
