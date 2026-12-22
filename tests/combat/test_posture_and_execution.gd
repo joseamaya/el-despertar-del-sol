@@ -39,8 +39,16 @@ func _until_idle() -> void:
 		await get_tree().physics_frame
 
 
+## Stamina that regenerates with no wait, on a copy of the tuning: it is a shared
+## resource, and changing it in place leaked into the suites that ran later (F13 task 1).
+func _regen_at_once() -> void:
+	var stamina := _player.get_node("Stamina") as StaminaComponent
+	stamina.tuning = stamina.tuning.duplicate() as StaminaTuning
+	stamina.tuning.regen_delay = 0.0
+
+
 func _break_posture_with_lights() -> void:
-	(_player.get_node("Stamina") as StaminaComponent).tuning.regen_delay = 0.0
+	_regen_at_once()
 	for i: int in 400:
 		if _dummy.posture.is_broken():
 			return
@@ -117,7 +125,7 @@ func test_parry_sends_posture_damage_to_attacker() -> void:
 func test_mashing_turns_into_execution_once_posture_breaks() -> void:
 	var ids: Array[StringName] = []
 	_combat.attack_started.connect(func(d: AttackData) -> void: ids.append(d.id))
-	(_player.get_node("Stamina") as StaminaComponent).tuning.regen_delay = 0.0
+	_regen_at_once()
 	for i: int in 600:
 		if not is_instance_valid(_dummy):
 			break
