@@ -7,12 +7,14 @@
 [ext_resource type="Resource" path="res://resources/levels/prologo_people.tres" id="4_people"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_backdrop.tres" id="81_backdrop"]
+[ext_resource type="Resource" path="res://resources/ambience/prologo.tres" id="82_ambience"]
 
 [node name="Prologo" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
 layout = ExtResource("2_layout")
 palette = ExtResource("80_palette")
+ambience = ExtResource("82_ambience")
 backdrop = ExtResource("81_backdrop")
 
 [node name="SliceDirector" parent="."]

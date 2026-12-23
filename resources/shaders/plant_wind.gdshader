@@ -10,6 +10,8 @@ uniform float gust_speed = 7.0;
 uniform float flutter = 0.03;
 // Blades take the light of the ground they grow on; shrubs keep their facets.
 uniform float up_normal : hint_range(0.0, 1.0) = 1.0;
+// Leans that normal towards the sun, as if its light came through the blades.
+uniform vec3 sun_lean = vec3(0.0);
 uniform float root_dark : hint_range(0.0, 1.0) = 0.3;
 uniform float plant_height = 0.8;
 
@@ -31,7 +33,7 @@ void vertex() {
 	mat3 m = mat3(MODEL_MATRIX);
 	vec3 offset = vec3(push.x, -length(push) * 0.35, push.y) * h * h;
 	VERTEX += (transpose(m) * offset) / dot(m[0], m[0]);
-	up_view = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+	up_view = (VIEW_MATRIX * vec4(normalize(vec3(0.0, 1.0, 0.0) + sun_lean), 0.0)).xyz;
 	float own = textureLod(noise_map, root.xz / 5.7, 0.0).r;
 	tint = vec3(mix(1.0 - root_dark, 1.0, clamp(h * 1.4, 0.0, 1.0)));
 	tint *= 0.88 + 0.36 * own;

@@ -32,6 +32,8 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var cloud_opacity: float = 0.85
 @export var cloud_lit: Color = Color(0.95, 0.94, 0.92)
 @export var cloud_shaded: Color = Color(0.7, 0.75, 0.82)
+## Which part of the noise the clouds are cut from: another sky for each place.
+@export var cloud_offset: Vector2 = Vector2.ZERO
 @export_range(0.0, 0.05, 0.0005) var cloud_drift: float = 0.004
 ## Light a cloud's shadow takes from the ground and the plants.
 @export_range(0.0, 1.0, 0.01) var cloud_shade: float = 0.3
@@ -46,9 +48,14 @@ extends Resource
 ## Dry blades the wind carries around the camera (0: none).
 @export_range(0, 200) var motes: int = 40
 
-@export_group("Plants")
-## The ichu and shrubs modelled in Blender instead of the ones built in code.
+@export_group("Water")
+## How fast the streams run.
+@export_range(0.0, 5.0, 0.05, "suffix:m/s") var stream_speed: float = 0.9
+
+@export_group("Models")
+## The ichu, shrubs, maize and llamas modelled in Blender instead of the ones built in code.
 @export var blender_plants: bool = true
+@export var blender_llamas: bool = true
 
 
 ## The wind on the ground plane (unit vector, world x and z).
