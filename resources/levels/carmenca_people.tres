@@ -42,7 +42,7 @@ delay = 2.4
 
 [sub_resource type="Resource" id="Person_4"]
 script = ExtResource("2_person")
-at = Vector2(9.4, 9.6)
+at = Vector2(9.07, 9.6)
 yaw_deg = -90.0
 clip = &"Sitting_Idle"
 look = ExtResource("look_elder")

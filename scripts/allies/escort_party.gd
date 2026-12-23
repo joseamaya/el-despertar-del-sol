@@ -149,6 +149,8 @@ func _spawn_all() -> void:
 		p.name = "Prisoner_%s" % marker
 		add_child(p)
 		p.global_position = level.marker_position(marker) + Vector3.UP * 0.05
+		# Down the valley like the layout, so the stone they sit on is behind them.
+		p.global_rotation.y = level.sector.global_rotation.y
 		p.setup(tuning)
 		p.health.died.connect(_on_member_died)
 		_members.append(p)

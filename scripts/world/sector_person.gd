@@ -9,7 +9,8 @@ extends Resource
 @export var at: Vector2 = Vector2.ZERO
 ## Facing, in degrees (0: towards +Z, downhill).
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var yaw_deg: float = 0.0
-## Looping clip while standing (Idle, Sitting_Idle, Fixing_Kneeling…).
+## Looping clip while standing (Idle, Sitting_Idle, Fixing_Kneeling…). Sitting_Idle sits as on
+## a chair: it needs a KitProps SEAT behind them in the layout (`test_seats.gd`).
 @export var clip: StringName = &"Idle"
 @export var look: CharacterLook
 ## Children are smaller.
@@ -23,8 +24,6 @@ extends Resource
 @export_range(0.0, 30.0, 0.5, "suffix:s") var rest: float = 0.0
 ## Seconds before they set off (a family walks in a line).
 @export_range(0.0, 30.0, 0.1, "suffix:s") var delay: float = 0.0
-## Height above the ground (a seat).
-@export_range(0.0, 1.0, 0.01, "suffix:m") var lift: float = 0.0
 ## What they say once, in passing, when they first come near Cusi (translation keys).
 @export var speaker: StringName = &""
 @export var line: StringName = &""
