@@ -40,7 +40,7 @@ con el cuerpo de Cusi empujando hacia fuera por todo el borde: ninguno sale.
 
 La ciudad entre dos arroyos y Carmenca en la ladera ya están en el registro. El perfil de la ladera, el
 número y la altura de las terrazas y las casas del valle no tienen fuente consultada: **licencia del
-juego**, pendiente de que apruebes esta fila:
+juego**. Aprobaste esta fila (2026-12-23) y ya está en `HISTORICAL_REFERENCES.md`:
 
 > El Cusco de 1438 sube hacia Carmenca en una ladera con terrazas bajas de pirca y casas, y hacia el
 > sureste se abre al valle, con casas dispersas y campos | Licencia del juego, sin fuente consultada:
