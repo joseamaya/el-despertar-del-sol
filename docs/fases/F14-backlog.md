@@ -52,7 +52,7 @@ de prueba; comparte la distribución del prólogo, así que recibirá el kit con
 | 7 | **Encender el kit en las cuatro misiones** (provisiones, presos, disputa y combate), con capturas antes y después | Hecho, pendiente de tu revisión (`F14-kit-misiones.md`) |
 | 8 | **Medir los seis niveles** al 83 %, y comprobar que nada estorba: colisiones, caminos y puntos de cada misión, con las pruebas que ya hay | Hecha: los seis muy por encima de 60 FPS de media y los choques, idénticos (`../rendimiento/2026-12-kit-f14.md`) |
 | **Cierre** | | |
-| 9 | **Cierre de F14** con `phase-gate`: build exportada y tu partida por los seis niveles | Pendiente |
+| 9 | **Cierre de F14** con `phase-gate`: build exportada y tu partida por los seis niveles | Nota escrita (`F14-gente-y-kit.md`); falta tu partida y tu confirmación |
 
 ## Orden
 
