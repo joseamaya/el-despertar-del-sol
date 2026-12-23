@@ -11,6 +11,8 @@ const START_PITCH: float = -0.22
 @export var palette: PaletteTuning
 ## What lies beyond the sector: valley, town, apus, smoke. Optional.
 @export var backdrop: BackdropLayout
+## Wind, natural ground, clouds and dust (F15). Optional: without it, the plain look.
+@export var ambience: AmbienceTuning
 @export var player: PlayerController
 @export var camera_rig: CameraController
 ## Optional combat loop (F3 task 9): it gets the start and the spawn markers of the
@@ -35,6 +37,10 @@ func rebuild() -> void:
 	sector = SectorBuilder.build(layout, palette)
 	sector.rotation.y = deg_to_rad(layout.facing_deg)
 	add_child(sector)
+	if ambience != null:
+		SectorAmbience.apply(sector, layout, palette, ambience)
+		if player != null and ambience.dust_rate > 0 and not player.has_node(^"FootDust"):
+			FootDust.attach(player, palette, ambience)
 	navigation = SectorNavigation.bake(sector, layout)
 	if arena != null:
 		arena.player_spawn = sector.get_node(^"Start") as Node3D
