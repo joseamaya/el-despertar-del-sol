@@ -3,7 +3,7 @@
 # A game window opens per take; JOBS of them run at the same time.
 #
 #   OUT=<dir> bash tools/trailer/film_promo.sh h          all the 16:9 takes
-#   OUT=<dir> bash tools/trailer/film_promo.sh v paso     only this 9:16 take
+#   OUT=<dir> bash tools/trailer/film_promo.sh v "paso cusi"   only these 9:16 takes
 #
 # Then: make_promo.sh. The fights are played by a bot and may change if the levels or the
 # combat do: check the cut times of promo_shots.sh with a contact sheet.
@@ -40,7 +40,7 @@ EOF
 take() {
 	local name=$1 level=$2
 	shift 2
-	[[ -n "$ONLY" && "$ONLY" != "$name" ]] && return 0
+	[[ -n "$ONLY" && " $ONLY " != *" $name "* ]] && return 0
 	while (($(jobs -rp | wc -l) >= JOBS)); do wait -n; done
 	{
 		godot --path "$ROOT" --resolution "$SIZE" --fixed-fps 60 \

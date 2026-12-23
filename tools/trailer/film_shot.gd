@@ -15,6 +15,11 @@ extends SceneTree
 ## --place=x,z,tx,tz  puts Cusi at x,z looking at tx,tz
 ## --walk=x,z         walks him there (straight) from second --go
 ## --fight=ZONE       FilmFightDriver fights encounter ZONE; Cusi starts at --place
+## --duel             in that fight, Cusi parries, dodges and executes
+## --play-camera      films with the game's camera and interface (no --from needed)
+## --press=ACTION@S,… presses those actions at those seconds (interact@2,codex@5)
+## --codex            every entry of the codex is unlocked
+## --done=ID,…        missions already done, for the curacas of the hub to talk
 ## --vision=S         the vision at the spring starts at second S
 ## --slice-flag=…, and those of ChapterPreset and LookPreset, as in scene_benchmark.gd.
 ## --still=PATH       saves the last frame as a PNG and needs no --write-movie
@@ -35,18 +40,24 @@ var _start: float = 0.0
 var _length: float = 4.0
 var _vision_at: float = -1.0
 var _walk_to: PackedFloat64Array
+var _play_camera: bool = false
+## When each press of --press happens, and which: [[seconds, action], …].
+var _presses: Array[Array] = []
 
 
 func _initialize() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		_args[arg.get_slice("=", 0)] = arg.substr(arg.find("=") + 1) if "=" in arg else ""
-	_from = _pose("--from")
+	_play_camera = _args.has("--play-camera")
+	_from = _pose("--from") if _args.has("--from") else PackedFloat64Array([0, 0, 0, 0, 0, 0])
 	_to = _pose("--to") if _args.has("--to") else _from
 	_follow = _args.has("--follow")
 	_start = _number("--start", 1.0)
 	_length = _number("--length", 4.0)
 	_vision_at = _number("--vision", -1.0)
 	_walk_to = _args.get("--walk", "").split_floats(",", false)
+	for press: String in _args.get("--press", "").split(",", false):
+		_presses.append([press.get_slice("@", 1).to_float(), press.get_slice("@", 0)])
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var size: PackedStringArray = _args.get("--size", "1920x1080").split("x")
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -66,6 +77,7 @@ func _initialize() -> void:
 		driver.arena = _scene.find_child("ArenaController", true, false) as ArenaController
 		driver.level = _level
 		driver.zone = _args["--fight"].to_int()
+		driver.duel = _args.has("--duel")
 		_scene.add_child(driver)
 	root.add_child(_scene)
 	_set_up.call_deferred()
@@ -93,6 +105,18 @@ func _set_up() -> void:
 		var at: Vector3 = _level.to_global_point(Vector2(p[0], p[1]))
 		var to: Vector3 = _level.to_global_point(Vector2(p[2], p[3])) - at
 		_level.player.respawn(at + Vector3.UP * 0.1, atan2(-to.x, -to.z))
+	if _args.has("--codex"):
+		var codex := _scene.find_child("Codex", true, false) as Codex
+		for entry: CodexEntry in codex.book.entries:
+			codex.unlock(entry.id)
+	if _play_camera:
+		_level.camera_rig.yaw = _level.player.rotation.y
+		var entry := _scene.find_child("LevelEntry", true, false) as LevelEntry
+		for id: String in _args.get("--done", "").split(",", false):
+			entry.hub_talks.progress.complete(StringName(id))
+		entry.host()
+		_time = 0.0
+		return
 	_camera = Camera3D.new()
 	_camera.fov = _number("--fov", 45.0)
 	_camera.far = _level.backdrop.view_distance if _level.backdrop != null else 2000.0
@@ -106,13 +130,19 @@ func _set_up() -> void:
 func _process(delta: float) -> bool:
 	if _time < 0.0:
 		return false
-	_hide_interface()
+	if not _play_camera:
+		_hide_interface()
 	var before: float = _time
 	_time += delta
 	if _vision_at >= before and _vision_at < _time:
 		(_scene.find_child("SpringVision", true, false) as SpringVision).appear()
+	for press: Array in _presses:
+		if before <= float(press[0]) and float(press[0]) < _time:
+			_press(StringName(press[1]))
 	if not _walk_to.is_empty() and _time >= _number("--go", 0.0):
 		_walk()
+	if _play_camera:
+		return _time >= _start + _length
 	var cusi: Vector3 = _level.player.get_global_transform_interpolated().origin
 	_anchor = _anchor.lerp(cusi, 1.0 - exp(-delta * 5.0))
 	_aim(smoothstep(0.0, 1.0, clampf((_time - _start) / _length, 0.0, 1.0)))
@@ -121,6 +151,14 @@ func _process(delta: float) -> bool:
 	if _args.has("--still"):
 		root.get_texture().get_image().save_png(_args["--still"])
 	return true
+
+
+func _press(action: StringName) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = pressed
+		Input.parse_input_event(event)
 
 
 func _walk() -> void:

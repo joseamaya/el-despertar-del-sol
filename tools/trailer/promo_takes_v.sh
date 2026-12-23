@@ -15,3 +15,13 @@ take vision susurpuquio --vision=1.5 --place=-4,-34.4,-4,-38 --start=1 --length=
 	--from=-3.0,-28.6,1.9:-3.9,-38,1.9 --to=-3.1,-30.2,1.9:-3.9,-38,1.9
 take titulo carmenca --place=0,-140,0,-120 --start=2 --length=6 --fov=50 \
 	--from=0.4,-145.4,2.1:0,-130,1.9 --to=0.4,-144.2,2:0,-130,1.9
+take duelo mision_provisiones --fight=1 --duel --place=-10,68,-10,58 --follow --start=18 \
+	--length=0.5 --fov=52 --from=-3.4,1.6,1.6:0.2,-0.6,1.1
+take maizales mision_provisiones --fight=3 --place=0,-60,1,-70 --follow --start=13 --length=0.5 \
+	--fov=52 --from=3.6,2.0,1.6:0,-0.8,1.1
+take campamento mision_presos --fight=2 --place=0,-90,0,-100 --follow --start=13 --length=0.5 \
+	--fov=52 --from=-3.6,2.0,1.6:0,-0.8,1.1
+take huida prologo --place=0,-60,0,-70 --start=7 --length=5 --fov=50 \
+	--from=4,34,1.5:-1.4,24,1.1 --to=3.6,33.4,1.5:-1,24,1.15
+take curaca_valle centro $SUPPORT --start=2 --length=3 --fov=46 \
+	--from=-20.0,-24.9,1.5:-20.9,-22,1.38 --to=-20.2,-24.3,1.55:-21,-22,1.42

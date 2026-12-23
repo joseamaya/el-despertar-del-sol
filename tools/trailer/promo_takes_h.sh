@@ -31,3 +31,18 @@ take vision susurpuquio --vision=1.5 --place=-4,-34.4,-4,-38 --start=1 --length=
 	--from=-1.6,-29.2,1.9:-4,-38,1.6 --to=-2.4,-30.8,1.9:-4,-38,1.6
 take titulo carmenca --place=0,-140,0,-120 --start=2 --length=6 --fov=45 \
 	--from=0.9,-144.6,2.1:0,-130,1.6 --to=0.8,-143.4,2:0,-130,1.6
+# The duel: parries, a dodge and the execution, at the stores the chancas plundered.
+take duelo mision_provisiones --fight=1 --duel --place=-10,68,-10,58 --follow --start=18 \
+	--length=0.5 --fov=42 --from=-3.4,1.6,1.6:0.2,-0.6,1.1
+take maizales mision_provisiones --fight=3 --place=0,-60,1,-70 --follow --start=13 --length=0.5 \
+	--fov=42 --from=3.6,2.0,1.6:0,-0.8,1.1
+take campamento mision_presos --fight=2 --place=0,-90,0,-100 --follow --start=13 --length=0.5 \
+	--fov=42 --from=-3.6,2.0,1.6:0,-0.8,1.1
+take huaca centro $SUPPORT --place=-7,5.6,-7,2 --start=1.5 --length=4 --fov=42 \
+	--from=-4.6,9.6,1.9:-7,2.6,1.7 --to=-5.4,8.8,1.7:-7,2.4,1.9
+# With the game's camera and interface: a curaca asks for help, and the codex.
+take charla centro --support=1 --chapter-flag=hub_arrival_heard --done=prologo,carmenca \
+	--play-camera --place=-19.9,-24.0,-21,-22 --press=interact@1.5,interact@3.5,interact@5.5 \
+	--length=8
+take codice carmenca --play-camera --codex --place=0,60,0,40 --press=codex@6,ui_down@7.5,ui_down@9 \
+	--length=10
