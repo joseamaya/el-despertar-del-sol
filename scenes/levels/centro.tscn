@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/carmenca.tscn" id="1_carmenca"]
 [ext_resource type="Resource" path="res://resources/levels/centro_layout.tres" id="2_layout"]
 [ext_resource type="Resource" path="res://resources/style/palette_centro_lateral.tres" id="80_palette"]
+[ext_resource type="Resource" path="res://resources/levels/centro_backdrop.tres" id="81_backdrop"]
 [ext_resource type="Script" path="res://scripts/chapter/hub_talks.gd" id="3_talks"]
 [ext_resource type="Resource" path="res://resources/levels/centro_people.tres" id="4_people"]
 [ext_resource type="Script" path="res://scripts/dialogue/sector_npc.gd" id="5_npc"]
@@ -35,6 +36,7 @@
 [node name="SectorLevel" parent="."]
 layout = ExtResource("2_layout")
 palette = ExtResource("80_palette")
+backdrop = ExtResource("81_backdrop")
 
 [node name="SliceDirector" parent="."]
 autostart = false

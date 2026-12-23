@@ -198,26 +198,27 @@ static func _edge_path(root: Node3D, layout: SectorLayout, p: PaletteTuning) -> 
 	var steps: PackedVector3Array = layout.terrace_steps()
 	var transforms: Array = []
 	var offset: float = layout.path_width * 0.5 + 0.12
-	for i: int in range(layout.path.size() - 1):
-		var a: Vector2 = layout.path[i]
-		var b: Vector2 = layout.path[i + 1]
-		var dir: Vector2 = (b - a).normalized()
-		var side := Vector2(-dir.y, dir.x)
-		var count: int = int(a.distance_to(b) / EDGE_SPACING)
-		for k: int in count:
-			var c: Vector2 = a.lerp(b, (k + 0.5) / count)
-			var near_step: bool = false
-			for s: Vector3 in steps:
-				near_step = near_step or absf(c.y - (s.x - 0.5)) < 3.0
-			if near_step or rng.randf() < 0.15:
-				continue
-			for sgn: float in [-1.0, 1.0]:
-				var xz: Vector2 = c + side * sgn * (offset + rng.randf_range(-0.08, 0.12))
-				var at := Vector3(xz.x, layout.height_at(xz.x, xz.y) - 0.04, xz.y)
-				var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(
-					Vector3.ONE * rng.randf_range(0.8, 1.25)
-				)
-				transforms.append(Transform3D(basis, at))
+	for line: PackedVector2Array in layout.road_lines():
+		for i: int in range(line.size() - 1):
+			var a: Vector2 = line[i]
+			var b: Vector2 = line[i + 1]
+			var dir: Vector2 = (b - a).normalized()
+			var side := Vector2(-dir.y, dir.x)
+			var count: int = int(a.distance_to(b) / EDGE_SPACING)
+			for k: int in count:
+				var c: Vector2 = a.lerp(b, (k + 0.5) / count)
+				var near_step: bool = false
+				for s: Vector3 in steps:
+					near_step = near_step or absf(c.y - (s.x - 0.5)) < 3.0
+				if near_step or rng.randf() < 0.15:
+					continue
+				for sgn: float in [-1.0, 1.0]:
+					var xz: Vector2 = c + side * sgn * (offset + rng.randf_range(-0.08, 0.12))
+					var at := Vector3(xz.x, layout.height_at(xz.x, xz.y) - 0.04, xz.y)
+					var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(
+						Vector3.ONE * rng.randf_range(0.8, 1.25)
+					)
+					transforms.append(Transform3D(basis, at))
 	var pebble: ArrayMesh = BlenderKit.pebble(5, p) if layout.target_art else KitWalls.pebble(5, p)
 	_multimesh(root, "PathEdge", pebble, transforms, p)
 
