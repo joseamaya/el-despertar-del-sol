@@ -108,10 +108,26 @@ func _shapes(sector: Node3D) -> Array[Transform3D]:
 
 func test_the_ribbon_covers_the_path_and_its_margin() -> void:
 	var half: float = LAYOUT.path_width * 0.5 + SectorAmbience.PATH_MARGIN
-	var box: AABB = SectorAmbience.ribbon(LAYOUT, half, Color.WHITE).get_aabb()
+	var box: AABB = AmbienceRibbons.path(LAYOUT, half, Color.WHITE).get_aabb()
 	assert_float(box.position.z).is_less_equal(-103.0)
 	assert_float(box.end.z).is_greater_equal(127.0)
 	assert_float(box.size.x).is_greater(half * 2.0)
+
+
+func test_the_path_faces_the_slope_it_climbs() -> void:
+	# Upright normals left Carmenca's path black under the low sun.
+	var carmenca := load("res://resources/levels/carmenca_layout.tres") as SectorLayout
+	var mesh: ArrayMesh = AmbienceRibbons.path(carmenca, 1.5, Color.WHITE)
+	var data: Array = mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+	var tilted: int = 0
+	for t: int in range(0, verts.size(), 3):
+		var face: Vector3 = (verts[t + 1] - verts[t]).cross(verts[t + 2] - verts[t]).normalized()
+		assert_float(absf(face.dot(normals[t]))).is_greater(0.97)
+		assert_float(normals[t].y).is_greater(0.0)
+		tilted += 1 if normals[t].y < 0.999 else 0
+	assert_int(tilted).is_greater(20)
 
 
 func test_blender_plants_use_palette_colours_and_stay_cheap() -> void:

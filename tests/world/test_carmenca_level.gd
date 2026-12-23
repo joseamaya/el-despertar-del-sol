@@ -119,7 +119,8 @@ func test_kit_dressing_is_in_place_and_cheap_to_draw() -> void:
 	# Vegetation is chunked and culled by distance: it has its own budget (test_vegetation).
 	multis = multis.filter(func(n: Node) -> bool: return n.get_parent().name != "Vegetation")
 	# One draw call per mesh node (shadows double it): far below the 350 budget.
-	assert_int(meshes + multis.size()).is_less(60)
+	# The clouds of F15 are one more.
+	assert_int(meshes + multis.size()).is_less(62)
 	var rocks: int = 0
 	var edge: int = 0
 	for node: Node in multis:
