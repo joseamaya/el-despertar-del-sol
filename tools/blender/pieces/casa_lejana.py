@@ -11,8 +11,6 @@ import kit_common
 
 SEED = 251
 THATCHES = ["ichu", "ichu|earth|0.15", "ichu|earth|0.3"]
-# Past stone_dark on the way from stone_light: the shade inside the door.
-DOORWAY = "stone_light|stone_dark|1.9"
 # How much further the near house's thatch hangs, from its thickness and its tufts.
 HEM = 0.3
 STONE, ADOBE, DARK, ICHU = range(4)
@@ -36,7 +34,7 @@ def build() -> None:
         y = -hy - 0.05
         _face(bm, [Vector((-d, y, 0.0)), Vector((d, y, 0.0)), Vector((d, y, top)), Vector((-d, y, top))], DARK)
         _thatch(bm, rand, hx + house.OVERHANG, hy + house.OVERHANG + HEM, ridge, slope)
-        kit_common.new_object("l%d" % v, bm, ["stone_light|stone_dark|0.5", "adobe", DOORWAY, thatch])
+        kit_common.new_object("l%d" % v, bm, ["stone_light|stone_dark|0.5", "adobe", house.SHADE, thatch])
 
 
 def _face(bm, pts: list, material: int) -> None:

@@ -5,12 +5,6 @@ extends GdUnitTestSuite
 ## scenery costs fewer triangles than with the code kit.
 
 const PALETTE: PaletteTuning = preload("res://resources/style/palette_amanecer_calido.tres")
-const TARGET_ART: Array[String] = [
-	"carmenca_layout.tres",
-	"centro_layout.tres",
-	"prologo_layout.tres",
-	"susurpuquio_layout.tres",
-]
 const CARMENCA: String = "res://resources/levels/carmenca_layout.tres"
 const BACKDROP: String = "res://resources/levels/carmenca_backdrop.tres"
 ## Variants each .glb must hold.
@@ -168,6 +162,18 @@ func test_a_closed_house_has_stones_in_its_door_and_an_open_one_does_not() -> vo
 		assert_int(_in_doorway(closed, size)).override_failure_message(str(size)).is_greater(50)
 
 
+## F14 task 7: the door reads as an opening also with the front in shadow.
+func test_what_shows_through_the_door_is_darker_than_the_front() -> void:
+	for size: Vector3 in [SMALL, BIG]:
+		for stone: bool in [false, true]:
+			var faces: Array = _towards_the_door(BlenderKit.house(size, 1, PALETTE, false, stone))
+			var label: String = "%s stone %s" % [size, stone]
+			assert_float(faces[0]).override_failure_message(label).is_greater(0.0)
+			assert_float(faces[1]).override_failure_message(label).is_less(
+				PALETTE.stone_dark.get_luminance()
+			)
+
+
 func test_the_far_house_keeps_the_outline_and_costs_little() -> void:
 	var near: AABB = BlenderKit.house(SMALL, 1, PALETTE).get_aabb()
 	var far: AABB = BlenderKit.far_house(SMALL, 1, PALETTE).get_aabb()
@@ -229,15 +235,15 @@ func test_apus_are_normalised_like_the_code_mountain() -> void:
 	assert_object(BlenderKit.mountain(4, PALETTE)).is_not_same(BlenderKit.mountain(4, PALETTE))
 
 
-## F12: Carmenca. F13: the hub. F14: the prologue and Susurpuquio, and the missions to come.
-func test_only_the_levels_done_so_far_have_the_target_art() -> void:
+## F12: Carmenca. F13: the hub. F14: the prologue, Susurpuquio and the four missions.
+func test_every_level_has_the_target_art() -> void:
 	for path: String in DirAccess.get_files_at("res://resources/levels"):
 		if not path.ends_with("_layout.tres"):
 			continue
 		var layout := load("res://resources/levels/" + path) as SectorLayout
 		if layout == null:
 			continue
-		assert_bool(layout.target_art).override_failure_message(path).is_equal(path in TARGET_ART)
+		assert_bool(layout.target_art).override_failure_message(path).is_true()
 
 
 func test_carmencas_scenery_costs_fewer_triangles_than_with_the_code_kit() -> void:
@@ -256,6 +262,38 @@ func test_carmencas_apus_come_from_the_blender_kit() -> void:
 	var apu := root.get_node("Apu0") as MeshInstance3D
 	var ours: int = _triangles(BlenderKit.piece("apu", "a0", PALETTE))
 	assert_int(_triangles(apu.mesh)).is_equal(ours)
+
+
+## What a ray through the door meets, at three heights: the nearest distance and the
+## lightest luminance.
+func _towards_the_door(mesh: ArrayMesh) -> Array:
+	var nearest: float = INF
+	var lightest: float = 0.0
+	for height: float in [0.3, 0.9, 1.4]:
+		var from := Vector3(0.1, height, 8.0)
+		var best: float = INF
+		var colour := Color.WHITE
+		for s: int in mesh.get_surface_count():
+			var arrays: Array = mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var c: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+			var index: PackedInt32Array = PackedInt32Array()
+			if arrays[Mesh.ARRAY_INDEX] != null:
+				index = arrays[Mesh.ARRAY_INDEX]
+			var count: int = index.size() if index.size() > 0 else v.size()
+			for i: int in range(0, count, 3):
+				var a: int = index[i] if index.size() > 0 else i
+				var b: int = index[i + 1] if index.size() > 0 else i + 1
+				var d: int = index[i + 2] if index.size() > 0 else i + 2
+				var hit: Variant = Geometry3D.ray_intersects_triangle(
+					from, Vector3.FORWARD, v[a], v[b], v[d]
+				)
+				if hit != null and from.distance_to(hit as Vector3) < best:
+					best = from.distance_to(hit as Vector3)
+					colour = c[a]
+		nearest = minf(nearest, best)
+		lightest = maxf(lightest, colour.get_luminance())
+	return [nearest, lightest]
 
 
 func _kit_triangles(sector: Node3D) -> int:
