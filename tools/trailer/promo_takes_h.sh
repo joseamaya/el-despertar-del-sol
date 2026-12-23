@@ -1,6 +1,9 @@
 # The 16:9 takes, read by film_promo.sh. Flags: film_shot.gd.
 # shellcheck shell=bash disable=SC2086,SC2154
-take plaza centro $SUPPORT --start=3 --length=5 --fov=45 --from=4,38,12:-3,-6,1 --to=3.6,31,8:-3,-6,1
+# The Cusco from above the plaza, up to the terraces. Higher than 4.5 m, the hill no longer
+# hides the foot of the apu and it seems to float.
+take plaza centro $SUPPORT --start=3 --length=5 --fov=45 \
+	--from=3,10.5,4.3:-6,-30,2.4 --to=2.6,5.5,3.9:-6,-30,2.4
 take huida prologo --place=0,-60,0,-70 --start=7 --length=5 --fov=38 \
 	--from=5,34,1.5:-2,24,1.1 --to=4.6,33.4,1.5:-1.6,24,1.15
 take cusi prologo --place=0,30,0,75 --start=6 --length=6 --fov=35 \
