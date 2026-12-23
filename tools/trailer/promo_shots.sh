@@ -10,7 +10,7 @@
 # the silhouettes of the huaca (docs/DECISIONS/0017).
 # shellcheck shell=bash disable=SC2154
 
-CREDITS=("Juego en desarrollo · Imágenes reales del juego, con cámara de vídeo"
+CREDITS=("Juego en desarrollo · Imágenes reales del juego, con cámara de video"
 	"Música: Tozan (CC0) · Pututu: David Bolton (CC BY 2.5)")
 LINK="github.com/joseamaya/el-despertar-del-sol/releases"
 # The left of the dialogue box, and the middle of the frame, seen closer.
@@ -22,7 +22,7 @@ LOUD=17
 # --- 16:9 ----------------------------------------------------------------------------------
 if [[ -z "${1:-}" || "${1:-}" == h ]]; then
 start h
-say "Un ejército viene a por el Cusco."
+say "Un ejército viene por el Cusco."
 clip valle 2.6 3.2 0.5 0.4
 say "Tu padre, el Inca, se ha ido."
 clip huida 7.6 2.8 0.8
@@ -78,7 +78,7 @@ clip play/mision_presos 102.4 1.7 0.8
 shout "IRSE O QUEDARSE" "Tú decides"
 clip disputa 1.1 1.7 0.7
 CROP=$TALK
-clip play/mision_disputa 64.9 1.6 0.8
+clip play/mision_disputa 62.1 1.6 0.8
 shout "ANTE LOS CURACAS" "Sus hombres pelean a tu lado"
 clip aliados 5.5 2.4 1.0
 clip aliados 9.6 1.7 1.0
@@ -124,7 +124,7 @@ fi
 # --- 9:16 ----------------------------------------------------------------------------------
 if [[ -z "${1:-}" || "${1:-}" == v ]]; then
 start v
-say "Un ejército viene" "a por el Cusco."
+say "Un ejército viene" "por el Cusco."
 clip paso 1.9 1.9 1.0
 say "Tu padre, el Inca, se ha ido."
 clip huida 9.2 1.8 0.8
@@ -156,7 +156,7 @@ CROP=$CLOSE
 clip play/mision_presos 102.6 1.3 0.8
 SHOUT=84 shout "IRSE O QUEDARSE" "Tú decides"
 CROP=$TALK
-clip play/mision_disputa 64.9 2 0.8
+clip play/mision_disputa 62.1 2 0.8
 SHOUT=80 shout "ANTE LOS CURACAS" "Sus hombres pelean a tu lado"
 clip aliados 8.1 2.4 1.0
 SHOUT=80 shout "DEJA TU OFRENDA" "en la huaca"
@@ -187,7 +187,7 @@ text "$SANS" 40 $CREAM 880 0.6 "github.com/joseamaya/"
 text "$SANS" 40 $CREAM 935 0.6 "el-despertar-del-sol/releases"
 text "$SERIF" 50 $CREAM 1070 0.8 "Juega y cuéntanos qué te parece"
 y=1370
-for line in "Juego en desarrollo" "Imágenes reales del juego, con cámara de vídeo" \
+for line in "Juego en desarrollo" "Imágenes reales del juego, con cámara de video" \
 	"Música: Tozan (CC0)" "Pututu: David Bolton (CC BY 2.5)"; do
 	text "$SANS" 30 $GREY $y 0.9 "$line"
 	y=$((y + 44))

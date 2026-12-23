@@ -1,4 +1,4 @@
-# F14 · Vídeo promocional para captar jugadores
+# F14 · Video promocional para captar jugadores
 
 **Fecha:** 2026-12-23 · **Base:** `main` `1f7c299` · **Decisión:** `0025` (para todos, en
 español, con una build nueva).
@@ -21,9 +21,9 @@ enseña todo lo que se puede jugar, con un rótulo grande por cada cosa.
 3. `bash tools/trailer/make_promo.sh`: monta (unos 4 minutos). Los planos, sus tiempos y los
    textos están en `promo_shots.sh`.
 
-- **Imágenes reales del juego:** unas con cámara de vídeo (`film_shot.gd`) y otras con la
+- **Imágenes reales del juego:** unas con cámara de video (`film_shot.gd`) y otras con la
   cámara y la interfaz de juego. En las peleas juega un bot (`film_fight_driver.gd`; su modo
-  `duel` para golpes, esquiva y remata). Se graba a 60 fps fijos, no en tiempo real: el vídeo
+  `duel` para golpes, esquiva y remata). Se graba a 60 fps fijos, no en tiempo real: el video
   no demuestra el rendimiento.
 - **Salida,** en `build/trailer/promo/` (no se versiona): `promo-horizontal.mp4` (16:9, 75 s,
   YouTube), `promo-vertical.mp4` (9:16, 48 s, Shorts, Reels y TikTok) y las dos portadas.
@@ -35,7 +35,7 @@ enseña todo lo que se puede jugar, con un rótulo grande por cada cosa.
 
 | # | Imagen | Rótulo |
 | --- | --- | --- |
-| 1 | El valle con humos; suena el pututu | «Un ejército viene a por el Cusco.» |
+| 1 | El valle con humos; suena el pututu | «Un ejército viene por el Cusco.» |
 | 2 | Una familia cargada que se va | «Tu padre, el Inca, se ha ido.» |
 | 3 | Cusi, de cara, en la calle | «Tú te quedas.» |
 | 4 | Entra la música: cuatro golpes y el título | «PACHACÚTEC» |
@@ -54,13 +54,19 @@ enseña todo lo que se puede jugar, con un rótulo grande por cada cosa.
 
 La vertical lleva lo mismo, más corto, sin el entrenamiento ni el primer título.
 
+## Idioma
+
+Español neutro, sin formas de España («viene por», «quédense»), a petición del desarrollador
+(2026-12-23). Por lo mismo se corrigen doce textos del juego en `localization/ui.csv`; uno, la
+elección del pueblo dividido, se lee en el video.
+
 ## Canon
 
 Revisado con `canon-check`: sin errores ni entradas nuevas.
 
 | Rótulo | Etiqueta | Fuente |
 | --- | --- | --- |
-| «Un ejército viene a por el Cusco» | Según los cronistas | `CTX_SHOT_2` |
+| «Un ejército viene por el Cusco» | Según los cronistas | `CTX_SHOT_2` |
 | «Tu padre, el Inca, se ha ido» / «Tú te quedas» | Según los cronistas | Betanzos; `CTX_SHOT_3` |
 | «Defiende Carmenca» | Licencia del juego | Exploradores antes del asalto (F4, GDD §14.1) |
 | Nombres de las misiones y sus lemas | Licencia del juego; Conchacalla, según los cronistas | `MISSION_*`; Sarmiento, XXVII |
@@ -75,7 +81,7 @@ La figura de Susurpuquio sale sin texto: nada la explica (`0017`).
 
 > **PACHACÚTEC: El Despertar del Sol — Juégalo gratis**
 >
-> Un ejército viene a por el Cusco. Tu padre, el Inca, se ha ido. Tú te quedas.
+> Un ejército viene por el Cusco. Tu padre, el Inca, se ha ido. Tú te quedas.
 >
 > Acción en tercera persona en los Andes, hacia 1438:
 >
@@ -88,7 +94,7 @@ La figura de Susurpuquio sale sin texto: nada la explica (`0017`).
 > El Capítulo I se juega entero en unos 30–40 minutos. Gratis, para Windows y Linux:
 > https://github.com/joseamaya/el-despertar-del-sol/releases
 >
-> Juega y cuéntanos qué te parece. Juego en desarrollo; imágenes reales, con cámara de vídeo.
+> Juega y cuéntanos qué te parece. Juego en desarrollo; imágenes reales, con cámara de video.
 >
 > Música: «Peru Style 3», Tozan (CC0). Pututu: David Bolton, CC BY 2.5
 > (https://creativecommons.org/licenses/by/2.5/), Wikimedia Commons, recortado y mezclado.
@@ -96,11 +102,11 @@ La figura de Susurpuquio sale sin texto: nada la explica (`0017`).
 ## Sin verificar
 
 - **El sonido, de oído:** está medido (−14 LUFS, pico real cerca de −1,5 dB), no escuchado.
-- **La vertical, en un móvil** y con los botones de cada aplicación encima.
+- **La vertical, en un celular** y con los botones de cada aplicación encima.
 
 ## Visto al grabar
 
 - La toma `remate` es una segunda grabación de `duelo`, guardada a mano: si se vuelve a grabar
   todo, hay que elegir de nuevo la parada y el golpe de gracia en la hoja de contactos.
-- En las lomas lejanas salen puntos claros en las juntas de la malla. En el vídeo se quitan
+- En las lomas lejanas salen puntos claros en las juntas de la malla. En el video se quitan
   con un filtro; en el juego siguen.

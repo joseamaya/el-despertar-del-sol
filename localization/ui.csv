@@ -1,7 +1,7 @@
 keys,es,en
 HUD_DEFEAT,Has caído,You have fallen
 HUD_VICTORY,Victoria,Victory
-HUD_RETRY,Pulsa R o Start para reintentar,Press R or Start to retry
+HUD_RETRY,Presiona R o Start para reintentar,Press R or Start to retry
 HUD_DISTANCE,{m} m,{m} m
 SLICE_ACT_OPENING,Amanecer en Carmenca,Dawn at Carmenca
 SLICE_ACT_EXPLORATION,Las terrazas,The terraces
@@ -9,7 +9,7 @@ SLICE_ACT_SUPPORT,El ayllu,The ayllu
 SLICE_ACT_COMBAT,El paso,The pass
 SLICE_ACT_ENDING,El Cusco,Cusco
 SLICE_THE_END,Fin,The end
-SLICE_PLAY_AGAIN,Pulsa R o Start para volver a empezar,Press R or Start to play again
+SLICE_PLAY_AGAIN,Presiona R o Start para volver a empezar,Press R or Start to play again
 NAME_VICAQUIRAO,Vicaquirao,Vicaquirao
 NAME_CUSI,Cusi Yupanqui,Cusi Yupanqui
 DIALOGUE_CONTINUE,E / A: continuar,E / A: continue
@@ -49,7 +49,7 @@ CODEX_QUILESCACHI_BODY,"Sarmiento cuenta que en Conchacalla los chancas tomaron 
 CODEX_QUILESCACHI_NOTE,"Los tres presos, la quebrada y el rescate son licencia del juego.","The three prisoners, the ravine and the rescue are a creative licence."
 CODEX_LEFT_TITLE,Los que se fueron con el Inca,Those who left with the Inca
 CODEX_LEFT_SOURCE,"Juan de Betanzos, Suma y narración de los incas (1551)","Juan de Betanzos, Suma y narración de los incas (1551)"
-CODEX_LEFT_BODY,"Cuando el Inca Viracocha dejó el Cusco camino de Caquia Xaquixaguana, se fueron con él los más de los comarcanos que quisieron seguirle. Betanzos cuenta que, después de la guerra, muchos volvieron, y que Cusi los recibió sin reproche y les devolvió lo suyo: su padre se los había llevado.","When the Inca Viracocha left Cusco for Caquia Xaquixaguana, most of the neighbours who wished to follow him went with him. Betanzos tells that after the war many came back, and that Cusi received them without reproach and gave them back what was theirs: his father had taken them away."
+CODEX_LEFT_BODY,"Cuando el Inca Viracocha dejó el Cusco camino de Caquia Xaquixaguana, se fueron con él los más de los comarcanos que quisieron seguirlo. Betanzos cuenta que, después de la guerra, muchos volvieron, y que Cusi los recibió sin reproche y les devolvió lo suyo: su padre se los había llevado.","When the Inca Viracocha left Cusco for Caquia Xaquixaguana, most of the neighbours who wished to follow him went with him. Betanzos tells that after the war many came back, and that Cusi received them without reproach and gave them back what was theirs: his father had taken them away."
 CODEX_LEFT_NOTE,"El pueblo del camino, su gente y la decisión de Cusi son licencia del juego.","The village on the road, its people and Cusi's decision are a creative licence."
 CODEX_CURACAS_TITLE,Los curacas vecinos,The neighbouring curacas
 CODEX_CURACAS_SOURCE,"Juan de Betanzos, Suma y narración de los incas (1551)","Juan de Betanzos, Suma y narración de los incas (1551)"
@@ -111,9 +111,9 @@ CTX_SHOT_1,"Cusco, hacia 1438","Cusco, around 1438"
 CTX_SHOT_2,Los chancas de Uscovilca han llegado para tomar la ciudad,The Chancas of Uscovilca have come to take the city
 CTX_SHOT_3,"Tú eres Cusi Yupanqui. Tu padre, el Inca, se ha ido. Tú te quedas.","You are Cusi Yupanqui. Your father, the Inca, has gone. You stay."
 INTRO_SKIP,E / A: saltar,E / A: skip
-OBJ_TRAIN_LOCK,"Entrenamiento: fija a Vicaquirao con Q o clic central (R3 en el mando)","Training: lock onto Vicaquirao with Q or middle click (R3 on a gamepad)"
+OBJ_TRAIN_LOCK,"Entrenamiento: fija a Vicaquirao con Q o clic central (R3 en el control)","Training: lock onto Vicaquirao with Q or middle click (R3 on a gamepad)"
 OBJ_TRAIN_BLOCK,"Entrenamiento: de cara a Vicaquirao, mantén F / LB para bloquear sus golpes ({count})","Training: facing Vicaquirao, hold F / LB to block his blows ({count})"
-OBJ_TRAIN_PARRY,Entrenamiento: suelta F / LB y vuelve a pulsarlo justo antes de que llegue el golpe (parry),Training: let go of F / LB and press it again just before the blow lands (parry)
+OBJ_TRAIN_PARRY,Entrenamiento: suelta F / LB y vuelve a presionarlo justo antes de que llegue el golpe (parry),Training: let go of F / LB and press it again just before the blow lands (parry)
 OBJ_TRAIN_EVADE,Entrenamiento: esquiva sus golpes (Espacio / B) ({count}),Training: dodge his blows (Space / B) ({count})
 OBJ_TRAIN_HIT,"Entrenamiento: golpea a Vicaquirao, que no puede caer (clic izquierdo / RB) ({count})","Training: strike Vicaquirao, who cannot fall (left click / RB) ({count})"
 BARK_FLEE_1,"¡Hay chancas en las terrazas de arriba! Bajamos al valle mientras podamos.","There are Chancas on the terraces above! We are going down to the valley while we can."
@@ -122,7 +122,7 @@ PASSING_LINE,{speaker}: «{line}»,{speaker}: “{line}”
 SUMMARY_TITLE,Resumen de partida · Pachacútec {version},Playthrough summary · Pachacútec {version}
 SUMMARY_TIME,Tiempo: {total} ({acts}),Time: {total} ({acts})
 SUMMARY_DEFEATS,Derrotas: {zones},Defeats: {zones}
-SUMMARY_CHOICES,Ayllu: {ayllu} · Ofrenda en la huaca: {offering} · Códice abierto: {codex} · Tutorial: {tutorial} · Mando: {gamepad},Ayllu: {ayllu} · Offering at the huaca: {offering} · Codex opened: {codex} · Tutorial: {tutorial} · Gamepad: {gamepad}
+SUMMARY_CHOICES,Ayllu: {ayllu} · Ofrenda en la huaca: {offering} · Códice abierto: {codex} · Tutorial: {tutorial} · Control: {gamepad},Ayllu: {ayllu} · Offering at the huaca: {offering} · Codex opened: {codex} · Tutorial: {tutorial} · Gamepad: {gamepad}
 SUMMARY_HELPED,ayudó,helped
 SUMMARY_PASSED_BY,siguió de largo,passed by
 SUMMARY_YES,sí,yes
@@ -190,7 +190,7 @@ HUB_OBJECTIVE_VICAQUIRAO,Habla con Vicaquirao,Talk to Vicaquirao
 HUB_ACCEPT,Te ayudaré.,I will help you.
 HUB_LATER,Ahora no. Volveré.,Not now. I will come back.
 HUB_ARRIVAL_VICA_1,"Han acampado en los cerros, sobre Carmenca. Mientras no bajen, tenemos tiempo de buscar gente.","They have camped on the hills above Carmenca. As long as they do not come down, we have time to find people."
-HUB_ARRIVAL_VICA_2,Apo Mayta también se ha quedado. Escúchale.,Apo Mayta has stayed too. Listen to him.
+HUB_ARRIVAL_VICA_2,Apo Mayta también se ha quedado. Escúchalo.,Apo Mayta has stayed too. Listen to him.
 HUB_ARRIVAL_1,"Los curacas de los alrededores no han huido con el Inca, pero tampoco han venido a luchar.","The curacas around Cusco have not fled with the Inca, but they have not come to fight either."
 HUB_ARRIVAL_2,"Esperan a ver quién gana. Si les demuestras que tienes gente, mandarán a sus hombres.","They are waiting to see who wins. Show them you have people, and they will send their men."
 HUB_ARRIVAL_3,Habla con ellos. Cada uno espera a la entrada de su kancha.,Talk to them. Each one is waiting at the gate of his kancha.
@@ -238,7 +238,7 @@ OBJ_MISSION_SKETCH,Llega al final del camino para darla por cumplida,Reach the e
 OBJ_PROV_AYLLU,Sigue el camino hasta las casas del ayllu,Follow the path to the houses of the ayllu
 DLG_PROV_ARRIVE_1,"¡Señor! Llegaron al alba, rompieron los depósitos y cargaron todo lo que pudieron.","My lord! They came at dawn, broke into the stores and loaded all they could."
 DLG_PROV_ARRIVE_2,"Dos siguen ahí, revolviendo lo que dejaron. Los demás suben los fardos hacia el paso.","Two are still there, going through what they left. The others are carrying the bundles up to the pass."
-DLG_PROV_ARRIVE_3,Quedaos junto a las casas. Os traeré lo que es vuestro.,Stay by the houses. I will bring back what is yours.
+DLG_PROV_ARRIVE_3,Quédense junto a las casas. Les traeré lo que es suyo.,Stay by the houses. I will bring back what is yours.
 OBJ_PROV_STORES,Echa a los chancas de los depósitos ({count}),Drive the Chancas out of the stores ({count})
 OBJ_PROV_TERRACES,Sube por las terrazas; un chanca vigila el camino ({count}),Climb the terraces; a Chanca is watching the path ({count})
 OBJ_PROV_PORTERS,"Alcanza a los porteadores, junto al humo del paso ({count})","Catch up with the porters, by the smoke at the pass ({count})"
@@ -260,8 +260,8 @@ DLG_PRES_LOOKOUT_2,No los quieren muertos. Los quieren de guías.,They do not wa
 OBJ_PRES_CAMP,Echa a los chancas del campamento ({count}),Drive the Chancas out of the camp ({count})
 OBJ_PRES_FREE,Desata a los presos,Untie the prisoners
 PROMPT_UNTIE,E / A: desatar,E / A: untie
-DLG_PRES_FREED_1,Nos cogieron en Conchacalla. Querían que les enseñáramos el camino al Cusco.,They caught us at Conchacalla. They wanted us to show them the way to Cusco.
-DLG_PRES_FREED_2,"Pues lo andaréis conmigo, de vuelta con vuestra gente. Seguidme y no os separéis.","Then you will walk it with me, back to your people. Follow me and stay close."
+DLG_PRES_FREED_1,Nos agarraron en Conchacalla. Querían que les enseñáramos el camino al Cusco.,They caught us at Conchacalla. They wanted us to show them the way to Cusco.
+DLG_PRES_FREED_2,"Pues lo andarán conmigo, de vuelta con su gente. Síganme y no se separen.","Then you will walk it with me, back to your people. Follow me and stay close."
 OBJ_PRES_LEAD,Lleva a los presos quebrada abajo,Lead the prisoners down the ravine
 OBJ_PRES_AMBUSH,¡Una emboscada! Protege a los presos ({count}),An ambush! Protect the prisoners ({count})
 OBJ_PRES_OUT,Saca a los presos de la quebrada,Get the prisoners out of the ravine
@@ -275,7 +275,7 @@ DLG_DISP_STAY_1,Aquí están nuestras chacras. Aquí están nuestros muertos.,Ou
 DLG_DISP_STAY_2,"¿Quién los cuidará si nos vamos? Yo no me voy.","Who will look after them if we go? I am not leaving."
 OBJ_DISP_SCOUTS,¡Bajan exploradores chancas al pueblo! ({count}),Chanca scouts are coming down into the village! ({count})
 DLG_DISP_ASK_1,Ya lo has visto: vendrán más. Dinos tú qué hacemos.,You have seen it: more will come. Tell us what to do.
-CHOICE_DISP_STAY,Quedaos y luchad conmigo.,Stay and fight with me.
+CHOICE_DISP_STAY,Quédense y luchen conmigo.,Stay and fight with me.
 CHOICE_DISP_LEAVE,"Que se vaya quien quiera, sin reproche.","Let whoever wishes go, without reproach."
 DLG_DISP_END_STAY_1,Lo has dicho delante de todos.,You have said it in front of everyone.
 DLG_DISP_END_STAY_2,Nuestros hombres tomarán las armas e irán contigo.,Our men will take up arms and go with you.
@@ -285,7 +285,7 @@ DLG_DISP_END_LEAVE_3,Los que nos quedamos estamos contigo.,Those of us who stay 
 OBJ_SPRING,Ve a la fuente,Go to the spring
 OBJ_LOOKOUT,Asómate al borde,Go to the edge
 PROMPT_PRAY,E / A: rezar,E / A: pray
-PROMPT_TAKE_CRYSTAL,E / A: coger el cristal,E / A: take the crystal
+PROMPT_TAKE_CRYSTAL,E / A: tomar el cristal,E / A: take the crystal
 DLG_VISION_1,"No temas, Cusi Yupanqui.","Do not be afraid, Cusi Yupanqui."
 DLG_VISION_2,Mañana vendrán tus enemigos a dar batalla. Yo te socorreré con gente.,"Tomorrow your enemies will come to give battle. I will help you with people."
 DLG_VISION_3,Vuelve al Cusco. Vencerás a los chancas.,Go back to Cusco. You will defeat the Chancas.

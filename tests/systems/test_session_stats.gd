@@ -51,6 +51,6 @@ func test_text_is_translated_and_complete() -> void:
 	assert_int(text.split("\n").size()).is_equal(4)
 	assert_str(text).contains("0.1-slice").contains("2:47").contains("2:10")
 	assert_str(text).contains("paso 1").contains("terrazas 0")
-	assert_str(text).contains("ayudó").contains("Mando: no")
+	assert_str(text).contains("ayudó").contains("Control: no")
 	assert_bool(text.contains("SUMMARY_")).is_false()
 	assert_str(text).contains("apertura 2:10")
