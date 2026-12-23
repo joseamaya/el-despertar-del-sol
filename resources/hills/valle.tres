@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HillTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hill_tuning.gd" id="1_hills"]
+
+[resource]
+script = ExtResource("1_hills")
+rise = 13.0
+spread = 20.0
+wander = 5.0
+seed = 7

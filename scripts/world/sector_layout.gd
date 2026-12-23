@@ -26,6 +26,9 @@ const STEP_MAX_RUN: float = 1.5
 ## the sides read as cliffs). 0 = no cap.
 @export_range(0.0, 100.0, 0.5, "suffix:m") var side_max_rise: float = 0.0
 @export_range(0.0, 1.0, 0.01) var side_far_grade: float = 0.15
+## Hills on the sides instead of straight cuts (F15 task 7). Optional; with them
+## `side_grade`, `side_max_rise` and `side_far_grade` are not used.
+@export var hills: HillTuning
 ## Main path: points (x, z) from the start to the end of the sector.
 @export var path: PackedVector2Array = PackedVector2Array()
 @export_range(1.0, 6.0, 0.1, "suffix:m") var path_width: float = 2.6
@@ -174,8 +177,7 @@ func near_shrine(xz: Vector2, reach: float) -> bool:
 ## the streams.
 func height_at(x: float, z: float) -> float:
 	var h: float = profile_at(z)
-	var half: float = corridor_half_width(z)
-	var ground: float = h + side_rise(absf(x) - half)
+	var ground: float = h + side_height(x, z, corridor_half_width(z))
 	if streams.is_empty():
 		return ground
 	var to_stream: float = distance_to_stream(Vector2(x, z))
@@ -196,6 +198,15 @@ func distance_to_stream(xz: Vector2) -> float:
 			var near: Vector2 = Geometry2D.get_closest_point_to_segment(xz, line[i], line[i + 1])
 			best = minf(best, xz.distance_to(near))
 	return best
+
+
+## Height over the profile at (x, z), where the corridor is `half` wide to each side.
+func side_height(x: float, z: float, half: float) -> float:
+	var outside: float = absf(x) - half
+	if hills == null:
+		return side_rise(outside)
+	var to_end: float = size.y * 0.5 - absf(z)
+	return hills.height(outside, signf(x), z, to_end)
 
 
 ## Height of the side above the profile, `outside` metres beyond the corridor edge.
