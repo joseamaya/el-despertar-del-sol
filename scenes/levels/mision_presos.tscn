@@ -10,12 +10,14 @@
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 [ext_resource type="Resource" path="res://resources/style/palette_quebrada.tres" id="80_palette"]
 [ext_resource type="Resource" path="res://resources/levels/campo_backdrop.tres" id="81_backdrop"]
+[ext_resource type="Resource" path="res://resources/ambience/quebrada.tres" id="82_ambience"]
 
 [node name="MisionPresos" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
 palette = ExtResource("80_palette")
 backdrop = ExtResource("81_backdrop")
+ambience = ExtResource("82_ambience")
 layout = ExtResource("2_layout")
 
 [node name="ArenaController" parent="."]

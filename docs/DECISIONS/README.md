@@ -31,3 +31,4 @@ que la cite.
 | 0023 | El arte objetivo llega a las zonas clave del Capítulo I | Aceptada |
 | 0024 | La gente y el kit de Blender, en el resto del Capítulo I | Aceptada |
 | 0025 | La demo del Capítulo I se abre a todos | Aceptada |
+| 0026 | Paisaje y ambiente, antes de la prueba de la demo | Aceptada |

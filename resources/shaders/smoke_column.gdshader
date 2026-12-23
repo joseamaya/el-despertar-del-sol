@@ -10,6 +10,8 @@ uniform float opacity : hint_range(0.0, 1.0) = 0.6;
 uniform float column_height = 200.0;
 uniform float rise_speed = 0.03;
 uniform float seed = 0.0;
+// How far the wind carries the top, in metres (F15; 0: it rises straight).
+uniform vec2 lean = vec2(0.0);
 
 varying float height01;
 
@@ -28,6 +30,7 @@ float noise(vec2 p) {
 void vertex() {
 	// The mesh is centred on its origin: 0 at the base, 1 at the top.
 	height01 = clamp(VERTEX.y / column_height + 0.5, 0.0, 1.0);
+	VERTEX.xz += lean * height01 * height01;
 }
 
 void fragment() {

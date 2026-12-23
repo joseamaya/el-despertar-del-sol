@@ -40,4 +40,7 @@ streams = Array[PackedVector2Array]([PackedVector2Array(-7, -45, -8, -10, -6, 30
 props = PackedVector4Array(2, -103, 0, 0, 5, -100, 40, 2, 6.5, -102, 0, 2, -3, -99, 60, 3, -4.5, -102, 0, 4, 7, -97, 0, 1, 3, -114, 0, 4, -5, -108.33, 0, 4, -1, -111.33, 0, 4, 4, -108.33, 0, 4)
 hearth_smoke_height = 2.5
 crags = PackedVector3Array(-12, 40, 6, -9.5, 43, 5.5, 11, -10, 6, 12, 90, 5, 9, -54, 5, -9, -62, 6, -6, -128, 8, 7, -130, 9)
+ichu_side_density = 0.95
+ichu_corridor_density = 0.34
+shrub_density = 0.03
 rock_count = 200

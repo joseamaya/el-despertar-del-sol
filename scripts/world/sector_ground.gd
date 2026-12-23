@@ -54,7 +54,11 @@ static func build(
 				8
 			)
 			var node := SectorBuilder.add_mesh(
-				root, "GroundSide", side, palette, Vector3(offset.x, 0, 0)
+				root,
+				"GroundSideLeft" if sgn < 0.0 else "GroundSideRight",
+				side,
+				palette,
+				Vector3(offset.x, 0, 0)
 			)
 			node.cast_shadow = shadow
 	var shape := HeightMapShape3D.new()
