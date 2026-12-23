@@ -49,7 +49,7 @@ de prueba; comparte la distribución del prólogo, así que recibirá el kit con
 | 5 | **Medir el centro** en el peor caso del Apoyo con la gente nueva, frente a lo de F13. Si pasa del presupuesto (≤ 350 draw calls, ≤ 1,2 M primitivas) o baja de 60 FPS, niveles de detalle para la ropa | Hecha: 122–132 FPS, 219 draw calls y 0,90 M primitivas; no hacen falta niveles de detalle (`../rendimiento/2026-12-gente-f14.md`) |
 | **El kit** | | |
 | 6 | **Encender el kit en el prólogo y Susurpuquio,** con capturas antes y después. En el prólogo, arreglar el cerro que flota sobre el horizonte, ya que se toca el nivel | Hecho, pendiente de tu revisión (`F14-kit-prologo-susurpuquio.md`) |
-| 7 | **Encender el kit en las cuatro misiones** (provisiones, presos, disputa y combate), con capturas antes y después | Pendiente |
+| 7 | **Encender el kit en las cuatro misiones** (provisiones, presos, disputa y combate), con capturas antes y después | Hecho, pendiente de tu revisión (`F14-kit-misiones.md`) |
 | 8 | **Medir los seis niveles** al 83 %, y comprobar que nada estorba: colisiones, caminos y puntos de cada misión, con las pruebas que ya hay | Pendiente |
 | **Cierre** | | |
 | 9 | **Cierre de F14** con `phase-gate`: build exportada y tu partida por los seis niveles | Pendiente |

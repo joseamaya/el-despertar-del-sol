@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_layout")
+target_art = true
 size = Vector2(160, 220)
 has_huaca = false
 has_llamas = false
