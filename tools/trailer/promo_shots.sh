@@ -1,8 +1,9 @@
 # The shots, texts and sound of the promotional video, read by make_promo.sh. The times fit
-# the takes filmed on 2026-12-23. The idea: show everything there is to play, one big word
-# per thing. "remate" is a second filming of the take "duelo" (the parry and the execution
-# came out better in it), kept by hand as h/remate.avi. "play/..."
-# shots are the levels as they are played, with their interface.
+# the takes filmed on 2026-12-23: the ones with seated people after PR 202 and the ones of
+# the Cusco after PR 203 (its hillsides). The idea: show everything there is to play, one
+# big word per thing. "remate" is a second filming of the take "duelo" (the parry and the
+# execution came out better in it), kept by hand as h/remate.avi. "play/..." shots are the
+# levels as they are played, with their interface.
 #
 # Text sources (localization/ui.csv): CTX_SHOT_2 and CTX_SHOT_3 (shortened),
 # HUB_OBJECTIVE_CURACAS, the MISSION_* names and their objectives, NOTICE_ALLIES_CURACAS,
@@ -73,8 +74,8 @@ clip maizales 11.1 0.9 1.0
 CROP=$CLOSE
 clip play/mision_provisiones 100.6 1 0.8
 shout "LOS PRESOS DE CONCHACALLA" "Desátalos"
-clip campamento 7.3 1.6 1.0
-clip play/mision_presos 102.4 1.7 0.8
+clip campamento 6.4 1.6 1.0
+clip play/mision_presos 89.1 1.7 0.8
 shout "IRSE O QUEDARSE" "Tú decides"
 clip disputa 1.1 1.7 0.7
 CROP=$TALK
@@ -153,7 +154,7 @@ clip play/mision_provisiones 70 1.8 0.9
 SHOUT=84 shout "LOS PRESOS" "de Conchacalla"
 clip campamento 4 1.5 1.0
 CROP=$CLOSE
-clip play/mision_presos 102.6 1.3 0.8
+clip play/mision_presos 89.2 1.3 0.8
 SHOUT=84 shout "IRSE O QUEDARSE" "Tú decides"
 CROP=$TALK
 clip play/mision_disputa 62.1 2 0.8
@@ -173,7 +174,7 @@ quiet=$AT
 clip vision 2.2 4 1.0 0.5 0.3
 loud=$AT
 clip pueblo 4.4 0.5 1.0
-clip campamento 4.3 0.6 1.0
+clip campamento 4.7 0.6 1.0
 clip maizales 8.4 0.6 1.0
 clip duelo 10.2 0.5 1.0
 clip aliados 8.6 0.6 1.0

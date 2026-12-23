@@ -1,6 +1,8 @@
 # The 9:16 takes, read by film_promo.sh. Flags: film_shot.gd.
 # shellcheck shell=bash disable=SC2086,SC2154
-take plaza centro $SUPPORT --start=3 --length=5 --fov=50 --from=3,40,15:-3,-4,3 --to=2.6,32,10:-3,-4,3
+# plaza: not higher than 4.5 m, or the foot of the apu shows (promo_takes_h.sh).
+take plaza centro $SUPPORT --start=3 --length=5 --fov=50 \
+	--from=3,11,4.2:-6,-30,3.2 --to=2.6,7,3.9:-6,-30,3.2
 take cusi prologo --place=0,30,0,75 --start=6 --length=6 --fov=42 \
 	--from=1.1,34.6,1.5:0.15,30,1.35 --to=0.9,33.6,1.55:0.1,30,1.4
 take terrazas carmenca --fight=1 --place=3,109.5,-3,99.5 --follow --start=19 --length=1 --fov=52 \
