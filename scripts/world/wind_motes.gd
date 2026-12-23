@@ -42,7 +42,8 @@ static func create(p: PaletteTuning, tuning: AmbienceTuning) -> WindMotes:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	mat.albedo_color = p.ichu_grass.lerp(p.fog_color, 0.25)
+	# Unshaded: at night it dims like the backdrop.
+	mat.albedo_color = Color(p.ichu_grass.lerp(p.fog_color, 0.25) * p.far_light, 1.0)
 	quad.material = mat
 	node.draw_pass_1 = quad
 	return node

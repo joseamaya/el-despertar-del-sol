@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AmbienceTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ambience_tuning.gd" id="1_ambience"]
+
+[resource]
+script = ExtResource("1_ambience")
+wind_deg = 70.0
+sway = 0.13
+cloud_cover = 0.5
+cloud_shade = 0.32
+golden = 0.4
+motes = 24
+dust_rate = 30
+cloud_offset = Vector2(0.52, 0.16)

@@ -7,6 +7,7 @@ extends RefCounted
 
 const SHADERS: String = "res://resources/shaders/%s.gdshader"
 const PLANTS: String = "res://assets/environment/kit/plantas.glb"
+const LLAMA: String = "res://assets/environment/kit/llama.glb"
 const NOISE_SIZE: int = 256
 ## The trodden strip is drawn on a ribbon this much wider than the path, on each side.
 const PATH_MARGIN: float = 0.9
@@ -24,6 +25,7 @@ static func apply(
 	_ground(sector, p, tuning)
 	_path(sector, layout, p, tuning)
 	_plants(sector, p, tuning)
+	_water(sector, layout, p, tuning)
 	_smoke(sector, tuning)
 	sector.add_child(_clouds(p, tuning))
 	if tuning.motes > 0:
@@ -157,20 +159,83 @@ static func _plants(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) ->
 	var shrub: ShaderMaterial = _plant_material(tuning, SectorVegetation.SHRUB_RADIUS, 0.35)
 	# Stiffer than the grass.
 	shrub.set_shader_parameter(&"sway", tuning.sway * 0.35)
+	var maize: ShaderMaterial = _plant_material(tuning, SectorFields.HEIGHT, 0.6)
+	maize.set_shader_parameter(&"sway", tuning.sway * 1.2)
 	var meshes: Dictionary[String, ArrayMesh] = {}
 	if tuning.blender_plants:
 		var scene := load(PLANTS) as PackedScene
 		for variant: String in KitGlb.variants(scene):
 			meshes[variant] = KitGlb.mesh_from(scene, p, variant)
 	for node: Node in sector.get_node(^"Vegetation").get_children():
-		var plants := node as MultiMeshInstance3D
 		var is_ichu: bool = String(node.name).begins_with("Ichu")
-		plants.material_override = ichu if is_ichu else shrub
-		if tuning.blender_plants:
-			# "Ichu_3_4": the same three variants, alternating by chunk.
-			var chunk: PackedStringArray = String(node.name).split("_")
-			var v: int = (int(chunk[1]) + int(chunk[2])) % SectorVegetation.VARIANTS
-			plants.multimesh.mesh = meshes[("i%d" if is_ichu else "s%d") % v]
+		# "Ichu_3_4": the same three variants, alternating by chunk.
+		var chunk: PackedStringArray = String(node.name).split("_")
+		var v: int = (int(chunk[1]) + int(chunk[2])) % SectorVegetation.VARIANTS
+		var mesh: ArrayMesh = meshes.get(("i%d" if is_ichu else "s%d") % v)
+		_dress_plants(node as MultiMeshInstance3D, ichu if is_ichu else shrub, mesh)
+	for node: Node in sector.find_children("Maize*", "MultiMeshInstance3D", false, false):
+		var v: int = int(String(node.name)) % SectorVegetation.VARIANTS
+		_dress_plants(node as MultiMeshInstance3D, maize, meshes.get("m%d" % v))
+
+
+static func _dress_plants(
+	plants: MultiMeshInstance3D, material: ShaderMaterial, mesh: ArrayMesh
+) -> void:
+	plants.material_override = material
+	if mesh != null:
+		plants.multimesh.mesh = mesh
+
+
+## Running water over the flat ribbon of each stream: it flows from the first point of the
+## stream, uphill, to the last.
+static func _water(
+	sector: Node3D, layout: SectorLayout, p: PaletteTuning, tuning: AmbienceTuning
+) -> void:
+	if layout.streams.is_empty():
+		return
+	var half: float = layout.stream_width * 0.35
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for line: PackedVector2Array in layout.streams:
+		var along: float = 0.0
+		for i: int in line.size() - 1:
+			var length: float = line[i].distance_to(line[i + 1])
+			var pieces: int = maxi(1, ceili(length / 2.0))
+			var side: Vector2 = (line[i + 1] - line[i]).normalized().orthogonal() * half
+			for k: int in pieces:
+				var strip: Array[Vector3] = []
+				for e: int in 2:
+					var at: Vector2 = line[i].lerp(line[i + 1], float(k + e) / pieces)
+					var y: float = layout.profile_at(at.y) - layout.stream_depth + 0.14
+					strip.append(Vector3(at.x - side.x, y, at.y - side.y))
+					strip.append(Vector3(at.x + side.x, y, at.y + side.y))
+				var v0: float = along + length * k / pieces
+				var v1: float = along + length * (k + 1) / pieces
+				for corner: int in [0, 1, 3, 0, 3, 2]:
+					st.set_normal(Vector3.UP)
+					st.set_uv(Vector2(float(corner % 2), v0 if corner < 2 else v1))
+					st.add_vertex(strip[corner])
+			along += length
+	var mat: ShaderMaterial = _shader("water_stream", tuning)
+	mat.set_shader_parameter(&"water", p.water)
+	mat.set_shader_parameter(&"foam", p.fog_color.lerp(Color.WHITE, 0.4))
+	mat.set_shader_parameter(&"width", half * 2.0)
+	mat.set_shader_parameter(&"flow", tuning.stream_speed)
+	var node := MeshInstance3D.new()
+	node.name = "StreamWater"
+	node.mesh = st.commit()
+	node.material_override = mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sector.add_child(node)
+
+
+## A llama of the kit with its own coat (LlamaPen asks for it in levels with ambience).
+static func llama(wool: Color, dark: Color, p: PaletteTuning) -> ArrayMesh:
+	var paint := func(material: Material) -> Color:
+		return dark if material.resource_name == "dark" else wool
+	var mesh: ArrayMesh = KitGlb.merged(load(LLAMA) as PackedScene, paint)
+	mesh.surface_set_material(0, PaletteMaterials.material_for(p, PaletteMaterials.Role.VERTEX))
+	return mesh
 
 
 static func _plant_material(tuning: AmbienceTuning, height: float, up: float) -> ShaderMaterial:
@@ -209,6 +274,7 @@ static func _clouds(p: PaletteTuning, tuning: AmbienceTuning) -> MeshInstance3D:
 	mat.set_shader_parameter(&"cover", tuning.cloud_cover)
 	mat.set_shader_parameter(&"opacity", tuning.cloud_opacity)
 	mat.set_shader_parameter(&"drift", tuning.cloud_drift)
+	mat.set_shader_parameter(&"offset", tuning.cloud_offset)
 	var sun: Vector3 = PaletteMaterials.sun_direction(p)
 	mat.set_shader_parameter(&"sun_dir", Vector2(sun.x, sun.z).normalized())
 	var node := MeshInstance3D.new()

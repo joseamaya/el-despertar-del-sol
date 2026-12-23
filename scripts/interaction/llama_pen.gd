@@ -77,15 +77,17 @@ func _build() -> void:
 	for i: int in _homes.size():
 		var wool: Color = tuning.wool[i % tuning.wool.size()]
 		var llama := SectorBuilder.add_mesh(
-			self,
-			"Llama%d" % i,
-			KitAnimals.llama(wool, tuning.dark, tuning.seed + i),
-			level.palette,
-			Vector3.ZERO
+			self, "Llama%d" % i, _mesh(wool, tuning.seed + i), level.palette, Vector3.ZERO
 		)
 		llama.rotation.y = rng.randf_range(-PI, PI)
 		_llamas.append(llama)
 		_place(0.0, llama, _homes[i], _homes[i])
+
+
+func _mesh(wool: Color, seed: int) -> ArrayMesh:
+	if level.ambience != null and level.ambience.blender_llamas:
+		return SectorAmbience.llama(wool, tuning.dark, level.palette)
+	return KitAnimals.llama(wool, tuning.dark, seed)
 
 
 func _place(t: float, llama: MeshInstance3D, from: Vector2, to: Vector2) -> void:

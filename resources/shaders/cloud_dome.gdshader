@@ -9,6 +9,7 @@ uniform vec3 lit : source_color = vec3(1.0, 0.98, 0.94);
 uniform vec3 shade : source_color = vec3(0.7, 0.75, 0.82);
 uniform vec2 wind_dir = vec2(1.0, 0.0);
 uniform vec2 sun_dir = vec2(1.0, 0.0);
+uniform vec2 offset = vec2(0.0);
 uniform float drift = 0.004;
 uniform float cloud_scale = 0.13;
 uniform float cover : hint_range(0.0, 1.0) = 0.45;
@@ -30,7 +31,7 @@ void vertex() {
 void fragment() {
 	vec3 d = normalize(dir);
 	float height = max(d.y, 0.0);
-	vec2 uv = d.xz / (height + 0.24) * cloud_scale - wind_dir * drift * TIME;
+	vec2 uv = d.xz / (height + 0.24) * cloud_scale + offset - wind_dir * drift * TIME;
 	float n = field(uv);
 	float edge = mix(0.68, 0.38, cover);
 	float body = smoothstep(edge, edge + 0.13, n);

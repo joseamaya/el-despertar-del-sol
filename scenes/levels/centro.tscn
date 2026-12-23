@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_script.gd" id="90_dscript"]
 [ext_resource type="Resource" path="res://resources/tuning/huaca_piedra_guerra.tres" id="91_rite"]
 [ext_resource type="Script" path="res://scripts/chapter/hub_offering.gd" id="92_offering"]
+[ext_resource type="Resource" path="res://resources/ambience/centro.tres" id="82_ambience"]
 
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
@@ -36,6 +37,7 @@
 [node name="SectorLevel" parent="."]
 layout = ExtResource("2_layout")
 palette = ExtResource("80_palette")
+ambience = ExtResource("82_ambience")
 backdrop = ExtResource("81_backdrop")
 
 [node name="SliceDirector" parent="."]

@@ -3,7 +3,17 @@ extends GdUnitTestSuite
 ## and dust, with the same collisions as before; a level without the resource is untouched.
 
 const GORGE: String = "res://scenes/levels/mision_presos.tscn"
-const PLAIN: String = "res://scenes/levels/mision_provisiones.tscn"
+const VALLEY: String = "res://scenes/levels/mision_provisiones.tscn"
+const LEVELS: PackedStringArray = [
+	"prologo",
+	"carmenca",
+	"centro",
+	"mision_provisiones",
+	"mision_presos",
+	"mision_disputa",
+	"mision_combate",
+	"susurpuquio",
+]
 const LAYOUT: SectorLayout = preload("res://resources/levels/presos_layout.tres")
 const PALETTE: PaletteTuning = preload("res://resources/style/palette_quebrada.tres")
 
@@ -37,12 +47,47 @@ func test_the_gorge_has_wind_ground_clouds_and_dust() -> void:
 
 
 func test_a_level_without_ambience_keeps_its_look() -> void:
-	var level: SectorLevel = await _level(PLAIN)
-	assert_object(level.ambience).is_null()
+	var root: Node = auto_free((load(GORGE) as PackedScene).instantiate())
+	var level := root.find_child("SectorLevel") as SectorLevel
+	level.ambience = null
+	add_child(root)
+	await get_tree().process_frame
 	assert_object(level.sector.get_node_or_null(^"Clouds")).is_null()
 	assert_object(level.player.get_node_or_null(^"FootDust")).is_null()
 	var path := level.sector.get_node(^"Path") as MeshInstance3D
 	assert_object(path.material_override).is_instanceof(StandardMaterial3D)
+
+
+func test_every_level_of_the_chapter_has_its_own_ambience() -> void:
+	var seen: Array[String] = []
+	for level_name: String in LEVELS:
+		var root: Node = auto_free(
+			(load("res://scenes/levels/%s.tscn" % level_name) as PackedScene).instantiate()
+		)
+		var ambience: AmbienceTuning = (root.find_child("SectorLevel") as SectorLevel).ambience
+		assert_object(ambience).override_failure_message(level_name).is_not_null()
+		assert_array(seen).not_contains([ambience.resource_path])
+		seen.append(ambience.resource_path)
+
+
+func test_the_valley_has_running_water_and_maize_in_the_wind() -> void:
+	var level: SectorLevel = await _level(VALLEY)
+	assert_str(_shader_of(level.sector.get_node(^"StreamWater"))).is_equal("water_stream")
+	for i: int in level.layout.fields.size():
+		assert_str(_shader_of(level.sector.get_node("Maize%d" % i))).is_equal("plant_wind")
+
+
+func test_a_llama_wears_its_own_wool() -> void:
+	var mesh: ArrayMesh = SectorAmbience.llama(Color.RED, Color.BLUE, PALETTE)
+	var colours: PackedColorArray = mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	assert_bool(colours.has(Color.RED)).is_true()
+	assert_bool(colours.has(Color.BLUE)).is_true()
+	assert_bool(colours.has(KitGlb.MISSING)).is_false()
+	var box: AABB = mesh.get_aabb()
+	assert_float(box.position.y).is_between(-0.05, 0.05)
+	assert_float(box.end.y).is_between(1.7, 2.1)
+	# The head looks to +Z, where LlamaPen turns them to walk.
+	assert_float(box.end.z).is_greater(-box.position.z)
 
 
 func test_ambience_adds_and_moves_no_collision() -> void:
@@ -73,7 +118,7 @@ func test_blender_plants_use_palette_colours_and_stay_cheap() -> void:
 	var scene := load(SectorAmbience.PLANTS) as PackedScene
 	assert_array(KitGlb.unknown_materials(scene, PALETTE)).is_empty()
 	var names: PackedStringArray = KitGlb.variants(scene)
-	for kind: String in ["i", "s"]:
+	for kind: String in ["i", "s", "m"]:
 		for v: int in SectorVegetation.VARIANTS:
 			assert_bool(names.has(kind + str(v))).is_true()
 	for variant: String in names:

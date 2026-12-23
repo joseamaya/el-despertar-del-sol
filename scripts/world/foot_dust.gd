@@ -80,7 +80,7 @@ static func _puff(p: PaletteTuning) -> QuadMesh:
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	mat.vertex_color_use_as_albedo = true
-	mat.albedo_color = p.earth.lightened(0.22)
+	mat.albedo_color = Color(p.earth.lightened(0.22) * p.far_light, 1.0)
 	mat.albedo_texture = disc
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * PUFF

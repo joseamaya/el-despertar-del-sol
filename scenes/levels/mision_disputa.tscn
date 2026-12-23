@@ -12,11 +12,13 @@
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 [ext_resource type="Resource" path="res://resources/style/palette_tarde.tres" id="80_palette"]
 [ext_resource type="Resource" path="res://resources/levels/campo_backdrop.tres" id="81_backdrop"]
+[ext_resource type="Resource" path="res://resources/ambience/disputa.tres" id="82_ambience"]
 
 [node name="MisionDisputa" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
 palette = ExtResource("80_palette")
+ambience = ExtResource("82_ambience")
 backdrop = ExtResource("81_backdrop")
 layout = ExtResource("2_layout")
 

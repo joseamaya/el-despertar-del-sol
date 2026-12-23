@@ -2,7 +2,8 @@
 
 i0, i1, i2: ichu tufts 0.8 m tall, a dense clump of bent blades of three lengths instead of
 the nine straight ones of the code kit. s0, s1, s2: low shrubs, broad leaves over a
-flattened dome instead of a smooth lump. Seen by the hundred: each stays under 80 triangles.
+flattened dome instead of a smooth lump. m0, m1, m2: maize plants 1.8 m tall with bent,
+drooping leaves, an ear and the tassel. Seen by the hundred: each stays under 80 triangles.
 """
 
 import math
@@ -15,7 +16,9 @@ import kit_common
 SEED = 415
 ICHU = ["ichu_grass|dry_grass|0.35", "ichu_grass|dry_grass|0.15", "ichu_grass", "ichu_grass|stone_light|0.35"]
 SHRUB = ["shrub|dry_grass|0.15", "shrub|dry_grass|0.35", "shrub|dry_grass|0.6"]
+MAIZE = ["shrub|field_green|0.55", "field_green", "field_green|field_ochre|0.4", "field_ochre", "field_ochre|ichu_grass|0.6"]
 HEIGHT = 0.8
+MAIZE_HEIGHT = 1.8
 BLADES = 24
 LEAVES = 19
 
@@ -70,7 +73,53 @@ def _shrub(name: str, rand) -> None:
     kit_common.new_object(name, bm, SHRUB)
 
 
+def _maize(name: str, rand) -> None:
+    bm = bmesh.new()
+    up = Vector((0, 0, 1))
+    turn = rand.uniform(0, math.tau)
+    # The stalk: three thin sides, tapering.
+    low = [bm.verts.new(Vector((math.cos(a), math.sin(a), 0)) * 0.03) for a in (0, 2.1, 4.2)]
+    top = bm.verts.new(up * MAIZE_HEIGHT * 0.95)
+    for k in range(3):
+        bm.faces.new([low[k], low[(k + 1) % 3], top]).material_index = 0
+    for i in range(7):
+        # Leaves in two opposite rows: up, over and down, creased at the bend.
+        angle = turn + math.pi * i + rand.uniform(-0.45, 0.45)
+        out = Vector((math.cos(angle), math.sin(angle), 0))
+        side = Vector((-out.y, out.x, 0))
+        root = up * MAIZE_HEIGHT * (0.16 + 0.1 * i)
+        length = MAIZE_HEIGHT * rand.uniform(0.3, 0.4) * (1.0 - 0.05 * i)
+        a = root + out * length * 0.45 + up * length * 0.42
+        b = root + out * length * 0.85 + up * length * 0.3
+        tip = root + out * length * 1.15 - up * length * rand.uniform(0.1, 0.35)
+        w = 0.055
+        r0, r1 = bm.verts.new(root - side * w * 0.6), bm.verts.new(root + side * w * 0.6)
+        a0, a1 = bm.verts.new(a - side * w), bm.verts.new(a + side * w)
+        b0, b1 = bm.verts.new(b - side * w * 0.8), bm.verts.new(b + side * w * 0.8)
+        tone = 2 if i < 2 else rand.choice([0, 1, 1])
+        bm.faces.new([r0, r1, a1, a0]).material_index = tone
+        bm.faces.new([a0, a1, b1, b0]).material_index = tone
+        bm.faces.new([b0, b1, bm.verts.new(tip)]).material_index = min(tone + 1, 2)
+    # An ear against the stalk.
+    at = Vector((math.cos(turn + 1.2), math.sin(turn + 1.2), 0))
+    foot, end = bm.verts.new(up * 0.85 + at * 0.03), bm.verts.new(up * 1.14 + at * 0.13)
+    s = Vector((-at.y, at.x, 0)) * 0.04
+    m0, m1, m2 = (bm.verts.new(up * 1.0 + at * d + v) for d, v in ((0.05, s), (0.05, -s), (0.13, s * 0)))
+    for u, v in ((m0, m2), (m2, m1), (m1, m0)):
+        bm.faces.new([foot, u, v]).material_index = 2
+        bm.faces.new([u, end, v]).material_index = 3
+    for k in range(4):
+        a = turn + math.tau * k / 4
+        d = Vector((math.cos(a), math.sin(a), 0))
+        t = Vector((-d.y, d.x, 0)) * 0.012
+        base = up * MAIZE_HEIGHT * 0.93
+        verts = [bm.verts.new(base - t), bm.verts.new(base + t), bm.verts.new(base + d * 0.1 + up * 0.2)]
+        bm.faces.new(verts).material_index = 4
+    kit_common.new_object(name, bm, MAIZE)
+
+
 def build() -> None:
     for i in range(3):
         _ichu("i%d" % i, kit_common.rng(SEED + i * 11))
         _shrub("s%d" % i, kit_common.rng(SEED + 100 + i * 11))
+        _maize("m%d" % i, kit_common.rng(SEED + 200 + i * 11))
