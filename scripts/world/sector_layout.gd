@@ -29,6 +29,12 @@ const STEP_MAX_RUN: float = 1.5
 ## Main path: points (x, z) from the start to the end of the sector.
 @export var path: PackedVector2Array = PackedVector2Array()
 @export_range(1.0, 6.0, 0.1, "suffix:m") var path_width: float = 2.6
+## Roads that go on past where Cusi can walk (F14: up the slope and down the valley from the
+## hub): drawn like `path`, (x, z) each. `limits` closes them.
+@export var roads: Array[PackedVector2Array] = []
+## Invisible walls (x0, z0, x1, z1), only where nothing else can stop Cusi: across a road or a
+## stream.
+@export var limits: PackedVector4Array = PackedVector4Array()
 ## Retaining walls: thickness (covers the 1 m step cell) and how far into the sides.
 @export_range(0.4, 1.5, 0.05, "suffix:m") var wall_thickness: float = 1.0
 ## Boundary walls where the ground falls away: (x0, z0, x1, z1) each.
@@ -245,24 +251,31 @@ func path_points() -> PackedVector3Array:
 	return pts
 
 
-## X where the path crosses `z`, or NAN if it does not.
+## The path and the roads that go on past it.
+func road_lines() -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = [path]
+	out.append_array(roads)
+	return out
+
+
+## X where the path or a road crosses `z`, or NAN if none does.
 func path_x_at(z: float) -> float:
-	for i: int in range(path.size() - 1):
-		var a: Vector2 = path[i]
-		var b: Vector2 = path[i + 1]
-		if (a.y - z) * (b.y - z) <= 0.0 and not is_equal_approx(a.y, b.y):
-			return lerpf(a.x, b.x, (z - a.y) / (b.y - a.y))
+	for line: PackedVector2Array in road_lines():
+		for i: int in range(line.size() - 1):
+			var a: Vector2 = line[i]
+			var b: Vector2 = line[i + 1]
+			if (a.y - z) * (b.y - z) <= 0.0 and not is_equal_approx(a.y, b.y):
+				return lerpf(a.x, b.x, (z - a.y) / (b.y - a.y))
 	return NAN
 
 
-## Horizontal distance from a point (x, z) to the path.
+## Horizontal distance from a point (x, z) to the path or the roads.
 func distance_to_path(xz: Vector2) -> float:
 	var best: float = INF
-	for i: int in range(path.size() - 1):
-		var a: Vector2 = path[i]
-		var ab: Vector2 = path[i + 1] - a
-		var t: float = clampf((xz - a).dot(ab) / maxf(ab.length_squared(), 1e-6), 0.0, 1.0)
-		best = minf(best, xz.distance_to(a + ab * t))
+	for line: PackedVector2Array in road_lines():
+		for i: int in range(line.size() - 1):
+			var near: Vector2 = Geometry2D.get_closest_point_to_segment(xz, line[i], line[i + 1])
+			best = minf(best, xz.distance_to(near))
 	return best
 
 

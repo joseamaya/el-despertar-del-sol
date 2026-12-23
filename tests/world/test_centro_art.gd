@@ -148,6 +148,9 @@ func test_the_city_goes_on_beyond_the_walkable_ground() -> void:
 	assert_int(_layout.houses.size()).is_greater(40)
 	assert_int(_layout.outskirts.size()).is_greater(80)
 	for h: Vector3 in _layout.outskirts:
+		# Past the first terrace or the last wall (test_centro_edges.gd): out of reach too.
+		if h.y < -66.0 or h.y > 64.0:
+			continue
 		var rise: float = _layout.height_at(h.x, h.y) - _layout.profile_at(h.y)
 		(
 			assert_float(rise)

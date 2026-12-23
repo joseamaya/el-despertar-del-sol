@@ -14,6 +14,8 @@ const STAIR_WIDTH: float = 1.8
 const RAMP_THICKNESS: float = 0.3
 ## Gap between reinforcements arriving side by side (F4 task 12b).
 const WAVE_SPREAD: float = 1.8
+## The invisible walls that close a road (F14).
+const LIMIT_HEIGHT: float = 6.0
 
 
 ## Builds the sector under a new Node3D named "Sector" (local frame; caller rotates it).
@@ -28,6 +30,8 @@ static func build(layout: SectorLayout, palette: PaletteTuning) -> Node3D:
 	_build_path(root, layout, palette, heights)
 	for w: Vector4 in layout.boundary_walls:
 		_build_boundary(root, layout, palette, w)
+	for w: Vector4 in layout.limits:
+		_build_limit(root, layout, w)
 	_build_houses(root, layout, palette)
 	if layout.has_huaca:
 		_build_huaca(root, layout, palette)
@@ -135,22 +139,23 @@ static func _build_path(
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var colour: Color = palette.earth.darkened(0.12)
 	var half: float = layout.path_width * 0.5
-	for i: int in range(layout.path.size() - 1):
-		var a: Vector2 = layout.path[i]
-		var b: Vector2 = layout.path[i + 1]
-		var dir: Vector2 = (b - a).normalized()
-		var side := Vector2(-dir.y, dir.x) * half
-		var pieces: int = maxi(1, int(a.distance_to(b)))
-		for k: int in pieces:
-			var p0: Vector2 = a.lerp(b, float(k) / pieces)
-			var p1: Vector2 = a.lerp(b, float(k + 1) / pieces)
-			var q := PackedVector3Array()
-			for c: Vector2 in [p0 - side, p1 - side, p1 + side, p0 + side]:
-				q.append(Vector3(c.x, heights.at(c.x, c.y) + 0.04, c.y))
-			# Skip pieces that fold over a terrace wall: the stairs cover them.
-			if absf(q[0].y - q[1].y) > 0.5 or absf(q[3].y - q[2].y) > 0.5:
-				continue
-			LowPolyMesh.add_quad(st, q[0], q[1], q[2], q[3], colour, Vector3.UP)
+	for line: PackedVector2Array in layout.road_lines():
+		for i: int in range(line.size() - 1):
+			var a: Vector2 = line[i]
+			var b: Vector2 = line[i + 1]
+			var dir: Vector2 = (b - a).normalized()
+			var side := Vector2(-dir.y, dir.x) * half
+			var pieces: int = maxi(1, int(a.distance_to(b)))
+			for k: int in pieces:
+				var p0: Vector2 = a.lerp(b, float(k) / pieces)
+				var p1: Vector2 = a.lerp(b, float(k + 1) / pieces)
+				var q := PackedVector3Array()
+				for c: Vector2 in [p0 - side, p1 - side, p1 + side, p0 + side]:
+					q.append(Vector3(c.x, heights.at(c.x, c.y) + 0.04, c.y))
+				# Skip pieces that fold over a terrace wall: the stairs cover them.
+				if absf(q[0].y - q[1].y) > 0.5 or absf(q[3].y - q[2].y) > 0.5:
+					continue
+				LowPolyMesh.add_quad(st, q[0], q[1], q[2], q[3], colour, Vector3.UP)
 	add_mesh(root, "Path", st.commit(), palette, Vector3.ZERO)
 
 
@@ -175,6 +180,16 @@ static func _build_boundary(
 	var mid := Vector3((a.x + b.x) * 0.5, base + h * 0.5, (a.y + b.y) * 0.5)
 	var col := add_box_collider(root, mid, Vector3(length, h, 0.6))
 	col.rotation.y = angle
+
+
+## An invisible wall across a road, tall enough from the higher of its ends.
+static func _build_limit(root: Node3D, layout: SectorLayout, w: Vector4) -> void:
+	var a := Vector2(w.x, w.y)
+	var b := Vector2(w.z, w.w)
+	var base: float = minf(layout.height_at(a.x, a.y), layout.height_at(b.x, b.y)) - 1.0
+	var mid := Vector3((a.x + b.x) * 0.5, base + LIMIT_HEIGHT * 0.5, (a.y + b.y) * 0.5)
+	var col := add_box_collider(root, mid, Vector3(a.distance_to(b), LIMIT_HEIGHT, 0.3))
+	col.rotation.y = atan2(-(b.y - a.y), b.x - a.x)
 
 
 ## Every house in one mesh (one draw call for the neighbourhood, F4 task 12c), each with
