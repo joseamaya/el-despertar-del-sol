@@ -65,7 +65,7 @@ func test_defeat_stops_the_player_and_shows_the_message() -> void:
 	await _frames(int(_arena.defeat_delay * 60.0) + 10)
 	assert_bool(_hud.message_panel.visible).is_true()
 	assert_str(_hud.message_label.text).is_equal("Has caído")
-	assert_str(_hud.hint_label.text).is_equal("Pulsa R o Start para reintentar")
+	assert_str(_hud.hint_label.text).is_equal("Presiona R o Start para reintentar")
 	for enemy: EnemyController in _arena.alive_enemies():
 		assert_object(enemy.perception.target).is_null()
 
