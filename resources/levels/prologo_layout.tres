@@ -19,4 +19,5 @@ mentor = Vector2(3, -62)
 ending = Vector2(0, -75)
 cusco_view = Vector2(30, 620)
 houses = PackedVector3Array(-13, 55, 90, 13, 50, -90, -13, 30, 90, 13, 25, -90, -13, 5, 90, 13, 0, -90, -13, -20, 90, 13, -25, -90, -13, -45, 90, 13, -50, -90)
+props = PackedVector4Array(-5.83, 33, 90, 4)
 rock_count = 20

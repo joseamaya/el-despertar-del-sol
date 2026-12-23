@@ -132,7 +132,7 @@ func _spawn_all() -> void:
 			g.visibility_range_end = people.draw_distance
 		var walks: bool = person.route.size() >= 2
 		var start: Vector2 = person.route[0] if walks else person.at
-		model.global_position = _ground(level.to_global_point(start)) + Vector3.UP * person.lift
+		model.global_position = _ground(level.to_global_point(start))
 		model.global_rotation.y = level.sector.global_rotation.y + deg_to_rad(person.yaw_deg)
 		_add_body(model)
 		_bodies.append(model)

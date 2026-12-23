@@ -174,10 +174,10 @@ def _maize(bm, rand, at: Vector, turn: float, husk: bool) -> None:
 def _seat(name: str, rand) -> None:
     """A flat stone, worn on top, to sit by the fire."""
     bm = bmesh.new()
-    size = Vector((rand.uniform(0.37, 0.42), rand.uniform(0.29, 0.33), 0.3))
+    size = Vector((rand.uniform(0.37, 0.42), rand.uniform(0.29, 0.33), 0.55))
     stone.hull_rock(bm, rand, size, 14, 0, 1, sink=0.05, shell=0.9)
-    # Cut level at sitting height.
-    top = 0.22
+    # Cut level at the height Sitting_Idle sits: the hips' joint is at 0.54.
+    top = 0.42
     for v in bm.verts:
         v.co.z = min(v.co.z, top + rand.uniform(-0.01, 0.01))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
