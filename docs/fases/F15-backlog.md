@@ -1,7 +1,7 @@
 # F15 · Paisaje y ambiente — backlog
 
-**Estado:** la muestra (tareas 1 a 5), aprobada por el desarrollador (2026-12-23). El resto se
-aprueba después de jugarla.
+**Estado:** el desarrollador aprobó la muestra (tareas 1 a 5) y extenderla a los demás niveles
+(tarea 6), el 2026-12-23. El resto está sin aprobar.
 
 - **Criterio de salida (GDD §15, `DECISIONS/0026`):** los niveles del Capítulo I con viento, suelo,
   cielo, plantas, aire, laderas, luz y sonido propios, en build exportada a 60 FPS en el equipo de
@@ -11,13 +11,13 @@ aprueba después de jugarla.
 | # | Tarea | Estado |
 | --- | --- | --- |
 | **La muestra, solo en la quebrada de los presos** (`F15-muestra-quebrada.md`) | | |
-| 1 | Viento en el ichu y los arbustos | Hecha, pendiente de tu revisión |
-| 2 | Suelo con manchas naturales y camino de borde irregular | Hecha, pendiente de tu revisión |
-| 3 | Cielo con nubes, y su sombra en el suelo | Hecha, pendiente de tu revisión |
-| 4 | Ichu y arbusto nuevos en Blender | Hecha, pendiente de tu revisión. El maíz y la llama no salen en la quebrada: van al extender |
-| 5 | Polvo al correr, briznas al viento y el humo inclinado | Hecha, pendiente de tu revisión |
+| 1 | Viento en el ichu y los arbustos | Hecha y aprobada para extender |
+| 2 | Suelo con manchas naturales y camino de borde irregular | Hecha y aprobada para extender |
+| 3 | Cielo con nubes, y su sombra en el suelo | Hecha y aprobada para extender |
+| 4 | Ichu y arbusto nuevos en Blender | Hecha y aprobada para extender; el maíz y la llama, en la 6 |
+| 5 | Polvo al correr, briznas al viento y el humo inclinado | Hecha y aprobada para extender |
 | **Después de jugar la muestra** | | |
-| 6 | Extender lo aprobado a los demás niveles, con el maíz y la llama | Sin aprobar |
+| 6 | Extender lo aprobado a los demás niveles, con el maíz y la llama | Hecha, pendiente de tu revisión (`F15-ambiente-niveles.md`) |
 | 7 | Laderas de las misiones sin cortes rectos | Sin aprobar |
 | 8 | Luz propia de cada nivel, con versiones a elegir | Sin aprobar |
 | 9 | Sonidos por lugar: agua, aves, fuego, pueblo | Sin aprobar |
