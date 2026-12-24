@@ -42,8 +42,8 @@ Las cuatro especies viven hoy en la zona del Cusco: GBIF tiene registros de toda
 | Colibrí (*Colibri coruscans*) | 8 087 | La Paz, Bolivia |
 | Búho (*Bubo magellanicus*) | 337 | Hualpén, Chile |
 
-Que se oyeran allí en 1438 es una inferencia. **La fila para `HISTORICAL_REFERENCES.md` espera el visto
-bueno del desarrollador.**
+Que se oyeran allí en 1438 es una inferencia: constan como «Licencia del juego» en
+`HISTORICAL_REFERENCES.md`, con el visto bueno del desarrollador (2026-12-24).
 
 ## Licencias
 

@@ -108,6 +108,7 @@ Columna vertebral: Juan de Betanzos, *Suma y narración de los incas* (1551).
 | El comunero armado lleva champi; el guerrero leal, una rodela pequeña a la espalda y faja roja | La rodela a la espalda, **según los cronistas:** Cobo, lib. XIV, cap. IX. **Licencia del juego:** el champi en manos de un comunero y el rojo, que distingue a la gente de Cusi | F14, tarea 1 (`fases/F14-canon-gente.md`) |
 | El Cusco de 1438 sube hacia Carmenca en una ladera con terrazas bajas de pirca y casas, y hacia el sureste se abre al valle, con casas dispersas y campos | **Licencia del juego,** sin fuente consultada: pendientes, terrazas y casas; apoyada en «Carmenca en la ladera noroeste sobre el Cusco». Revisar con especialista | F14 (`fases/F14-laderas-cusco.md`) |
 | Bandas de tocapus en la interfaz (diálogos, barras, menús y título): cuadros amarillos, negros y de lana clara sobre rojo, los colores del unku de Cusi | **Licencia del juego:** adorno de la interfaz que repite la faja del unku de Cusi; no reproduce tocapus de piezas reales. Revisar con especialista | F12, tarea 8 (`fases/F12-interfaz.md`) |
+| Aves que se oyen en los niveles: zorzal chiguanco, gorrión andino y colibrí de día; un búho en la noche de Susurpuquio | **Licencia del juego:** las cuatro especies viven hoy en la zona del Cusco (registros de GBIF, consulta del 2026-12-24); que se oyeran allí en 1438 es una inferencia, sin fuente de la época consultada. Aprobada por el desarrollador (2026-12-24) | F15, tarea 9 (`F15-sonidos-por-lugar.md`) |
 
 ## Lo que no se cambia (GDD §3.5)
 
