@@ -16,3 +16,5 @@ behind = 3400.0
 lit_houses = 14
 fires = PackedVector3Array(511, -1265, 10, 728, -1368, 10, 466, -1434, 9, -580, -1303, 10, -775, -1342, 9)
 fire_energy = 5.0
+hills_wave = 0.3
+hills_wave_length = 1500.0

@@ -29,7 +29,8 @@ build exportada a 60 FPS en el equipo de referencia.»
 | 9 · Sonidos por lugar | #208 | Siete sonidos libres, con las aves en el registro histórico |
 | Revisión del arte | #209 | Casas, linderos y fondo sin huecos; versión `0.5-paisaje` |
 | Lanceros del juego exportado | #212 | Vuelven a hacer daño y a avisar; el fallo salió al medir |
-| 10 · Medir y cerrar | este PR | Esta nota |
+| El fondo lejano | `F15-fondo-lejano.md` | Lomas onduladas, chacras irregulares y apus distintos |
+| 10 · Medir y cerrar | #213 | Esta nota |
 
 ## Verificación
 

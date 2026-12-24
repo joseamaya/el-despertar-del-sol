@@ -58,20 +58,28 @@ static func bake_sun(
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 
 
+## Where the way down to the valley starts: the layout's own place, or the sector's lower
+## edge if that comes first. Past the edge of a short sector the ground sank 25 m and rose
+## again: a bank as smooth as a wall (F15).
+static func slope_start(b: BackdropLayout, layout: SectorLayout) -> float:
+	return minf(b.slope_start_z, layout.size.y * 0.5)
+
+
 ## Ground height of the backdrop: under the sector it hides below the sector's ground;
 ## below the sector it slides from the sector's edge down to the valley.
 static func height_at(b: BackdropLayout, layout: SectorLayout, x: float, z: float) -> float:
 	var half: Vector2 = layout.size * 0.5
 	# Under the sector: well below its ground, so the coarse cells never poke through.
-	if absf(x) <= half.x and absf(z) < b.slope_start_z and z > -half.y:
+	var start: float = slope_start(b, layout)
+	if absf(x) <= half.x and z < start and z > -half.y:
 		return layout.height_at(x, z) - SINK
 	# To the sides both grounds slide into the valley, so no step is left along the slope's
 	# foot, far out: it cut a notch in the horizon.
 	var valley: float = b.valley_at(x, z)
 	var aside: float = smoothstep(half.x, half.x + b.slope_end_z - b.slope_start_z, absf(x))
-	if z >= b.slope_start_z:
-		var t: float = maxf(smoothstep(b.slope_start_z, b.slope_end_z, z), aside)
-		var edge: float = layout.height_at(clampf(x, -half.x, half.x), b.slope_start_z)
+	if z >= start:
+		var t: float = maxf(smoothstep(start, b.slope_end_z, z), aside)
+		var edge: float = layout.height_at(clampf(x, -half.x, half.x), start)
 		return lerpf(edge, valley, t)
 	var beside: float = layout.height_at(clampf(x, -half.x, half.x), clampf(z, -half.y, half.y))
 	return maxf(valley, lerpf(beside - SINK, valley, aside))
@@ -88,39 +96,7 @@ static func hazed(
 static func _build_valley(
 	root: Node3D, b: BackdropLayout, layout: SectorLayout, p: PaletteTuning, eye: Vector3
 ) -> void:
-	var rows_behind: int = ceili(b.behind / b.cell)
-	var size := Vector2(b.size.x, b.size.y + rows_behind * b.cell)
-	var cells := Vector2i(int(size.x / b.cell), int(size.y / b.cell))
-	# Align a row of vertices with the sector's lower edge so the two grounds meet there.
-	var rows_up: float = ceilf((b.slope_start_z + layout.size.y * 0.5) / b.cell) + rows_behind
-	var centre := Vector2(0.0, b.slope_start_z - rows_up * b.cell + size.y * 0.5)
-	var heights := func(xz: Vector2) -> float:
-		return height_at(b, layout, xz.x + centre.x, xz.y + centre.y)
-	var colours := func(xz: Vector2, tint: Color) -> Color:
-		var world := Vector2(xz.x + centre.x, xz.y + centre.y)
-		var base: Color = _plot_colour(b, p, world, tint)
-		var at := Vector3(world.x, height_at(b, layout, world.x, world.y), world.y)
-		return hazed(b, p, base, eye, at)
-	var mesh: ArrayMesh = LowPolyTerrain.ground_grid(
-		size, cells, heights, p.earth, p.dry_grass, b.seed, colours
-	)
-	var node := _far_mesh(root, "Valley", mesh, p)
-	node.position = Vector3(centre.x, 0, centre.y)
-
-
-## Fields on the valley floor (plots of green and ochre), dry slopes on the hills.
-static func _plot_colour(
-	b: BackdropLayout, p: PaletteTuning, world: Vector2, slope_tint: Color
-) -> Color:
-	var r: float = world.distance_to(b.town_centre)
-	if r > b.hills_start or world.y < b.slope_end_z:
-		return slope_tint
-	if r < b.town_radius * 0.9:
-		return p.earth.lerp(p.dry_grass, 0.3)
-	var cell := Vector2i(floori(world.x / b.plot), floori(world.y / b.plot))
-	var h: float = absf(sin(cell.x * 12.9898 + cell.y * 78.233 + b.seed) * 43758.5453)
-	h -= floorf(h)
-	return p.field_green.lerp(p.field_ochre, h)
+	_far_mesh(root, "Valley", BackdropGround.mesh(b, layout, p, eye), p)
 
 
 ## The town: houses grouped in neighbourhoods, one merged mesh per neighbourhood.
@@ -278,7 +254,8 @@ static func _build_apus(
 		)
 		var node := _far_mesh(root, "Apu%d" % i, mesh, p)
 		node.position = at
-		node.scale = Vector3(a.z, a.w, a.z)
+		# Turned each its own way: three pieces make ten different silhouettes.
+		node.basis = Basis(Vector3.UP, i * 2.4).scaled_local(Vector3(a.z, a.w, a.z))
 		i += 1
 
 
