@@ -1,6 +1,9 @@
 # F15 · Luz propia de cada nivel (tarea 8)
 
-**Fecha:** 2026-12-24 · **Estado:** versiones listas, pendiente de que elijas.
+**Fecha:** 2026-12-24 · **Estado:** elegidas y aplicadas.
+
+**Elegidas por el desarrollador:** prólogo A, provisiones A, presos A, disputa A, combate B y
+Susurpuquio B. Las otras seis se quitaron del proyecto; quedan en las imágenes y en el historial.
 
 El Carmenca (F12) y el centro (F13) ya llevan la luz que elegiste. Aquí van los otros seis niveles, con
 la hora que aprobaste en F11 y dos versiones por nivel. FPS medios y 1 % más lento desde el proyecto,
@@ -25,7 +28,10 @@ en pasadas de 5 s con el 3D a 0,833; hay ruido entre pasadas.
 **Un arreglo de paso:** el sol se colaba entre el rollo de la cumbrera y el ichu, y dibujaba una raya en
 la sombra de las casas. La cumbrera ya está cerrada por dentro (`tools/blender/house.py`).
 
+## Comprobado
+- **Visión de Susurpuquio:** la figura y el agua destacan igual que antes, y se ven los fuegos chancas.
+- **Combate y Presos:** guerreros y lanceros puestos en el camino se distinguen del suelo y del ichu.
+
 ## Falta
-- Aplicar las elegidas, borrar o conservar las otras, y las pruebas.
-- Comprobar la visión de Susurpuquio y los combates con la luz elegida.
-- Medir la build exportada (tarea 10).
+- Jugar las peleas y la visión con esta luz.
+- La medición completa de la build exportada, con los sonidos (tarea 10).
