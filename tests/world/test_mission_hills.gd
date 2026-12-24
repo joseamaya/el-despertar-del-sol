@@ -132,6 +132,12 @@ func _tries(layout: SectorLayout) -> Array[Vector4]:
 			for turn: float in [-0.5, 0.5]:
 				var way: Vector2 = Vector2(side, 0).rotated(turn)
 				tries.append(Vector4(side * half, z, way.x, way.y))
+	# Slanting into the lower corners from farther back, where a short wall leaves a gap.
+	for back: float in [3.0, 5.0, 7.0]:
+		var edge: float = layout.corridor_half_width(low - back) - 0.8
+		for side: float in [-1.0, 1.0]:
+			var way: Vector2 = Vector2(0, 1).rotated(-0.6 * side)
+			tries.append(Vector4(side * edge, low - back, way.x, way.y))
 	for z: float in [top, low]:
 		var half: float = layout.corridor_half_width(z) - 1.0
 		var x: float = -half
