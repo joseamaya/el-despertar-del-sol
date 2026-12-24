@@ -13,6 +13,8 @@ const START_PITCH: float = -0.22
 @export var backdrop: BackdropLayout
 ## Wind, natural ground, clouds and dust (F15). Optional: without it, the plain look.
 @export var ambience: AmbienceTuning
+## Wind, water, fire and birds of the place (F15 task 9). Optional: without it, none.
+@export var sounds: PlaceSoundTuning
 @export var player: PlayerController
 @export var camera_rig: CameraController
 ## Optional combat loop (F3 task 9): it gets the start and the spawn markers of the
@@ -41,6 +43,8 @@ func rebuild() -> void:
 		SectorAmbience.apply(sector, layout, palette, ambience)
 		if player != null and ambience.dust_rate > 0 and not player.has_node(^"FootDust"):
 			FootDust.attach(player, palette, ambience)
+	if sounds != null:
+		sector.add_child(PlaceAudio.create(sounds, layout, player, arena))
 	navigation = SectorNavigation.bake(sector, layout)
 	if arena != null:
 		arena.player_spawn = sector.get_node(^"Start") as Node3D

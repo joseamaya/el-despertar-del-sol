@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://resources/style/palette_quebrada.tres" id="80_palette"]
 [ext_resource type="Resource" path="res://resources/levels/campo_backdrop.tres" id="81_backdrop"]
 [ext_resource type="Resource" path="res://resources/ambience/quebrada.tres" id="82_ambience"]
+[ext_resource type="Resource" path="res://resources/audio/places/quebrada.tres" id="83_sounds"]
 
 [node name="MisionPresos" instance=ExtResource("1_carmenca")]
 
@@ -18,6 +19,7 @@
 palette = ExtResource("80_palette")
 backdrop = ExtResource("81_backdrop")
 ambience = ExtResource("82_ambience")
+sounds = ExtResource("83_sounds")
 layout = ExtResource("2_layout")
 
 [node name="ArenaController" parent="."]

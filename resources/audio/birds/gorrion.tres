@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BirdVoice" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/bird_voice.gd" id="1_voice"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/inaturalist_birds/gorrion_1.ogg" id="2_call"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/inaturalist_birds/gorrion_2.ogg" id="3_call"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/inaturalist_birds/gorrion_3.ogg" id="4_call"]
+
+[resource]
+script = ExtResource("1_voice")
+calls = Array[AudioStream]([ExtResource("2_call"), ExtResource("3_call"), ExtResource("4_call")])
+volume_db = -10.0

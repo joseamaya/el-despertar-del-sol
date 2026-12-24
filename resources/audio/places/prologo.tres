@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlaceSoundTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/place_sound_tuning.gd" id="1_place"]
+[ext_resource type="Script" path="res://scripts/audio/bird_voice.gd" id="2_voice"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ignasd_wind/wind2.ogg" id="3_wind"]
+[ext_resource type="Resource" path="res://resources/audio/birds/zorzal.tres" id="7_zorzal"]
+[ext_resource type="Resource" path="res://resources/audio/birds/gorrion.tres" id="7_gorrion"]
+
+[resource]
+script = ExtResource("1_place")
+wind = ExtResource("3_wind")
+wind_db = 2.0
+birds = Array[ExtResource("2_voice")]([ExtResource("7_zorzal"), ExtResource("7_gorrion")])
