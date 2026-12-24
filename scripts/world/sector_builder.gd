@@ -83,7 +83,10 @@ static func _build_terrace_wall(
 ) -> void:
 	var z_low: float = step.x
 	var drop: float = step.z - step.y
-	var length: float = (layout.corridor_half_width(z_low) + drop / layout.side_grade + 1.0) * 2.0
+	# Each end goes 1 m into the hill on its side, wherever its foot stands.
+	var left: float = layout.side_reach(-1.0, z_low, drop) + 1.0
+	var right: float = layout.side_reach(1.0, z_low, drop) + 1.0
+	var length: float = left + right
 	var t: float = layout.wall_thickness
 	var seed: int = int(z_low * 10.0)
 	var mesh: ArrayMesh = (
@@ -91,7 +94,7 @@ static func _build_terrace_wall(
 		if layout.target_art
 		else KitWalls.terrace_wall(length, drop, t, seed, palette)
 	)
-	var centre := Vector3(0.0, step.y, z_low - t * 0.5)
+	var centre := Vector3((right - left) * 0.5, step.y, z_low - t * 0.5)
 	add_mesh(root, "Terrace_%d" % int(z_low), mesh, palette, centre - Vector3(length * 0.5, 0, 0))
 	add_box_collider(root, centre + Vector3(0, drop * 0.5, 0), Vector3(length, drop, t))
 

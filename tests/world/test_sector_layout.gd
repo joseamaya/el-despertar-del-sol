@@ -126,8 +126,9 @@ func test_capped_sides_rise_steeply_then_roll_gently() -> void:
 ## metres high keeps them inside, on the sides and past the end of the path.
 func test_carmenca_sides_and_end_cannot_be_climbed() -> void:
 	var l := _carmenca()
-	assert_float(l.side_grade).is_greater(1.0)
-	assert_float(l.side_max_rise).is_greater_equal(6.0)
+	# The sides are hills since F15: test_mission_hills walks Cusi against all of them.
+	assert_object(l.hills).is_not_null()
+	assert_float(l.hills.bank_grade).is_greater(1.0)
 	var last_z: float = INF
 	for p: Vector2 in l.path:
 		last_z = minf(last_z, p.y)

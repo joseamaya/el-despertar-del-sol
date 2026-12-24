@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HillTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hill_tuning.gd" id="1_hills"]
+
+[resource]
+script = ExtResource("1_hills")
+bank_rise = 4.0
+bank_vary = 0.24
+rise = 17.0
+rise_size = 70.0
+spread = 20.0
+wander = 3.5
+gully_depth = 2.2
+gully_size = 20.0
+seed = 71
