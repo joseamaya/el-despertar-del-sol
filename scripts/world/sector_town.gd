@@ -147,3 +147,20 @@ static func _build_streams(root: Node3D, layout: SectorLayout, palette: PaletteT
 		root, "Streams", KitWalls.merge(stones), palette, Vector3.ZERO
 	)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## The boundary walls in one mesh per square of `chunk` metres (SectorLayout.boundary_chunk).
+static func join_walls(
+	root: Node3D, walls: Array[MeshInstance3D], chunk: float, palette: PaletteTuning
+) -> void:
+	var squares: Dictionary[Vector2i, SurfaceTool] = {}
+	for wall: MeshInstance3D in walls:
+		var at := Vector2i((Vector2(wall.position.x, wall.position.z) / chunk).floor())
+		if not squares.has(at):
+			squares[at] = SurfaceTool.new()
+			squares[at].begin(Mesh.PRIMITIVE_TRIANGLES)
+		squares[at].append_from(wall.mesh, 0, wall.transform)
+		root.remove_child(wall)
+		wall.free()
+	for at: Vector2i in squares:
+		SectorBuilder.add_mesh(root, "Boundary", squares[at].commit(), palette, Vector3.ZERO)

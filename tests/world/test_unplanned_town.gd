@@ -46,5 +46,43 @@ func test_the_wet_ground_blocks_nothing() -> void:
 	assert_array(root.find_children("*", "CollisionObject3D", true, false)).is_empty()
 
 
+## Joined by squares, the walls keep their triangles, their place and their colliders.
+func test_joined_walls_are_the_same_walls() -> void:
+	var layout := SectorLayout.new()
+	layout.size = Vector2(80, 80)
+	layout.boundary_walls = PackedVector4Array(
+		[Vector4(2, 2, 8, 4), Vector4(8, 4, 12, 9), Vector4(-20, -20, -14, -22)]
+	)
+	var walls: PackedVector4Array = layout.boundary_walls
+	var bare: Array = _tally(layout, PackedVector4Array(), 0.0)
+	var apart: Array = _tally(layout, walls, 0.0)
+	var joined: Array = _tally(layout, walls, 30.0)
+	assert_int(apart[0] - bare[0]).is_equal(3)
+	assert_int(joined[0] - bare[0]).is_equal(2)
+	assert_int(joined[1]).is_equal(apart[1])
+	assert_int(joined[2]).is_equal(apart[2])
+	assert_vector(joined[3]).is_equal_approx(apart[3], Vector3.ONE * 0.5)
+
+
+## Meshes, vertices, bodies and the sum of the vertices' places of a sector with these walls.
+func _tally(layout: SectorLayout, walls: PackedVector4Array, chunk: float) -> Array:
+	layout.boundary_walls = walls
+	layout.boundary_chunk = chunk
+	var sector: Node3D = auto_free(SectorBuilder.build(layout, load(PALETTE) as PaletteTuning))
+	var meshes: int = 0
+	var vertices: int = 0
+	var sum := Vector3.ZERO
+	for node: Node in sector.get_children():
+		var mesh := node as MeshInstance3D
+		if mesh == null or mesh.mesh.get_surface_count() == 0:
+			continue
+		meshes += 1
+		for v: Vector3 in mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			vertices += 1
+			sum += mesh.transform * v
+	var bodies: int = sector.find_children("*", "StaticBody3D", true, false).size()
+	return [meshes, vertices, bodies, sum]
+
+
 func _shape(house: Node) -> Shape3D:
 	return (house.find_children("*", "CollisionShape3D", true, false)[0] as CollisionShape3D).shape

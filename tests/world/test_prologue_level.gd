@@ -4,9 +4,11 @@ extends GdUnitTestSuite
 
 const SCENE: String = "res://scenes/levels/prologo.tscn"
 const LAYOUT: String = "res://resources/levels/prologo_layout.tres"
-## The search over the walkable ground: metres between cells, and Cusi's girth.
+## The search over the walkable ground: metres between cells, Cusi's girth and the rise he
+## takes from one cell to the next (the stairs of the terraces).
 const CELL: float = 0.5
 const GIRTH: float = 0.35
+const RISE: float = 0.75
 
 
 ## F11 task 3c: the walk to Vicaquirao tells the story. Three of the people leaving with the
@@ -57,7 +59,10 @@ func test_the_town_is_closed_and_the_way_is_open() -> void:
 	await runner.simulate_frames(3)
 	var layout: SectorLayout = level.layout
 	var seen: Dictionary[Vector2i, bool] = {}
-	var queue: Array[Vector2i] = [Vector2i((layout.start / CELL).round())]
+	var first := Vector2i((layout.start / CELL).round())
+	var queue: Array[Vector3] = [
+		Vector3(first.x, level.to_global_point(layout.start).y + 0.2, first.y)
+	]
 	var query := PhysicsShapeQueryParameters3D.new()
 	var ball := SphereShape3D.new()
 	ball.radius = GIRTH
@@ -65,36 +70,71 @@ func test_the_town_is_closed_and_the_way_is_open() -> void:
 	query.collision_mask = SectorBuilder.WORLD_LAYER
 	var space: PhysicsDirectSpaceState3D = level.get_world_3d().direct_space_state
 	while not queue.is_empty():
-		var at: Vector2i = queue.pop_back()
+		var from: Vector3 = queue.pop_back()
+		var at := Vector2i(int(from.x), int(from.z))
 		if seen.has(at):
 			continue
 		var xz: Vector2 = Vector2(at) * CELL
-		var spot: Vector3 = level.to_global_point(xz) + Vector3.UP * (GIRTH + 0.3)
-		query.transform = Transform3D(Basis(), spot)
+		var spot: Vector3 = level.to_global_point(xz)
+		var ray := PhysicsRayQueryParameters3D.create(
+			Vector3(spot.x, from.y + RISE, spot.z),
+			spot + Vector3.DOWN * 4.0,
+			SectorBuilder.WORLD_LAYER
+		)
+		var hit: Dictionary = space.intersect_ray(ray)
+		# Stairs count as ground. A ray on a seam between two faces of the ground can miss it.
+		if not hit.is_empty():
+			spot.y = maxf(spot.y, (hit[&"position"] as Vector3).y)
+		# Higher than a step: a terrace wall.
+		if spot.y > from.y + RISE:
+			continue
+		query.transform = Transform3D(Basis(), spot + Vector3.UP * (GIRTH + 0.45))
 		if not space.intersect_shape(query, 1).is_empty():
 			continue
 		seen[at] = true
-		if absf(xz.x) > 45.0 or absf(xz.y) > 64.5:
+		if absf(xz.x) > 45.0 or xz.y > 64.5 or xz.y < -111.5:
 			assert_str("he gets out at %s" % xz).is_empty()
 			return
 		for next: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			queue.append(at + next)
+			queue.append(Vector3(at.x + next.x, spot.y, at.y + next.y))
 	# Room to walk: more than a street, less than the whole sector.
-	assert_float(seen.size() * CELL * CELL).is_between(1500.0, 4500.0)
+	assert_float(seen.size() * CELL * CELL).is_between(1800.0, 5200.0)
 	for goal: Vector2 in [layout.points[&"Viracocha"], layout.mentor, layout.ending]:
 		assert_bool(seen.has(Vector2i((goal / CELL).round()))).is_true()
-	for node: String in ["Crowd", "Corte"]:
+	for node: String in ["Crowd", "Corte", "Guia"]:
 		for person: SectorPerson in (runner.find_child(node) as SectorCrowd).people.people:
 			var points := (
 				PackedVector2Array([person.at]) if person.route.is_empty() else person.route
 			)
 			for xz: Vector2 in points:
 				# Past the limits, down the valley, only they go on. The old man sits on a stone.
-				if absf(xz.y) > 61.0 or person.clip == &"Sitting_Idle":
+				if xz.y > 61.0 or person.clip == &"Sitting_Idle":
 					continue
 				var label: String = "%s: someone inside something at %s" % [node, xz]
 				var free: bool = seen.has(Vector2i((xz / CELL).round()))
 				assert_bool(free).override_failure_message(label).is_true()
+
+
+## The real player walks the way up, stairs and all, from Vicaquirao to the look at the town.
+func test_cusi_climbs_the_terraces_on_foot() -> void:
+	var runner: GdUnitSceneRunner = scene_runner(SCENE)
+	var level := runner.find_child("SectorLevel") as SectorLevel
+	await runner.simulate_frames(3)
+	var player: PlayerController = level.player
+	player.set_physics_process(false)
+	level.place_player_at(&"Mentor", Vector3.ZERO)
+	var z: float = level.layout.mentor.y
+	for step: int in 2400:
+		var at: Vector3 = level.sector.to_local(player.global_position)
+		if at.z < z + 0.5:
+			z -= 0.5
+		if z < level.layout.ending.y:
+			break
+		var to := Vector3(level.layout.path_x_at(z) - at.x, 0.0, z - at.z)
+		var push: Vector3 = level.sector.global_basis * to.normalized() * 4.0
+		player.velocity = push + Vector3.UP * (player.velocity.y - 0.16)
+		player.move_and_slide()
+	assert_float(z).override_failure_message("stuck at z %.1f" % z).is_less(level.layout.ending.y)
 
 
 ## The real player pushed against the walls at the back does not climb over them.
@@ -111,7 +151,7 @@ func test_cusi_cannot_climb_the_walls() -> void:
 			continue
 		var mid: Vector2 = (a + b) * 0.5
 		var out: Vector2 = (b - a).normalized().orthogonal()
-		if out.x * (mid.x - level.layout.path_x_at(clampf(mid.y, -51.0, 49.0))) < 0.0:
+		if out.x * (mid.x - level.layout.path_x_at(clampf(mid.y, -106.0, 49.0))) < 0.0:
 			out = -out
 		player.global_position = level.to_global_point(mid - out * 1.2) + Vector3.UP * 0.2
 		player.velocity = Vector3.ZERO

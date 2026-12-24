@@ -127,8 +127,9 @@ func test_camera_sees_the_whole_backdrop_and_starts_looking_down() -> void:
 func test_backdrop_adds_few_draw_calls() -> void:
 	var nodes: int = _backdrop().find_children("*", "GeometryInstance3D", true, false).size()
 	var b: BackdropLayout = _level.backdrop
-	# Valley + one mesh per neighbourhood + apus + smoke columns.
-	assert_int(nodes).is_equal(1 + b.neighbourhoods + b.apus.size() + b.smoke.size())
+	# Valley + the prologue's town (houses, ground) + one mesh per neighbourhood + apus +
+	# smoke columns.
+	assert_int(nodes).is_equal(3 + b.neighbourhoods + b.apus.size() + b.smoke.size())
 	assert_int(nodes).is_less(25)
 
 

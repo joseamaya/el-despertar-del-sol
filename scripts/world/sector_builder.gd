@@ -28,8 +28,11 @@ static func build(layout: SectorLayout, palette: PaletteTuning) -> Node3D:
 		_build_terrace_wall(root, layout, palette, step)
 	_build_stairs(root, layout, palette)
 	_build_path(root, layout, palette, heights)
+	var walls: Array[MeshInstance3D] = []
 	for w: Vector4 in layout.boundary_walls:
-		_build_boundary(root, layout, palette, w)
+		walls.append(_build_boundary(root, layout, palette, w))
+	if layout.boundary_chunk > 0.0:
+		SectorTown.join_walls(root, walls, layout.boundary_chunk, palette)
 	for w: Vector4 in layout.limits:
 		_build_limit(root, layout, w)
 	_build_houses(root, layout, palette)
@@ -164,7 +167,7 @@ static func _build_path(
 
 static func _build_boundary(
 	root: Node3D, layout: SectorLayout, palette: PaletteTuning, w: Vector4
-) -> void:
+) -> MeshInstance3D:
 	var a := Vector2(w.x, w.y)
 	var b := Vector2(w.z, w.w)
 	var length: float = a.distance_to(b)
@@ -183,6 +186,7 @@ static func _build_boundary(
 	var mid := Vector3((a.x + b.x) * 0.5, base + h * 0.5, (a.y + b.y) * 0.5)
 	var col := add_box_collider(root, mid, Vector3(length, h, 0.6))
 	col.rotation.y = angle
+	return node
 
 
 ## An invisible wall across a road, tall enough from the higher of its ends.

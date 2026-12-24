@@ -305,3 +305,18 @@ func test_the_family_comes_down_the_path_cusi_climbs() -> void:
 		assert_int(on_path).override_failure_message("walker %d" % i).is_greater_equal(4)
 		# They start above the lookout, up the terraces, not beside it.
 		assert_float(route[0].y).is_less(layout.start.y - 25.0)
+
+
+## Vicaquirao at the top of the way up (sample of the prologue): out of sight, he stays.
+func test_who_stays_does_not_leave_at_the_end() -> void:
+	var walker: int = _walkers()[0]
+	var person := _crowd.people.people[walker].duplicate() as SectorPerson
+	person.stays = true
+	_crowd.people = _crowd.people.duplicate() as SectorPeople
+	_crowd.people.people = _crowd.people.people.duplicate()
+	_crowd.people.people[walker] = person
+	_crowd._next[walker] = person.route.size()
+	_crowd.body(walker).global_position += Vector3.UP * 500.0
+	for frame: int in 20:
+		await get_tree().physics_frame
+	assert_object(_crowd.body(walker)).is_not_null()

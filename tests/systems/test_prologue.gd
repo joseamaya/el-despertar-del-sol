@@ -42,6 +42,33 @@ func test_vicaquirao_speaks_before_it_ends() -> void:
 	assert_str(box.shown_text()).contains(tr(&"DLG_PROLOGUE_MEET"))
 
 
+## The way up: Vicaquirao leads, the terraces are climbed on foot, and it ends looking back
+## at the town, the view Carmenca opens with.
+func test_vicaquirao_leads_up_to_the_look_at_the_town() -> void:
+	var runner := scene_runner(SCENE)
+	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
+	await runner.simulate_frames(5)
+	var slice := runner.find_child("SliceDirector") as SliceDirector
+	var level := runner.find_child("SectorLevel") as SectorLevel
+	var guide := runner.find_child("Guia") as SectorCrowd
+	assert_bool(guide.is_held()).is_true()
+	assert_bool(guide.people.wait_in_view).is_true()
+	slice.flow.restore(7, [], &"Start")
+	level.place_player_at(&"Mentor", Vector3(0.0, 0.0, -1.0))
+	await runner.simulate_frames(5)
+	slice.dialogue.dialogue_finished.emit()
+	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.REACH)
+	assert_str(tr(slice.flow.current().objective)).is_not_equal("OBJ_PROLOGUE_CLIMB")
+	assert_bool(guide.is_held()).is_false()
+	level.place_player_at(&"Ending", Vector3(0.0, 0.0, -1.0))
+	await runner.simulate_frames(5)
+	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
+	assert_str(String(slice.flow.current().look_at)).is_equal("Plaza")
+	assert_bool(slice.is_finished()).is_false()
+	slice.dialogue.dialogue_finished.emit()
+	assert_bool(slice.is_finished()).is_true()
+
+
 ## The farewell: the Inca asks, Cusi stays whatever he answers, and the court sets off only
 ## then, down the street.
 func test_the_court_leaves_after_cusi_answers() -> void:

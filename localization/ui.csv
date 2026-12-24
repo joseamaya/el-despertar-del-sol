@@ -311,3 +311,7 @@ CHOICE_FATHER_PEOPLE,"Llévate a la gente, padre. Yo me quedo.","Take the people
 DLG_FATHER_FIRM,"Entonces te quedas solo, hijo.","Then you stay alone, my son."
 DLG_FATHER_PEOPLE,A ellos los cuidaré. A ti ya no puedo.,Them I will look after. You I no longer can.
 CTX_PROLOGUE,"Cusco, antes de Pachacútec","Cusco, before Pachacútec"
+OBJ_PROLOGUE_CLIMB,Sube con Vicaquirao por las terrazas,Climb the terraces with Vicaquirao
+DLG_CLIMB_1,Desde aquí se ve todo lo que tu padre deja.,From here you can see all that your father leaves.
+DLG_CLIMB_2,Y todo lo que nos toca cuidar.,And all that is ours to look after.
+DLG_CLIMB_3,Dormiremos en la ladera. Mañana sabremos si vienen.,We will sleep on the slope. Tomorrow we will know if they are coming.

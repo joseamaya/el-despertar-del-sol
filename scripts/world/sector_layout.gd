@@ -45,6 +45,9 @@ const EASING_REACH: float = 10.0
 ## Boundary walls where the ground falls away: (x0, z0, x1, z1) each.
 @export var boundary_walls: PackedVector4Array = PackedVector4Array()
 @export_range(0.5, 2.0, 0.05, "suffix:m") var boundary_height: float = 1.1
+## Joins the boundary walls of each square of this side in one mesh: a town with a hundred short
+## ones cost a draw call each, and another for its shadow. 0: one mesh each.
+@export_range(0.0, 100.0, 5.0, "suffix:m") var boundary_chunk: float = 0.0
 ## Points of interest, all (x, z).
 @export var start: Vector2 = Vector2.ZERO
 ## Whether the sector has the huaca and the family's llamas (F8 task 11: the prologue and
