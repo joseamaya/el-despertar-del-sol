@@ -76,7 +76,10 @@ func stretch() -> String:
 	var at: Vector3 = level.player.global_position
 	var stretches: Dictionary = _stretches()
 	for marker: StringName in stretches.keys():
-		var d: float = level.marker_position(marker).distance_to(at)
+		var node := level.sector.get_node_or_null(NodePath(marker)) as Marker3D
+		if node == null:  # the prologue has no huaca nor fights
+			continue
+		var d: float = node.global_position.distance_to(at)
 		if d < best_d:
 			best_d = d
 			best = stretches[marker]
