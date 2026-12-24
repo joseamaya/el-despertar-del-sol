@@ -1,8 +1,10 @@
 extends GdUnitTestSuite
-## The hills on the sides of the missions and the prologue (F15): the corridor keeps its
+## The hills on the sides of the missions, the prologue and Carmenca (F15): the corridor keeps its
 ## shape, the bank at their foot always stops Cusi, and he cannot walk off any end of a level.
 
-const MISSIONS: Array[String] = ["provisiones", "presos", "disputa", "combate", "prologo"]
+const MISSIONS: Array[String] = [
+	"provisiones", "presos", "disputa", "combate", "prologo", "carmenca"
+]
 ## Rise over run Cusi cannot climb (45°), with some margin.
 const STEEP: float = 1.3
 ## Metres between one push against the edges and the next.
@@ -87,13 +89,40 @@ func test_cusi_cannot_leave_the_ayllu() -> void:
 	await _push_all_round("prologo")
 
 
+## Carmenca ends in a bank across the way, before the edge of the ground.
+func test_cusi_cannot_leave_carmenca() -> void:
+	await _push_all_round("carmenca", -152.0)
+
+
+## Where a side stands farther out, the terrace wall reaches it: no gap to slip through.
+func test_the_terrace_walls_reach_the_hills() -> void:
+	var layout: SectorLayout = _layout("carmenca")
+	assert_int(layout.terrace_steps().size()).is_greater(3)
+	for step: Vector3 in layout.terrace_steps():
+		for side: float in [-1.0, 1.0]:
+			var reach: float = layout.side_reach(side, step.x, step.z - step.y)
+			assert_float(layout.height_at(side * (reach + 0.2), step.x)).is_greater_equal(
+				step.z - 0.1
+			)
+
+
+## Up on the hills the ground does not jump at each terrace.
+func test_the_terrace_steps_fade_out_up_the_hills() -> void:
+	var layout: SectorLayout = _layout("carmenca")
+	for step: Vector3 in layout.terrace_steps():
+		var x: float = layout.corridor_half_width(step.x) + layout.hills.wander + 12.0
+		var jump: float = layout.height_at(x, step.x - 1.0) - layout.height_at(x, step.x)
+		assert_float(absf(jump)).is_less((step.z - step.y) * 0.6)
+
+
 func test_cusi_cannot_leave_the_spring() -> void:
 	await _push_all_round("susurpuquio")
 
 
 ## Runs the real player outwards from near every edge: he must stay on the sector, and no
 ## farther out than the foot of the hills.
-func _push_all_round(scene: String) -> void:
+## `top`: from where to push uphill, if not from the upper edge.
+func _push_all_round(scene: String, top: float = INF) -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/levels/%s.tscn" % scene)
 	var level := runner.find_child("SectorLevel") as SectorLevel
 	for i: int in 3:
@@ -105,7 +134,7 @@ func _push_all_round(scene: String) -> void:
 	var layout: SectorLayout = level.layout
 	var end: float = layout.size.y * 0.5
 	var wander: float = layout.hills.wander if layout.hills != null else 0.0
-	for t: Vector4 in _tries(layout):
+	for t: Vector4 in _tries(layout, top):
 		player.global_position = level.to_global_point(Vector2(t.x, t.y)) + Vector3.UP * 0.2
 		player.velocity = Vector3.ZERO
 		var way: Vector3 = level.sector.global_basis * Vector3(t.z, 0, t.w)
@@ -124,9 +153,9 @@ func _push_all_round(scene: String) -> void:
 
 
 ## Where to push from and which way: (x, z, way x, way z), along both sides and both ends.
-func _tries(layout: SectorLayout) -> Array[Vector4]:
+func _tries(layout: SectorLayout, highest: float) -> Array[Vector4]:
 	var tries: Array[Vector4] = []
-	var top: float = -layout.size.y * 0.5 + 12.0
+	var top: float = -layout.size.y * 0.5 + 12.0 if is_inf(highest) else highest
 	var low: float = layout.boundary_walls[0].y - 2.0
 	for z: int in range(int(top), int(low), STRIDE):
 		var half: float = layout.corridor_half_width(z) - 1.0

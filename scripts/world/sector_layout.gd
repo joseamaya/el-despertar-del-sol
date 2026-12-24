@@ -12,6 +12,8 @@ extends Resource
 const WALL_GRADE: float = 1.0
 ## A terrace step is short (1 m in the layouts). Longer steep segments are cliffs: no wall.
 const STEP_MAX_RUN: float = 1.5
+## Metres to each side over which the terrace steps even out up on the hills.
+const EASING_REACH: float = 10.0
 
 ## Size of the sector (x across, y along the slope), metres.
 @export var size: Vector2 = Vector2(240, 340)
@@ -146,6 +148,8 @@ const STEP_MAX_RUN: float = 1.5
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var facing_deg: float = 45.0
 
 # Sorted copies of profile and corridor, rebuilt when the source arrays change.
+var _easing_src: PackedVector2Array
+var _easing: Dictionary[float, float] = {}
 var _profile_src: PackedVector2Array
 var _profile_sorted: PackedVector2Array
 var _corridor_src: PackedVector2Array
@@ -206,7 +210,39 @@ func side_height(x: float, z: float, half: float) -> float:
 	if hills == null:
 		return side_rise(outside)
 	var to_end: float = size.y * 0.5 - absf(z)
-	return hills.height(outside, signf(x), z, to_end)
+	var rise: float = hills.height(outside, signf(x), z, to_end)
+	# The terraces are Cusi's side of the hill: up the slope their steps fade out.
+	var fade: float = smoothstep(hills.wander + 1.5, hills.wander + 7.0, outside)
+	return rise if fade <= 0.0 else rise + _step_easing(z) * fade
+
+
+## How far from the centre line the side `sgn` (-1 or 1) has risen `rise` metres at `z`.
+func side_reach(sgn: float, z: float, rise: float) -> float:
+	var half: float = corridor_half_width(z)
+	if hills == null:
+		return half + rise / side_grade
+	var out: float = 0.0
+	while out < hills.wander + 10.0 and hills.height(out, sgn, z) < rise:
+		out += 0.1
+	return half + out
+
+
+## From the profile with its terrace steps to the slope they average to, at `z`. 0 far from
+## any step.
+func _step_easing(z: float) -> float:
+	if _easing_src != profile:
+		_easing_src = profile.duplicate()
+		_easing.clear()
+	if not _easing.has(z):
+		var near: bool = false
+		for step: Vector3 in terrace_steps():
+			near = near or absf(step.x - z) < EASING_REACH * 2.0
+		var mean: float = 0.0
+		if near:
+			for k: int in range(-4, 5):
+				mean += profile_at(z + k * EASING_REACH * 0.25) / 9.0
+		_easing[z] = mean - profile_at(z) if near else 0.0
+	return _easing[z]
 
 
 ## Height of the side above the profile, `outside` metres beyond the corridor edge.

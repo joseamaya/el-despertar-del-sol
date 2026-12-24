@@ -66,4 +66,25 @@ los dos extremos llegan hasta el pie de la ladera.
 - **Bordes:** la prueba que empuja a Cusi contra todos los bordes incluye ahora el prólogo.
 - **Rendimiento:** 92 · 97 · 95 FPS, frente a 93 · 97 · 99 de la build anterior; 0,54 M de primitivas frente a 0,49 M.
 - **`mision_esbozo`** usa el mismo terreno, así que también cambia.
-- **Siguen rectas** las del Carmenca y los costados de Susurpuquio.
+
+## El Carmenca (2026-12-24)
+
+También a petición del desarrollador. Su ajuste es `resources/hills/carmenca.tres`. El camino, las casas, las
+peleas y los andenes de la zona jugable no se mueven.
+
+![Antes y ahora](../img/f15/laderas-carmenca.jpg)
+
+- **Andenes:** cada muro llega hasta el pie de la ladera de su lado (`SectorLayout.side_reach`). Ladera arriba,
+  los escalones del terreno se van suavizando; al pie todavía se notan un poco.
+- **Bordes:** hay pruebas nuevas que empujan a Cusi contra todos los bordes y comprueban que los muros de los
+  andenes no dejan huecos.
+- **Rendimiento**, build nueva frente a la anterior, pasadas alternadas (media / 1 % peor):
+
+| Medida | Ahora | Antes |
+| --- | --- | --- |
+| Camino entero | 91/54 · 94/69 | 89/31 · 92/64 |
+| Pelea del paso | 75/48 · 86/41 | 78/44 · 87/51 |
+
+  La media queda igual, dentro de lo que varía de una pasada a otra. Los peores momentos del paso siguen por
+  debajo de 60, como antes.
+- **Siguen rectos** los costados de Susurpuquio.

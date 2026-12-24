@@ -10,7 +10,7 @@ build exportada a 60 FPS en el equipo de referencia.»
 | Parte | Evidencia | Estado |
 | --- | --- | --- |
 | Viento, suelo, cielo, plantas y aire | La muestra (#205), que aprobaste para extender, y los demás niveles (#206) | Hecho |
-| Laderas | Las misiones (#207) y el prólogo, sin cortes rectos. El Carmenca y los costados de Susurpuquio las conservan rectas | Hecho en parte: tú decides si basta |
+| Laderas | Las misiones (#207), el prólogo y el Carmenca, sin cortes rectos. Los costados de Susurpuquio las conservan rectas | Hecho en parte: tú decides si basta |
 | Luz | Carmenca (F12), centro (F13) y los otros seis, elegidas por ti (#211) | Hecho |
 | Sonido | Viento, agua, fuego y aves por lugar (#208). El pueblo no tiene murmullo de gente: no se halló grabación libre | Hecho, sin tu oído |
 | A 60 FPS en el equipo de referencia | Ver «Rendimiento» | Cumplido de media: entre 67 y 107 FPS. En los peores momentos, el Carmenca, su paso y la pelea de Combate bajan de 60 |
@@ -99,7 +99,7 @@ Build de Linux, 3D al 83 %, equipo de referencia. Detalle en `../rendimiento/202
 - **La `0.5-paisaje` publicada tiene los lanceros sin daño,** y no lleva los sonidos ni las luces nuevas.
   Conviene una versión nueva antes de la prueba de la demo. El video promocional muestra la
   `0.4`.
-- **Laderas rectas** en el Carmenca y los costados de Susurpuquio.
+- **Laderas rectas** en los costados de Susurpuquio.
 - **Sin sonido:** el murmullo del pueblo y las llamas.
 - **Detalles del ambiente:** la sombra de las nubes no oscurece a los personajes ni las casas, y solo Cusi
   levanta polvo.
