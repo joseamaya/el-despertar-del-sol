@@ -19,6 +19,10 @@ extends Resource
 @export_range(100.0, 4000.0, 10.0, "suffix:m") var hills_start: float = 1300.0
 @export_range(0.0, 1.0, 0.01) var hills_grade: float = 0.22
 @export_range(0.0, 1500.0, 10.0, "suffix:m") var hills_max: float = 380.0
+## How much the hills rise and fall along the horizon (share of their height) and how far
+## apart the rises are (F15). 0: all as high, a straight horizon that looks like a wall.
+@export_range(0.0, 0.6, 0.01) var hills_wave: float = 0.4
+@export_range(200.0, 3000.0, 10.0, "suffix:m") var hills_wave_length: float = 1000.0
 ## Size of the field plots in the valley floor.
 @export_range(10.0, 400.0, 1.0, "suffix:m") var plot: float = 80.0
 
@@ -63,5 +67,14 @@ extends Resource
 func valley_at(x: float, z: float) -> float:
 	var r: float = Vector2(x, z).distance_to(town_centre)
 	var hills: float = clampf((r - hills_start) * hills_grade, 0.0, hills_max)
+	hills *= 1.0 + hills_wave * _wave(x, z)
 	var ripple: float = sin(x * 0.004 + seed) * cos(z * 0.0035) * 12.0
 	return floor_height + hills + ripple * smoothstep(hills_start * 0.5, hills_start, r)
+
+
+## Rises and dips from about -0.35 to 1: mostly up, so the apus keep ground under them.
+func _wave(x: float, z: float) -> float:
+	var k: float = TAU / hills_wave_length
+	var broad: float = sin(x * k + seed) * sin(z * k * 0.8 + seed * 2.3)
+	var fine: float = sin(x * k * 2.7 + z * k * 1.9 + seed * 0.7)
+	return (broad * 0.7 + fine * 0.3) * 0.675 + 0.325
