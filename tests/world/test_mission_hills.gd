@@ -1,10 +1,8 @@
 extends GdUnitTestSuite
-## The hills on the sides of the missions, the prologue and Carmenca (F15): the corridor keeps its
+## The hills on the sides of the missions and Carmenca (F15): the corridor keeps its
 ## shape, the bank at their foot always stops Cusi, and he cannot walk off any end of a level.
 
-const MISSIONS: Array[String] = [
-	"provisiones", "presos", "disputa", "combate", "prologo", "carmenca"
-]
+const MISSIONS: Array[String] = ["provisiones", "presos", "disputa", "combate", "carmenca"]
 ## Rise over run Cusi cannot climb (45°), with some margin.
 const STEEP: float = 1.3
 ## Metres between one push against the edges and the next.
@@ -85,8 +83,9 @@ func test_cusi_cannot_leave_the_slope() -> void:
 	await _push_all_round("mision_combate")
 
 
-func test_cusi_cannot_leave_the_ayllu() -> void:
-	await _push_all_round("prologo")
+## The prologue's street has no hills: low walls and, across its roads, limits.
+func test_cusi_cannot_leave_the_street_of_the_prologue() -> void:
+	await _push_all_round("prologo", -76.0, 80.0)
 
 
 ## Carmenca ends in a bank across the way, before the edge of the ground.
@@ -122,7 +121,8 @@ func test_cusi_cannot_leave_the_spring() -> void:
 ## Runs the real player outwards from near every edge: he must stay on the sector, and no
 ## farther out than the foot of the hills.
 ## `top`: from where to push uphill, if not from the upper edge.
-func _push_all_round(scene: String, top: float = INF) -> void:
+## `edge`: how far along the sector he may get, if less than its end.
+func _push_all_round(scene: String, top: float = INF, edge: float = INF) -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/levels/%s.tscn" % scene)
 	var level := runner.find_child("SectorLevel") as SectorLevel
 	for i: int in 3:
@@ -132,7 +132,7 @@ func _push_all_round(scene: String, top: float = INF) -> void:
 	)
 	player.set_physics_process(false)
 	var layout: SectorLayout = level.layout
-	var end: float = layout.size.y * 0.5
+	var end: float = minf(layout.size.y * 0.5, edge)
 	var wander: float = layout.hills.wander if layout.hills != null else 0.0
 	for t: Vector4 in _tries(layout, top):
 		player.global_position = level.to_global_point(Vector2(t.x, t.y)) + Vector3.UP * 0.2

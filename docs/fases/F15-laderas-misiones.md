@@ -57,6 +57,8 @@ programas,** en distinta medida.
 
 ## El prólogo, después (2026-12-24)
 
+> Sustituido el mismo día: el prólogo está dentro del Cusco y ya no lleva laderas (`F15-prologo-en-el-cusco.md`).
+
 El desarrollador pidió las mismas laderas para el prólogo. Llevan su propio ajuste, `resources/hills/ayllu.tres`,
 y el nivel es más ancho a los lados para que quepan. El camino, las casas y la gente no se mueven; los muros de
 los dos extremos llegan hasta el pie de la ladera.

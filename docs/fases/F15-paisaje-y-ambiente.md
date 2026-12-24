@@ -10,7 +10,7 @@ build exportada a 60 FPS en el equipo de referencia.»
 | Parte | Evidencia | Estado |
 | --- | --- | --- |
 | Viento, suelo, cielo, plantas y aire | La muestra (#205), que aprobaste para extender, y los demás niveles (#206) | Hecho |
-| Laderas | Las misiones (#207), el prólogo y el Carmenca, sin cortes rectos. Los costados de Susurpuquio las conservan rectas | Hecho en parte: tú decides si basta |
+| Laderas | Las misiones (#207) y el Carmenca, sin cortes rectos; el prólogo, rodeado de casas (`F15-prologo-en-el-cusco.md`). Los costados de Susurpuquio las conservan rectas | Hecho en parte: tú decides si basta |
 | Luz | Carmenca (F12), centro (F13) y los otros seis, elegidas por ti (#211) | Hecho |
 | Sonido | Viento, agua, fuego y aves por lugar (#208). El pueblo no tiene murmullo de gente: no se halló grabación libre | Hecho, sin tu oído |
 | A 60 FPS en el equipo de referencia | Ver «Rendimiento» | Cumplido de media: entre 67 y 107 FPS. En los peores momentos, el Carmenca, su paso y la pelea de Combate bajan de 60 |

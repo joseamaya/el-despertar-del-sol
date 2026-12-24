@@ -73,3 +73,24 @@ func test_the_people_on_the_way_speak() -> void:
 					break
 				await get_tree().physics_frame
 	assert_array(heard).contains([&"PROLOGUE_PEOPLE_ELDER", &"PROLOGUE_PEOPLE_WARRIOR"])
+
+
+## The street is in the Cusco (F15): houses all round it, clear of the roads that go on past
+## the walls, and no other city down in the valley, as the one seen from Carmenca.
+func test_the_street_is_inside_the_city() -> void:
+	var layout := load("res://resources/levels/prologo_layout.tres") as SectorLayout
+	var quarters: Dictionary[Vector2i, int] = {}
+	for h: Vector3 in layout.outskirts:
+		var at := Vector2(h.x, h.y)
+		quarters[Vector2i(signi(int(h.x)), signi(int(h.y)))] = 1
+		var label: String = "far house at (%.0f, %.0f)" % [h.x, h.y]
+		assert_float(layout.distance_to_path(at)).override_failure_message(label).is_greater(4.0)
+		var in_street: bool = absf(h.x) < 23.0 and h.y > -79.0 and h.y < 77.0
+		assert_bool(in_street).override_failure_message(label).is_false()
+	for x: int in [-1, 1]:
+		for z: int in [-1, 1]:
+			assert_bool(quarters.has(Vector2i(x, z))).is_true()
+	var far := load("res://resources/levels/prologo_backdrop.tres") as BackdropLayout
+	var hub := load("res://resources/levels/centro_backdrop.tres") as BackdropLayout
+	assert_int(far.houses).is_less_equal(hub.houses)
+	assert_float(far.floor_height).is_equal(hub.floor_height)
