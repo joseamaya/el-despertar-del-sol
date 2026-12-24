@@ -17,5 +17,5 @@ void fragment() {
 	ALPHA = tex.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.45;
 	ROUGHNESS = 0.5 + 0.25 * (1.0 - tex.b);
-	SPECULAR = 0.35;
+	SPECULAR = 0.15;
 }

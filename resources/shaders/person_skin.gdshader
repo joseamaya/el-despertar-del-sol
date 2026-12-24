@@ -22,8 +22,9 @@ void fragment() {
 		float side = abs(abs(COLOR.b - 0.52) - 0.03);
 		float lines = smoothstep(0.017, 0.012, side) * smoothstep(0.065, 0.055, abs(COLOR.g - 0.27));
 		ALBEDO = mix(ALBEDO, cheeks.rgb, lines * cheeks.a * 0.85);
-		ROUGHNESS = 0.58;
-		SPECULAR = 0.35;
+		// Hardly any shine: against a low sun it breaks into sparks along the edges.
+		ROUGHNESS = 0.75;
+		SPECULAR = 0.12;
 		// Light goes a little way into skin and comes out red.
 		BACKLIGHT = tone * vec3(0.22, 0.06, 0.03);
 	} else {

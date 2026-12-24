@@ -26,7 +26,7 @@ const CHEEKS: StringName = &"paint_cheek"
 ## Colour of a part whose dye is not in the look: impossible to miss.
 const MISSING: Color = Color.MAGENTA
 ## The simpler meshes made on import merge the woven figures: they wait until those are small.
-const LOD_BIAS: float = 4.0
+const LOD_BIAS: float = 2.0
 ## How many dyes each shader takes.
 const DYES: Dictionary[String, int] = {NODE: 24, HAIR_NODE: 2}
 
@@ -63,7 +63,8 @@ static func apply(model: Node3D, clothes: PackedScene, look: GarmentLook) -> Mes
 		node.name = MESHES[part]
 		node.mesh = source.mesh
 		node.material_override = _material(source, node.name, clothes, look)
-		node.lod_bias = LOD_BIAS
+		if part == NODE:
+			node.lod_bias = LOD_BIAS
 		skeleton.add_child(node)
 		node.skin = source.skin
 		node.skeleton = node.get_path_to(skeleton)

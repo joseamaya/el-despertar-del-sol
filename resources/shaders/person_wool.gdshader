@@ -34,7 +34,7 @@ void fragment() {
 		NORMAL_MAP = vec3(cloth.rg, 1.0);
 		NORMAL_MAP_DEPTH = 0.9;
 		ROUGHNESS = 0.95;
-		SPECULAR = 0.15;
+		SPECULAR = 0.0;
 		// Loose fibre catches the light at the edges.
 		float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 		ALBEDO += base * rim * 0.35;

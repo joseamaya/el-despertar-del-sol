@@ -27,7 +27,18 @@ blender --background --factory-startup --python tools/blender/build_person.py --
 - Los colores siguen en `resources/characters/garments/*.tres`.
 
 ## Coste
-@@COSTE@@
+Equipo de referencia, 1080p, 3D al 83 %, `tools/scene_benchmark.gd`, dos pasadas alternadas de 5 s:
+
+| Nivel | FPS antes | FPS ahora | 1 % peor | Triángulos | Dibujos |
+| --- | --- | --- | --- | --- | --- |
+| Prólogo | 91 | 89 | 72 | 1,16 M | 203 |
+| Centro | 103 | 101 | 81 | 1,24 M | 230 |
+| Misión de combate | 129 | 126 | 95 | 0,54 M | 104 |
+
+El centro y la misión se midieron antes del último ajuste, que baja el detalle de piel y pelo a
+distancia (el prólogo pasó de 1,26 a 1,16 M). Una persona tiene entre 11 700 y 18 200 triángulos;
+el maniquí con la ropa anterior, 16 800. En la primera ejecución hubo un tirón al compilar los
+sombreadores nuevos. La build crece unos 30 MB, sobre todo por las texturas de piel.
 
 ## Defectos conocidos
 - Al sentarse, el borde delantero del unku queda algo rígido, sin caer sobre las rodillas.
