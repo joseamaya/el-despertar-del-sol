@@ -1,7 +1,8 @@
 # F15 · Paisaje y ambiente — backlog
 
 **Estado:** el desarrollador aprobó la muestra (tareas 1 a 5) y extenderla a los demás niveles
-(tarea 6), el 2026-12-23, y pidió la 7. El resto está sin aprobar.
+(tarea 6), el 2026-12-23, y pidió la 7. El 2026-12-24 pidió la 9 y aprobó sus siete sonidos. El resto
+está sin aprobar.
 
 - **Criterio de salida (GDD §15, `DECISIONS/0026`):** los niveles del Capítulo I con viento, suelo,
   cielo, plantas, aire, laderas, luz y sonido propios, en build exportada a 60 FPS en el equipo de
@@ -20,7 +21,7 @@
 | 6 | Extender lo aprobado a los demás niveles, con el maíz y la llama | Hecha, pendiente de tu revisión (`F15-ambiente-niveles.md`) |
 | 7 | Laderas de las misiones sin cortes rectos | Hecha, pendiente de tu revisión (`F15-laderas-misiones.md`) |
 | 8 | Luz propia de cada nivel, con versiones a elegir | Sin aprobar |
-| 9 | Sonidos por lugar: agua, aves, fuego, pueblo | Sin aprobar |
+| 9 | Sonidos por lugar: agua, aves y fuego (el pueblo, sin grabación libre adecuada) | Hecha, pendiente de tu revisión (`F15-sonidos-por-lugar.md`) |
 | 10 | Medir todos los niveles y cerrar con `phase-gate` | Sin aprobar |
 
 ## Decisiones que se te piden

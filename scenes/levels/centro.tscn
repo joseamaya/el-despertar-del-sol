@@ -30,6 +30,7 @@
 [ext_resource type="Resource" path="res://resources/tuning/huaca_piedra_guerra.tres" id="91_rite"]
 [ext_resource type="Script" path="res://scripts/chapter/hub_offering.gd" id="92_offering"]
 [ext_resource type="Resource" path="res://resources/ambience/centro.tres" id="82_ambience"]
+[ext_resource type="Resource" path="res://resources/audio/places/centro.tres" id="83_sounds"]
 
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
@@ -38,6 +39,7 @@
 layout = ExtResource("2_layout")
 palette = ExtResource("80_palette")
 ambience = ExtResource("82_ambience")
+sounds = ExtResource("83_sounds")
 backdrop = ExtResource("81_backdrop")
 
 [node name="SliceDirector" parent="."]

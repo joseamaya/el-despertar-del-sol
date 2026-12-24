@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_backdrop.tres" id="81_backdrop"]
 [ext_resource type="Resource" path="res://resources/ambience/prologo.tres" id="82_ambience"]
+[ext_resource type="Resource" path="res://resources/audio/places/prologo.tres" id="83_sounds"]
 
 [node name="Prologo" instance=ExtResource("1_carmenca")]
 
@@ -15,6 +16,7 @@
 layout = ExtResource("2_layout")
 palette = ExtResource("80_palette")
 ambience = ExtResource("82_ambience")
+sounds = ExtResource("83_sounds")
 backdrop = ExtResource("81_backdrop")
 
 [node name="SliceDirector" parent="."]

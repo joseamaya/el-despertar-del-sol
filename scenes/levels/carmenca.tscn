@@ -57,6 +57,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/chanca_lancer.tscn" id="55_lancer"]
 [ext_resource type="Script" path="res://scripts/core/scene_warmup.gd" id="70_warmup"]
 [ext_resource type="Resource" path="res://resources/ambience/carmenca.tres" id="82_ambience"]
+[ext_resource type="Resource" path="res://resources/audio/places/carmenca.tres" id="83_sounds"]
 
 [node name="Carmenca" type="Node3D" unique_id=1002510060]
 
@@ -65,6 +66,7 @@ script = ExtResource("1_qfxwa")
 layout = ExtResource("2_kauwi")
 palette = ExtResource("3_coolg")
 ambience = ExtResource("82_ambience")
+sounds = ExtResource("83_sounds")
 backdrop = ExtResource("4_kauwi")
 player = NodePath("../Player")
 camera_rig = NodePath("../CameraRig")

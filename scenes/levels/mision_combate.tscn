@@ -10,12 +10,14 @@
 [ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="93_model"]
 [ext_resource type="Resource" path="res://resources/style/palette_manana.tres" id="80_palette"]
 [ext_resource type="Resource" path="res://resources/ambience/combate.tres" id="82_ambience"]
+[ext_resource type="Resource" path="res://resources/audio/places/combate.tres" id="83_sounds"]
 
 [node name="MisionCombate" instance=ExtResource("1_carmenca")]
 
 [node name="SectorLevel" parent="."]
 palette = ExtResource("80_palette")
 ambience = ExtResource("82_ambience")
+sounds = ExtResource("83_sounds")
 layout = ExtResource("2_layout")
 
 [node name="SliceDirector" parent="."]

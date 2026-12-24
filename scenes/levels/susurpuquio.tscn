@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/ui/credits_roll.gd" id="13_credits"]
 [ext_resource type="Resource" path="res://resources/ui/credits_capitulo_1.tres" id="14_credits"]
 [ext_resource type="Resource" path="res://resources/ambience/susurpuquio.tres" id="82_ambience"]
+[ext_resource type="Resource" path="res://resources/audio/places/susurpuquio.tres" id="83_sounds"]
 
 [node name="Susurpuquio" instance=ExtResource("1_carmenca")]
 
@@ -22,6 +23,7 @@
 layout = ExtResource("2_layout")
 palette = ExtResource("3_palette")
 ambience = ExtResource("82_ambience")
+sounds = ExtResource("83_sounds")
 backdrop = ExtResource("4_backdrop")
 
 [node name="SliceDirector" parent="." node_paths=PackedStringArray("vision")]
