@@ -214,6 +214,13 @@ def roof(bm, rand, house: House, material: int, ceiling_material: int) -> None:
         f.normal_update()
         if f.normal.z > 0.0:
             f.normal_flip()
+    # A fin inside the ridge: the sun got in between the roll and the thatch, and drew a bright
+    # line across the house's shadow (F15 task 8).
+    x, low, high = hx + OVERHANG - 0.05, ridge - 0.1, ridge + THATCH + 0.12
+    fin = [(-x, low), (x, low), (x, high), (-x, high)]
+    for pts in (fin, fin[::-1]):
+        f = bm.faces.new([bm.verts.new(Vector((a, 0.0, z))) for a, z in pts])
+        f.material_index = material
     # A ceiling under the thatch, or the sky shows through the door.
     ceiling = [Vector((x, y, house.wall_top)) for x, y in [(-hx, -hy), (-hx, hy), (hx, hy), (hx, -hy)]]
     bm.faces.new([bm.verts.new(p) for p in ceiling]).material_index = ceiling_material
