@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="SectorLayout" format=3]
 
 [ext_resource type="Script" path="res://scripts/world/sector_layout.gd" id="1_layout"]
+[ext_resource type="Resource" path="res://resources/hills/pueblo.tres" id="2_hills"]
 
 [resource]
 script = ExtResource("1_layout")
@@ -8,6 +9,7 @@ target_art = true
 size = Vector2(140, 140)
 has_huaca = false
 has_llamas = true
+hills = ExtResource("2_hills")
 side_max_rise = 3.0
 side_far_grade = 0.15
 side_cell = 6.0
@@ -15,7 +17,7 @@ profile = PackedVector2Array(70, -1, 60, 0, 30, 1.2, 10, 2, -10, 2.6, -30, 4, -5
 corridor = PackedVector2Array(70, 52, 20, 52, -40, 50, -60, 30, -66, 14, -70, -10)
 path = PackedVector2Array(0, 64, 2, 46, 0, 26, 0, 12, 1, 0, 3, -12, 6, -28, 8, -44, 7, -58, 6, -66)
 path_width = 3.0
-boundary_walls = PackedVector4Array(-30, 67.5, 30, 67.5, -44, -30, -24, -30, -44, -14, -24, -14, -44, -30, -44, -14, -24, -30, -24, -24, -24, -20, -24, -14)
+boundary_walls = PackedVector4Array(-54.5, 67.5, 52.9, 67.5, -55.9, 67.5, -54.5, 67.5, 52.9, 67.5, 54.2, 67.5, -44, -30, -24, -30, -44, -14, -24, -14, -44, -30, -44, -14, -24, -30, -24, -24, -24, -20, -24, -14)
 boundary_height = 0.75
 gate_posts = PackedVector3Array(-24, -24.35, 90, -24, -19.65, 90)
 start = Vector2(0, 64)

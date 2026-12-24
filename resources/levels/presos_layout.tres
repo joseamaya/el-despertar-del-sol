@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="SectorLayout" format=3]
 
 [ext_resource type="Script" path="res://scripts/world/sector_layout.gd" id="1_layout"]
+[ext_resource type="Resource" path="res://resources/hills/quebrada.tres" id="2_hills"]
 
 [resource]
 script = ExtResource("1_layout")
@@ -8,13 +9,14 @@ target_art = true
 size = Vector2(80, 270)
 has_huaca = false
 has_llamas = false
+hills = ExtResource("2_hills")
 side_max_rise = 22.0
 side_far_grade = 0.2
 side_cell = 6.0
 profile = PackedVector2Array(140, -4, 130, 0, 80, 3, 30, 6, -20, 10, -45, 13, -55, 15, -62, 15, -75, 11, -118, 11, -128, 16, -140, 26)
 corridor = PackedVector2Array(140, 16, 80, 14, -40, 12, -60, 14, -80, 20, -120, 20, -140, 12)
 path = PackedVector2Array(2, 128, 3, 100, 1, 70, 3, 40, 2, 10, 4, -20, 3, -45, 2, -58, 0, -75, 0, -95, -1, -104)
-boundary_walls = PackedVector4Array(-25, 133, 25, 133)
+boundary_walls = PackedVector4Array(-17.6, 133, 14.9, 133, -19.0, 133, -17.6, 133, 14.9, 133, 16.3, 133)
 boundary_height = 0.75
 start = Vector2(2, 128)
 mentor = Vector2(5, 126)

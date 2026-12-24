@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="SectorLayout" format=3]
 
 [ext_resource type="Script" path="res://scripts/world/sector_layout.gd" id="1_layout"]
+[ext_resource type="Resource" path="res://resources/hills/valle.tres" id="2_hills"]
 
 [resource]
 script = ExtResource("1_layout")
@@ -8,13 +9,14 @@ target_art = true
 size = Vector2(160, 220)
 has_huaca = false
 has_llamas = false
+hills = ExtResource("2_hills")
 side_max_rise = 8.0
 side_far_grade = 0.15
 side_cell = 8.0
 profile = PackedVector2Array(110, -2, 100, 0, 46, 0.8, 20, 2, 0, 3.5, -16, 5, -40, 8, -58, 11, -86, 14, -98, 17, -104, 20, -110, 25)
 corridor = PackedVector2Array(110, 58, 46, 52, 0, 44, -40, 32, -60, 24, -86, 18, -110, 10)
 path = PackedVector2Array(6, 104, 4, 88, 0, 72, 0, 52, 2, 30, -2, 8, 1, -10, 0, -22, -4, -40, 0, -60, 2, -86, 0, -98)
-boundary_walls = PackedVector4Array(-40, 107.5, 40, 107.5)
+boundary_walls = PackedVector4Array(-60.2, 107.5, 61.4, 107.5, -61.6, 107.5, -60.2, 107.5, 61.4, 107.5, 62.8, 107.5)
 boundary_height = 0.75
 start = Vector2(6, 104)
 mentor = Vector2(9, 103)

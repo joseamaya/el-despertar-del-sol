@@ -64,8 +64,7 @@ class HeightGrid:
 					# Slower, but the stream beds are cut into the ground (F9).
 					data[iz * width + ix] = layout.height_at(origin.x + ix, z)
 					continue
-				var outside: float = absf(origin.x + ix) - half
-				data[iz * width + ix] = base + layout.side_rise(outside)
+				data[iz * width + ix] = base + layout.side_height(origin.x + ix, z, half)
 
 	func at(x: float, z: float) -> float:
 		var fx: float = clampf(x - origin.x, 0.0, width - 1.0)
