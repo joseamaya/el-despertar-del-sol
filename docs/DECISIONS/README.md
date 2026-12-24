@@ -33,3 +33,4 @@ que la cite.
 | 0025 | La demo del Capítulo I se abre a todos | Aceptada |
 | 0026 | Paisaje y ambiente, antes de la prueba de la demo | Aceptada |
 | 0027 | Escenario con materiales y relieve | Aceptada |
+| 0028 | Personajes con cuerpo, tela y piel realistas | Aceptada, pendiente de jugarla |

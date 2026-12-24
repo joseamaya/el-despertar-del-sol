@@ -1,27 +1,47 @@
 class_name CharacterGarments
 extends RefCounted
-## Hangs skinned clothes modelled in Blender (F12 task 3) from a UAL mannequin's skeleton.
-## The clothes' .glb carries the UAL1 armature (imported with the same bone map), so its
-## skin binds name the mannequin's bones and the 43 animations move the clothes too. All
-## the clothes go in one surface, coloured per vertex from a GarmentLook: one draw call.
+## Turns a UAL mannequin into a person made in Blender (docs/fases/F15-personajes.md): their
+## own skin, clothes and hair hang from its skeleton and the mannequin's mesh is hidden. The
+## person's .glb carries the UAL1 armature (imported with the same bone map), so its skin
+## binds name the mannequin's bones and all the animations move them. Three meshes, each of
+## one surface: skin, clothes and hair; the GarmentLook gives them their colours.
 
 const SKELETON: String = "GeneralSkeleton"
 const BODY: String = "Mannequin"
+## The clothes' node; those of the skin and the hair.
 const NODE: String = "Garments"
+const SKIN_NODE: String = "Skin"
+const HAIR_NODE: String = "Hair"
 const SHAPER: String = "TrunkShaper"
-## Material of the face that takes the look's skin colour.
-const SKIN: String = "skin"
-## Colour of a surface whose material is not in the look: impossible to miss.
+## The meshes in a person's .glb, and the node each one becomes.
+const MESHES: Dictionary[String, String] = {
+	"Body": SKIN_NODE,
+	"Garments": NODE,
+	"Hair": HAIR_NODE,
+}
+## The dye of the band painted across the eyes, for those who wear it.
+const PAINT: StringName = &"paint_band"
+## And that of the lines on their cheeks.
+const CHEEKS: StringName = &"paint_cheek"
+## Colour of a part whose dye is not in the look: impossible to miss.
 const MISSING: Color = Color.MAGENTA
+## The simpler meshes made on import merge the woven figures: they wait until those are small.
+const LOD_BIAS: float = 4.0
+## How many dyes each shader takes.
+const DYES: Dictionary[String, int] = {NODE: 24, HAIR_NODE: 2}
 
-## Built once per clothes and look, shared by everyone who wears them (as CharacterOutfit).
-static var _meshes: Dictionary[String, ArrayMesh] = {}
-static var _skins: Dictionary[String, Skin] = {}
+const WOOL: Shader = preload("res://resources/shaders/person_wool.gdshader")
+const SKIN: Shader = preload("res://resources/shaders/person_skin.gdshader")
+const HAIR: Shader = preload("res://resources/shaders/person_hair.gdshader")
+const WEAVE: Texture2D = preload("res://assets/characters/people/weave.png")
+const LOCKS: Texture2D = preload("res://assets/characters/people/hair.png")
+
+## Built once per look (saved ones: their paths name them) and shared by all who wear it.
+static var _materials: Dictionary[String, ShaderMaterial] = {}
 
 
-## Dresses `model` with `clothes`; dressing again replaces them. Tints the body with the
-## look's skin and, if the look has a body, shapes its trunk. Returns the clothes'
-## MeshInstance3D.
+## Dresses `model` as the person in `clothes`; dressing again replaces them. If the look has a
+## body, shapes the trunk. Returns the clothes' MeshInstance3D.
 static func apply(model: Node3D, clothes: PackedScene, look: GarmentLook) -> MeshInstance3D:
 	var skeleton := model.find_child(SKELETON, true, false) as Skeleton3D
 	assert(skeleton != null, "CharacterGarments: no skeleton in %s." % model.name)
@@ -33,142 +53,80 @@ static func apply(model: Node3D, clothes: PackedScene, look: GarmentLook) -> Mes
 		skeleton.add_child(shaper)
 	var body := skeleton.find_child(BODY, false, false) as MeshInstance3D
 	if body != null:
-		var tint := _material()
-		tint.vertex_color_use_as_albedo = false
-		tint.albedo_color = look.skin
-		for s: int in body.mesh.get_surface_count():
-			body.set_surface_override_material(s, tint)
-	# Only saved resources are cached: their paths name them.
-	var key: String = "%s|%s" % [clothes.resource_path, look.resource_path]
-	var cached: bool = not clothes.resource_path.is_empty() and not look.resource_path.is_empty()
-	var mesh: ArrayMesh = _meshes.get(key) if cached else null
-	var skin: Skin = _skins.get(key) if cached else null
-	if mesh == null:
-		skin = Skin.new()
-		mesh = clothes_mesh(clothes, look, skin)
-		if cached:
-			_meshes[key] = mesh
-			_skins[key] = skin
-	var garments := MeshInstance3D.new()
-	garments.name = NODE
-	garments.mesh = mesh
-	garments.material_override = _material()
-	skeleton.add_child(garments)
-	garments.skin = skin
-	garments.skeleton = garments.get_path_to(skeleton)
+		body.visible = false
+	var root: Node = clothes.instantiate()
+	var garments: MeshInstance3D
+	for part: String in MESHES:
+		var source := root.find_child(part, true, false) as MeshInstance3D
+		assert(source != null, "%s has no %s." % [clothes.resource_path, part])
+		var node := MeshInstance3D.new()
+		node.name = MESHES[part]
+		node.mesh = source.mesh
+		node.material_override = _material(source, node.name, clothes, look)
+		node.lod_bias = LOD_BIAS
+		skeleton.add_child(node)
+		node.skin = source.skin
+		node.skeleton = node.get_path_to(skeleton)
+		if part == NODE:
+			garments = node
+	root.free()
 	return garments
 
 
-## Takes off clothes and trunk shaping put on by `apply`, if any.
+## Takes off what `apply` put on, if anything, and shows the mannequin again.
 static func undress(skeleton: Skeleton3D) -> void:
-	for old_name: String in [NODE, SHAPER]:
+	for old_name: String in MESHES.values() + [SHAPER]:
 		var old: Node = skeleton.get_node_or_null(old_name)
 		if old != null:
 			skeleton.remove_child(old)
 			old.queue_free()
+	var body := skeleton.find_child(BODY, false, false) as MeshInstance3D
+	if body != null:
+		body.visible = true
 
 
-## Every skinned surface of `clothes` in one mesh, coloured from `look`, with its bone
-## indices remapped onto `skin`, which gets one named bind per bone used.
-static func clothes_mesh(clothes: PackedScene, look: GarmentLook, skin: Skin) -> ArrayMesh:
-	var verts := PackedVector3Array()
-	var normals := PackedVector3Array()
-	var colors := PackedColorArray()
-	var bones := PackedInt32Array()
-	var weights := PackedFloat32Array()
-	var indices := PackedInt32Array()
-	var bind_of: Dictionary[StringName, int] = {}
-	var root: Node = clothes.instantiate()
-	for mi: MeshInstance3D in _skinned(root):
-		var remap: PackedInt32Array = _remap(mi, skin, bind_of)
-		for s: int in mi.mesh.get_surface_count():
-			var data: Array = mi.mesh.surface_get_arrays(s)
-			var color: Color = color_for(mi.mesh.surface_get_material(s), look)
-			var base: int = verts.size()
-			var own_verts: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
-			verts.append_array(own_verts)
-			normals.append_array(data[Mesh.ARRAY_NORMAL] as PackedVector3Array)
-			for i: int in own_verts.size():
-				colors.append(color)
-			var own_bones: PackedInt32Array = data[Mesh.ARRAY_BONES]
-			var own_weights: PackedFloat32Array = data[Mesh.ARRAY_WEIGHTS]
-			var stride: int = own_bones.size() / own_verts.size()
-			for i: int in own_verts.size():
-				for j: int in 4:
-					var at: int = i * stride + j
-					bones.append(remap[own_bones[at]] if j < stride else 0)
-					weights.append(own_weights[at] if j < stride else 0.0)
-			for i: int in data[Mesh.ARRAY_INDEX] as PackedInt32Array:
-				indices.append(base + i)
-	root.free()
-	var surface: Array = []
-	surface.resize(Mesh.ARRAY_MAX)
-	surface[Mesh.ARRAY_VERTEX] = verts
-	surface[Mesh.ARRAY_NORMAL] = normals
-	surface[Mesh.ARRAY_COLOR] = colors
-	surface[Mesh.ARRAY_BONES] = bones
-	surface[Mesh.ARRAY_WEIGHTS] = weights
-	surface[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, surface)
-	return mesh
+## The names of the dyes of a mesh of a person's .glb, in the order its vertices count them.
+static func dyes_of(source: MeshInstance3D) -> PackedStringArray:
+	var extras: Dictionary = source.get_meta(&"extras", {})
+	return String(extras.get("dyes", "")).split(",", false)
 
 
-## The look's colour for a material, or MISSING. A material named SKIN (the face) takes
-## the look's skin, so face and body always match.
-static func color_for(material: Material, look: GarmentLook) -> Color:
-	if material == null:
-		return MISSING
-	if material.resource_name == SKIN:
-		return look.skin
-	return look.colors.get(StringName(material.resource_name), MISSING)
-
-
-## Material names of `clothes` that the look does not colour (empty when they match).
-static func unknown_materials(clothes: PackedScene, look: GarmentLook) -> PackedStringArray:
-	var out := PackedStringArray()
-	var root: Node = clothes.instantiate()
-	for mi: MeshInstance3D in _skinned(root):
-		for s: int in mi.mesh.get_surface_count():
-			var material: Material = mi.mesh.surface_get_material(s)
-			if color_for(material, look) == MISSING:
-				var label: String = material.resource_name if material != null else "<none>"
-				if not out.has(label):
-					out.append(label)
-	root.free()
+## The look's colours for `names`, MISSING where it has none, filled up to `count`.
+static func colours_for(
+	names: PackedStringArray, look: GarmentLook, count: int
+) -> PackedColorArray:
+	assert(names.size() <= count, "More dyes than the shader takes.")
+	var out := PackedColorArray()
+	for dye: String in names:
+		out.append(look.colors.get(StringName(dye), MISSING) as Color)
+	while out.size() < count:
+		out.append(MISSING)
 	return out
 
 
-## Source bind index → index in `skin`, adding a named bind for each bone not yet there.
-static func _remap(
-	mi: MeshInstance3D, skin: Skin, bind_of: Dictionary[StringName, int]
-) -> PackedInt32Array:
-	var remap := PackedInt32Array()
-	var source := mi.get_node_or_null(mi.skeleton) as Skeleton3D
-	for i: int in mi.skin.get_bind_count():
-		var bone_name: StringName = mi.skin.get_bind_name(i)
-		if bone_name == &"" and source != null:
-			bone_name = source.get_bone_name(mi.skin.get_bind_bone(i))
-		if not bind_of.has(bone_name):
-			bind_of[bone_name] = skin.get_bind_count()
-			skin.add_named_bind(String(bone_name), mi.skin.get_bind_pose(i))
-		remap.append(bind_of[bone_name])
-	return remap
-
-
-static func _skinned(root: Node) -> Array[MeshInstance3D]:
-	var out: Array[MeshInstance3D] = []
-	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
-		var mi := node as MeshInstance3D
-		if mi.mesh != null and mi.skin != null:
-			out.append(mi)
+static func _material(
+	source: MeshInstance3D, node: String, clothes: PackedScene, look: GarmentLook
+) -> ShaderMaterial:
+	var key: String = "%s|%s|%s" % [clothes.resource_path, look.resource_path, node]
+	var saved: bool = not clothes.resource_path.is_empty() and not look.resource_path.is_empty()
+	if saved and _materials.has(key):
+		return _materials[key]
+	var out := ShaderMaterial.new()
+	match node:
+		SKIN_NODE:
+			out.shader = SKIN
+			out.set_shader_parameter(&"detail", look.skin_texture)
+			out.set_shader_parameter(&"tone", look.skin)
+			out.set_shader_parameter(&"paint", look.colors.get(PAINT, Color.TRANSPARENT))
+			out.set_shader_parameter(&"cheeks", look.colors.get(CHEEKS, Color.TRANSPARENT))
+		HAIR_NODE:
+			out.shader = HAIR
+			out.set_shader_parameter(&"locks", LOCKS)
+		_:
+			out.shader = WOOL
+			out.set_shader_parameter(&"weave", WEAVE)
+	if DYES.has(node):
+		out.set_shader_parameter(&"dyes", colours_for(dyes_of(source), look, DYES[node]))
+	if saved:
+		_materials[key] = out
 	return out
-
-
-static func _material() -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	mat.roughness = 1.0
-	mat.metallic_specular = 0.2
-	return mat

@@ -23,6 +23,7 @@ está sin aprobar.
 | 8 | Luz propia de cada nivel, con versiones a elegir | Hecha, elegida el 2026-12-24 (`F15-luz-por-nivel.md`) |
 | 9 | Sonidos por lugar: agua, aves y fuego (el pueblo, sin grabación libre adecuada) | Hecha, pendiente de tu revisión (`F15-sonidos-por-lugar.md`) |
 | 11 | Realismo del escenario: humo, materiales, cerros, apus, hierba y nubes (pedida el 2026-12-24) | Hecha, pendiente de tu revisión (`F15-realismo.md`) |
+| 12 | Realismo de los personajes: cuerpos, tela, pelo y piel (pedida el 2026-12-24) | Hecha, pendiente de tu revisión (`F15-personajes.md`) |
 | 10 | Medir todos los niveles y cerrar con `phase-gate` | Medido; cierre pendiente de tu confirmación (`F15-paisaje-y-ambiente.md`) |
 
 ## Decisiones que se te piden
