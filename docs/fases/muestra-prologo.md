@@ -87,6 +87,9 @@ Piezas nuevas: `KitRoundHouse` (casa redonda), `SectorWetland` (barro, agua y to
 | Explanada llena | 77–130 FPS, 0,88 M, 246 llamadas | 104–121 FPS, 1,00 M, 173 llamadas |
 | Alto de la subida | — | 105–162 FPS, 0,82 M, 135 llamadas |
 | Inicio de Carmenca | 102 FPS, 0,85 M, 132 llamadas | 111 FPS, 0,86 M, 132 llamadas |
+La tabla se midió con la luz de amanecer. Con la de atardecer, cinco parejas alternadas en la explanada llena dan la
+misma mediana: 111 FPS frente a 110.
+
 
 ## No verificado
 
