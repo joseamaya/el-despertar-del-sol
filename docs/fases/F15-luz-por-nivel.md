@@ -32,6 +32,11 @@ la sombra de las casas. La cumbrera ya está cerrada por dentro (`tools/blender/
 - **Visión de Susurpuquio:** la figura y el agua destacan igual que antes, y se ven los fuegos chancas.
 - **Combate y Presos:** guerreros y lanceros puestos en el camino se distinguen del suelo y del ichu.
 
+- **Build exportada (Linux, 6 s, 3D a 0,833, sin combate), FPS medios · 1 % más lento:** prólogo 135 · 94,
+  provisiones 132 · 90, presos 145 · 92, disputa 158 · 111, combate 142 · 94, Susurpuquio 148 · 88.
+  Con el equipo cargado por otros programas hubo pasadas peores, y tres salieron en 0 FPS, una de ellas
+  con la luz anterior; repetidas, no volvieron. La causa de esos ceros no está confirmada.
+
 ## Falta
 - Jugar las peleas y la visión con esta luz.
 - La medición completa de la build exportada, con los sonidos (tarea 10).
