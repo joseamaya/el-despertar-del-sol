@@ -1,18 +1,20 @@
 [gd_resource type="Resource" script_class="SectorLayout" format=3]
 
 [ext_resource type="Script" path="res://scripts/world/sector_layout.gd" id="1_layout"]
+[ext_resource type="Resource" path="res://resources/hills/ayllu.tres" id="2_hills"]
 
 [resource]
 script = ExtResource("1_layout")
 target_art = true
 has_huaca = false
 has_llamas = false
-size = Vector2(80, 170)
+size = Vector2(140, 170)
+hills = ExtResource("2_hills")
+side_cell = 6.0
 profile = PackedVector2Array(-85, 4, 85, 0)
 corridor = PackedVector2Array(-85, 20, 85, 20)
-side_max_rise = 6.0
 path = PackedVector2Array(0, 75, 0, -75)
-boundary_walls = PackedVector4Array(-20, 77, 20, 77, -20, -79, 20, -79)
+boundary_walls = PackedVector4Array(-20.9, 77, 22.4, 77, -22, 77, -20.9, 77, 22.4, 77, 23.6, 77, -23.3, -79, 21.8, -79, -24.4, -79, -23.3, -79, 21.8, -79, 23, -79)
 path_width = 3.0
 start = Vector2(0, 72)
 mentor = Vector2(3, -62)

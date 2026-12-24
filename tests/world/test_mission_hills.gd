@@ -1,8 +1,8 @@
 extends GdUnitTestSuite
-## The hills on the sides of the missions (F15 task 7): the corridor keeps its shape, the bank
-## at their foot always stops Cusi, and he cannot walk off any end of a level.
+## The hills on the sides of the missions and the prologue (F15): the corridor keeps its
+## shape, the bank at their foot always stops Cusi, and he cannot walk off any end of a level.
 
-const MISSIONS: Array[String] = ["provisiones", "presos", "disputa", "combate"]
+const MISSIONS: Array[String] = ["provisiones", "presos", "disputa", "combate", "prologo"]
 ## Rise over run Cusi cannot climb (45°), with some margin.
 const STEEP: float = 1.3
 ## Metres between one push against the edges and the next.
@@ -81,6 +81,10 @@ func test_cusi_cannot_leave_the_town() -> void:
 
 func test_cusi_cannot_leave_the_slope() -> void:
 	await _push_all_round("mision_combate")
+
+
+func test_cusi_cannot_leave_the_ayllu() -> void:
+	await _push_all_round("prologo")
 
 
 func test_cusi_cannot_leave_the_spring() -> void:

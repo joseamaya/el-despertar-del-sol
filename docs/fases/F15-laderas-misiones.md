@@ -54,3 +54,16 @@ programas,** en distinta medida.
 - La sensación al jugar y la build de Windows.
 - Si los enemigos aprovechan bien los entrantes nuevos al pie de las laderas.
 - Los costados de Susurpuquio siguen rectos: son bajos y de noche casi no se ven.
+
+## El prólogo, después (2026-12-24)
+
+El desarrollador pidió las mismas laderas para el prólogo. Llevan su propio ajuste, `resources/hills/ayllu.tres`,
+y el nivel es más ancho a los lados para que quepan. El camino, las casas y la gente no se mueven; los muros de
+los dos extremos llegan hasta el pie de la ladera.
+
+![Antes y ahora](../img/f15/laderas-prologo.jpg)
+
+- **Bordes:** la prueba que empuja a Cusi contra todos los bordes incluye ahora el prólogo.
+- **Rendimiento:** 92 · 97 · 95 FPS, frente a 93 · 97 · 99 de la build anterior; 0,54 M de primitivas frente a 0,49 M.
+- **`mision_esbozo`** usa el mismo terreno, así que también cambia.
+- **Siguen rectas** las del Carmenca y los costados de Susurpuquio.
