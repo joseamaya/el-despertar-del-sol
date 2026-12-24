@@ -9,6 +9,17 @@
 [ext_resource type="Resource" path="res://resources/dialogue/prologo/padre_gente.tres" id="7_people"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/pututu/conch_shell.ogg" id="8_pututu"]
 
+[sub_resource type="Resource" id="Step_Arrive"]
+script = ExtResource("2_step")
+act = 1
+kind = 2
+seconds = 4.0
+look_at = &"Subida"
+look_pitch = -0.02
+caption = &"CTX_PROLOGUE"
+caption_style = 0
+checkpoint = &"Start"
+
 [sub_resource type="Resource" id="Step_Plaza"]
 script = ExtResource("2_step")
 act = 1
@@ -78,4 +89,4 @@ dialogue = ExtResource("3_meet")
 
 [resource]
 script = ExtResource("1_seq")
-steps = Array[ExtResource("2_step")]([SubResource("Step_Plaza"), SubResource("Step_Father"), SubResource("Step_Choose"), SubResource("Step_Firm"), SubResource("Step_People"), SubResource("Step_Leave"), SubResource("Step_Meet"), SubResource("Step_Words")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_Arrive"), SubResource("Step_Plaza"), SubResource("Step_Father"), SubResource("Step_Choose"), SubResource("Step_Firm"), SubResource("Step_People"), SubResource("Step_Leave"), SubResource("Step_Meet"), SubResource("Step_Words")])

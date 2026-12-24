@@ -12,7 +12,12 @@ func test_it_starts_on_going_up_to_the_square() -> void:
 	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
 	await runner.simulate_frames(5)
 	var slice := runner.find_child("SliceDirector") as SliceDirector
-	assert_bool(slice.is_in_intro()).is_false()
+	# First the name of the place, for a few seconds.
+	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.WAIT)
+	assert_bool((runner.find_child("SliceCaption") as SliceCaption).is_showing()).is_true()
+	assert_str(tr(slice.flow.current().caption)).is_not_equal("CTX_PROLOGUE")
+	await await_signal_on(slice, "step_completed", [slice.flow.current()], 8000)
+	await runner.simulate_frames(2)
 	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.REACH)
 	assert_str(String(slice.flow.current().marker)).is_equal("Viracocha")
 	assert_bool((runner.find_child("SliceCaption") as SliceCaption).is_showing()).is_false()
@@ -26,9 +31,9 @@ func test_vicaquirao_speaks_before_it_ends() -> void:
 	await runner.simulate_frames(5)
 	var slice := runner.find_child("SliceDirector") as SliceDirector
 	var level := runner.find_child("SectorLevel") as SectorLevel
-	var stay: SliceStep = slice.sequence.steps[6]
+	var stay: SliceStep = slice.sequence.steps[7]
 	assert_str(String(stay.marker)).is_equal("Mentor")
-	slice.flow.restore(6, [], &"Start")
+	slice.flow.restore(7, [], &"Start")
 	level.place_player_at(&"Mentor", Vector3(0.0, 0.0, -1.0))
 	await runner.simulate_frames(5)
 	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
@@ -48,6 +53,7 @@ func test_the_court_leaves_after_cusi_answers() -> void:
 		var level := runner.find_child("SectorLevel") as SectorLevel
 		var court := runner.find_child("Corte") as SectorCrowd
 		assert_bool(court.is_held()).is_true()
+		slice.flow.advance()
 		level.place_player_at(&"Despedida", Vector3(0.0, 0.0, -1.0))
 		await runner.simulate_frames(5)
 		assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
@@ -68,6 +74,7 @@ func test_lines_in_passing_wait_for_the_talk() -> void:
 	await runner.simulate_frames(5)
 	var slice := runner.find_child("SliceDirector") as SliceDirector
 	var line := runner.find_child("PassingLine") as PassingLine
+	slice.flow.advance()
 	(runner.find_child("SectorLevel") as SectorLevel).place_player_at(&"Despedida", Vector3.FORWARD)
 	await runner.simulate_frames(5)
 	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)

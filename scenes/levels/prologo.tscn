@@ -21,7 +21,7 @@ palette = ExtResource("80_palette")
 ambience = ExtResource("82_ambience")
 sounds = ExtResource("83_sounds")
 backdrop = ExtResource("81_backdrop")
-start_facing = Vector2(-0.3, -1)
+start_facing = Vector2(0.1, -1)
 start_pitch = -0.1
 
 [node name="SliceDirector" parent="."]

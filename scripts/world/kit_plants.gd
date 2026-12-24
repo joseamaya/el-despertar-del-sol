@@ -110,6 +110,26 @@ static func maize(height: float, seed: int, p: PaletteTuning) -> ArrayMesh:
 	return st.commit()
 
 
+## A clump of totora about `height` m tall: straight stems that hardly lean (the marshes of
+## Cusco before Pachacútec). 24 triangles.
+static func reeds(height: float, seed: int, p: PaletteTuning) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in 24:
+		var angle: float = rng.randf() * TAU
+		var out := Vector3(cos(angle), 0, sin(angle))
+		var side := Vector3(-out.z, 0, out.x) * 0.035
+		var root: Vector3 = out * rng.randf_range(0.02, 0.32)
+		var tip: Vector3 = root + out * 0.14 + Vector3.UP * height * rng.randf_range(0.65, 1.1)
+		var green: Color = p.field_green.lerp(p.dry_grass, rng.randf_range(0.0, 0.4))
+		_vertex(st, root - side, green.darkened(0.4))
+		_vertex(st, root + side, green.darkened(0.4))
+		_vertex(st, tip, green.lightened(0.08))
+	return st.commit()
+
+
 static func _vertex(st: SurfaceTool, at: Vector3, colour: Color) -> void:
 	st.set_color(colour)
 	st.set_normal(Vector3.UP)

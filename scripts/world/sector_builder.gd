@@ -38,6 +38,7 @@ static func build(layout: SectorLayout, palette: PaletteTuning) -> Node3D:
 	SectorTown.build(root, layout, palette)
 	SectorDressing.dress(root, layout, palette)
 	SectorFields.build(root, layout, palette)
+	SectorWetland.build(root, layout, palette)
 	SectorVegetation.plant(root, layout, palette)
 	_build_markers(root, layout)
 	return root
@@ -210,6 +211,10 @@ static func _build_houses(root: Node3D, layout: SectorLayout, palette: PaletteTu
 		house.position = Vector3(h.x, layout.height_at(h.x, h.y), h.y)
 		house.rotation.y = deg_to_rad(h.z)
 		root.add_child(house)
+		if layout.round_houses.has(index):
+			_add_drum_collider(house, size)
+			parts.append([KitRoundHouse.house(size, 30 + index, palette), house.transform])
+			continue
 		add_box_collider(house, Vector3(0, size.y * 0.5, 0), size)
 		var mesh: ArrayMesh = (
 			BlenderKit.house(size, 30 + index, palette, closed, stone)
@@ -218,6 +223,17 @@ static func _build_houses(root: Node3D, layout: SectorLayout, palette: PaletteTu
 		)
 		parts.append([mesh, house.transform])
 	add_mesh(root, "Houses", KitWalls.merge(parts), palette, Vector3.ZERO)
+
+
+static func _add_drum_collider(house: Node3D, size: Vector3) -> void:
+	var body := static_body(house, "Body")
+	body.position.y = size.y * 0.5
+	var drum := CylinderShape3D.new()
+	drum.radius = size.x * 0.5
+	drum.height = size.y
+	var col := CollisionShape3D.new()
+	col.shape = drum
+	body.add_child(col)
 
 
 static func _build_huaca(root: Node3D, layout: SectorLayout, palette: PaletteTuning) -> void:

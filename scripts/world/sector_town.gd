@@ -51,11 +51,23 @@ static func _build_outskirts(root: Node3D, layout: SectorLayout, palette: Palett
 		return
 	var parts: Array[Array] = []
 	var i: int = 0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 55
 	for house: Vector3 in layout.outskirts:
+		var spread: float = layout.outskirts_spread
+		var size: Vector3 = layout.house_size
+		if spread > 0.0:
+			size.x *= rng.randf_range(1.0 - spread, 1.0 + spread)
+			size.y *= rng.randf_range(1.0 - spread * 0.5, 1.0 + spread * 0.5)
+		if layout.outskirts_round_every > 0 and i % layout.outskirts_round_every == 0:
+			var hut := Vector3(size.z, size.y * 0.85, size.z)
+			parts.append([KitRoundHouse.far_house(hut, 500 + i, palette), _place(layout, house)])
+			i += 1
+			continue
 		var mesh: ArrayMesh = (
-			BlenderKit.far_house(layout.house_size, 500 + i, palette)
+			BlenderKit.far_house(size, 500 + i, palette)
 			if layout.target_art
-			else KitBuildings.far_house(layout.house_size, 500 + i, palette)
+			else KitBuildings.far_house(size, 500 + i, palette)
 		)
 		parts.append([mesh, _place(layout, house)])
 		i += 1
