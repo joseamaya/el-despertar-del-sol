@@ -50,3 +50,24 @@ bueno del desarrollador.**
 Agua, fuego y grillos son CC0. Las aves son CC BY 4.0: sus autores salen en los créditos
 (`CREDITS_BIRDS`). Todo está en `docs/ASSET_SOURCES.md`.
 
+## Rendimiento
+
+Equipo de referencia sin otros programas pesados, build exportada de Linux, 3D al 83 %, 2026-12-24.
+Cusi corriendo en círculos desde el inicio del nivel, 8 s, dos pasadas por build en orden alternado.
+**No es el recorrido completo ni un combate:** no se compara con las tablas anteriores.
+
+| Nivel | FPS medio, antes | FPS medio, ahora | 1 % más lento, ahora |
+| --- | --- | --- | --- |
+| Valle | 140 | 140 | 98–102 |
+| Centro | 123 | 123 | 88–93 |
+| Quebrada | 140 | 137 | 83–92 |
+| Susurpuquio | 152 | 145 | 90–92 |
+
+La diferencia entre builds es parecida a la que hay entre dos pasadas de la misma.
+
+## No verificado
+
+- **Nadie lo ha escuchado todavía.** Se revisó con espectrogramas y midiendo el volumen grabado en cada
+  nivel: el agua y el fuego destacan sobre el viento al acercarse. Falta el oído del desarrollador.
+- La mezcla con la música, los pasos y los golpes durante una partida.
+- Windows, y los FPS de los otros cuatro niveles.
