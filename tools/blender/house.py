@@ -145,6 +145,25 @@ def _walls(bm, rand, hx: float, hy: float, wall_top: float) -> None:
     for side in (-1.0, 1.0):
         x0, x1 = sorted((side * hx, side * (hx - WALL)))
         _gable(bm, x0, x1, hy, wall_top)
+        _end_slab(bm, side, hx, hy, wall_top)
+
+
+def _end_slab(bm, side: float, hx: float, hy: float, wall_top: float) -> None:
+    """One slab of adobe over each gable end, from the footing to the ridge. The blocks behind
+    it are cut with some jitter, and the dark room showed through their joints as black
+    lines (F15)."""
+    y = hy - 0.02
+    outline = [(-y, FOOTING), (y, FOOTING), (y, wall_top), (0.0, wall_top + RISE - 0.05), (-y, wall_top)]
+    # Proud of the jitter, short of the footing, which juts out 3 cm.
+    a = [bm.verts.new(Vector((side * (hx - 0.1), v, z))) for v, z in outline]
+    b = [bm.verts.new(Vector((side * (hx + 0.02), v, z))) for v, z in outline]
+    faces = [bm.faces.new(a), bm.faces.new(list(reversed(b)))]
+    for i in range(5):
+        k = (i + 1) % 5
+        faces.append(bm.faces.new([a[i], b[i], b[k], a[k]]))
+    for f in faces:
+        f.material_index = ADOBE
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
 
 
 def _gable(bm, x0: float, x1: float, hy: float, wall_top: float, material: int = ADOBE) -> None:

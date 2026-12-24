@@ -144,3 +144,14 @@ func test_baked_sun_darkens_faces_turned_away() -> void:
 	var colours: PackedColorArray = mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
 	assert_float(colours[0].r).is_greater(0.95)
 	assert_float(colours[3].r).is_less(0.65)
+
+
+func test_the_horizon_has_no_notch_beside_the_sector() -> void:
+	# Far to the side, the ground at the foot of the slope goes on as the hills behind it.
+	var b: BackdropLayout = _level.backdrop
+	var l: SectorLayout = _level.layout
+	for side: float in [-1.0, 1.0]:
+		var x: float = side * (l.size.x * 0.5 + b.slope_end_z - b.slope_start_z + 50.0)
+		var before: float = BackdropBuilder.height_at(b, l, x, b.slope_start_z - 1.0)
+		var after: float = BackdropBuilder.height_at(b, l, x, b.slope_start_z + 1.0)
+		assert_float(after).is_equal_approx(before, 3.0)

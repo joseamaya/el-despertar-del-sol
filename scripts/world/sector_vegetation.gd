@@ -97,6 +97,10 @@ static func _fill_chunk(
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(
 			Vector3.ONE * rng.randf_range(0.7, 1.35)
 		)
+		# The chunks overhang the sector: out there a plant would float over the valley.
+		# Dropped after its draws, so the other plants stay where they were.
+		if absf(xz.x) > layout.size.x * 0.5 or absf(xz.y) > layout.size.y * 0.5:
+			continue
 		if is_shrub:
 			shrub_xf.append(Transform3D(basis, at - Vector3(0, 0.1, 0)))
 		else:
