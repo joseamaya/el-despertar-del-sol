@@ -6,14 +6,13 @@ manda el GDD y se avisa al desarrollador.
 
 ## Fase actual
 
-**F14 · Gente y kit** (1 semana). Criterio de salida: los seis aspectos de gente que faltan
-(comunero, comunero armado, guerrero leal, anciano, refugiado y refugiada) y el kit de Blender
-en el prólogo, las cuatro misiones y Susurpuquio, con la luz de hoy, en build exportada a
-60 FPS en el equipo de referencia (GDD §15, `docs/DECISIONS/0024`). Backlog:
-`docs/fases/F14-backlog.md`. Si se pasa un 50 % de la estimación, se recorta alcance.
+**F15 · Paisaje y ambiente** (1 semana). Criterio de salida: los niveles del Capítulo I con
+viento, suelo, cielo, plantas, aire, laderas, luz y sonido propios, en build exportada a 60 FPS
+en el equipo de referencia (GDD §15, `docs/DECISIONS/0026`). Backlog:
+`docs/fases/F15-backlog.md`. Si se pasa un 50 % de la estimación, se recorta alcance.
 **F11 sigue abierta solo para su cierre** (`docs/DECISIONS/0022`): falta una partida entera
 en Windows, cronometrada. Con ella, `phase-gate` y la nota de cierre. Un fallo que impida
-terminar el capítulo tiene prioridad sobre F14.
+terminar el capítulo tiene prioridad sobre F15.
 En paralelo: la prueba de la `0.2-slice` (`0016`) y la vista previa `0.3-capitulo-1` (`0021`).
 Solo se trabaja en el alcance de la fase actual. Nada de la fase siguiente se adelanta.
 Fases cerradas: F0 (`docs/fases/F0-preproduccion.md`), F1 (`docs/fases/F1-movimiento-y-camara.md`),
@@ -22,7 +21,8 @@ F4 (`docs/fases/F4-integracion-del-slice.md`), F5 (`docs/fases/F5-prueba-externa
 F6 (`docs/fases/F6-ajuste-del-combate.md`),
 F7 (`docs/fases/F7-preproduccion-capitulo-1.md`), F8 (`docs/fases/F8-base-del-capitulo.md`),
 F9 (`docs/fases/F9-centro-y-lancero.md`), F10 (`docs/fases/F10-misiones-de-apoyo.md`),
-F12 (`docs/fases/F12-arte-objetivo.md`), F13 (`docs/fases/F13-zonas-clave.md`).
+F12 (`docs/fases/F12-arte-objetivo.md`), F13 (`docs/fases/F13-zonas-clave.md`),
+F14 (`docs/fases/F14-gente-y-kit.md`).
 Al cambiar de fase, el desarrollador actualiza esta sección.
 
 ## Stack fijado

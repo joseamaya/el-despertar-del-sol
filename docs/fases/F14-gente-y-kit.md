@@ -1,6 +1,9 @@
 # F14 · Gente y kit — nota de cierre
 
-**Fechas:** 2026-12-22 – 2026-12-23 · **Estado:** pendiente de confirmación del desarrollador
+**Fechas:** 2026-12-22 – 2026-12-23 · **Estado:** cerrada
+
+El desarrollador la dio por cerrada el 2026-12-24: «Sí, ciérrala». No hay apuntada una partida suya
+por los seis niveles; queda en «No verificado».
 
 ## Criterio de salida (GDD §15, `DECISIONS/0024`)
 
@@ -13,7 +16,7 @@ Susurpuquio, con la luz de hoy, en build exportada a 60 FPS en el equipo de refe
 | El kit en los seis niveles | Prólogo y Susurpuquio (#197), las cuatro misiones (#198). Una prueba lo exige en los ocho | Hecho |
 | Con la luz de hoy | No se ha tocado ninguna paleta | Hecho |
 | A 60 FPS en el equipo de referencia | Entre 152 y 188 FPS de media en la mejor pasada de cada nivel; 87 en la peor de todas (ver «Rendimiento») | Cumplido |
-| En build exportada | Exportadas Linux y Windows; la de Linux arranca | **Falta tu partida por los seis niveles** |
+| En build exportada | Exportadas Linux y Windows; la de Linux arranca | Cerrada por el desarrollador; sin partida apuntada |
 
 **Duración:** dos días, frente a la semana estimada. No hubo que recortar nada.
 
@@ -92,7 +95,7 @@ La build de cierre de Linux, al 83 %, con los datos exportados y el motor del ed
 ## Pasa a F15
 
 - **F11 sigue abierta** (`0022`): falta la partida entera en Windows, cronometrada.
-- **La versión** sigue siendo `0.4-arte-objetivo`: el nombre de la siguiente lo decides tú.
+- **La versión** al terminar F14 era `0.4-arte-objetivo`. El 2026-12-24 salió la `0.5-paisaje`, ya con F15.
 - **Las peñas:** Cusi atraviesa la piedra adosada a un lado, que sobresale del choque. Ya pasaba.
 - **La ropa:** sentada y de espaldas, a la refugiada le asoma un poco de anacu por la lliclla;
   arrodillada, un pie por delante de la falda. A Cusi, a Vicaquirao y al chanca el muslo les atraviesa
