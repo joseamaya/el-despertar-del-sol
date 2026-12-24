@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/levels/carmenca.tscn" id="1_carmenca"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_layout.tres" id="2_layout"]
-[ext_resource type="Resource" path="res://resources/style/palette_prologo_primera_luz.tres" id="80_palette"]
+[ext_resource type="Resource" path="res://resources/style/palette_prologo_atardecer.tres" id="80_palette"]
 [ext_resource type="Resource" path="res://resources/slice/prologo_slice.tres" id="3_slice"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_people.tres" id="4_people"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]

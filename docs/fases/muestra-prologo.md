@@ -33,10 +33,11 @@ por rendimiento y guardado, y porque el GDD descarta el mundo abierto en el MVP;
 - El fondo de Carmenca está más cerca y menos hondo (72 m en vez de 110). Es licencia del juego.
 - Los cercos se unen en pocas mallas (`SectorLayout.boundary_chunk`).
 
-### La luz, por decidir
+### La luz
 
-Las dos escenas tienen luz de amanecer aunque entre ellas pasa una noche. Propuesta: el prólogo al atardecer.
-**No está aplicada.** Izquierda, la actual; derecha, la propuesta.
+El prólogo pasa al atardecer y Carmenca sigue al amanecer: entre los dos niveles se nota la noche. Lo aprobó el
+desarrollador con esta comparación (2026-12-24). Sustituye a la primera luz que eligió en F15. Izquierda, la de antes;
+derecha, la nueva (`palette_prologo_atardecer.tres`).
 
 ![Amanecer y atardecer](../img/prologo/luz_amanecer_atardecer.jpg)
 
