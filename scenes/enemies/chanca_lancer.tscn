@@ -53,3 +53,5 @@ telegraphs = [NodePath("../AttackTelegraph"), NodePath("../Visual/Model/Armature
 
 [node name="Guard" parent="."]
 data = ExtResource("5_data")
+
+[editable path="Visual/Model/Armature/GeneralSkeleton/ThrustPose/Lanza"]
