@@ -1,19 +1,20 @@
 extends GdUnitTestSuite
 ## The prologue (F8 tasks 8 and 11): its three lines are now the chapter's intro, played
 ## by the game shell before the level shows (F11, tests/ui/test_intro_screen.gd), so the
-## level starts with the player and the objective of meeting Vicaquirao.
+## level starts with the player and the objective of reaching the square, where the Inca is
+## leaving.
 
 const SCENE: String = "res://scenes/levels/prologo.tscn"
 
 
-func test_it_starts_on_meeting_vicaquirao() -> void:
+func test_it_starts_on_going_up_to_the_square() -> void:
 	var runner := scene_runner(SCENE)
 	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
 	await runner.simulate_frames(5)
 	var slice := runner.find_child("SliceDirector") as SliceDirector
 	assert_bool(slice.is_in_intro()).is_false()
 	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.REACH)
-	assert_str(String(slice.flow.current().marker)).is_equal("Mentor")
+	assert_str(String(slice.flow.current().marker)).is_equal("Viracocha")
 	assert_bool((runner.find_child("SliceCaption") as SliceCaption).is_showing()).is_false()
 
 
@@ -25,12 +26,59 @@ func test_vicaquirao_speaks_before_it_ends() -> void:
 	await runner.simulate_frames(5)
 	var slice := runner.find_child("SliceDirector") as SliceDirector
 	var level := runner.find_child("SectorLevel") as SectorLevel
+	var stay: SliceStep = slice.sequence.steps[6]
+	assert_str(String(stay.marker)).is_equal("Mentor")
+	slice.flow.restore(6, [], &"Start")
 	level.place_player_at(&"Mentor", Vector3(0.0, 0.0, -1.0))
 	await runner.simulate_frames(5)
 	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
 	assert_bool(slice.is_finished()).is_false()
 	var box := runner.find_child("DialogueBox") as DialogueBox
 	assert_str(box.shown_text()).contains(tr(&"DLG_PROLOGUE_MEET"))
+
+
+## The farewell: the Inca asks, Cusi stays whatever he answers, and the court sets off only
+## then, down the street.
+func test_the_court_leaves_after_cusi_answers() -> void:
+	for option: int in 2:
+		var runner := scene_runner(SCENE)
+		(runner.find_child("CameraRig") as CameraController).capture_mouse = false
+		await runner.simulate_frames(5)
+		var slice := runner.find_child("SliceDirector") as SliceDirector
+		var level := runner.find_child("SectorLevel") as SectorLevel
+		var court := runner.find_child("Corte") as SectorCrowd
+		assert_bool(court.is_held()).is_true()
+		level.place_player_at(&"Despedida", Vector3(0.0, 0.0, -1.0))
+		await runner.simulate_frames(5)
+		assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
+		slice.dialogue.dialogue_finished.emit()
+		assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.CHOICE)
+		assert_bool(court.is_held()).is_true()
+		slice.choice.chosen.emit(option)
+		assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
+		slice.dialogue.dialogue_finished.emit()
+		assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.WAIT)
+		assert_bool(court.is_held()).is_false()
+
+
+## What the people say in passing waits while Cusi talks with his father.
+func test_lines_in_passing_wait_for_the_talk() -> void:
+	var runner := scene_runner(SCENE)
+	(runner.find_child("CameraRig") as CameraController).capture_mouse = false
+	await runner.simulate_frames(5)
+	var slice := runner.find_child("SliceDirector") as SliceDirector
+	var line := runner.find_child("PassingLine") as PassingLine
+	(runner.find_child("SectorLevel") as SectorLevel).place_player_at(&"Despedida", Vector3.FORWARD)
+	await runner.simulate_frames(5)
+	assert_int(slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
+	line.crowd.person_spoke.emit(&"NAME_COMUNERA", &"PROLOGUE_PEOPLE_COMING")
+	await runner.simulate_frames(3)
+	assert_bool(line.is_showing()).is_false()
+	slice.dialogue.dialogue_finished.emit()
+	slice.choice.chosen.emit(0)
+	slice.dialogue.dialogue_finished.emit()
+	await runner.simulate_frames(3)
+	assert_bool(line.is_showing()).is_true()
 
 
 ## F11 task 3c, bridge P2, outside the chapter: the 0.2-slice's Carmenca does not say "the

@@ -172,7 +172,7 @@ MISSION_GO_ON,E / A: continuar,E / A: go on
 CTX_PROLOGUE_1,"Cusco, hacia 1438. Uscovilca acampa en Vilcaconga, a siete leguas","Cusco, around 1438. Uscovilca is camped at Vilcaconga, seven leagues away"
 CTX_PROLOGUE_2,"El Inca Viracocha deja la ciudad con su hijo Urco, camino de Caquia Xaquixaguana","The Inca Viracocha leaves the city with his son Urco, bound for Caquia Xaquixaguana"
 CTX_PROLOGUE_3,Muchos se van con él. Cusi Yupanqui se queda.,Many go with him. Cusi Yupanqui stays.
-OBJ_PROLOGUE,Reúnete con Vicaquirao al final de la calle,Meet Vicaquirao at the end of the street
+OBJ_PROLOGUE,"Reúnete con Vicaquirao, en la salida a Carmenca","Meet Vicaquirao, on the way out to Carmenca"
 PROLOGUE_PEOPLE_COURT,Se va el Inca y se va la corte. ¿Qué hacemos aquí sin él?,The Inca is leaving and the court with him. What are we to do here without him?
 PROLOGUE_PEOPLE_CAQUIA,Nos vamos con el Inca a Caquia Xaquixaguana. Dicen que los chancas son muchos.,We are going with the Inca to Caquia Xaquixaguana. They say the Chancas are many.
 PROLOGUE_PEOPLE_ELDER,Yo ya he visto muchas guerras. No me muevo de mi casa.,I have seen many wars already. I am not leaving my house.
@@ -299,3 +299,14 @@ CREDITS_MUSIC,"Música provisional: «Peru Style 3», Tozan, CC0","Placeholder m
 CREDITS_SOUNDS,"Sonidos: Kenney, IgnasD, TinyWorlds, DrTrumpet, PagDev y Ted Kerr, CC0","Sounds: Kenney, IgnasD, TinyWorlds, DrTrumpet, PagDev and Ted Kerr, CC0"
 CREDITS_BIRDS,"Aves: Dayan Quisbert, Christoph Moning y Leonardo Mondaca Lara, CC BY 4.0, editadas (iNaturalist)","Birds: Dayan Quisbert, Christoph Moning and Leonardo Mondaca Lara, CC BY 4.0, edited (iNaturalist)"
 CREDITS_ENGINE,"Hecho con Godot Engine, licencia MIT","Made with Godot Engine, MIT licence"
+NAME_VIRACOCHA,El Inca Viracocha,The Inca Viracocha
+NAME_URCO,Urco,Urco
+OBJ_PROLOGUE_SQUARE,Sube a la plaza: tu padre se marcha,Go up to the square: your father is leaving
+DLG_FATHER_1,"Por fin, Cusi. Solo faltas tú.","At last, Cusi. Only you are missing."
+DLG_FATHER_2,"¿Te vas, padre? ¿Y la ciudad?","You are leaving, father? And the city?"
+DLG_FATHER_3,"Los chancas son muchos. En Caquia Xaquixaguana estaremos a salvo.","The Chancas are many. In Caquia Xaquixaguana we will be safe."
+DLG_FATHER_4,"Ven, hermano. Aquí solo se quedan los que ya no pueden caminar.","Come, brother. Only those who can no longer walk are staying here."
+CHOICE_FATHER_FIRM,Yo me quedo. El Cusco no se abandona.,I am staying. Cusco is not to be abandoned.
+CHOICE_FATHER_PEOPLE,"Llévate a la gente, padre. Yo me quedo.","Take the people, father. I am staying."
+DLG_FATHER_FIRM,"Entonces te quedas solo, hijo.","Then you stay alone, my son."
+DLG_FATHER_PEOPLE,A ellos los cuidaré. A ti ya no puedo.,Them I will look after. You I no longer can.

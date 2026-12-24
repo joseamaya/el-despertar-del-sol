@@ -2,85 +2,189 @@
 
 [ext_resource type="Script" path="res://scripts/world/sector_people.gd" id="1_people"]
 [ext_resource type="Script" path="res://scripts/world/sector_person.gd" id="2_person"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_woman.tres" id="look_refugee_woman"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_man.tres" id="look_refugee_man"]
+[ext_resource type="Resource" path="res://resources/characters/comunero.tres" id="look_comunero"]
 [ext_resource type="Resource" path="res://resources/characters/elder.tres" id="look_elder"]
 [ext_resource type="Resource" path="res://resources/characters/loyal_warrior.tres" id="look_loyal_warrior"]
-[ext_resource type="Resource" path="res://resources/characters/refugee_man.tres" id="look_refugee_man"]
-[ext_resource type="Resource" path="res://resources/characters/refugee_woman.tres" id="look_refugee_woman"]
 
 [sub_resource type="Resource" id="Person_0"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_refugee_man")
-route = PackedVector2Array(-2.5, 62, -2.5, 112)
-delay = 0.0
+look = ExtResource("look_refugee_woman")
+route = PackedVector2Array(20.2, 46, 22.1, 52, 25.2, 62, 26.2, 76, 21.2, 96, 26.2, 112)
+delay = 0
 
 [sub_resource type="Resource" id="Person_1"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(2.5, 55, 2.5, 112)
-delay = 0.0
-speaker = &"NAME_COMUNERA"
-line = &"PROLOGUE_PEOPLE_COURT"
+look = ExtResource("look_refugee_man")
+route = PackedVector2Array(19.7, 44.2, 22.2, 52, 25.3, 62, 26.3, 76, 21.3, 96, 26.3, 112)
+delay = 0
 
 [sub_resource type="Resource" id="Person_2"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_elder")
-route = PackedVector2Array(-2.5, 30, -2.5, 112)
-delay = 1.0
+look = ExtResource("look_comunero")
+scale = 0.65
+route = PackedVector2Array(18.9, 43.4, 21.6, 52, 24.7, 62, 25.7, 76, 20.7, 96, 25.7, 112)
+delay = 0
 
 [sub_resource type="Resource" id="Person_3"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(2.5, 12, 2.5, 112)
-delay = 0.0
+look = ExtResource("look_refugee_man")
+route = PackedVector2Array(15.7, 39, 19.8, 52, 22.9, 62, 23.9, 76, 18.9, 96, 23.9, 112)
+delay = 0
 
 [sub_resource type="Resource" id="Person_4"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_refugee_man")
-route = PackedVector2Array(-2.5, -6, -2.5, 112)
-delay = 0.0
-speaker = &"NAME_COMUNERO"
-line = &"PROLOGUE_PEOPLE_CAQUIA"
+look = ExtResource("look_refugee_woman")
+route = PackedVector2Array(15.3, 37, 20, 52, 23.1, 62, 24.1, 76, 19.1, 96, 24.1, 112)
+delay = 0
+speaker = &"NAME_COMUNERA"
+line = &"PROLOGUE_PEOPLE_COURT"
 
 [sub_resource type="Resource" id="Person_5"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_loyal_warrior")
-route = PackedVector2Array(2.5, -25, 2.5, 112)
+look = ExtResource("look_comunero")
+scale = 0.65
+route = PackedVector2Array(14.4, 36, 19.5, 52, 22.6, 62, 23.6, 76, 18.6, 96, 23.6, 112)
 delay = 0.0
 
 [sub_resource type="Resource" id="Person_6"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(-2.5, -37, -2.5, 112)
-delay = 0.0
-speaker = &"NAME_COMUNERA"
-line = &"PROLOGUE_PEOPLE_COMING"
+look = ExtResource("look_refugee_man")
+route = PackedVector2Array(13.3, 26.5, 14.9, 30, 21.8, 52, 24.9, 62, 25.9, 76, 20.9, 96, 25.9, 112)
+delay = 0
+speaker = &"NAME_COMUNERO"
+line = &"PROLOGUE_PEOPLE_CAQUIA"
 
 [sub_resource type="Resource" id="Person_7"]
 script = ExtResource("2_person")
 clip = &"Idle"
-look = ExtResource("look_refugee_man")
-route = PackedVector2Array(2.5, -52, 2.5, 112)
-delay = 1.5
+look = ExtResource("look_refugee_woman")
+route = PackedVector2Array(12.6, 24.8, 15, 30, 21.9, 52, 25, 62, 26, 76, 21, 96, 26, 112)
+delay = 0
 
 [sub_resource type="Resource" id="Person_8"]
 script = ExtResource("2_person")
-at = Vector2(-5.5, 33)
-yaw_deg = 90.0
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+route = PackedVector2Array(7.4, 17.5, 13, 30, 19.9, 52, 23, 62, 24, 76, 19, 96, 24, 112)
+delay = 0
+
+[sub_resource type="Resource" id="Person_9"]
+script = ExtResource("2_person")
+clip = &"Idle"
+look = ExtResource("look_comunero")
+scale = 0.7
+route = PackedVector2Array(6.6, 16.2, 12.8, 30, 19.7, 52, 22.8, 62, 23.8, 76, 18.8, 96, 23.8, 112)
+delay = 0
+
+[sub_resource type="Resource" id="Person_10"]
+script = ExtResource("2_person")
+clip = &"Idle"
+look = ExtResource("look_refugee_man")
+route = PackedVector2Array(4.8, 9, 7.8, 14.4, 14.8, 30, 21.7, 52, 24.8, 62, 25.8, 76, 20.8, 96, 25.8, 112)
+delay = 2
+
+[sub_resource type="Resource" id="Person_11"]
+script = ExtResource("2_person")
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+route = PackedVector2Array(3.9, 7, 7.9, 14.4, 14.9, 30, 21.8, 52, 24.9, 62, 25.9, 76, 20.9, 96, 25.9, 112)
+delay = 3
+speaker = &"NAME_COMUNERA"
+line = &"PROLOGUE_PEOPLE_COMING"
+
+[sub_resource type="Resource" id="Person_12"]
+script = ExtResource("2_person")
+clip = &"Idle"
+look = ExtResource("look_refugee_man")
+route = PackedVector2Array(-0.9, 2, 1.1, 6, 6.1, 14.4, 13.1, 30, 20, 52, 23.1, 62, 24.1, 76, 19.1, 96, 24.1, 112)
+delay = 9
+
+[sub_resource type="Resource" id="Person_13"]
+script = ExtResource("2_person")
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+route = PackedVector2Array(-2, 0, 1, 6, 6, 14.4, 13, 30, 19.9, 52, 23, 62, 24, 76, 19, 96, 24, 112)
+delay = 10.5
+
+[sub_resource type="Resource" id="Person_14"]
+script = ExtResource("2_person")
+at = Vector2(-12.5, -9)
+yaw_deg = 60.0
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_refugee_woman")
+
+[sub_resource type="Resource" id="Person_15"]
+script = ExtResource("2_person")
+at = Vector2(-10.8, -9.6)
+yaw_deg = -60.0
+clip = &"Idle"
+look = ExtResource("look_comunero")
+scale = 0.65
+
+[sub_resource type="Resource" id="Person_16"]
+script = ExtResource("2_person")
+at = Vector2(12.5, 8)
+yaw_deg = -120.0
 clip = &"Sitting_Idle"
 look = ExtResource("look_elder")
 speaker = &"NAME_ANCIANO"
 line = &"PROLOGUE_PEOPLE_ELDER"
 
-[sub_resource type="Resource" id="Person_9"]
+[sub_resource type="Resource" id="Person_17"]
 script = ExtResource("2_person")
-at = Vector2(-3, -35)
+at = Vector2(11, -8.5)
+yaw_deg = -70.0
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+
+[sub_resource type="Resource" id="Person_18"]
+script = ExtResource("2_person")
+at = Vector2(12.3, -7.4)
+yaw_deg = -80.0
+clip = &"Idle"
+look = ExtResource("look_refugee_man")
+
+[sub_resource type="Resource" id="Person_19"]
+script = ExtResource("2_person")
+at = Vector2(9.8, -10.2)
+yaw_deg = -50.0
+clip = &"Idle"
+look = ExtResource("look_comunero")
+
+[sub_resource type="Resource" id="Person_20"]
+script = ExtResource("2_person")
+at = Vector2(-8, 8.6)
+yaw_deg = 150.0
+clip = &"Idle"
+look = ExtResource("look_elder")
+
+[sub_resource type="Resource" id="Person_21"]
+script = ExtResource("2_person")
+at = Vector2(-9.4, 7.6)
+yaw_deg = 130.0
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+
+[sub_resource type="Resource" id="Person_22"]
+script = ExtResource("2_person")
+at = Vector2(-7, 10)
+yaw_deg = 160.0
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_refugee_man")
+
+[sub_resource type="Resource" id="Person_23"]
+script = ExtResource("2_person")
+at = Vector2(-8.6, -27.2)
+yaw_deg = 150.0
 clip = &"Idle"
 look = ExtResource("look_loyal_warrior")
 speaker = &"NAME_GUERRERO"
@@ -89,6 +193,7 @@ line = &"PROLOGUE_PEOPLE_WARRIOR"
 [resource]
 script = ExtResource("1_people")
 line_time = 4.0
-walk_speed = 1.7
-talk_radius = 7.0
-people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6"), SubResource("Person_7"), SubResource("Person_8"), SubResource("Person_9")])
+walk_speed = 1.5
+talk_radius = 6.0
+draw_distance = 60.0
+people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6"), SubResource("Person_7"), SubResource("Person_8"), SubResource("Person_9"), SubResource("Person_10"), SubResource("Person_11"), SubResource("Person_12"), SubResource("Person_13"), SubResource("Person_14"), SubResource("Person_15"), SubResource("Person_16"), SubResource("Person_17"), SubResource("Person_18"), SubResource("Person_19"), SubResource("Person_20"), SubResource("Person_21"), SubResource("Person_22"), SubResource("Person_23")])

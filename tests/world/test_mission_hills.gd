@@ -83,11 +83,6 @@ func test_cusi_cannot_leave_the_slope() -> void:
 	await _push_all_round("mision_combate")
 
 
-## The prologue's street has no hills: low walls and, across its roads, limits.
-func test_cusi_cannot_leave_the_street_of_the_prologue() -> void:
-	await _push_all_round("prologo", -76.0, 80.0)
-
-
 ## Carmenca ends in a bank across the way, before the edge of the ground.
 func test_cusi_cannot_leave_carmenca() -> void:
 	await _push_all_round("carmenca", -152.0)
@@ -121,8 +116,7 @@ func test_cusi_cannot_leave_the_spring() -> void:
 ## Runs the real player outwards from near every edge: he must stay on the sector, and no
 ## farther out than the foot of the hills.
 ## `top`: from where to push uphill, if not from the upper edge.
-## `edge`: how far along the sector he may get, if less than its end.
-func _push_all_round(scene: String, top: float = INF, edge: float = INF) -> void:
+func _push_all_round(scene: String, top: float = INF) -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/levels/%s.tscn" % scene)
 	var level := runner.find_child("SectorLevel") as SectorLevel
 	for i: int in 3:
@@ -132,7 +126,7 @@ func _push_all_round(scene: String, top: float = INF, edge: float = INF) -> void
 	)
 	player.set_physics_process(false)
 	var layout: SectorLayout = level.layout
-	var end: float = minf(layout.size.y * 0.5, edge)
+	var end: float = layout.size.y * 0.5
 	var wander: float = layout.hills.wander if layout.hills != null else 0.0
 	for t: Vector4 in _tries(layout, top):
 		player.global_position = level.to_global_point(Vector2(t.x, t.y)) + Vector3.UP * 0.2

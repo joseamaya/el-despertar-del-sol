@@ -12,6 +12,9 @@ const BOTTOM_GAP: int = 240
 ## people who come back to the hub with the Apoyo).
 @export var more_crowds: Array[SectorCrowd] = []
 
+## Optional: while someone talks to Cusi, or he answers, the lines in passing wait.
+@export var slice: SliceDirector
+
 var _label: Label
 var _queue: Array[String] = []
 var _left: float = 0.0
@@ -40,6 +43,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if _in_talk():
+		_label.visible = false
+		_left = 0.0
+		return
+	if not _label.visible and not _queue.is_empty():
+		_show(_queue.pop_front())
 	if not _label.visible:
 		return
 	_left -= delta
@@ -59,9 +68,16 @@ func shown_text() -> String:
 	return _label.text
 
 
+func _in_talk() -> bool:
+	if slice == null or slice.flow == null or slice.flow.current() == null:
+		return false
+	var kind: SliceStep.Kind = slice.flow.current().kind
+	return kind in [SliceStep.Kind.DIALOGUE, SliceStep.Kind.CHOICE]
+
+
 func _on_person_spoke(speaker: StringName, line: StringName) -> void:
 	var text: String = tr(&"PASSING_LINE").format({"speaker": tr(speaker), "line": tr(line)})
-	if _label.visible:
+	if _label.visible or _in_talk():
 		_queue.append(text)
 	else:
 		_show(text)

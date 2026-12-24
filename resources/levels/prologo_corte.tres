@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="SectorPeople" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sector_people.gd" id="1_people"]
+[ext_resource type="Script" path="res://scripts/world/sector_person.gd" id="2_person"]
+[ext_resource type="Resource" path="res://resources/characters/viracocha.tres" id="look_viracocha"]
+[ext_resource type="Resource" path="res://resources/characters/urco.tres" id="look_urco"]
+[ext_resource type="Resource" path="res://resources/characters/loyal_warrior.tres" id="look_loyal_warrior"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_man.tres" id="look_refugee_man"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_woman.tres" id="look_refugee_woman"]
+
+[sub_resource type="Resource" id="Person_0"]
+script = ExtResource("2_person")
+yaw_deg = 20.0
+clip = &"Idle"
+look = ExtResource("look_viracocha")
+route = PackedVector2Array(-1, -5, 7, 14.4, 14, 30, 20.9, 52, 24, 62, 25, 76, 20, 96, 25, 112)
+delay = 1.0
+
+[sub_resource type="Resource" id="Person_1"]
+script = ExtResource("2_person")
+yaw_deg = 0.0
+clip = &"Idle"
+look = ExtResource("look_urco")
+route = PackedVector2Array(1.6, -5.4, 7.6, 14.4, 14.6, 30, 21.5, 52, 24.6, 62, 25.6, 76, 20.6, 96, 25.6, 112)
+delay = 2.2
+
+[sub_resource type="Resource" id="Person_2"]
+script = ExtResource("2_person")
+yaw_deg = 40.0
+clip = &"Idle"
+look = ExtResource("look_loyal_warrior")
+route = PackedVector2Array(-3.4, -3.6, 5.8, 14.4, 12.8, 30, 19.7, 52, 22.8, 62, 23.8, 76, 18.8, 96, 23.8, 112)
+delay = 0.0
+
+[sub_resource type="Resource" id="Person_3"]
+script = ExtResource("2_person")
+yaw_deg = -20.0
+clip = &"Idle"
+look = ExtResource("look_loyal_warrior")
+route = PackedVector2Array(3.6, -3.6, 8.2, 14.4, 15.2, 30, 22.1, 52, 25.2, 62, 26.2, 76, 21.2, 96, 26.2, 112)
+delay = 0.3
+
+[sub_resource type="Resource" id="Person_4"]
+script = ExtResource("2_person")
+yaw_deg = 30.0
+clip = &"Idle"
+look = ExtResource("look_loyal_warrior")
+route = PackedVector2Array(-4.2, -6, 5.8, 14.4, 12.8, 30, 19.7, 52, 22.8, 62, 23.8, 76, 18.8, 96, 23.8, 112)
+delay = 3.8
+
+[sub_resource type="Resource" id="Person_5"]
+script = ExtResource("2_person")
+yaw_deg = -10.0
+clip = &"Idle"
+look = ExtResource("look_loyal_warrior")
+route = PackedVector2Array(4.4, -6, 8.2, 14.4, 15.2, 30, 22.1, 52, 25.2, 62, 26.2, 76, 21.2, 96, 26.2, 112)
+delay = 4.0
+
+[sub_resource type="Resource" id="Person_6"]
+script = ExtResource("2_person")
+yaw_deg = 10.0
+clip = &"Idle"
+look = ExtResource("look_refugee_man")
+route = PackedVector2Array(-2.6, -8, 6.4, 14.4, 13.4, 30, 20.3, 52, 23.4, 62, 24.4, 76, 19.4, 96, 24.4, 112)
+delay = 5.2
+
+[sub_resource type="Resource" id="Person_7"]
+script = ExtResource("2_person")
+yaw_deg = 0.0
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+route = PackedVector2Array(0, -8.6, 7.4, 14.4, 14.4, 30, 21.3, 52, 24.4, 62, 25.4, 76, 20.4, 96, 25.4, 112)
+delay = 6.0
+
+[sub_resource type="Resource" id="Person_8"]
+script = ExtResource("2_person")
+yaw_deg = -10.0
+clip = &"Idle"
+look = ExtResource("look_refugee_man")
+route = PackedVector2Array(2.4, -8.2, 7.9, 14.4, 14.9, 30, 21.8, 52, 24.9, 62, 25.9, 76, 20.9, 96, 25.9, 112)
+delay = 6.6
+
+[resource]
+script = ExtResource("1_people")
+walk_speed = 1.5
+draw_distance = 60.0
+yield_patience = 0.4
+start_flag = &"corte_se_va"
+wait_in_view = true
+people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6"), SubResource("Person_7"), SubResource("Person_8")])

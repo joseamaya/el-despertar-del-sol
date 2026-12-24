@@ -6,9 +6,12 @@
 [ext_resource type="Resource" path="res://resources/slice/prologo_slice.tres" id="3_slice"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_people.tres" id="4_people"]
 [ext_resource type="Resource" path="res://resources/tuning/support_allies_none.tres" id="90_allies"]
-[ext_resource type="Resource" path="res://resources/levels/prologo_backdrop.tres" id="81_backdrop"]
+[ext_resource type="Resource" path="res://resources/levels/centro_backdrop.tres" id="81_backdrop"]
 [ext_resource type="Resource" path="res://resources/ambience/prologo.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/prologo.tres" id="83_sounds"]
+[ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="5_crowd"]
+[ext_resource type="Resource" path="res://resources/levels/prologo_corte.tres" id="6_court"]
+[ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="7_model"]
 
 [node name="Prologo" instance=ExtResource("1_carmenca")]
 
@@ -18,6 +21,8 @@ palette = ExtResource("80_palette")
 ambience = ExtResource("82_ambience")
 sounds = ExtResource("83_sounds")
 backdrop = ExtResource("81_backdrop")
+start_facing = Vector2(-0.3, -1)
+start_pitch = -0.1
 
 [node name="SliceDirector" parent="."]
 sequence = ExtResource("3_slice")
@@ -33,3 +38,13 @@ skip_opening_in_chapter = false
 
 [node name="SupportAllies" parent="."]
 tuning = ExtResource("90_allies")
+
+[node name="Corte" type="Node3D" parent="." node_paths=PackedStringArray("level", "slice")]
+script = ExtResource("5_crowd")
+people = ExtResource("6_court")
+level = NodePath("../SectorLevel")
+slice = NodePath("../SliceDirector")
+model_scene = ExtResource("7_model")
+
+[node name="PassingLine" parent="." node_paths=PackedStringArray("slice")]
+slice = NodePath("../SliceDirector")

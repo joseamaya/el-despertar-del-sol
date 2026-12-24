@@ -15,6 +15,10 @@ const START_PITCH: float = -0.22
 @export var ambience: AmbienceTuning
 ## Wind, water, fire and birds of the place (F15 task 9). Optional: without it, none.
 @export var sounds: PlaceSoundTuning
+## Which way the player looks at the start (layout frame; +Z: down the valley) and the
+## camera's pitch. The prologue starts facing up the street.
+@export var start_facing: Vector2 = Vector2(0, 1)
+@export_range(-1.0, 0.5, 0.01, "suffix:rad") var start_pitch: float = START_PITCH
 @export var player: PlayerController
 @export var camera_rig: CameraController
 ## Optional combat loop (F3 task 9): it gets the start and the spawn markers of the
@@ -67,7 +71,8 @@ func rebuild() -> void:
 	if player != null:
 		# Deferred: the player and the camera rig are siblings that may not be ready yet.
 		# The opening shot: the valley of Cusco below (GDD §14.1).
-		place_player_at.call_deferred(&"Start", Vector3(0, 0, 1), START_PITCH)
+		var ahead := Vector3(start_facing.x, 0.0, start_facing.y)
+		place_player_at.call_deferred(&"Start", ahead, start_pitch)
 
 
 ## The spawn markers of every encounter zone, in order ("Wave": the reinforcements').

@@ -3,6 +3,64 @@
 [ext_resource type="Script" path="res://scripts/systems/slice_sequence.gd" id="1_seq"]
 [ext_resource type="Script" path="res://scripts/systems/slice_step.gd" id="2_step"]
 [ext_resource type="Resource" path="res://resources/dialogue/prologo/encuentro.tres" id="3_meet"]
+[ext_resource type="Resource" path="res://resources/dialogue/prologo/padre.tres" id="4_father"]
+[ext_resource type="Resource" path="res://resources/dialogue/prologo/decision.tres" id="5_choice"]
+[ext_resource type="Resource" path="res://resources/dialogue/prologo/padre_firme.tres" id="6_firm"]
+[ext_resource type="Resource" path="res://resources/dialogue/prologo/padre_gente.tres" id="7_people"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pututu/conch_shell.ogg" id="8_pututu"]
+
+[sub_resource type="Resource" id="Step_Plaza"]
+script = ExtResource("2_step")
+act = 1
+kind = 0
+marker = &"Viracocha"
+radius = 4.5
+objective = &"OBJ_PROLOGUE_SQUARE"
+checkpoint = &"Start"
+
+[sub_resource type="Resource" id="Step_Father"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("4_father")
+look_at = &"Despedida"
+look_pitch = -0.2
+
+[sub_resource type="Resource" id="Step_Choose"]
+script = ExtResource("2_step")
+act = 1
+kind = 6
+choice = ExtResource("5_choice")
+look_at = &"Despedida"
+look_pitch = -0.2
+
+[sub_resource type="Resource" id="Step_Firm"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("6_firm")
+look_at = &"Despedida"
+look_pitch = -0.2
+only_if = &"prologo_firme"
+flag = &"corte_se_va"
+
+[sub_resource type="Resource" id="Step_People"]
+script = ExtResource("2_step")
+act = 1
+kind = 3
+dialogue = ExtResource("7_people")
+look_at = &"Despedida"
+look_pitch = -0.2
+only_if = &"prologo_gente"
+flag = &"corte_se_va"
+
+[sub_resource type="Resource" id="Step_Leave"]
+script = ExtResource("2_step")
+act = 1
+kind = 2
+seconds = 9.0
+look_at = &"Bajada"
+sound = ExtResource("8_pututu")
 
 [sub_resource type="Resource" id="Step_Meet"]
 script = ExtResource("2_step")
@@ -11,15 +69,13 @@ kind = 0
 marker = &"Mentor"
 radius = 4.0
 objective = &"OBJ_PROLOGUE"
-checkpoint = &"Start"
 
 [sub_resource type="Resource" id="Step_Words"]
 script = ExtResource("2_step")
 act = 1
 kind = 3
-radius = 4.0
 dialogue = ExtResource("3_meet")
 
 [resource]
 script = ExtResource("1_seq")
-steps = Array[ExtResource("2_step")]([SubResource("Step_Meet"), SubResource("Step_Words")])
+steps = Array[ExtResource("2_step")]([SubResource("Step_Plaza"), SubResource("Step_Father"), SubResource("Step_Choose"), SubResource("Step_Firm"), SubResource("Step_People"), SubResource("Step_Leave"), SubResource("Step_Meet"), SubResource("Step_Words")])
