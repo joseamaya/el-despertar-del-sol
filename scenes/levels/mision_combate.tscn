@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://scripts/world/sector_crowd.gd" id="91_crowd"]
 [ext_resource type="Resource" path="res://resources/levels/combate_curacas.tres" id="92_curacas"]
 [ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="93_model"]
-[ext_resource type="Resource" path="res://resources/style/palette_manana.tres" id="80_palette"]
+[ext_resource type="Resource" path="res://resources/style/palette_combate_tensa.tres" id="80_palette"]
 [ext_resource type="Resource" path="res://resources/ambience/combate.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/combate.tres" id="83_sounds"]
 

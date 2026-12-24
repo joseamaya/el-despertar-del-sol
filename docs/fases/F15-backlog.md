@@ -20,7 +20,7 @@ está sin aprobar.
 | **Después de jugar la muestra** | | |
 | 6 | Extender lo aprobado a los demás niveles, con el maíz y la llama | Hecha, pendiente de tu revisión (`F15-ambiente-niveles.md`) |
 | 7 | Laderas de las misiones sin cortes rectos | Hecha, pendiente de tu revisión (`F15-laderas-misiones.md`) |
-| 8 | Luz propia de cada nivel, con versiones a elegir | Sin aprobar |
+| 8 | Luz propia de cada nivel, con versiones a elegir | Hecha, elegida el 2026-12-24 (`F15-luz-por-nivel.md`) |
 | 9 | Sonidos por lugar: agua, aves y fuego (el pueblo, sin grabación libre adecuada) | Hecha, pendiente de tu revisión (`F15-sonidos-por-lugar.md`) |
 | 10 | Medir todos los niveles y cerrar con `phase-gate` | Sin aprobar |
 

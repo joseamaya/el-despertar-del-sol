@@ -6,7 +6,7 @@ extends GdUnitTestSuite
 const LAYOUT: String = "res://resources/levels/susurpuquio_layout.tres"
 const BACKDROP: String = "res://resources/levels/susurpuquio_backdrop.tres"
 const SCENE: String = "res://scenes/levels/susurpuquio.tscn"
-const NIGHT: String = "res://resources/style/palette_noche_clara.tres"
+const NIGHT: String = "res://resources/style/palette_susurpuquio_luna_de_frente.tres"
 const POINTS: Array[StringName] = [&"Fuente", &"Rezo", &"Mirador"]
 ## Eye height above the ground.
 const EYE: float = 1.6
