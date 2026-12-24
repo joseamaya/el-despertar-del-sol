@@ -64,8 +64,8 @@ def _core(bm) -> None:
     t = HALF - BATTER - 0.04
     b = HALF - 0.04
     quads = [
-        [(0.0, -b, 0.0), (0.0, b, 0.0), (0.0, t, HEIGHT), (0.0, -t, HEIGHT)],
-        [(LENGTH, b, 0.0), (LENGTH, -b, 0.0), (LENGTH, -t, HEIGHT), (LENGTH, t, HEIGHT)],
+        [(0.0, b, 0.0), (0.0, -b, 0.0), (0.0, -t, HEIGHT), (0.0, t, HEIGHT)],
+        [(LENGTH, -b, 0.0), (LENGTH, b, 0.0), (LENGTH, t, HEIGHT), (LENGTH, -t, HEIGHT)],
         [(0.0, -t, HEIGHT), (0.0, t, HEIGHT), (LENGTH, t, HEIGHT), (LENGTH, -t, HEIGHT)],
     ]
     for q in quads:

@@ -154,3 +154,26 @@ func test_wind_is_a_direction_on_the_ground() -> void:
 	var tuning := AmbienceTuning.new()
 	tuning.wind_deg = 90.0
 	assert_vector(tuning.wind()).is_equal_approx(Vector2(0, 1), Vector2.ONE * 0.001)
+
+
+func test_only_the_free_ends_of_a_path_are_rounded() -> void:
+	var l := SectorLayout.new()
+	l.path = PackedVector2Array([Vector2(0, 0), Vector2(0, 20)])
+	var branch := PackedVector2Array([Vector2(0, 10), Vector2(15, 10)])
+	l.roads = [branch]
+	assert_bool(AmbienceRibbons.is_free_end(l, l.path, 0, 1.5)).is_true()
+	assert_bool(AmbienceRibbons.is_free_end(l, l.path, 1, 1.5)).is_true()
+	assert_bool(AmbienceRibbons.is_free_end(l, branch, 0, 1.5)).is_false()
+	assert_bool(AmbienceRibbons.is_free_end(l, branch, 1, 1.5)).is_true()
+
+
+func test_the_ribbon_measures_its_way_to_the_end() -> void:
+	var data: Array = AmbienceRibbons.path(LAYOUT, 1.5, Color.WHITE).surface_get_arrays(0)
+	var uvs: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+	var least: float = INF
+	var most: float = 0.0
+	for uv: Vector2 in uvs:
+		least = minf(least, uv.y)
+		most = maxf(most, uv.y)
+	assert_float(least).is_equal_approx(0.0, 0.001)
+	assert_float(most).is_greater(20.0)

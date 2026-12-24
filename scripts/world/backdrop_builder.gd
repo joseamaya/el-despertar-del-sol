@@ -65,14 +65,16 @@ static func height_at(b: BackdropLayout, layout: SectorLayout, x: float, z: floa
 	# Under the sector: well below its ground, so the coarse cells never poke through.
 	if absf(x) <= half.x and absf(z) < b.slope_start_z and z > -half.y:
 		return layout.height_at(x, z) - SINK
+	# To the sides both grounds slide into the valley, so no step is left along the slope's
+	# foot, far out: it cut a notch in the horizon.
+	var valley: float = b.valley_at(x, z)
+	var aside: float = smoothstep(half.x, half.x + b.slope_end_z - b.slope_start_z, absf(x))
 	if z >= b.slope_start_z:
-		var t: float = smoothstep(b.slope_start_z, b.slope_end_z, z)
+		var t: float = maxf(smoothstep(b.slope_start_z, b.slope_end_z, z), aside)
 		var edge: float = layout.height_at(clampf(x, -half.x, half.x), b.slope_start_z)
-		return lerpf(edge, b.valley_at(x, z), t)
-	return maxf(
-		b.valley_at(x, z),
-		layout.height_at(clampf(x, -half.x, half.x), clampf(z, -half.y, half.y)) - SINK
-	)
+		return lerpf(edge, valley, t)
+	var beside: float = layout.height_at(clampf(x, -half.x, half.x), clampf(z, -half.y, half.y))
+	return maxf(valley, lerpf(beside - SINK, valley, aside))
 
 
 ## Colour after the haze between `eye` and `at`.

@@ -78,3 +78,14 @@ func test_ichu_tuft_is_tiny() -> void:
 	var shrub: ArrayMesh = KitPlants.shrub(0.6, 1, p)
 	var shrub_verts: PackedVector3Array = shrub.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	assert_int(shrub_verts.size() / 3).is_less_equal(40)
+
+
+func test_no_plant_grows_past_the_sector_edge() -> void:
+	# The 40 m chunks overhang the sector, and their plants floated over the valley.
+	for level: String in ["susurpuquio", "presos", "carmenca"]:
+		var l := load("res://resources/levels/%s_layout.tres" % level) as SectorLayout
+		for chunk: Dictionary in SectorVegetation.placements(l):
+			for kind: String in ["ichu", "shrub"]:
+				for xf: Transform3D in chunk[kind]:
+					assert_float(absf(xf.origin.x)).is_less_equal(l.size.x * 0.5)
+					assert_float(absf(xf.origin.z)).is_less_equal(l.size.y * 0.5)

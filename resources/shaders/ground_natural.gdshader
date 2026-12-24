@@ -36,7 +36,9 @@ void fragment() {
 	if (is_path) {
 		float from_centre = abs(UV.x * 2.0 - 1.0) * ribbon_half;
 		float edge = path_half + (mid - 0.5) * 2.2 * edge_wander + (fine - 0.5) * 0.25;
-		if (from_centre > edge) {
+		// The line's ends are round and as ragged as its sides.
+		float past = max(path_half - UV.y + (mid - 0.5) * edge_wander, 0.0);
+		if (length(vec2(from_centre, past * 1.1)) > edge) {
 			discard;
 		}
 		// Paler where it is trodden, darker towards the edge.
