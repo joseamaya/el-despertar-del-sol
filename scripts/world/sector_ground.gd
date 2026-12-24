@@ -21,7 +21,7 @@ static func build(
 			int(layout.size.y / SectorBuilder.MESH_CELL.y)
 		)
 		var mesh: ArrayMesh = LowPolyTerrain.ground_grid(
-			layout.size, cells, sample, palette.earth, grass, 7
+			layout.size, cells, sample, palette.earth, grass, 7, Callable(), layout.target_art
 		)
 		SectorBuilder.add_mesh(root, "Ground", mesh, palette, Vector3.ZERO).cast_shadow = shadow
 	else:
@@ -37,7 +37,9 @@ static func build(
 			sample,
 			palette.earth,
 			grass,
-			7
+			7,
+			Callable(),
+			layout.target_art
 		)
 		SectorBuilder.add_mesh(root, "Ground", centre, palette, Vector3.ZERO).cast_shadow = shadow
 		var side_w: float = layout.size.x * 0.5 - strip
@@ -51,7 +53,9 @@ static func build(
 				shifted,
 				palette.earth,
 				grass,
-				8
+				8,
+				Callable(),
+				layout.target_art
 			)
 			var node := SectorBuilder.add_mesh(
 				root,

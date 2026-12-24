@@ -1,23 +1,29 @@
-"""F12 task 6: the apus on the horizon (LowPolyTerrain.mountain), with ridges and gullies.
+"""The apus on the horizon (LowPolyTerrain.mountain), cut by the rain (F12 task 6, F15).
 
 Variants a0, a1, a2, normalised like mountain(): radius 1 round the origin, base on z = 0,
 summit at z = 1. BackdropBuilder scales them to each apu (about 1-2 km wide), turns them and
-bakes the sun into their colours, so they only need shape. Since F15 each one is a massif: a
-crest with several summits and passes between them, instead of a lone cone.
+bakes the sun into their colours, so they only need shape. Each one is a massif: a crest with
+several summits, roughened and then worn by the drops of tools/textures/erosion.py until its
+ridges and ravines are those of a mountain.
 """
 
-import math
-
-from mathutils import Vector
+import os
+import sys
 
 import bmesh
+import numpy as np
+from mathutils import Vector
 
 import kit_common
 
-SIDES = 30
-RINGS = 10
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "textures"))
+import erosion  # noqa: E402
+
 SEED = 41
-MATERIALS = ["mountain", "mountain|stone_dark|0.12"]
+# Points the rain runs over, and those kept for the mesh, across the 2 m of the piece.
+FINE = 225
+COARSE = 57
+MATERIALS = ["mountain"]
 # Summits of each variant: (along the crest, across it, height, reach of its slopes).
 MASSIFS = [
     [(0.0, 0.0, 1.0, 0.95), (0.34, 0.06, 0.74, 0.62), (-0.3, -0.08, 0.62, 0.66), (0.6, 0.0, 0.42, 0.4)],
@@ -26,42 +32,53 @@ MASSIFS = [
 ]
 
 
-def height(at: Vector, summits: list, ridges: list) -> float:
-    """The highest of the slopes that come down from every summit, cut by gullies."""
-    best = 0.0
-    for n, (x, y, top, reach) in enumerate(summits):
-        off = at - Vector((x, y))
-        a = math.atan2(off.y, off.x)
-        cut = sum(amp * math.sin(k * a + ph + n) for k, ph, amp in ridges)
-        d = off.length / reach * (1.0 - cut)
-        best = max(best, top * max(1.0 - d, 0.0) ** 1.25)
-    return best
+def _massif(summits: list, rng) -> np.ndarray:
+    line = np.linspace(-1.0, 1.0, FINE)
+    x, y = np.meshgrid(line, line)
+    size = 256
+    cut = np.s_[:FINE, :FINE]
+    # The slopes bend and the crest wanders: nothing comes down in a straight line.
+    wx = erosion.fractal(rng, size, 3.2, 1, 12)[cut] * 0.07
+    wy = erosion.fractal(rng, size, 3.2, 1, 12)[cut] * 0.07
+    ridges = 1.0 - np.abs(erosion.fractal(rng, size, 2.6, 2, 40)[cut]).clip(0, 2)
+    h = np.zeros_like(x)
+    for sx, sy, top, reach in summits:
+        d = np.hypot(x + wx - sx, y + wy - sy) / reach
+        h = np.maximum(h, top * np.clip(1.0 - d, 0.0, None) ** 1.15)
+    h = h + ridges * 0.07 * np.sqrt(h.clip(0, 1))
+    edge = np.clip((1.0 - np.hypot(x, y)) / 0.3, 0.0, 1.0)
+    h *= edge * edge * (3 - 2 * edge)
+    cells = FINE / 2.0 * 0.62  # heights as steep as the apus are drawn, for the drops
+    h = erosion.rain(h * cells, rng, 60, 2600, 60, wrap=False) / cells
+    return h * (edge > 0)
 
 
 def build() -> None:
+    step = (FINE - 1) // (COARSE - 1)
     for v, summits in enumerate(MASSIFS):
-        rand = kit_common.rng(SEED + v * 19)
+        h = _massif(summits, np.random.default_rng(SEED + v * 19))
+        # Each point kept is the mean of those round it: single spikes are left out.
+        pad = np.pad(h, step // 2)
+        near = [pad[j : j + FINE, i : i + FINE] for j in range(step + 1) for i in range(step + 1)]
+        h = np.clip((np.mean(near, axis=0) * 0.7 + h * 0.3)[::step, ::step], 0.0, None)
+        top = np.unravel_index(h.argmax(), h.shape)
+        h /= h[top]
+        line = np.linspace(-1.0, 1.0, COARSE)
         bm = bmesh.new()
-        ridges = [(k, rand.uniform(0, math.tau), amp) for k, amp in ((3, 0.1), (5, 0.08), (9, 0.05))]
-        rows = []
-        for r in range(1, RINGS + 1):
-            t = r / RINGS
-            row = []
-            for i in range(SIDES):
-                a = math.tau * (i + rand.uniform(-0.25, 0.25)) / SIDES
-                xy = Vector((math.cos(a), math.sin(a))) * t * (1.0 if r == RINGS else rand.uniform(0.96, 1.04))
-                h = height(xy, summits, ridges) * (1.0 - t**4) + rand.uniform(-0.02, 0.02) * (1.0 - t)
-                row.append(bm.verts.new(Vector((xy.x, xy.y, 0.0 if r == RINGS else min(max(h, 0.0), 0.97)))))
-            rows.append(row)
-        summit = bm.verts.new(Vector((0.0, 0.0, 1.0)))
-        for i in range(SIDES):
-            f = bm.faces.new([summit, rows[0][i], rows[0][(i + 1) % SIDES]])
-            f.material_index = rand.random() < 0.3
-        for near, far in zip(rows, rows[1:]):
-            for i in range(SIDES):
-                n = (i + 1) % SIDES
-                for tri in ([near[i], far[i], far[n]], [near[i], far[n], near[n]]):
-                    f = bm.faces.new(tri)
-                    f.material_index = rand.random() < 0.3
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        grid = {}
+        for j in range(COARSE):
+            for i in range(COARSE):
+                if np.hypot(line[i], line[j]) <= 1.0:
+                    grid[i, j] = bm.verts.new(Vector((line[i], line[j], h[j, i])))
+        for (i, j), a in grid.items():
+            if any(k not in grid for k in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1))):
+                a.co.z = 0.0  # the rim lies on the ground
+        for (i, j), a in grid.items():
+            b, c, d = (grid.get(k) for k in ((i + 1, j), (i + 1, j + 1), (i, j + 1)))
+            if not (b and c and d):
+                continue
+            # Split along the ridge or the ravine, not across it.
+            tris = ((a, b, c), (a, c, d)) if abs(a.co.z - c.co.z) < abs(b.co.z - d.co.z) else ((a, b, d), (b, c, d))
+            for tri in tris:
+                bm.faces.new(tri).smooth = True
         kit_common.new_object("a%d" % v, bm, MATERIALS)

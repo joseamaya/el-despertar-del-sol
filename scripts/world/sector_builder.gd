@@ -19,7 +19,8 @@ const LIMIT_HEIGHT: float = 6.0
 
 
 ## Builds the sector under a new Node3D named "Sector" (local frame; caller rotates it).
-static func build(layout: SectorLayout, palette: PaletteTuning) -> Node3D:
+static func build(layout: SectorLayout, plain: PaletteTuning) -> Node3D:
+	var palette: PaletteTuning = SurfaceKind.tagged(plain)
 	var root := Node3D.new()
 	root.name = "Sector"
 	var heights := HeightGrid.new(layout)
@@ -262,8 +263,9 @@ static func _build_huaca(root: Node3D, layout: SectorLayout, palette: PaletteTun
 	body.add_child(col)
 	if layout.huaca_smoke_height > 0.0:
 		var h: float = layout.huaca_smoke_height
-		var smoke := BackdropBuilder.smoke_column(h, palette.smoke, 1.3, 0.12, 0.85)
+		var smoke := BackdropBuilder.smoke_column(h, palette.smoke, 1.3, 0.12, 0.65)
 		smoke.name = "HuacaSmoke"
+		SmokeColumn.light(smoke, palette)
 		var base: Vector2 = layout.huaca + layout.huaca_smoke_offset
 		smoke.position = Vector3(base.x, layout.height_at(base.x, base.y) + h * 0.5, base.y)
 		root.add_child(smoke)

@@ -25,7 +25,7 @@ static func house(size: Vector3, seed: int, p: PaletteTuning) -> ArrayMesh:
 			var r: float = radius - 0.3 if door else radius + rng.randf_range(-0.05, 0.05)
 			var tint: Color = p.stone_light.lerp(p.stone_dark, rng.randf_range(0.1, 0.9))
 			# Mud between and over the stones.
-			tint = tint.lerp(p.adobe, rng.randf_range(0.15, 0.5))
+			tint = Color(tint.lerp(p.adobe, rng.randf_range(0.15, 0.5)), p.stone_light.a)
 			_panel(st, i, SIDES, r, r, k * course, (k + 1) * course, _dark(p) if door else tint)
 	_roof(st, size, SIDES, ROOF_LAYERS, rng, p)
 	return LowPolyMesh.end(st)

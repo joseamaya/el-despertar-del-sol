@@ -116,8 +116,10 @@ func test_kit_dressing_is_in_place_and_cheap_to_draw() -> void:
 	var sector: Node3D = _level.sector
 	var meshes: int = sector.find_children("*", "MeshInstance3D", true, false).size()
 	var multis: Array[Node] = sector.find_children("*", "MultiMeshInstance3D", true, false)
-	# Vegetation is chunked and culled by distance: it has its own budget (test_vegetation).
-	multis = multis.filter(func(n: Node) -> bool: return n.get_parent().name != "Vegetation")
+	# Vegetation and turf are chunked and culled by distance (test_vegetation, test_sector_turf).
+	multis = multis.filter(
+		func(n: Node) -> bool: return n.get_parent().name not in [&"Vegetation", &"Turf"]
+	)
 	# One draw call per mesh node (shadows double it): far below the 350 budget.
 	# The clouds of F15 are one more.
 	assert_int(meshes + multis.size()).is_less(62)

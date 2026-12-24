@@ -18,4 +18,4 @@ smoke = PackedVector3Array(-260, 1000, 260, 380, 1350, 300, -700, 1900, 340, 900
 haze = 0.0003
 slope_end_z = 340.0
 floor_height = -72.0
-roof_light = 0.3
+roof_light = 0.12

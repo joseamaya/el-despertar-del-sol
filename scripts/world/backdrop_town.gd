@@ -22,7 +22,7 @@ class Ground:
 	var _bins: Dictionary[Vector2i, PackedInt32Array] = {}
 
 	func _init(mesh: ArrayMesh, area: Rect2) -> void:
-		_faces = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		_faces = mesh.get_faces()
 		for i: int in range(0, _faces.size(), 3):
 			var box := Rect2(_flat(i), Vector2.ZERO).expand(_flat(i + 1)).expand(_flat(i + 2))
 			if not box.intersects(area):

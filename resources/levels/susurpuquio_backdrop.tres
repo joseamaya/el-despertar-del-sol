@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_backdrop")
+hills_relief = 60.0
 hills_start = 1100.0
 town_centre = Vector2(0, 1300)
 floor_height = -90.0

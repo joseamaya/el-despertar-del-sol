@@ -7,17 +7,14 @@ const CARMENCA_PALETTE: String = "res://resources/style/palette_amanecer_calido.
 func test_vertex_and_far_roles_use_vertex_colour() -> void:
 	var p := PaletteTuning.new()
 	var vertex := PaletteMaterials.material_for(p, PaletteMaterials.Role.VERTEX)
-	var far := PaletteMaterials.material_for(p, PaletteMaterials.Role.FAR)
-	var adobe := PaletteMaterials.material_for(p, PaletteMaterials.Role.ADOBE)
-	assert_bool(vertex.vertex_color_use_as_albedo).is_true()
-	assert_bool(vertex.disable_fog).is_false()
+	var far := PaletteMaterials.material_for(p, PaletteMaterials.Role.FAR) as StandardMaterial3D
+	var adobe := PaletteMaterials.material_for(p, PaletteMaterials.Role.ADOBE) as StandardMaterial3D
+	assert_object(vertex).is_same(SurfaceKind.material())
 	assert_bool(far.vertex_color_use_as_albedo).is_true()
 	assert_bool(far.disable_fog).is_true()
 	assert_int(far.shading_mode).is_equal(BaseMaterial3D.SHADING_MODE_UNSHADED)
 	assert_bool(far.vertex_color_is_srgb).is_true()
-	assert_bool(vertex.vertex_color_is_srgb).is_true()
 	assert_bool(adobe.vertex_color_is_srgb).is_false()
-	assert_int(vertex.shading_mode).is_equal(BaseMaterial3D.SHADING_MODE_PER_PIXEL)
 	assert_bool(adobe.vertex_color_use_as_albedo).is_false()
 	assert_object(adobe.albedo_color).is_equal(p.adobe)
 
