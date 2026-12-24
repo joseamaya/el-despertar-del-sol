@@ -1,6 +1,6 @@
 # 0028 · Personajes con cuerpo, tela y piel realistas
 
-**Fecha:** 2026-12-24 · **Estado:** aceptada (pedida por el desarrollador), pendiente de jugarla
+**Fecha:** 2026-12-24 · **Estado:** aceptada por el desarrollador
 
 ## Contexto
 - Con el escenario nuevo (`0027`), los personajes de colores planos sobre el maniquí de UAL1 eran lo

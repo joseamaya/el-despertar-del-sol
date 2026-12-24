@@ -1,6 +1,6 @@
 # F15 · Realismo de los personajes
 
-**Fecha:** 2026-12-24 · **Estado:** hecha, pendiente de tu revisión · Decisión: `0028`
+**Fecha:** 2026-12-24 · **Estado:** hecha y aprobada por el desarrollador · Decisión: `0028`
 
 ![Antes y después](../img/personajes/antes_despues.jpg)
 ![El reparto](../img/personajes/reparto.jpg)
