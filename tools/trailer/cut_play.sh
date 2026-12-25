@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Keeps, without loss, the seconds of the played levels (film_play.sh) that the promotional
 # video uses, as play/NAME.avi: whole levels take tens of gigabytes. Once the pieces are
-# checked, the whole levels can be deleted. The seconds are the ones filmed on 2026-12-24.
+# checked, the whole levels can be deleted. The seconds are the ones filmed on 2026-12-24;
+# ofrenda is from a second take of carmenca, with the mist of MistVeil and nobody in the way.
 #
 #   tools/trailer/cut_play.sh          (OUT as in film_play.sh)
 set -euo pipefail
@@ -16,7 +17,7 @@ piece() {
 }
 
 piece carmenca entrena 42 8
-piece carmenca ofrenda 107 9
+piece carmenca ofrenda 94.5 9
 piece carmenca llamas 168 7
 piece mision_provisiones valle 65 12
 piece mision_provisiones carga 86 6

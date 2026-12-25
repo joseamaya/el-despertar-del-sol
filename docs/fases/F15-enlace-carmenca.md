@@ -36,7 +36,7 @@ hacia Carmenca con terrazas y casas (F14).
 
 ## Comprobado
 
-- 859 de 859 pruebas. Las nuevas (`test_lower_sector.gd`) comprueban que abajo está el mismo trazado del prólogo, que
+- 863 de 863 pruebas. Las nuevas (`test_lower_sector.gd`) comprueban que abajo está el mismo trazado del prólogo, que
   los dos terrenos se unen en el borde, que nada tapa la ciudad desde el inicio ni sus techos desde la cumbre, y que
   los andenes no forman una muralla.
 - El jugador real no puede salirse por el borde sin muro. La prueba encontró un fallo: el límite invisible se apoyaba
@@ -59,14 +59,23 @@ Dos pasadas alternadas de cada una en ritmo y en combate; una sola en la carga.
 | Combate, draw calls | 218 | 268 |
 | Carga del nivel | 2,3 s | 3,0 s |
 
-El prólogo sigue igual (89 FPS). El combate del paso pasa el límite de primitivas aunque
-mantiene los 60 FPS: queda por recortar o por aceptar.
+El prólogo sigue igual (89 FPS).
+
+**Recorte posterior:** desde más de 300 m, la ciudad de abajo se dibuja con las casas lejanas del
+kit y sin muros, vasijas ni surcos (`LowerSector`). El combate del paso baja a 1,12 M de
+primitivas y sube de 81 a 88 FPS (1 % más lento: 60), y en las capturas no se nota la diferencia.
 
 ## Corregido al grabar el tráiler
 
 - La gente que camina dejaba su cuerpo físico donde empezó. En la escalera de Carmenca, la
   familia que huye formaba una pared invisible y Cusi quedaba encajado varios segundos. El
   cuerpo ahora va con cada persona (`SectorCrowd`, con prueba).
+- Los refuerzos del paso aparecían a la vista y, por un instante, con los brazos en cruz. Ahora
+  nacen 6,5 m más atrás, detrás de la cuesta (su borde sube 0,7 m), y ya en pie desde el primer
+  cuadro. Tardan un poco más en llegar. Si Cusi sube la cuesta antes, todavía puede verlos salir.
+- La neblina de las ofrendas volvía blanco el terreno cercano y dejaba nítidos los cerros, las
+  nubes y el humo, que se dibujan sin niebla. `MistVeil` los cubre a la vez, en Carmenca y en
+  el centro.
 
 ## No verificado
 

@@ -87,7 +87,7 @@ clip aliados 9.6 1.7 1.0
 # What else there is.
 shout "DEJA TU OFRENDA" "en la huaca"
 clip huaca 2.5 1.9 0.6
-clip play/ofrenda 4.3 2.2 0.8
+clip play/ofrenda 6.1 2.2 0.8
 shout "DESATA LAS LLAMAS"
 CROP=1280:720:0:360
 clip play/llamas 5.6 1.3 0.8
@@ -164,7 +164,7 @@ clip aliados 8.1 2.4 1.0
 SHOUT=80 shout "DEJA TU OFRENDA" "en la huaca"
 clip h/huaca 2.5 1.5 0.6
 CROP=$CLOSE
-clip play/ofrenda 4.6 1.6 0.8
+clip play/ofrenda 6.4 1.6 0.8
 SHOUT=74 shout "DESATA LAS LLAMAS"
 CROP=1280:720:0:360
 clip play/llamas 5.6 1.2 0.8
