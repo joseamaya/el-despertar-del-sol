@@ -31,6 +31,8 @@ func _ready() -> void:
 	assert(tuning != null, "CharacterAnimator needs a PlayerAnimationTuning resource.")
 	assert(body != null and animation_tree != null, "CharacterAnimator needs body and tree.")
 	animation_tree.active = true
+	# Already standing the first time it is drawn: not a frame with the arms of the bind pose.
+	animation_tree.advance(0.0)
 
 
 func _physics_process(delta: float) -> void:

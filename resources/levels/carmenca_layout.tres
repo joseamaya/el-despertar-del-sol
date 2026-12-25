@@ -8,7 +8,7 @@ script = ExtResource("1_mjjdx")
 target_art = true
 hills = ExtResource("2_hills")
 side_cell = 8.0
-profile = PackedVector2Array(170, -30, 157.9, -4, 156.3, -0.75, 150, 0, 128, 0, 127, 1.6, 120, 1.6, 119, 3.2, 112, 3.2, 111, 4.8, 96, 4.8, 95, 6.4, 88, 6.4, 87, 8, 80, 8, 79, 9.6, 72, 9.6, 71, 11.2, 50, 11.2, 10, 21.2, -30, 21.2, -90, 39.2, -121, 40.2, -138, 48, -150, 48.6, -156, 56.5, -170, 59)
+profile = PackedVector2Array(170, -30, 157.9, -4, 156.3, -0.75, 150, 0, 128, 0, 127, 1.6, 120, 1.6, 119, 3.2, 112, 3.2, 111, 4.8, 96, 4.8, 95, 6.4, 88, 6.4, 87, 8, 80, 8, 79, 9.6, 72, 9.6, 71, 11.2, 50, 11.2, 10, 21.2, -30, 21.2, -90, 39.2, -121, 40.2, -138, 48.7, -150, 48.7, -156, 56.5, -170, 59)
 corridor = PackedVector2Array(170, 45, 72, 45, 50, 30, -30, 30, -90, 22, -118, 22, -126, 6, -144, 6, -152, 20, -170, 20)
 path = PackedVector2Array(8, 153, 3, 131.5, 3, 125.5, -3, 123.5, -3, 117.5, 3, 115.5, 3, 109.5, -3, 99.5, -3, 93.5, 3, 91.5, 3, 85.5, -3, 83.5, -3, 77.5, 0, 75.5, 0, 69.5, -6, 60, 0, 48, 0, 12, 0, -10, 0, -30, 3, -60, 0, -90, 0, -112, 0, -135, 0, -148)
 roads = Array[PackedVector2Array]([PackedVector2Array(8, 153, 8, 156.2)])
@@ -24,7 +24,7 @@ cusco_view = Vector2(16, 270)
 checkpoints = PackedVector2Array(3, 115.5, -6, 60, 0, 12, 0, -90)
 encounters = PackedVector3Array(4, 103, 7, 0, -12, 10, 0, -110, 10)
 encounter_enemies = PackedInt32Array(2, 2, 3)
-encounter_reinforcements = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, -142, 3)
+encounter_reinforcements = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, -148.5, 3)
 patrols = Dictionary[int, PackedVector2Array]({
 0: PackedVector2Array(1, 100.5, -8, 103, -8, 98),
 2: PackedVector2Array(-4.2, -15.5, -5, -7, 4, -7),
