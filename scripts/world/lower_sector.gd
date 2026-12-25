@@ -4,15 +4,19 @@ extends RefCounted
 ## in the prologue, with its houses, walls, terraces and water, not a model of it. It is only
 ## seen: no colliders, no markers, and the shadows of its walls and houses are left out.
 
-## What SectorAmbience adds round the camera, which the sector above already has.
-const ONLY_ONCE: Array[String] = ["Clouds", "WindMotes", "Turf"]
+## What SectorAmbience adds round the camera, which the sector above already has. The turf and
+## the motes are not even made: planting the turf took a third of a second of loading.
+const ONLY_ONCE: Array[String] = ["Clouds"]
 
 
 static func build(b: BackdropLayout, p: PaletteTuning, ambience: AmbienceTuning) -> Node3D:
 	var town: Node3D = SectorBuilder.build(b.below, p)
 	town.name = "Below"
 	if ambience != null:
-		SectorAmbience.apply(town, b.below, p, ambience)
+		var far: AmbienceTuning = ambience.duplicate() as AmbienceTuning
+		far.turf = 0.0
+		far.motes = 0
+		SectorAmbience.apply(town, b.below, p, far)
 	_keep_only_what_is_seen(town)
 	town.position = b.below_at
 	return town
