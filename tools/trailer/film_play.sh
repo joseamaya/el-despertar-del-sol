@@ -3,7 +3,7 @@
 # 60 fps, for the promotional video: a bot plays them (scene_benchmark.gd --playthrough).
 #
 #   OUT=<dir> bash tools/trailer/film_play.sh             every level (JOBS at a time)
-#   OUT=<dir> bash tools/trailer/film_play.sh carmenca    only that one
+#   OUT=<dir> bash tools/trailer/film_play.sh "carmenca mision_presos"   only these
 #
 # Then: make_promo.sh. The files are big (some GB): delete them once the video is done.
 set -euo pipefail
@@ -33,7 +33,7 @@ EOF
 play() {
 	local level=$1
 	shift
-	[[ -n "$ONLY" && "$ONLY" != "$level" ]] && return 0
+	[[ -n "$ONLY" && " $ONLY " != *" $level "* ]] && return 0
 	while (($(jobs -rp | wc -l) >= JOBS)); do wait -n || true; done
 	{
 		godot --path "$ROOT" --resolution 1920x1080 --fixed-fps 60 \

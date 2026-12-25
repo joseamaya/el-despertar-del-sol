@@ -21,6 +21,7 @@ extends SceneTree
 ## --codex            every entry of the codex is unlocked
 ## --done=ID,…        missions already done, for the curacas of the hub to talk
 ## --vision=S         the vision at the spring starts at second S
+## --leave=S          whoever has a route sets off at second S (the court in the prologue)
 ## --slice-flag=…, and those of ChapterPreset and LookPreset, as in scene_benchmark.gd.
 ## --still=PATH       saves the last frame as a PNG and needs no --write-movie
 
@@ -39,6 +40,7 @@ var _time: float = -1.0
 var _start: float = 0.0
 var _length: float = 4.0
 var _vision_at: float = -1.0
+var _leave_at: float = -1.0
 var _walk_to: PackedFloat64Array
 var _play_camera: bool = false
 ## When each press of --press happens, and which: [[seconds, action], …].
@@ -55,6 +57,7 @@ func _initialize() -> void:
 	_start = _number("--start", 1.0)
 	_length = _number("--length", 4.0)
 	_vision_at = _number("--vision", -1.0)
+	_leave_at = _number("--leave", -1.0)
 	_walk_to = _args.get("--walk", "").split_floats(",", false)
 	for press: String in _args.get("--press", "").split(",", false):
 		_presses.append([press.get_slice("@", 1).to_float(), press.get_slice("@", 0)])
@@ -136,6 +139,9 @@ func _process(delta: float) -> bool:
 	_time += delta
 	if _vision_at >= before and _vision_at < _time:
 		(_scene.find_child("SpringVision", true, false) as SpringVision).appear()
+	if _leave_at >= before and _leave_at < _time:
+		for crowd: Node in _scene.find_children("*", "SectorCrowd", true, false):
+			(crowd as SectorCrowd).set_off()
 	for press: Array in _presses:
 		if before <= float(press[0]) and float(press[0]) < _time:
 			_press(StringName(press[1]))
