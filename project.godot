@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Pachacútec: El Despertar del Sol"
-config/version="0.5-paisaje"
+config/version="0.6-cusco"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 

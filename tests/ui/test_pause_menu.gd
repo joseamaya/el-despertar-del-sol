@@ -93,11 +93,11 @@ func test_not_on_the_defeat_screen() -> void:
 
 ## F5 task 5: the menu says which build this is, for testers' reports.
 func test_shows_the_build_version() -> void:
-	assert_str(GameVersion.current()).is_equal("0.5-paisaje")
+	assert_str(GameVersion.current()).is_equal("0.6-cusco")
 	_pause.open()
 	var version := _pause.find_child("Version", true, false) as Label
 	assert_object(version).is_not_null()
-	assert_str(version.text).contains("0.5-paisaje")
+	assert_str(version.text).contains("0.6-cusco")
 	assert_bool(version.text.contains("PAUSE_")).is_false()
 	_pause.close()
 

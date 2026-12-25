@@ -99,6 +99,8 @@ Build de Linux, 3D al 83 %, equipo de referencia. Detalle en `../rendimiento/202
 - **La `0.5-paisaje` publicada tiene los lanceros sin daño,** y no lleva los sonidos ni las luces nuevas.
   Conviene una versión nueva antes de la prueba de la demo. El video promocional muestra la
   `0.4`.
+- **La `0.6-cusco` la reemplaza:** lleva el prólogo nuevo, el escenario y los personajes con relieve, el
+  enlace con Carmenca, las seis luces, los sonidos por lugar y los lanceros corregidos.
 - **Laderas rectas** en los costados de Susurpuquio.
 - **Sin sonido:** el murmullo del pueblo y las llamas.
 - **Detalles del ambiente:** la sombra de las nubes no oscurece a los personajes ni las casas, y solo Cusi
