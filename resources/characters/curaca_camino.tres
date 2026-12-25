@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CharacterLook" format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/character_look.gd" id="1_look"]
-[ext_resource type="PackedScene" path="res://assets/characters/f12/curaca_camino_ropa.glb" id="2_clothes"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/curaca_camino.glb" id="2_clothes"]
 [ext_resource type="Resource" path="res://resources/characters/garments/curaca_camino_ropa.tres" id="3_garments"]
 
 [resource]

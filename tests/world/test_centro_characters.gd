@@ -14,7 +14,7 @@ const NODES: Dictionary[StringName, StringName] = {
 	&"CuracaCamino": &"Curaca_camino",
 	&"Vicaquirao": &"Mentor",
 }
-## Materials of the headdresses from Blender: Apo Mayta's many-coloured llautu and the
+## Dyes of the headdresses from Blender: Apo Mayta's many-coloured llautu and the
 ## curacas' turban, tall hat and feathers.
 const HEADDRESSES: PackedStringArray = ["llautu_4", "turban", "hat", "feather"]
 
@@ -87,15 +87,11 @@ func _has_ears(look: CharacterLook) -> bool:
 	return false
 
 
-## Whether the look's clothes from Blender have a surface of that material.
-func _clothes_have(look: CharacterLook, material_name: String) -> bool:
+## Whether the look's clothes from Blender have a part of that dye.
+func _clothes_have(look: CharacterLook, dye: String) -> bool:
 	var root: Node = look.clothes.instantiate()
-	var found: bool = false
-	for node: Node in root.find_children("*", "MeshInstance3D", true, false):
-		var mesh: Mesh = (node as MeshInstance3D).mesh
-		for s: int in mesh.get_surface_count():
-			var material: Material = mesh.surface_get_material(s)
-			found = found or (material != null and material.resource_name == material_name)
+	var garments := root.find_child("Garments", true, false) as MeshInstance3D
+	var found: bool = CharacterGarments.dyes_of(garments).has(dye)
 	root.free()
 	return found
 

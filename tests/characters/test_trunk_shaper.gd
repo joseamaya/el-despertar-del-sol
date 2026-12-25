@@ -6,8 +6,8 @@ extends GdUnitTestSuite
 const UAL1: PackedScene = preload("res://assets/characters/stock/ual1_standard.glb")
 const WIDE: GarmentLook = preload("res://resources/characters/garments/vicaquirao_ropa.tres")
 const PLAIN: GarmentLook = preload("res://resources/characters/garments/cusi_ropa.tres")
-const WIDE_CLOTHES: PackedScene = preload("res://assets/characters/f12/vicaquirao_ropa.glb")
-const PLAIN_CLOTHES: PackedScene = preload("res://assets/characters/f12/cusi_ropa.glb")
+const WIDE_CLOTHES: PackedScene = preload("res://assets/characters/people/vicaquirao.glb")
+const PLAIN_CLOTHES: PackedScene = preload("res://assets/characters/people/cusi.glb")
 
 
 func test_counter_scale_undoes_the_parents_stretch() -> void:
