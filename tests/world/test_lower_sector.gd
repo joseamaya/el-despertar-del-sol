@@ -36,6 +36,21 @@ func test_it_is_only_seen() -> void:
 		assert_int(shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 
 
+## From high up the hill only the land and simple houses are drawn (F15: the fight at the pass).
+func test_from_afar_it_costs_little() -> void:
+	var town: Node3D = auto_free(LowerSector.build(_b, PALETTE, null))
+	var near := town.get_node(^"Houses") as MeshInstance3D
+	var far := town.get_node(^"HousesFar") as MeshInstance3D
+	assert_float(far.visibility_range_begin).is_equal(near.visibility_range_end)
+	assert_vector(far.custom_aabb.get_center()).is_equal(near.get_aabb().get_center())
+	assert_int(far.mesh.get_faces().size() * 4).is_less(near.mesh.get_faces().size())
+	for node: Node in town.get_children():
+		var piece := node as GeometryInstance3D
+		if piece == null or LowerSector.FROM_AFAR.any(String(node.name).begins_with):
+			continue
+		assert_float(piece.visibility_range_end).override_failure_message(node.name).is_greater(0.0)
+
+
 func test_the_way_goes_on_where_the_prologue_ends() -> void:
 	var top: Vector2 = _b.below.roads[0][-1] + Vector2(_b.below_at.x, _b.below_at.z)
 	assert_float(top.distance_to(_l.start)).is_less(6.0)
