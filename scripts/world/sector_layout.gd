@@ -42,6 +42,9 @@ const EASING_REACH: float = 10.0
 @export var limits: PackedVector4Array = PackedVector4Array()
 ## Retaining walls: thickness (covers the 1 m step cell) and how far into the sides.
 @export_range(0.4, 1.5, 0.05, "suffix:m") var wall_thickness: float = 1.0
+## Share of each terrace whose wall has fallen or was never built: a bank of earth there (F15).
+## Whole ones from side to side read as the walls of a fortress. 0: whole.
+@export_range(0.0, 0.9, 0.05) var terrace_gaps: float = 0.0
 ## Boundary walls where the ground falls away: (x0, z0, x1, z1) each.
 @export var boundary_walls: PackedVector4Array = PackedVector4Array()
 @export_range(0.5, 2.0, 0.05, "suffix:m") var boundary_height: float = 1.1

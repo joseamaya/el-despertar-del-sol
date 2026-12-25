@@ -41,14 +41,27 @@ func test_the_hills_change_colour_little_by_little() -> void:
 
 ## The corners by the sector stay on the grid, so its lower edge still meets the backdrop.
 func test_the_ground_meets_the_lower_edge_of_the_sector() -> void:
-	var b: BackdropLayout = _backdrop("carmenca")
-	var l := load("res://resources/levels/carmenca_layout.tres") as SectorLayout
-	var mesh: ArrayMesh = BackdropGround.mesh(b, l, PALETTE, Vector3.ZERO)
+	var b: BackdropLayout = _backdrop("provisiones")
+	_check_the_edge(b, load("res://resources/levels/provisiones_layout.tres") as SectorLayout)
+
+
+## Under Carmenca it is the edge of the prologue's Cusco, which lies right below.
+func test_the_ground_meets_the_lower_edge_of_the_sector_below() -> void:
+	_check_the_edge(
+		_backdrop("carmenca"), load("res://resources/levels/carmenca_layout.tres") as SectorLayout
+	)
+
+
+func _check_the_edge(b: BackdropLayout, l: SectorLayout) -> void:
+	var low: SectorLayout = l if b.below == null else b.below
+	var at: Vector3 = Vector3.ZERO if b.below == null else b.below_at
+	var edge: float = BackdropBuilder.slope_start(b, l)
 	var on_edge: int = 0
-	for v: Vector3 in mesh.get_faces():
-		if absf(v.z - b.slope_start_z) < 0.01 and absf(v.x) <= l.size.x * 0.5:
+	for v: Vector3 in BackdropGround.mesh(b, l, PALETTE, Vector3.ZERO).get_faces():
+		if absf(v.z - edge) < 0.01 and absf(v.x - at.x) <= low.size.x * 0.5:
 			on_edge += 1
-			assert_float(v.y).is_equal_approx(l.height_at(v.x, v.z), 0.5)
+			var ground: float = low.height_at(v.x - at.x, v.z - at.z) + at.y
+			assert_float(v.y).is_equal_approx(ground, 0.5)
 	assert_int(on_edge).is_greater(0)
 
 

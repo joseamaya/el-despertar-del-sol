@@ -17,6 +17,9 @@ uniform float seed = 0.0;
 uniform vec2 lean = vec2(0.0);
 // Half of the card, as a share of the height.
 uniform float reach = 0.55;
+// The mist of a vision (MistVeil): how much thicker than at rest, and its colour.
+uniform float mist = 0.0;
+uniform vec3 mist_color : source_color = vec3(0.8);
 
 varying float drift;
 varying float sun_side;
@@ -59,5 +62,6 @@ void fragment() {
 	float shade = puffs(uv + vec2(sun_side * 0.05, 0.03));
 	float light = clamp(0.45 + r * sun_side * 0.3 + (n - shade) * 3.0 + y * 0.25, 0.0, 1.0);
 	ALBEDO = mix(smoke_color.rgb, light_color, light);
+	ALBEDO = mix(mist_color, ALBEDO, exp(-length(VERTEX) * mist));
 	ALPHA = opacity * dense * fade * smoothstep(1.0, 0.8, abs(x) / reach);
 }

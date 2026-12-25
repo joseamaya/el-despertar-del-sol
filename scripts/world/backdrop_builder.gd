@@ -6,6 +6,7 @@ extends RefCounted
 ## and readable on the Mobile renderer.
 
 const GROUND_SHADER: String = "res://resources/shaders/far_ground.gdshader"
+const FLAT_SHADER: String = "res://resources/shaders/far_flat.gdshader"
 const HOUSE_SIZE: Vector3 = Vector3(5.0, 2.4, 3.8)
 ## How far below the sector's ground the backdrop hides under it (m).
 const SINK: float = 25.0
@@ -75,26 +76,39 @@ static func bake_sun(
 ## edge if that comes first. Past the edge of a short sector the ground sank 25 m and rose
 ## again: a bank as smooth as a wall (F15).
 static func slope_start(b: BackdropLayout, layout: SectorLayout) -> float:
+	if b.below != null:
+		return b.below_at.z + b.below.size.y * 0.5
 	return minf(b.slope_start_z, layout.size.y * 0.5)
 
 
 ## Ground height of the backdrop: under the sector it hides below the sector's ground;
 ## below the sector it slides from the sector's edge down to the valley.
 static func height_at(b: BackdropLayout, layout: SectorLayout, x: float, z: float) -> float:
+	if b.below != null and z > b.below_at.z - b.below.size.y * 0.5:
+		return _height_round(b, b.below, x - b.below_at.x, z, b.below_at)
+	return _height_round(b, layout, x, z, Vector3.ZERO)
+
+
+## Height round one sector, whose origin is at `at` (x is already in its frame).
+static func _height_round(
+	b: BackdropLayout, layout: SectorLayout, x: float, z: float, at: Vector3
+) -> float:
 	var half: Vector2 = layout.size * 0.5
 	# Under the sector: well below its ground, so the coarse cells never poke through.
 	var start: float = slope_start(b, layout)
-	if absf(x) <= half.x and z < start and z > -half.y:
-		return layout.height_at(x, z) - SINK
+	var local: float = z - at.z
+	if absf(x) <= half.x and z < start and local > -half.y:
+		return layout.height_at(x, local) + at.y - SINK
 	# To the sides both grounds slide into the valley, so no step is left along the slope's
 	# foot, far out: it cut a notch in the horizon.
-	var valley: float = b.valley_at(x, z)
+	var valley: float = b.valley_at(x + at.x, z)
 	var aside: float = smoothstep(half.x, half.x + b.slope_end_z - b.slope_start_z, absf(x))
 	if z >= start:
 		var t: float = maxf(smoothstep(start, b.slope_end_z, z), aside)
-		var edge: float = layout.height_at(clampf(x, -half.x, half.x), start)
+		var edge: float = layout.height_at(clampf(x, -half.x, half.x), start - at.z) + at.y
 		return lerpf(edge, valley, t)
-	var beside: float = layout.height_at(clampf(x, -half.x, half.x), clampf(z, -half.y, half.y))
+	var by := Vector2(clampf(x, -half.x, half.x), clampf(local, -half.y, half.y))
+	var beside: float = layout.height_at(by.x, by.y) + at.y
 	return maxf(valley, lerpf(beside - SINK, valley, aside))
 
 
@@ -136,9 +150,9 @@ static func _build_town(
 	var rng := RandomNumberGenerator.new()
 	rng.seed = b.seed
 	var per: int = maxi(1, b.houses / b.neighbourhoods)
-	var house: ArrayMesh = _house_impostor(p, b.roof_light)
-	if b.town_layout != null:
-		return _build_walked_town(root, b, p, eye, house)
+	var house: ArrayMesh = _house_impostor(p)
+	var mat := ShaderMaterial.new()
+	mat.shader = load(FLAT_SHADER) as Shader
 	for n: int in b.neighbourhoods:
 		var angle: float = TAU * n / b.neighbourhoods + rng.randf_range(-0.3, 0.3)
 		var dist: float = rng.randf_range(0.15, 0.75) * b.town_radius if n > 0 else 0.0
@@ -161,40 +175,7 @@ static func _build_town(
 			placed.append(at)
 		var mesh: ArrayMesh = st.commit()
 		_tint_by_distance(mesh, b, p, eye)
-		_far_mesh(root, "Town%d" % n, mesh, p)
-	return placed
-
-
-## The town of the prologue and what lies round it, each neighbourhood a slice of it.
-static func _build_walked_town(
-	root: Node3D, b: BackdropLayout, p: PaletteTuning, eye: Vector3, house: ArrayMesh
-) -> PackedVector3Array:
-	var reach := Vector2.ONE * b.town_radius
-	var area := Rect2(b.town_centre - reach, reach * 2.0)
-	for at: Vector2 in b.way_up:
-		area = area.expand(at)
-	var valley := root.get_node(^"Valley") as MeshInstance3D
-	var ground := BackdropTown.Ground.new(valley.mesh as ArrayMesh, area.grow(40.0))
-	var core: Array = BackdropTown.core(b, ground, house, p)
-	for i: int in 2:
-		_tint_by_distance(core[i] as ArrayMesh, b, p, eye)
-		_far_mesh(root, ["CoreHouses", "CoreGround"][i], core[i] as ArrayMesh, p)
-	var placed := PackedVector3Array()
-	var spots: PackedVector3Array = BackdropTown.scatter(b, b.houses)
-	var tools: Array[SurfaceTool] = []
-	for n: int in b.neighbourhoods:
-		tools.append(LowPolyMesh.begin())
-	for spot: Vector3 in spots:
-		var xz := Vector2(spot.x, spot.y)
-		var at := Vector3(xz.x, ground.at(xz, b.floor_height) - 0.1, xz.y)
-		var turn: float = fposmod((xz - b.town_centre).angle(), TAU) / TAU
-		var n: int = mini(int(turn * b.neighbourhoods), b.neighbourhoods - 1)
-		tools[n].append_from(house, 0, Transform3D(Basis(Vector3.UP, deg_to_rad(spot.z)), at))
-		placed.append(at)
-	for n: int in b.neighbourhoods:
-		var mesh: ArrayMesh = LowPolyMesh.end(tools[n])
-		_tint_by_distance(mesh, b, p, eye)
-		_far_mesh(root, "Town%d" % n, mesh, p)
+		_far_mesh(root, "Town%d" % n, mesh, p).material_override = mat
 	return placed
 
 
@@ -258,7 +239,7 @@ static func _glow_mesh(
 
 
 ## A tiny house seen from afar: adobe box and an ichu roof, about 20 triangles.
-static func _house_impostor(p: PaletteTuning, roof_light: float) -> ArrayMesh:
+static func _house_impostor(p: PaletteTuning) -> ArrayMesh:
 	var st := LowPolyMesh.begin()
 	var rng := RandomNumberGenerator.new()
 	LowPolyMesh.add_box(st, Vector3(0, HOUSE_SIZE.y * 0.5, 0), HOUSE_SIZE, p.adobe, rng, 0.0)
@@ -273,7 +254,7 @@ static func _house_impostor(p: PaletteTuning, roof_light: float) -> ArrayMesh:
 			Vector3(hx, y, sgn * hz),
 			Vector3(hx, ridge, 0),
 			Vector3(-hx, ridge, 0),
-			p.ichu.lightened(roof_light),
+			p.ichu,
 			Vector3(0, 0.6, sgn)
 		)
 		LowPolyMesh.add_tri(

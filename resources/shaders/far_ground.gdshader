@@ -19,6 +19,9 @@ uniform float snow_line = 100000.0;
 uniform vec3 air : source_color = vec3(0.7, 0.7, 0.75);
 uniform vec2 air_share = vec2(0.0);
 uniform vec3 snow : source_color = vec3(0.9, 0.92, 0.95);
+// The mist of a vision (MistVeil): how much thicker than at rest, and its colour.
+uniform float mist = 0.0;
+uniform vec3 mist_color : source_color = vec3(0.8);
 uniform float gullies : hint_range(0.0, 2.0) = 1.0;
 
 varying vec3 at;
@@ -61,4 +64,5 @@ void fragment() {
 	white *= smoothstep(0.25, 0.6, n.y + (scrub.a - 0.5) * 0.5);
 	ALBEDO = mix(col, snow * clamp(lit / 0.9, 0.45, 1.1), white * 0.9);
 	ALBEDO = mix(ALBEDO, air, mix(air_share.x, air_share.y, smoothstep(0.1, 0.95, at.y)));
+	ALBEDO = mix(mist_color, ALBEDO, exp(-away * mist));
 }

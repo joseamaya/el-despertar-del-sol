@@ -52,7 +52,8 @@ static func farmed_at(b: BackdropLayout, at: Vector2) -> float:
 	var r: float = at.distance_to(b.town_centre)
 	var out: float = 1.0 - smoothstep(b.hills_start * 0.7, b.hills_start + PLOTS_FADE, r)
 	var town: float = smoothstep(b.town_radius * 0.6, b.town_radius, r)
-	return out * town * smoothstep(b.slope_end_z - 60.0, b.slope_end_z + 60.0, at.y)
+	var slope: float = smoothstep(b.slope_end_z - 60.0, b.slope_end_z + 60.0, at.y)
+	return out * town * slope * (1.0 - _round_below(b, at))
 
 
 ## Colour of the ground before the haze: plots by the town, dry hills with soft patches.
@@ -63,7 +64,16 @@ static func colour_at(b: BackdropLayout, p: PaletteTuning, at: Vector2) -> Color
 	var plots: Color = field_green(p).lerp(p.field_ochre, 0.5)
 	var town: Color = p.earth.lerp(p.dry_grass, 0.3)
 	var near: float = smoothstep(b.town_radius * 1.1, b.town_radius * 0.6, r)
+	near = maxf(near, _round_below(b, at))
 	return hill.lerp(plots, farmed_at(b, at)).lerp(town, near)
+
+
+## 1 by the sector below this one, 0 far from it: its bare ground goes on past its edge.
+static func _round_below(b: BackdropLayout, at: Vector2) -> float:
+	if b.below == null:
+		return 0.0
+	var off: Vector2 = (at - Vector2(b.below_at.x, b.below_at.z)).abs() - b.below.size * 0.5
+	return smoothstep(200.0, 20.0, off.max(Vector2.ZERO).length())
 
 
 ## By the sector the corners stay put: there the two grounds have to meet.

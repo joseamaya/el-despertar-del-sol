@@ -94,13 +94,21 @@ static func _build_terrace_wall(
 	var length: float = left + right
 	var t: float = layout.wall_thickness
 	var seed: int = int(z_low * 10.0)
-	var mesh: ArrayMesh = (
-		BlenderKit.terrace_wall(length, drop, t, seed, palette)
-		if layout.target_art
-		else KitWalls.terrace_wall(length, drop, t, seed, palette)
-	)
+	var parts: Array[Array] = []
+	for run: Vector2 in SectorTerraces.runs(layout, step.x, -left, right):
+		var span: float = run.y - run.x
+		var mesh: ArrayMesh = (
+			BlenderKit.terrace_wall(span, drop, t, seed, palette)
+			if layout.target_art
+			else KitWalls.terrace_wall(span, drop, t, seed, palette)
+		)
+		parts.append([mesh, Transform3D(Basis.IDENTITY, Vector3(run.x + left, 0, 0))])
+		seed += 1
+	var at := Vector3(-left, step.y, z_low - t * 0.5)
+	var walls: ArrayMesh = parts[0][0] if parts.size() == 1 else KitWalls.merge(parts)
+	add_mesh(root, "Terrace_%d" % int(z_low), walls, palette, at)
+	# The bank of earth in the gaps is as hard to climb as the wall.
 	var centre := Vector3((right - left) * 0.5, step.y, z_low - t * 0.5)
-	add_mesh(root, "Terrace_%d" % int(z_low), mesh, palette, centre - Vector3(length * 0.5, 0, 0))
 	add_box_collider(root, centre + Vector3(0, drop * 0.5, 0), Vector3(length, drop, t))
 
 
@@ -190,13 +198,22 @@ static func _build_boundary(
 	return node
 
 
-## An invisible wall across a road, tall enough from the higher of its ends.
+## An invisible wall across a road, from its lowest ground to well over its highest: its ends
+## may stand on the hills, metres above the road.
 static func _build_limit(root: Node3D, layout: SectorLayout, w: Vector4) -> void:
 	var a := Vector2(w.x, w.y)
 	var b := Vector2(w.z, w.w)
-	var base: float = minf(layout.height_at(a.x, a.y), layout.height_at(b.x, b.y)) - 1.0
-	var mid := Vector3((a.x + b.x) * 0.5, base + LIMIT_HEIGHT * 0.5, (a.y + b.y) * 0.5)
-	var col := add_box_collider(root, mid, Vector3(a.distance_to(b), LIMIT_HEIGHT, 0.3))
+	var low: float = INF
+	var high: float = -INF
+	var pieces: int = maxi(1, ceili(a.distance_to(b) / 4.0))
+	for i: int in pieces + 1:
+		var at: Vector2 = a.lerp(b, float(i) / pieces)
+		var ground: float = layout.height_at(at.x, at.y)
+		low = minf(low, ground)
+		high = maxf(high, ground)
+	var height: float = high - low + LIMIT_HEIGHT
+	var mid := Vector3((a.x + b.x) * 0.5, low - 1.0 + height * 0.5, (a.y + b.y) * 0.5)
+	var col := add_box_collider(root, mid, Vector3(a.distance_to(b), height, 0.3))
 	col.rotation.y = atan2(-(b.y - a.y), b.x - a.x)
 
 
