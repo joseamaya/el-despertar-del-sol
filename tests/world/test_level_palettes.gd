@@ -8,7 +8,7 @@ const SOFT_DAWN: String = "res://resources/style/palette_amanecer_suave.tres"
 ## The hub's own light, chosen by the developer (F13 task 6).
 const HUB: String = "res://resources/style/palette_centro_lateral.tres"
 const CHOSEN: Dictionary[String, String] = {
-	"prologo": "prologo_primera_luz",
+	"prologo": "prologo_atardecer",
 	"mision_provisiones": "provisiones_sol_alto",
 	"mision_presos": "quebrada_en_sombra",
 	"mision_disputa": "disputa_sol_poniente",

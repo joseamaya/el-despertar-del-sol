@@ -79,7 +79,8 @@ func _physics_process(delta: float) -> void:
 			continue
 		var route: PackedVector2Array = people.people[i].route
 		if _next[i] >= route.size():
-			_leave_if_unseen(i)
+			if not people.people[i].stays:
+				_leave_if_unseen(i)
 			continue
 		_walk(i, delta)
 

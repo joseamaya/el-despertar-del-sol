@@ -1,38 +1,14 @@
 extends GdUnitTestSuite
-## The prologue's street (F8 task 8): walking the wrong way from the start, or past
-## Vicaquirao, Cusi met the end of the ground and fell for ever (F11, the developer's
-## review). A wall closes each end, as in the other levels.
+## The prologue's Cusco (sample of 2026-12-24), the town before Pachacútec: small houses round
+## patios along a way that winds, a wet open ground, and the people who leave with the Inca.
 
 const SCENE: String = "res://scenes/levels/prologo.tscn"
-## How far from the start, along the street, the ground ends (half the layout's length).
-const RAY_LENGTH: float = 20.0
-
-
-func _blocked(level: SectorLevel, from: Vector2, toward_z: float) -> bool:
-	var layout: SectorLayout = level.layout
-	var y: float = layout.height_at(from.x, from.y) + 0.8
-	var a: Vector3 = level.sector.to_global(Vector3(from.x, y, from.y))
-	var b: Vector3 = level.sector.to_global(
-		Vector3(from.x, y, from.y + signf(toward_z) * RAY_LENGTH)
-	)
-	var query := PhysicsRayQueryParameters3D.create(a, b)
-	query.exclude = [level.player.get_rid()]
-	return not level.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
-
-
-func test_both_ends_of_the_street_are_closed() -> void:
-	var runner: GdUnitSceneRunner = scene_runner(SCENE)
-	await runner.simulate_frames(3)
-	var level := runner.find_child("SectorLevel") as SectorLevel
-	var layout: SectorLayout = level.layout
-	for x: float in [-18.0, -8.0, 0.0, 8.0, 18.0]:
-		# Behind the start.
-		assert_bool(_blocked(level, Vector2(x, layout.start.y), 1.0)).is_true()
-		# Past Vicaquirao and the end of the street.
-		assert_bool(_blocked(level, Vector2(x, layout.ending.y + 1.0), -1.0)).is_true()
-	# Nothing in the way between the start and Vicaquirao.
-	var to_mentor: float = layout.mentor.y - layout.start.y
-	assert_float(to_mentor).is_less(0.0)
+const LAYOUT: String = "res://resources/levels/prologo_layout.tres"
+## The search over the walkable ground: metres between cells, Cusi's girth and the rise he
+## takes from one cell to the next (the stairs of the terraces).
+const CELL: float = 0.5
+const GIRTH: float = 0.35
+const RISE: float = 0.75
 
 
 ## F11 task 3c: the walk to Vicaquirao tells the story. Three of the people leaving with the
@@ -75,22 +51,137 @@ func test_the_people_on_the_way_speak() -> void:
 	assert_array(heard).contains([&"PROLOGUE_PEOPLE_ELDER", &"PROLOGUE_PEOPLE_WARRIOR"])
 
 
-## The street is in the Cusco (F15): houses all round it, clear of the roads that go on past
-## the walls, and no other city down in the valley, as the one seen from Carmenca.
-func test_the_street_is_inside_the_city() -> void:
-	var layout := load("res://resources/levels/prologo_layout.tres") as SectorLayout
-	var quarters: Dictionary[Vector2i, int] = {}
+## Everywhere Cusi can walk to from the start: houses, rough walls at their backs and the
+## limits across the two roads leave no gap, and nobody stands or walks inside anything.
+func test_the_town_is_closed_and_the_way_is_open() -> void:
+	var runner: GdUnitSceneRunner = scene_runner(SCENE)
+	var level := runner.find_child("SectorLevel") as SectorLevel
+	await runner.simulate_frames(3)
+	var layout: SectorLayout = level.layout
+	var seen: Dictionary[Vector2i, bool] = {}
+	var first := Vector2i((layout.start / CELL).round())
+	var queue: Array[Vector3] = [
+		Vector3(first.x, level.to_global_point(layout.start).y + 0.2, first.y)
+	]
+	var query := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = GIRTH
+	query.shape = ball
+	query.collision_mask = SectorBuilder.WORLD_LAYER
+	var space: PhysicsDirectSpaceState3D = level.get_world_3d().direct_space_state
+	while not queue.is_empty():
+		var from: Vector3 = queue.pop_back()
+		var at := Vector2i(int(from.x), int(from.z))
+		if seen.has(at):
+			continue
+		var xz: Vector2 = Vector2(at) * CELL
+		var spot: Vector3 = level.to_global_point(xz)
+		var ray := PhysicsRayQueryParameters3D.create(
+			Vector3(spot.x, from.y + RISE, spot.z),
+			spot + Vector3.DOWN * 4.0,
+			SectorBuilder.WORLD_LAYER
+		)
+		var hit: Dictionary = space.intersect_ray(ray)
+		# Stairs count as ground. A ray on a seam between two faces of the ground can miss it.
+		if not hit.is_empty():
+			spot.y = maxf(spot.y, (hit[&"position"] as Vector3).y)
+		# Higher than a step: a terrace wall.
+		if spot.y > from.y + RISE:
+			continue
+		query.transform = Transform3D(Basis(), spot + Vector3.UP * (GIRTH + 0.45))
+		if not space.intersect_shape(query, 1).is_empty():
+			continue
+		seen[at] = true
+		if absf(xz.x) > 45.0 or xz.y > 64.5 or xz.y < -111.5:
+			assert_str("he gets out at %s" % xz).is_empty()
+			return
+		for next: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			queue.append(Vector3(at.x + next.x, spot.y, at.y + next.y))
+	# Room to walk: more than a street, less than the whole sector.
+	assert_float(seen.size() * CELL * CELL).is_between(1800.0, 5200.0)
+	for goal: Vector2 in [layout.points[&"Viracocha"], layout.mentor, layout.ending]:
+		assert_bool(seen.has(Vector2i((goal / CELL).round()))).is_true()
+	for node: String in ["Crowd", "Corte", "Guia"]:
+		for person: SectorPerson in (runner.find_child(node) as SectorCrowd).people.people:
+			var points := (
+				PackedVector2Array([person.at]) if person.route.is_empty() else person.route
+			)
+			for xz: Vector2 in points:
+				# Past the limits, down the valley, only they go on. The old man sits on a stone.
+				if xz.y > 61.0 or person.clip == &"Sitting_Idle":
+					continue
+				var label: String = "%s: someone inside something at %s" % [node, xz]
+				var free: bool = seen.has(Vector2i((xz / CELL).round()))
+				assert_bool(free).override_failure_message(label).is_true()
+
+
+## The real player walks the way up, stairs and all, from Vicaquirao to the look at the town.
+func test_cusi_climbs_the_terraces_on_foot() -> void:
+	var runner: GdUnitSceneRunner = scene_runner(SCENE)
+	var level := runner.find_child("SectorLevel") as SectorLevel
+	await runner.simulate_frames(3)
+	var player: PlayerController = level.player
+	player.set_physics_process(false)
+	level.place_player_at(&"Mentor", Vector3.ZERO)
+	var z: float = level.layout.mentor.y
+	for step: int in 2400:
+		var at: Vector3 = level.sector.to_local(player.global_position)
+		if at.z < z + 0.5:
+			z -= 0.5
+		if z < level.layout.ending.y:
+			break
+		var to := Vector3(level.layout.path_x_at(z) - at.x, 0.0, z - at.z)
+		var push: Vector3 = level.sector.global_basis * to.normalized() * 4.0
+		player.velocity = push + Vector3.UP * (player.velocity.y - 0.16)
+		player.move_and_slide()
+	assert_float(z).override_failure_message("stuck at z %.1f" % z).is_less(level.layout.ending.y)
+
+
+## The real player pushed against the walls at the back does not climb over them.
+func test_cusi_cannot_climb_the_walls() -> void:
+	var runner: GdUnitSceneRunner = scene_runner(SCENE)
+	var level := runner.find_child("SectorLevel") as SectorLevel
+	await runner.simulate_frames(3)
+	var player: PlayerController = level.player
+	player.set_physics_process(false)
+	for w: Vector4 in level.layout.boundary_walls:
+		var a := Vector2(w.x, w.y)
+		var b := Vector2(w.z, w.w)
+		if a.distance_to(b) < 1.2:
+			continue
+		var mid: Vector2 = (a + b) * 0.5
+		var out: Vector2 = (b - a).normalized().orthogonal()
+		if out.x * (mid.x - level.layout.path_x_at(clampf(mid.y, -106.0, 49.0))) < 0.0:
+			out = -out
+		player.global_position = level.to_global_point(mid - out * 1.2) + Vector3.UP * 0.2
+		player.velocity = Vector3.ZERO
+		var push: Vector3 = level.sector.global_basis * Vector3(out.x, 0, out.y)
+		for step: int in 40:
+			player.velocity = push * 8.0 + Vector3.UP * (player.velocity.y - 0.16)
+			player.move_and_slide()
+		var at: Vector3 = level.sector.to_local(player.global_position)
+		var past: float = (Vector2(at.x, at.z) - mid).dot(out)
+		var label: String = "over the wall at %s: %.1f m past" % [mid, past]
+		assert_float(past).override_failure_message(label).is_less(0.5)
+
+
+## A town without a plan (Betanzos, chap. XI): no two houses alike in line, some round, wet
+## ground, and room to walk between them, with roofs all round.
+func test_it_is_a_town_without_streets() -> void:
+	var layout := load(LAYOUT) as SectorLayout
+	assert_int(layout.houses.size()).is_greater_equal(40)
+	assert_int(layout.outskirts.size()).is_greater_equal(180)
+	assert_int(layout.round_houses.size()).is_greater_equal(5)
+	assert_int(layout.wetlands.size()).is_greater_equal(2)
+	var sizes: Dictionary[Vector3, bool] = {}
+	for i: int in layout.houses.size():
+		sizes[layout.house_size_at(i)] = true
+		var at := Vector2(layout.houses[i].x, layout.houses[i].y)
+		var gap: float = layout.distance_to_path(at) - layout.house_size_at(i).z * 0.5
+		var label: String = "house %d stands on the way" % i
+		if absf(at.y) < 50.0:
+			assert_float(gap).override_failure_message(label).is_greater(2.8)
+	assert_int(sizes.size()).is_greater(20)
 	for h: Vector3 in layout.outskirts:
-		var at := Vector2(h.x, h.y)
-		quarters[Vector2i(signi(int(h.x)), signi(int(h.y)))] = 1
-		var label: String = "far house at (%.0f, %.0f)" % [h.x, h.y]
-		assert_float(layout.distance_to_path(at)).override_failure_message(label).is_greater(4.0)
-		var in_street: bool = absf(h.x) < 23.0 and h.y > -79.0 and h.y < 77.0
-		assert_bool(in_street).override_failure_message(label).is_false()
-	for x: int in [-1, 1]:
-		for z: int in [-1, 1]:
-			assert_bool(quarters.has(Vector2i(x, z))).is_true()
-	var far := load("res://resources/levels/prologo_backdrop.tres") as BackdropLayout
-	var hub := load("res://resources/levels/centro_backdrop.tres") as BackdropLayout
-	assert_int(far.houses).is_less_equal(hub.houses)
-	assert_float(far.floor_height).is_equal(hub.floor_height)
+		var gap: float = layout.distance_to_path(Vector2(h.x, h.y))
+		assert_float(gap).is_greater(5.0)

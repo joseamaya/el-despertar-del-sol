@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SectorPeople" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sector_people.gd" id="1_people"]
+[ext_resource type="Script" path="res://scripts/world/sector_person.gd" id="2_person"]
+[ext_resource type="Resource" path="res://resources/characters/vicaquirao.tres" id="look_vicaquirao"]
+
+[sub_resource type="Resource" id="Person_0"]
+script = ExtResource("2_person")
+yaw_deg = 0.0
+clip = &"Idle_Talking"
+look = ExtResource("look_vicaquirao")
+route = PackedVector2Array(-12.23, -49, -12.4883, -51.0703, -13, -53, -13.3438, -54.8438, -13.625, -56.625, -13.8438, -58.3438, -14, -60, -14.2109, -61.6055, -14.4375, -63.1562, -14.4453, -64.6289, -14, -66, -12.7812, -67.1836, -11, -68.2188, -9.21875, -69.2695, -8, -70.5, -7.46094, -72.0312, -7.3125, -73.75, -7.50781, -75.4688, -8, -77, -9.01562, -78.2188, -10.5, -79.25, -11.9844, -80.2812, -13, -81.5, -13.4922, -83.0195, -13.6875, -84.7188, -13.5391, -86.4336, -13, -88, -11.7812, -89.2852, -10, -90.4062, -8.21875, -91.5742, -7, -93, -6.55469, -94.8359, -6.5625, -96.9375, -6.78906, -99.0703, -7, -101, -5.6, -102.6, -4.9, -101.6)
+delay = 0.0
+stays = true
+
+[resource]
+script = ExtResource("1_people")
+walk_speed = 2.2
+draw_distance = 90.0
+start_flag = &"subida"
+wait_in_view = true
+people = Array[ExtResource("2_person")]([SubResource("Person_0")])

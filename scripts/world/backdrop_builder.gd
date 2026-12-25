@@ -108,7 +108,9 @@ static func _build_town(
 	var rng := RandomNumberGenerator.new()
 	rng.seed = b.seed
 	var per: int = maxi(1, b.houses / b.neighbourhoods)
-	var house: ArrayMesh = _house_impostor(p)
+	var house: ArrayMesh = _house_impostor(p, b.roof_light)
+	if b.town_layout != null:
+		return _build_walked_town(root, b, p, eye, house)
 	for n: int in b.neighbourhoods:
 		var angle: float = TAU * n / b.neighbourhoods + rng.randf_range(-0.3, 0.3)
 		var dist: float = rng.randf_range(0.15, 0.75) * b.town_radius if n > 0 else 0.0
@@ -130,6 +132,39 @@ static func _build_town(
 			st.append_from(house, 0, Transform3D(basis, at))
 			placed.append(at)
 		var mesh: ArrayMesh = st.commit()
+		_tint_by_distance(mesh, b, p, eye)
+		_far_mesh(root, "Town%d" % n, mesh, p)
+	return placed
+
+
+## The town of the prologue and what lies round it, each neighbourhood a slice of it.
+static func _build_walked_town(
+	root: Node3D, b: BackdropLayout, p: PaletteTuning, eye: Vector3, house: ArrayMesh
+) -> PackedVector3Array:
+	var reach := Vector2.ONE * b.town_radius
+	var area := Rect2(b.town_centre - reach, reach * 2.0)
+	for at: Vector2 in b.way_up:
+		area = area.expand(at)
+	var valley := root.get_node(^"Valley") as MeshInstance3D
+	var ground := BackdropTown.Ground.new(valley.mesh as ArrayMesh, area.grow(40.0))
+	var core: Array = BackdropTown.core(b, ground, house, p)
+	for i: int in 2:
+		_tint_by_distance(core[i] as ArrayMesh, b, p, eye)
+		_far_mesh(root, ["CoreHouses", "CoreGround"][i], core[i] as ArrayMesh, p)
+	var placed := PackedVector3Array()
+	var spots: PackedVector3Array = BackdropTown.scatter(b, b.houses)
+	var tools: Array[SurfaceTool] = []
+	for n: int in b.neighbourhoods:
+		tools.append(LowPolyMesh.begin())
+	for spot: Vector3 in spots:
+		var xz := Vector2(spot.x, spot.y)
+		var at := Vector3(xz.x, ground.at(xz, b.floor_height) - 0.1, xz.y)
+		var turn: float = fposmod((xz - b.town_centre).angle(), TAU) / TAU
+		var n: int = mini(int(turn * b.neighbourhoods), b.neighbourhoods - 1)
+		tools[n].append_from(house, 0, Transform3D(Basis(Vector3.UP, deg_to_rad(spot.z)), at))
+		placed.append(at)
+	for n: int in b.neighbourhoods:
+		var mesh: ArrayMesh = LowPolyMesh.end(tools[n])
 		_tint_by_distance(mesh, b, p, eye)
 		_far_mesh(root, "Town%d" % n, mesh, p)
 	return placed
@@ -195,7 +230,7 @@ static func _glow_mesh(
 
 
 ## A tiny house seen from afar: adobe box and an ichu roof, about 20 triangles.
-static func _house_impostor(p: PaletteTuning) -> ArrayMesh:
+static func _house_impostor(p: PaletteTuning, roof_light: float) -> ArrayMesh:
 	var st := LowPolyMesh.begin()
 	var rng := RandomNumberGenerator.new()
 	LowPolyMesh.add_box(st, Vector3(0, HOUSE_SIZE.y * 0.5, 0), HOUSE_SIZE, p.adobe, rng, 0.0)
@@ -210,7 +245,7 @@ static func _house_impostor(p: PaletteTuning) -> ArrayMesh:
 			Vector3(hx, y, sgn * hz),
 			Vector3(hx, ridge, 0),
 			Vector3(-hx, ridge, 0),
-			p.ichu,
+			p.ichu.lightened(roof_light),
 			Vector3(0, 0.6, sgn)
 		)
 		LowPolyMesh.add_tri(

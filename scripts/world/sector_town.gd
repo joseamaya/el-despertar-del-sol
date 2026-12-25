@@ -51,11 +51,23 @@ static func _build_outskirts(root: Node3D, layout: SectorLayout, palette: Palett
 		return
 	var parts: Array[Array] = []
 	var i: int = 0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 55
 	for house: Vector3 in layout.outskirts:
+		var spread: float = layout.outskirts_spread
+		var size: Vector3 = layout.house_size
+		if spread > 0.0:
+			size.x *= rng.randf_range(1.0 - spread, 1.0 + spread)
+			size.y *= rng.randf_range(1.0 - spread * 0.5, 1.0 + spread * 0.5)
+		if layout.outskirts_round_every > 0 and i % layout.outskirts_round_every == 0:
+			var hut := Vector3(size.z, size.y * 0.85, size.z)
+			parts.append([KitRoundHouse.far_house(hut, 500 + i, palette), _place(layout, house)])
+			i += 1
+			continue
 		var mesh: ArrayMesh = (
-			BlenderKit.far_house(layout.house_size, 500 + i, palette)
+			BlenderKit.far_house(size, 500 + i, palette)
 			if layout.target_art
-			else KitBuildings.far_house(layout.house_size, 500 + i, palette)
+			else KitBuildings.far_house(size, 500 + i, palette)
 		)
 		parts.append([mesh, _place(layout, house)])
 		i += 1
@@ -135,3 +147,20 @@ static func _build_streams(root: Node3D, layout: SectorLayout, palette: PaletteT
 		root, "Streams", KitWalls.merge(stones), palette, Vector3.ZERO
 	)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## The boundary walls in one mesh per square of `chunk` metres (SectorLayout.boundary_chunk).
+static func join_walls(
+	root: Node3D, walls: Array[MeshInstance3D], chunk: float, palette: PaletteTuning
+) -> void:
+	var squares: Dictionary[Vector2i, SurfaceTool] = {}
+	for wall: MeshInstance3D in walls:
+		var at := Vector2i((Vector2(wall.position.x, wall.position.z) / chunk).floor())
+		if not squares.has(at):
+			squares[at] = SurfaceTool.new()
+			squares[at].begin(Mesh.PRIMITIVE_TRIANGLES)
+		squares[at].append_from(wall.mesh, 0, wall.transform)
+		root.remove_child(wall)
+		wall.free()
+	for at: Vector2i in squares:
+		SectorBuilder.add_mesh(root, "Boundary", squares[at].commit(), palette, Vector3.ZERO)

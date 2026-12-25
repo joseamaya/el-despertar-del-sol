@@ -32,6 +32,16 @@ extends Resource
 @export_range(1, 20, 1) var neighbourhoods: int = 7
 @export_range(0, 2000, 1) var houses: int = 320
 
+## The town as it is when one walks it (BackdropTown): its houses, way and water stand round
+## the centre, and the other houses are scattered beyond it. None: rows of houses.
+@export var town_layout: SectorLayout
+## How much lighter the thatch of the town is drawn: from the hill the sun is behind it and
+## the roofs sank into the ground's brown.
+@export_range(0.0, 1.0, 0.05) var roof_light: float = 0.0
+## The way from that town up to the sector (x, z), and the last houses along it (x, z, yaw).
+@export var way_up: PackedVector2Array = PackedVector2Array()
+@export var way_houses: PackedVector3Array = PackedVector3Array()
+
 ## Apus: (direction in degrees from local -Z towards +X, distance, base radius, height).
 @export var apus: PackedVector4Array = PackedVector4Array()
 ## Smoke columns: (x, z, height). Base at the ground below them.

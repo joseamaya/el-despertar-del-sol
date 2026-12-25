@@ -45,6 +45,9 @@ const EASING_REACH: float = 10.0
 ## Boundary walls where the ground falls away: (x0, z0, x1, z1) each.
 @export var boundary_walls: PackedVector4Array = PackedVector4Array()
 @export_range(0.5, 2.0, 0.05, "suffix:m") var boundary_height: float = 1.1
+## Joins the boundary walls of each square of this side in one mesh: a town with a hundred short
+## ones cost a draw call each, and another for its shadow. 0: one mesh each.
+@export_range(0.0, 100.0, 5.0, "suffix:m") var boundary_chunk: float = 0.0
 ## Points of interest, all (x, z).
 @export var start: Vector2 = Vector2.ZERO
 ## Whether the sector has the huaca and the family's llamas (F8 task 11: the prologue and
@@ -90,6 +93,10 @@ const EASING_REACH: float = 10.0
 @export var house_size: Vector3 = Vector3(4.5, 2.2, 3.6)
 @export var big_house_size: Vector3 = Vector3(7.0, 2.6, 4.2)
 @export var big_houses: PackedInt32Array = PackedInt32Array()
+## Houses of any other size, by index in `houses`: a town grown without a plan.
+@export var house_sizes: Dictionary[int, Vector3] = {}
+## Round houses (KitRoundHouse), by index in `houses`; their size's x is the diameter.
+@export var round_houses: PackedInt32Array = PackedInt32Array()
 ## Houses of stone under ichu instead of adobe (F9: the old house of the Sun, Inticancha,
 ## «una pequeña casa de piedra cubierta de paja», Cieza), by index in `houses`.
 @export var stone_houses: PackedInt32Array = PackedInt32Array()
@@ -102,6 +109,12 @@ const EASING_REACH: float = 10.0
 ## Houses beyond the walkable ground (F9: the city goes on past the hub): (x, z, yaw in
 ## degrees). Drawn only, without collider or shadow; they stand where Cusi cannot go.
 @export var outskirts: PackedVector3Array = PackedVector3Array()
+## How much the size of those houses varies (0.2: 20 % either way), and one in how many is
+## round (0: none).
+@export_range(0.0, 0.4, 0.05) var outskirts_spread: float = 0.0
+@export_range(0, 20, 1) var outskirts_round_every: int = 0
+## Springs that soak the ground (SectorWetland): (x, z, radius).
+@export var wetlands: PackedVector3Array = PackedVector3Array()
 ## Streams that cross the sector (F9: the city between two streams, their banks eaten by
 ## the floods, Betanzos cap. XIII): each a line of points (x, z), downstream last. The
 ## ground is cut into a shallow bed along them.
@@ -158,7 +171,8 @@ var _corridor_sorted: PackedVector2Array
 
 ## Size of house `index` in `houses`.
 func house_size_at(index: int) -> Vector3:
-	return big_house_size if big_houses.has(index) else house_size
+	var common: Vector3 = big_house_size if big_houses.has(index) else house_size
+	return house_sizes.get(index, common)
 
 
 ## True if `xz` is within `reach` of one of the `shrines` (to keep scatter out of them).

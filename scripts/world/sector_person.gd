@@ -22,6 +22,8 @@ extends Resource
 ## people go about their errands), resting `rest` seconds at its last point each time.
 @export var loop: bool = false
 @export_range(0.0, 30.0, 0.5, "suffix:s") var rest: float = 0.0
+## At the end of the route they stay there instead of leaving (Vicaquirao on the way up).
+@export var stays: bool = false
 ## Seconds before they set off (a family walks in a line).
 @export_range(0.0, 30.0, 0.1, "suffix:s") var delay: float = 0.0
 ## What they say once, in passing, when they first come near Cusi (translation keys).
