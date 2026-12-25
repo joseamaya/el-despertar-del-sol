@@ -29,8 +29,8 @@ por rendimiento y guardado, y porque el GDD descarta el mundo abierto en el MVP;
 | El prólogo se cortaba en la última casa | Subida a pie y mirada atrás |
 | Vicaquirao no se movía | Va delante y espera arriba |
 
-- `BackdropTown` dibuja la ciudad lejana a partir de `prologo_layout.tres`: si cambia una, cambia la otra.
-- El fondo de Carmenca está más cerca y menos hondo (72 m en vez de 110). Es licencia del juego.
+- Desde Carmenca se veía una maqueta lejana (`BackdropTown`). La sustituye el propio terreno del prólogo:
+  `F15-enlace-carmenca.md`.
 - Los cercos se unen en pocas mallas (`SectorLayout.boundary_chunk`).
 
 ### La luz

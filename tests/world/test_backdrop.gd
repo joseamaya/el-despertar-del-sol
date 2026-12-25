@@ -25,8 +25,10 @@ func test_valley_stays_below_the_sector_and_meets_its_lower_edge() -> void:
 		for z: float in range(-160, 160, 20):
 			var under: float = BackdropBuilder.height_at(b, l, x, z)
 			assert_float(under).is_less_equal(l.height_at(x, z) - 20.0)
-		var edge: float = BackdropBuilder.height_at(b, l, x, b.slope_start_z)
-		assert_float(edge).is_equal_approx(l.height_at(x, b.slope_start_z), 0.5)
+		# The lower edge is the one of the sector below: the prologue's Cusco.
+		var low: Vector3 = b.below_at + Vector3(x, 0.0, b.below.size.y * 0.5)
+		var edge: float = BackdropBuilder.height_at(b, l, low.x, low.z)
+		assert_float(edge).is_equal_approx(b.below.height_at(x, b.below.size.y * 0.5) + low.y, 0.5)
 
 
 func test_town_lies_in_the_valley() -> void:
@@ -127,9 +129,8 @@ func test_camera_sees_the_whole_backdrop_and_starts_looking_down() -> void:
 func test_backdrop_adds_few_draw_calls() -> void:
 	var nodes: int = _backdrop().find_children("*", "GeometryInstance3D", true, false).size()
 	var b: BackdropLayout = _level.backdrop
-	# Valley + the prologue's town (houses, ground) + one mesh per neighbourhood + apus +
-	# smoke columns.
-	assert_int(nodes).is_equal(3 + b.neighbourhoods + b.apus.size() + b.smoke.size())
+	# Valley + one mesh per neighbourhood beyond the prologue's town + apus + smoke columns.
+	assert_int(nodes).is_equal(1 + b.neighbourhoods + b.apus.size() + b.smoke.size())
 	assert_int(nodes).is_less(25)
 
 

@@ -150,7 +150,11 @@ func _push_all_round(scene: String, top: float = INF) -> void:
 func _tries(layout: SectorLayout, highest: float) -> Array[Vector4]:
 	var tries: Array[Vector4] = []
 	var top: float = -layout.size.y * 0.5 + 12.0 if is_inf(highest) else highest
-	var low: float = layout.boundary_walls[0].y - 2.0
+	# A wall closes the lower end, or an invisible limit (Carmenca).
+	var closed: PackedVector4Array = (
+		layout.limits if layout.boundary_walls.is_empty() else layout.boundary_walls
+	)
+	var low: float = closed[0].y - 2.0
 	for z: int in range(int(top), int(low), STRIDE):
 		var half: float = layout.corridor_half_width(z) - 1.0
 		if half < 2.0:
