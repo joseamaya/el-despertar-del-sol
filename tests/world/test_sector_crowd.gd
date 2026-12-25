@@ -320,3 +320,28 @@ func test_who_stays_does_not_leave_at_the_end() -> void:
 	for frame: int in 20:
 		await get_tree().physics_frame
 	assert_object(_crowd.body(walker)).is_not_null()
+
+
+## The solids near `at` that belong to person `index`, as the physics server sees them.
+func _solid_at(index: int, at: Vector3) -> bool:
+	var query := PhysicsPointQueryParameters3D.new()
+	query.position = at + Vector3.UP * 0.9
+	query.collision_mask = SectorCrowd.CHARACTER_LAYER
+	for hit: Dictionary in _level.get_world_3d().direct_space_state.intersect_point(query):
+		if _crowd.body(index).is_ancestor_of(hit.collider as Node):
+			return true
+	return false
+
+
+func test_the_body_of_a_walker_goes_with_them() -> void:
+	# Left behind, the family's bodies were invisible walls on the stairs Cusi climbs.
+	var walker: int = _walkers()[0]
+	_crowd.set_off()
+	await _frames(3)
+	var start: Vector3 = _crowd.body(walker).global_position
+	assert_bool(_solid_at(walker, start)).is_true()
+	await _frames(150)
+	var now: Vector3 = _crowd.body(walker).global_position
+	assert_float(now.distance_to(start)).is_greater(1.5)
+	assert_bool(_solid_at(walker, now)).is_true()
+	assert_bool(_solid_at(walker, start)).is_false()
