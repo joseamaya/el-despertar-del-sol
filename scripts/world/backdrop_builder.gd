@@ -5,10 +5,19 @@ extends RefCounted
 ## geometry skips fog and shadows; the haze is baked into its colours, so it stays cheap
 ## and readable on the Mobile renderer.
 
-const SMOKE_SHADER: String = "res://resources/shaders/smoke_column.gdshader"
+const GROUND_SHADER: String = "res://resources/shaders/far_ground.gdshader"
 const HOUSE_SIZE: Vector3 = Vector3(5.0, 2.4, 3.8)
 ## How far below the sector's ground the backdrop hides under it (m).
 const SINK: float = 25.0
+## The apus' colour already carries the air: their relief fades less than the ground's.
+const APU_HAZE: float = 0.3
+## Share of the air's colour at the foot of an apu and at its summit.
+const APU_AIR: Vector2 = Vector2(0.72, 0.18)
+## The highest apus keep snow, from this share of their height up.
+const SNOW_FROM: float = 900.0
+const SNOW_LINE: float = 0.62
+## The smoke thins out towards its top: how much taller it is drawn than it reads.
+const FAR_SMOKE: float = 1.5
 
 
 ## Builds the backdrop under a new Node3D named "Backdrop", in the sector's local frame.
@@ -18,9 +27,9 @@ static func build(
 ) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Backdrop"
-	_build_valley(root, b, layout, p, eye)
+	var relief: Array[MeshInstance3D] = [_build_valley(root, b, layout, p, eye)]
 	var houses: PackedVector3Array = _build_town(root, b, layout, p, eye)
-	_build_apus(root, b, layout, p)
+	relief.append_array(_build_apus(root, b, layout, p))
 	_build_smoke(root, b, layout, p)
 	# The sun in the sector's local frame, for the shading baked into far colours.
 	var facing := Basis(Vector3.UP, deg_to_rad(layout.facing_deg))
@@ -34,6 +43,10 @@ static func build(
 				b.sun_shading,
 				b.far_brightness * p.far_light
 			)
+	for node: MeshInstance3D in relief:
+		(node.material_override as ShaderMaterial).set_shader_parameter(
+			&"to_sun", (node.basis.inverse() * to_sun).normalized()
+		)
 	# After the baking: lights and fires keep their own colour.
 	_build_lights(root, b, houses)
 	_build_fires(root, b, layout)
@@ -95,8 +108,23 @@ static func hazed(
 
 static func _build_valley(
 	root: Node3D, b: BackdropLayout, layout: SectorLayout, p: PaletteTuning, eye: Vector3
-) -> void:
-	_far_mesh(root, "Valley", BackdropGround.mesh(b, layout, p, eye), p)
+) -> MeshInstance3D:
+	var node := _far_mesh(root, "Valley", BackdropGround.mesh(b, layout, p, eye), p)
+	node.material_override = _relief_material(b, p)
+	return node
+
+
+## The ground and the apus: gullies, plots and snow over their baked colours.
+static func _relief_material(b: BackdropLayout, p: PaletteTuning) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = load(GROUND_SHADER) as Shader
+	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
+	mat.set_shader_parameter(&"noise_map", TilingNoise.texture())
+	mat.set_shader_parameter(&"field_a", BackdropGround.field_green(p))
+	mat.set_shader_parameter(&"field_b", p.field_ochre)
+	mat.set_shader_parameter(&"haze", b.haze)
+	mat.set_shader_parameter(&"hills_span", BackdropLayout.RELIEF_SPAN)
+	return mat
 
 
 ## The town: houses grouped in neighbourhoods, one merged mesh per neighbourhood.
@@ -275,7 +303,8 @@ static func _tint_by_distance(
 
 static func _build_apus(
 	root: Node3D, b: BackdropLayout, layout: SectorLayout, p: PaletteTuning
-) -> void:
+) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
 	var i: int = 0
 	for a: Vector4 in b.apus:
 		var dir := Vector3(sin(deg_to_rad(a.x)), 0, -cos(deg_to_rad(a.x)))
@@ -291,7 +320,20 @@ static func _build_apus(
 		node.position = at
 		# Turned each its own way: three pieces make ten different silhouettes.
 		node.basis = Basis(Vector3.UP, i * 2.4).scaled_local(Vector3(a.z, a.w, a.z))
+		var mat: ShaderMaterial = _relief_material(b, p)
+		mat.set_shader_parameter(&"hills_span", 1.4)
+		mat.set_shader_parameter(&"scrub_span", 0.45)
+		mat.set_shader_parameter(&"haze", b.haze * APU_HAZE)
+		mat.set_shader_parameter(&"snow_line", SNOW_LINE if a.w >= SNOW_FROM else 2.0)
+		mat.set_shader_parameter(
+			&"snow", p.mountain.lerp(p.fog_color.lightened(0.5), 0.75) * p.far_light
+		)
+		mat.set_shader_parameter(&"air", p.sky_horizon.lerp(p.fog_color, 0.5) * p.far_light)
+		mat.set_shader_parameter(&"air_share", APU_AIR)
+		node.material_override = mat
+		out.append(node)
 		i += 1
+	return out
 
 
 static func _build_smoke(
@@ -299,9 +341,12 @@ static func _build_smoke(
 ) -> void:
 	var i: int = 0
 	for s: Vector3 in b.smoke:
-		var node := smoke_column(s.z, p.smoke, float(i) * 3.7)
+		# Dark and thick: it has to be read against the hills from the town.
+		var height: float = s.z * FAR_SMOKE
+		var node := smoke_column(height, p.smoke.darkened(0.35), float(i) * 3.7, 0.02, 1.0)
 		node.name = "Smoke%d" % i
-		node.position = Vector3(s.x, height_at(b, layout, s.x, s.y) + s.z * 0.5, s.y)
+		SmokeColumn.light(node, p, 0.3)
+		node.position = Vector3(s.x, height_at(b, layout, s.x, s.y) + height * 0.5, s.y)
 		root.add_child(node)
 		i += 1
 
@@ -311,26 +356,7 @@ static func _build_smoke(
 static func smoke_column(
 	height: float, colour: Color, seed: float, rise_speed: float = 0.03, opacity: float = 0.6
 ) -> MeshInstance3D:
-	var tube := CylinderMesh.new()
-	tube.top_radius = height * 0.1
-	tube.bottom_radius = height * 0.045
-	tube.height = height
-	tube.radial_segments = 10
-	tube.rings = 1
-	tube.cap_top = false
-	tube.cap_bottom = false
-	var mat := ShaderMaterial.new()
-	mat.shader = load(SMOKE_SHADER) as Shader
-	mat.set_shader_parameter(&"smoke_color", colour)
-	mat.set_shader_parameter(&"seed", seed)
-	mat.set_shader_parameter(&"column_height", height)
-	mat.set_shader_parameter(&"rise_speed", rise_speed)
-	mat.set_shader_parameter(&"opacity", opacity)
-	var node := MeshInstance3D.new()
-	node.mesh = tube
-	node.material_override = mat
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return node
+	return SmokeColumn.create(height, colour, seed, rise_speed, opacity)
 
 
 static func _far_mesh(

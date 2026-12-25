@@ -58,7 +58,8 @@ static func ground_grid(
 	low: Color,
 	high: Color,
 	seed: int,
-	colour_at: Callable = Callable()
+	colour_at: Callable = Callable(),
+	smooth: bool = false
 ) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -71,6 +72,8 @@ static func ground_grid(
 		for ix: int in row:
 			var xz: Vector2 = origin + Vector2(ix, iz) * step
 			grid[iz * row + ix] = Vector3(xz.x, float(height_at.call(xz)), xz.y)
+	if smooth:
+		return _smooth_grid(grid, row, height_at, low)
 	var st := LowPolyMesh.begin()
 	for iz: int in cells.y:
 		for ix: int in cells.x:
@@ -85,3 +88,52 @@ static func ground_grid(
 			LowPolyMesh.add_tri(st, p0, p1, p2, tint, Vector3.UP)
 			LowPolyMesh.add_tri(st, p0, p2, p3, tint.lightened(0.03), Vector3.UP)
 	return LowPolyMesh.end(st)
+
+
+## The same corners shared by their cells and lit as one surface, for a ground whose shader
+## brings its own relief: its facets would show through it.
+static func _smooth_grid(
+	grid: PackedVector3Array, row: int, height_at: Callable, colour: Color
+) -> ArrayMesh:
+	var normals := PackedVector3Array()
+	for at: Vector3 in grid:
+		normals.append(normal_at(height_at, Vector2(at.x, at.z), 1.0))
+	var colours := PackedColorArray()
+	colours.resize(grid.size())
+	colours.fill(colour)
+	return grid_mesh(grid, row, normals, colours)
+
+
+## The surface's normal at a point, from its heights `reach` metres around.
+static func normal_at(height_at: Callable, at: Vector2, reach: float) -> Vector3:
+	var dx: float = (
+		float(height_at.call(at - Vector2(reach, 0.0)))
+		- float(height_at.call(at + Vector2(reach, 0.0)))
+	)
+	var dz: float = (
+		float(height_at.call(at - Vector2(0.0, reach)))
+		- float(height_at.call(at + Vector2(0.0, reach)))
+	)
+	return Vector3(dx, reach * 2.0, dz).normalized()
+
+
+## A mesh of shared corners laid in rows of `row`.
+static func grid_mesh(
+	grid: PackedVector3Array, row: int, normals: PackedVector3Array, colours: PackedColorArray
+) -> ArrayMesh:
+	var indices := PackedInt32Array()
+	@warning_ignore("integer_division")
+	for iz: int in grid.size() / row - 1:
+		for ix: int in row - 1:
+			var a: int = iz * row + ix
+			var b: int = a + row
+			indices.append_array(PackedInt32Array([a, a + 1, b + 1, a, b + 1, b]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = grid
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colours
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return out

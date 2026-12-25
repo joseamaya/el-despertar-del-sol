@@ -193,7 +193,7 @@ func _add_figure(at: Vector3, yaw: float, role: PaletteMaterials.Role) -> void:
 	figure.position = at
 	figure.rotation.y = yaw
 	_built.add_child(figure)
-	var mat: StandardMaterial3D = PaletteMaterials.material_for(palette, role)
+	var mat := PaletteMaterials.material_for(palette, role) as StandardMaterial3D
 	for mesh: Node in figure.find_children("*", "MeshInstance3D", true, false):
 		(mesh as MeshInstance3D).material_override = mat
 	for node: Node in figure.find_children("*", "AnimationPlayer", true, false):

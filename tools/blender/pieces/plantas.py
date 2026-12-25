@@ -3,7 +3,8 @@
 i0, i1, i2: ichu tufts 0.8 m tall, a dense clump of bent blades of three lengths instead of
 the nine straight ones of the code kit. s0, s1, s2: low shrubs, broad leaves over a
 flattened dome instead of a smooth lump. m0, m1, m2: maize plants 1.8 m tall with bent,
-drooping leaves, an ear and the tassel. Seen by the hundred: each stays under 80 triangles.
+drooping leaves, an ear and the tassel. t0, t1, t2: short grass, 0.25 m tall, for the ground
+between the tufts. Seen by the hundred: each stays under 80 triangles.
 """
 
 import math
@@ -15,6 +16,7 @@ import kit_common
 
 SEED = 415
 ICHU = ["ichu_grass|dry_grass|0.35", "ichu_grass|dry_grass|0.15", "ichu_grass", "ichu_grass|stone_light|0.35"]
+TURF = ["dry_grass|ichu_grass|0.3", "dry_grass|ichu_grass|0.6", "dry_grass|shrub|0.35"]
 SHRUB = ["shrub|dry_grass|0.15", "shrub|dry_grass|0.35", "shrub|dry_grass|0.6"]
 MAIZE = ["shrub|field_green|0.55", "field_green", "field_green|field_ochre|0.4", "field_ochre", "field_ochre|ichu_grass|0.6"]
 HEIGHT = 0.8
@@ -46,6 +48,18 @@ def _ichu(name: str, rand) -> None:
         low = 0 if rand.random() < 0.6 else 1
         _blade(bm, out * 0.17 * ring, out, height, lean, rand.uniform(0.024, 0.036), low, rand.choice([1, 2, 2, 3]))
     kit_common.new_object(name, bm, ICHU)
+
+
+def _turf(name: str, rand) -> None:
+    bm = bmesh.new()
+    for i in range(18):
+        angle = math.tau * i * 0.381966 + rand.uniform(-0.4, 0.4)
+        out = Vector((math.cos(angle), math.sin(angle), 0.0))
+        side = Vector((-out.y, out.x, 0.0)) * rand.uniform(0.011, 0.019)
+        root = out * rand.uniform(0.02, 0.3)
+        tip = root + out * rand.uniform(0.04, 0.14) + Vector((0, 0, rand.uniform(0.1, 0.27)))
+        bm.faces.new([bm.verts.new(v) for v in (root - side, root + side, tip)]).material_index = rand.choice([0, 0, 1, 2])
+    kit_common.new_object(name, bm, TURF)
 
 
 def _shrub(name: str, rand) -> None:
@@ -121,5 +135,6 @@ def _maize(name: str, rand) -> None:
 def build() -> None:
     for i in range(3):
         _ichu("i%d" % i, kit_common.rng(SEED + i * 11))
+        _turf("t%d" % i, kit_common.rng(SEED + 300 + i * 11))
         _shrub("s%d" % i, kit_common.rng(SEED + 100 + i * 11))
         _maize("m%d" % i, kit_common.rng(SEED + 200 + i * 11))

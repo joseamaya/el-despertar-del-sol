@@ -38,7 +38,7 @@ func test_the_gorge_has_wind_ground_clouds_and_dust() -> void:
 			assert_str(_shader_of(node)).is_equal("ground_natural")
 			grounds += 1
 	assert_int(grounds).is_equal(3)
-	assert_str(_shader_of(level.sector.get_node(^"Path"))).is_equal("ground_natural")
+	assert_str(_shader_of(level.sector.get_node(^"Path"))).is_equal("path_natural")
 	for node: Node in level.sector.get_node(^"Vegetation").get_children():
 		assert_str(_shader_of(node)).is_equal("plant_wind")
 	assert_str(_shader_of(level.sector.get_node(^"Clouds"))).is_equal("cloud_dome")
@@ -55,7 +55,7 @@ func test_a_level_without_ambience_keeps_its_look() -> void:
 	assert_object(level.sector.get_node_or_null(^"Clouds")).is_null()
 	assert_object(level.player.get_node_or_null(^"FootDust")).is_null()
 	var path := level.sector.get_node(^"Path") as MeshInstance3D
-	assert_object(path.material_override).is_instanceof(StandardMaterial3D)
+	assert_object(path.material_override).is_same(SurfaceKind.material())
 
 
 func test_every_level_of_the_chapter_has_its_own_ambience() -> void:

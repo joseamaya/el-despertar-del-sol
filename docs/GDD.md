@@ -395,7 +395,7 @@ Low poly detallado con iluminación cinematográfica: es el estilo que un desarr
 
 ### 10.1. Principios
 
-- Geometría estilizada, siluetas claras, pocas texturas (colores planos + detalles pintados).
+- Geometría estilizada y siluetas claras. El escenario, con texturas y relieve propios sobre los colores de la paleta (`docs/DECISIONS/0027`); los personajes, de momento, con colores planos.
 - La luz hace el trabajo: niebla, luz rasante de altura, cielos dramáticos.
 - Un kit modular de arquitectura reutilizado en todo el juego.
 

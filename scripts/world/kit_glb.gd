@@ -70,7 +70,8 @@ static func color_for(material: Material, palette: PaletteTuning) -> Color:
 		var b: Color = _palette_colour(parts[1], palette)
 		if a == MISSING or b == MISSING:
 			return MISSING
-		return a.lerp(b, parts[2].to_float())
+		# Made of the first: the tag of a mix would be that of something else.
+		return Color(a.lerp(b, parts[2].to_float()), a.a)
 	return _palette_colour(material.resource_name, palette)
 
 

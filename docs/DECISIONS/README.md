@@ -32,3 +32,4 @@ que la cite.
 | 0024 | La gente y el kit de Blender, en el resto del Capítulo I | Aceptada |
 | 0025 | La demo del Capítulo I se abre a todos | Aceptada |
 | 0026 | Paisaje y ambiente, antes de la prueba de la demo | Aceptada |
+| 0027 | Escenario con materiales y relieve | Aceptada |

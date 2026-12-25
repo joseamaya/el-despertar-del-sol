@@ -20,7 +20,7 @@ func test_colours_come_from_the_palette_by_material_name() -> void:
 	assert_int(colors.size()).is_greater(0)
 	for c: Color in colors:
 		assert_bool(_near(c, PALETTE.adobe)).is_true()
-	assert_bool(mesh.surface_get_material(0) is StandardMaterial3D).is_true()
+	assert_object(mesh.surface_get_material(0)).is_same(SurfaceKind.material())
 
 
 func test_node_transforms_are_applied() -> void:

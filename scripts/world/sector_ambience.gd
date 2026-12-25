@@ -8,15 +8,12 @@ extends RefCounted
 const SHADERS: String = "res://resources/shaders/%s.gdshader"
 const PLANTS: String = "res://assets/environment/kit/plantas.glb"
 const LLAMA: String = "res://assets/environment/kit/llama.glb"
-const NOISE_SIZE: int = 256
 ## The trodden strip is drawn on a ribbon this much wider than the path, on each side.
 const PATH_MARGIN: float = 0.9
 ## Share of the stones along the path that stay, and how far they stray from its edge.
 const EDGE_KEEP: float = 0.55
 const EDGE_STRAY: float = 0.8
 const SUN_LEAN: float = 0.35
-
-static var _noise: ImageTexture
 
 
 static func apply(
@@ -25,30 +22,19 @@ static func apply(
 	_ground(sector, p, tuning)
 	_path(sector, layout, p, tuning)
 	_plants(sector, p, tuning)
+	if tuning.turf > 0.0:
+		SectorTurf.plant(sector, layout, p, tuning, _plant_material(tuning, SectorTurf.HEIGHT, 1.0))
 	_water(sector, layout, p, tuning)
-	_smoke(sector, tuning)
+	_smoke(sector, p, tuning)
 	sector.add_child(_clouds(p, tuning))
 	if tuning.motes > 0:
 		sector.add_child(WindMotes.create(p, tuning))
 
 
-## Tiling noise shared by every shader: made once, the same in every run.
-static func noise() -> ImageTexture:
-	if _noise == null:
-		var source := FastNoiseLite.new()
-		source.seed = 1438
-		source.frequency = 4.0 / NOISE_SIZE
-		source.fractal_octaves = 3
-		var image: Image = source.get_seamless_image(NOISE_SIZE, NOISE_SIZE)
-		image.generate_mipmaps()
-		_noise = ImageTexture.create_from_image(image)
-	return _noise
-
-
 static func _shader(shader_name: String, tuning: AmbienceTuning) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = load(SHADERS % shader_name) as Shader
-	mat.set_shader_parameter(&"noise_map", noise())
+	mat.set_shader_parameter(&"noise_map", TilingNoise.texture())
 	mat.set_shader_parameter(&"wind_dir", tuning.wind())
 	return mat
 
@@ -66,8 +52,8 @@ static func _ground(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) ->
 	mat.set_shader_parameter(&"earth", p.earth)
 	mat.set_shader_parameter(&"grass", p.dry_grass.lerp(p.ichu_grass, tuning.golden))
 	mat.set_shader_parameter(&"patch_size", tuning.patch_size)
-	mat.set_shader_parameter(&"facet", tuning.facet)
-	mat.set_shader_parameter(&"grain", tuning.grain)
+	mat.set_shader_parameter(&"stone", p.stone_light.lerp(p.stone_dark, 0.45))
+	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
 	for node: Node in sector.get_children():
 		if node is MeshInstance3D and String(node.name).begins_with("Ground"):
 			(node as MeshInstance3D).material_override = mat
@@ -80,11 +66,12 @@ static func _path(
 ) -> void:
 	var path := sector.get_node(^"Path") as MeshInstance3D
 	var half: float = layout.path_width * 0.5
-	path.mesh = AmbienceRibbons.path(layout, half + PATH_MARGIN, p.earth.darkened(0.12))
+	path.mesh = AmbienceRibbons.path(
+		layout, half + PATH_MARGIN, p.earth.lerp(p.dry_grass, 0.25).darkened(0.12)
+	)
 	path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var mat: ShaderMaterial = _lit("ground_natural", tuning)
-	mat.set_shader_parameter(&"is_path", true)
-	mat.set_shader_parameter(&"grain", tuning.grain)
+	var mat: ShaderMaterial = _lit("path_natural", tuning)
+	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
 	mat.set_shader_parameter(&"ribbon_half", half + PATH_MARGIN)
 	mat.set_shader_parameter(&"path_half", half)
 	mat.set_shader_parameter(&"edge_wander", tuning.path_wander)
@@ -189,14 +176,13 @@ static func _plant_material(tuning: AmbienceTuning, height: float, up: float) ->
 
 
 ## The hearths' smoke leans with the wind.
-static func _smoke(sector: Node3D, tuning: AmbienceTuning) -> void:
+static func _smoke(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) -> void:
 	for node: Node in sector.find_children("HearthSmoke*", "MeshInstance3D", false, false):
 		var smoke := node as MeshInstance3D
-		var mat := smoke.material_override as ShaderMaterial
-		if mat == null and smoke.mesh != null:
-			mat = smoke.mesh.surface_get_material(0) as ShaderMaterial
-		if mat != null:
-			mat.set_shader_parameter(&"lean", tuning.wind() * tuning.smoke_lean)
+		SmokeColumn.light(smoke, p)
+		(smoke.material_override as ShaderMaterial).set_shader_parameter(
+			&"lean", tuning.wind() * tuning.smoke_lean
+		)
 
 
 static func _clouds(p: PaletteTuning, tuning: AmbienceTuning) -> MeshInstance3D:
