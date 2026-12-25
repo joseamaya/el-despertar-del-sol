@@ -98,44 +98,27 @@ static func places_around(origin: Vector2, t: HuacaRiteTuning) -> PackedVector2A
 
 
 func _vision(marker: StringName) -> void:
-	var env: Environment = level.environment
-	var camera: Camera3D = player.camera
-	var rest_density: float = env.fog_density
-	var rest_color: Color = env.fog_light_color
-	var rest_sky: float = env.fog_sky_affect
-	var rest_far: float = camera.far if camera != null else 0.0
+	var mist := MistVeil.new(level.environment, level.sector)
+	var thicken := func(share: float) -> void:
+		mist.set_share(share, tuning.fog_density, tuning.fog_color)
 	var origin: Vector2 = _origin(marker)
 	_raise_figures(origin)
 	_face_figures(marker, origin)
 	_walk_figures(origin)
 	var up := create_tween().set_parallel()
-	up.tween_property(env, ^"fog_density", tuning.fog_density, tuning.fade_in)
-	up.tween_property(env, ^"fog_light_color", tuning.fog_color, tuning.fade_in)
-	up.tween_property(env, ^"fog_sky_affect", 1.0, tuning.fade_in)
-	if camera != null:
-		up.tween_property(camera, ^"far", tuning.view_distance, tuning.fade_in).set_ease(
-			Tween.EASE_OUT
-		)
+	up.tween_method(thicken, 0.0, 1.0, tuning.fade_in)
 	for figure: Node in _figures.get_children():
 		var mat: StandardMaterial3D = (figure as MeshInstance3D).material_override
 		up.tween_property(mat, ^"albedo_color:a", 1.0, tuning.fade_in)
 	await up.finished
 	await get_tree().create_timer(tuning.hold, false).timeout
 	var down := create_tween().set_parallel()
-	down.tween_property(env, ^"fog_density", rest_density, tuning.fade_out)
-	down.tween_property(env, ^"fog_light_color", rest_color, tuning.fade_out)
-	down.tween_property(env, ^"fog_sky_affect", rest_sky, tuning.fade_out)
-	if camera != null:
-		down.tween_property(camera, ^"far", rest_far, tuning.fade_out).set_ease(Tween.EASE_IN)
+	down.tween_method(thicken, 1.0, 0.0, tuning.fade_out)
 	for figure: Node in _figures.get_children():
 		var mat: StandardMaterial3D = (figure as MeshInstance3D).material_override
 		down.tween_property(mat, ^"albedo_color:a", 0.0, tuning.fade_out)
 	await down.finished
-	env.fog_density = rest_density
-	env.fog_light_color = rest_color
-	env.fog_sky_affect = rest_sky
-	if camera != null:
-		camera.far = rest_far
+	mist.set_share(0.0, tuning.fog_density, tuning.fog_color)
 	_figures.queue_free()
 	_figures = null
 

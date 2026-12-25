@@ -13,6 +13,8 @@ uniform vec2 offset = vec2(0.0);
 uniform float drift = 0.004;
 uniform float cloud_scale = 0.13;
 uniform float cover : hint_range(0.0, 1.0) = 0.45;
+// The mist of a vision (MistVeil) over the sky.
+uniform float mist_sky : hint_range(0.0, 1.0) = 0.0;
 uniform float opacity : hint_range(0.0, 1.0) = 0.85;
 
 varying vec3 dir;
@@ -45,5 +47,5 @@ void fragment() {
 	float thick = smoothstep(edge + 0.02, edge + 0.24, n);
 	float light = clamp(0.72 + (n - towards) * 5.0 - thick * 0.42, 0.0, 1.0);
 	ALBEDO = mix(shade, lit, light);
-	ALPHA = body * mix(0.75, 1.0, thick) * opacity * smoothstep(0.02, 0.22, d.y);
+	ALPHA = body * mix(0.75, 1.0, thick) * opacity * smoothstep(0.02, 0.22, d.y) * (1.0 - mist_sky);
 }

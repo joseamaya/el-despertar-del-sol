@@ -74,7 +74,7 @@ func test_offering_and_vision_then_cusi_speaks() -> void:
 	var stamina := _player.get_node(^"Stamina") as StaminaComponent
 	var env: Environment = _level.environment
 	var rest_density: float = env.fog_density
-	var rest_far: float = _player.camera.far
+	var rest_scatter: float = env.fog_sun_scatter
 	var offered: Array[StringName] = []
 	_rite.offering_made.connect(func(m: StringName) -> void: offered.append(m))
 	await _stand(Vector2(0.0, 3.2))
@@ -91,7 +91,13 @@ func test_offering_and_vision_then_cusi_speaks() -> void:
 	var t: HuacaRiteTuning = _rite.tuning
 	await get_tree().create_timer(t.offering_time + t.fade_in + t.hold * 0.5).timeout
 	assert_float(env.fog_density).is_greater(rest_density * 5.0)
-	assert_float(_player.camera.far).is_less(rest_far)
+	# The far hills, the clouds and the smoke are as deep in it as the ground (F15).
+	var far: Array[ShaderMaterial] = MistVeil.new(env, _level.sector).materials()
+	assert_int(far.size()).is_greater(3)
+	for mat: ShaderMaterial in far:
+		var veiled: float = mat.get_shader_parameter(&"mist")
+		assert_float(veiled).is_equal_approx(t.fog_density - rest_density, 0.0005)
+		assert_float(mat.get_shader_parameter(&"mist_sky") as float).is_equal_approx(1.0, 0.001)
 	var figures: Node = _level.sector.get_node_or_null(^"VisionFigures")
 	assert_object(figures).is_not_null()
 	assert_int(figures.get_child_count()).is_equal(t.figures)
@@ -102,7 +108,10 @@ func test_offering_and_vision_then_cusi_speaks() -> void:
 	await _frames(5)
 	Engine.time_scale = 1.0
 	assert_float(env.fog_density).is_equal_approx(rest_density, 0.0001)
-	assert_float(_player.camera.far).is_equal_approx(rest_far, 0.01)
+	assert_float(env.fog_sun_scatter).is_equal_approx(rest_scatter, 0.0001)
+	for mat: ShaderMaterial in far:
+		assert_float(mat.get_shader_parameter(&"mist") as float).is_equal_approx(0.0, 0.00001)
+		assert_float(mat.get_shader_parameter(&"mist_sky") as float).is_equal(0.0)
 	assert_object(_level.sector.get_node_or_null(^"VisionFigures")).is_null()
 	assert_int(_slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
 	var box := _runner.find_child("DialogueBox") as DialogueBox

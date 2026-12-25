@@ -6,6 +6,7 @@ extends RefCounted
 ## and readable on the Mobile renderer.
 
 const GROUND_SHADER: String = "res://resources/shaders/far_ground.gdshader"
+const FLAT_SHADER: String = "res://resources/shaders/far_flat.gdshader"
 const HOUSE_SIZE: Vector3 = Vector3(5.0, 2.4, 3.8)
 ## How far below the sector's ground the backdrop hides under it (m).
 const SINK: float = 25.0
@@ -150,6 +151,8 @@ static func _build_town(
 	rng.seed = b.seed
 	var per: int = maxi(1, b.houses / b.neighbourhoods)
 	var house: ArrayMesh = _house_impostor(p)
+	var mat := ShaderMaterial.new()
+	mat.shader = load(FLAT_SHADER) as Shader
 	for n: int in b.neighbourhoods:
 		var angle: float = TAU * n / b.neighbourhoods + rng.randf_range(-0.3, 0.3)
 		var dist: float = rng.randf_range(0.15, 0.75) * b.town_radius if n > 0 else 0.0
@@ -172,7 +175,7 @@ static func _build_town(
 			placed.append(at)
 		var mesh: ArrayMesh = st.commit()
 		_tint_by_distance(mesh, b, p, eye)
-		_far_mesh(root, "Town%d" % n, mesh, p)
+		_far_mesh(root, "Town%d" % n, mesh, p).material_override = mat
 	return placed
 
 
