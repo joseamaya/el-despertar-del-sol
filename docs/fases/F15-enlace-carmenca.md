@@ -45,6 +45,29 @@ hacia Carmenca con terrazas y casas (F14).
 - **Geometría:** Carmenca pasa de 0,93 a 0,96 M de primitivas y de 146 a 194 llamadas; el prólogo, de 1,14 a 1,06 M y
   de 196 a 240. Límites: 1,2 M y 350.
 
+## Rendimiento
+
+Carmenca con la build de Linux en el equipo de referencia, 3D al 83 %, sin límite de cuadros.
+Dos pasadas alternadas de cada una en ritmo y en combate; una sola en la carga.
+
+| | Antes | Ahora |
+| --- | --- | --- |
+| Recorrido, FPS medios | 106 | 90 |
+| Combate del paso con aliados, FPS medios | 96 | 85 |
+| Combate, 1 % más lento | 63–65 | 60–61 |
+| Combate, primitivas máximas | 1,11 M | **1,34 M** (el límite es 1,2 M) |
+| Combate, draw calls | 218 | 268 |
+| Carga del nivel | 2,3 s | 3,0 s |
+
+El prólogo sigue igual (89 FPS). El combate del paso pasa el límite de primitivas aunque
+mantiene los 60 FPS: queda por recortar o por aceptar.
+
+## Corregido al grabar el tráiler
+
+- La gente que camina dejaba su cuerpo físico donde empezó. En la escalera de Carmenca, la
+  familia que huye formaba una pared invisible y Cusi quedaba encajado varios segundos. El
+  cuerpo ahora va con cada persona (`SectorCrowd`, con prueba).
+
 ## No verificado
 
 - Jugarlo de principio a fin, y la build de Windows en Windows.
