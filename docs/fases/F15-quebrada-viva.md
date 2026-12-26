@@ -53,3 +53,12 @@ geografía, y aprobó arreglar los fallos y hacer una muestra en la quebrada de 
 | --- | --- |
 | Suite completa | 876 de 876 |
 | Caminata de punta a punta | 93 FPS de media, 70 en el 1 % peor; máximo 132 draw calls y 0,95 M de primitivas |
+| Misión entera, jugada por el bot (dos pasadas) | Terminada en 4:39 y 4:44, sin atascos; 96 y 102 FPS de media, 55 y 75 en el 1 % peor |
+| Exportar para Linux y Windows | Hecho; la de Linux arranca |
+
+En la primera pasada hubo dos tirones (153 y 99 ms) hacia el segundo 148. En la segunda no aparecieron; no sé la causa.
+
+## No verificado
+- Jugarlo a mano: ritmo, combate en las curvas y si el camino se lee bien.
+- La build de Windows, ejecutándose.
+- Los FPS de los demás niveles con los tres chancas y el parpadeo.
