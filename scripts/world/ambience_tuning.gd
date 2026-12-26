@@ -21,9 +21,8 @@ extends Resource
 ## How far the grass of the patches goes from the dry green of the palette to the gold of
 ## the ichu.
 @export_range(0.0, 1.0, 0.01) var golden: float = 0.45
-## How much of the old colour per facet stays (1: the checkerboard).
-@export_range(0.0, 1.0, 0.01) var facet: float = 0.35
-@export_range(0.0, 1.0, 0.01) var grain: float = 0.12
+## Tufts of short grass per square metre where the ground is grassy (0: none).
+@export_range(0.0, 4.0, 0.1) var turf: float = 1.6
 ## How far the edge of the path wanders.
 @export_range(0.0, 1.0, 0.05, "suffix:m") var path_wander: float = 0.6
 

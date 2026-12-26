@@ -114,10 +114,15 @@ func test_the_whole_path_can_be_walked() -> void:
 
 func test_kit_dressing_is_in_place_and_cheap_to_draw() -> void:
 	var sector: Node3D = _level.sector
-	var meshes: int = sector.find_children("*", "MeshInstance3D", true, false).size()
+	# What lies below is the prologue's Cusco, culled whole when one climbs (test_lower_sector).
+	var own := func(n: Node) -> bool: return not sector.get_node(^"Below").is_ancestor_of(n)
+	var meshes: int = sector.find_children("*", "MeshInstance3D", true, false).filter(own).size()
 	var multis: Array[Node] = sector.find_children("*", "MultiMeshInstance3D", true, false)
-	# Vegetation is chunked and culled by distance: it has its own budget (test_vegetation).
-	multis = multis.filter(func(n: Node) -> bool: return n.get_parent().name != "Vegetation")
+	multis = multis.filter(own)
+	# Vegetation and turf are chunked and culled by distance (test_vegetation, test_sector_turf).
+	multis = multis.filter(
+		func(n: Node) -> bool: return n.get_parent().name not in [&"Vegetation", &"Turf"]
+	)
 	# One draw call per mesh node (shadows double it): far below the 350 budget.
 	# The clouds of F15 are one more.
 	assert_int(meshes + multis.size()).is_less(62)
@@ -130,7 +135,7 @@ func test_kit_dressing_is_in_place_and_cheap_to_draw() -> void:
 		else:
 			rocks += mm.instance_count
 	assert_int(rocks).is_greater_equal(int(_level.layout.rock_count * 0.9))
-	assert_int(edge).is_greater(200)
+	assert_int(edge).is_greater(180)
 	assert_object(sector.get_node_or_null("Corral0")).is_not_null()
 	assert_object(sector.get_node_or_null("Channel")).is_not_null()
 

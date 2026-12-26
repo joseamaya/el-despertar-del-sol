@@ -74,6 +74,40 @@ func test_reinforcements_wait_uphill_of_the_pass_on_the_navmesh() -> void:
 		assert_float(flat.length()).is_greater(_level.layout.encounters[PASS - 1].z)
 
 
+## Whether the ground hides `to` from `from` (sector places, with their heights).
+func _hidden(from: Vector3, to: Vector3) -> bool:
+	for i: int in 200:
+		var at: Vector3 = from.lerp(to, i / 200.0)
+		if _level.layout.height_at(at.x, at.z) > at.y:
+			return true
+	return false
+
+
+func test_reinforcements_appear_behind_the_brow_of_the_hill() -> void:
+	# From anywhere in the fight, with the camera above Cusi's head, nobody sees them appear.
+	var zone: Vector3 = _level.layout.encounters[PASS - 1]
+	for point: Node3D in _arena.wave_points:
+		var head: Vector3 = _level.sector.to_local(point.global_position) + Vector3.UP * 1.8
+		for dz: float in [-6.0, 0.0, 6.0, 10.0]:
+			for dx: float in [-6.0, 0.0, 6.0]:
+				var eye := Vector3(zone.x + dx, 0.0, zone.y + dz)
+				eye.y = _level.layout.height_at(eye.x, eye.z) + 2.5
+				(
+					assert_bool(_hidden(eye, head))
+					. override_failure_message("%s seen from %s" % [head, eye])
+					. is_true()
+				)
+
+
+func test_a_warrior_is_never_seen_in_the_bind_pose() -> void:
+	await _to_the_pass()
+	var warrior: EnemyController = _arena._spawn_enemy(_arena.wave_points[0], _arena.enemy_scene)
+	var skeleton := warrior.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var arm: int = skeleton.find_bone("LeftUpperArm")
+	var rest: Quaternion = skeleton.get_bone_rest(arm).basis.get_rotation_quaternion()
+	assert_float(skeleton.get_bone_pose_rotation(arm).angle_to(rest)).is_greater(0.3)
+
+
 func test_the_pass_is_won_only_after_its_reinforcements() -> void:
 	Engine.time_scale = TIME_SCALE
 	var called: Array[int] = []

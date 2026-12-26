@@ -23,9 +23,6 @@ enum Shape { STONE, LANCER }
 ## Fog density at the peak of the vision (the palette's is the rest value).
 @export_range(0.0, 0.2, 0.001) var fog_density: float = 0.06
 @export var fog_color: Color = Color(0.82, 0.82, 0.8)
-## The far backdrop is drawn without fog: during the vision the camera stops seeing past
-## this distance and the fog covers the sky, so the whole horizon goes white.
-@export_range(20.0, 500.0, 5.0, "suffix:m") var view_distance: float = 70.0
 ## Stone figures: how many, how far from the huaca (m), and the angle of the arc they
 ## stand on, centred downhill over the terraces.
 @export_range(1, 12, 1) var figures: int = 6

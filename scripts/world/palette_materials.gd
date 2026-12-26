@@ -1,18 +1,20 @@
 class_name PaletteMaterials
 extends RefCounted
-## Flat, matte materials for the scenery, built from a PaletteTuning (GDD §10.1: few
-## textures, flat colours). Meshes that carry vertex colours (stones, slopes) use them as
-## albedo; the rest take one palette colour.
+## Matte materials for the scenery, built from a PaletteTuning. Meshes that carry vertex
+## colours (stones, houses) take the relief of what they are made of too (SurfaceKind); the
+## rest take one palette colour.
 
 enum Role { VERTEX, ADOBE, ICHU, EARTH, HUACA, MOUNTAIN, INCA, CHANCA, FAR, PLANT }
 
 
-static func material_for(palette: PaletteTuning, role: Role) -> StandardMaterial3D:
+static func material_for(palette: PaletteTuning, role: Role) -> Material:
+	if role == Role.VERTEX:
+		return SurfaceKind.material()
 	var mat := StandardMaterial3D.new()
 	mat.roughness = 1.0
 	mat.metallic_specular = 0.2
 	mat.albedo_color = color_for(palette, role)
-	mat.vertex_color_use_as_albedo = role in [Role.VERTEX, Role.FAR, Role.PLANT]
+	mat.vertex_color_use_as_albedo = role in [Role.FAR, Role.PLANT]
 	# PLANT: thin blades seen from both sides; their normals point up (soft, no dark backs).
 	if role == Role.PLANT:
 		mat.cull_mode = BaseMaterial3D.CULL_DISABLED

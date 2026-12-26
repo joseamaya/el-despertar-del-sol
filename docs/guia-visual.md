@@ -72,7 +72,7 @@ paisaje se queda en ocres, grises y verdes secos para que los personajes se lean
 - **Adobe:** volúmenes simples, esquinas un poco blandas, sin vanos decorativos.
 - **Ichu:** techos a dos aguas, gruesos y con alero. En el kit (tarea 5) el techo llevará
   capas escalonadas para que se lea como paja y no como plancha.
-- **Terreno:** facetado (low poly), sin texturas; la variación sale del color por vértice.
+- **Terreno:** superficie continua con tierra, pasto y roca texturizados (`DECISIONS/0027`); el color sale de la paleta.
 - **Siluetas claras:** formas grandes y legibles; el detalle va en el color y la luz, no en
   polígonos (§10.1).
 

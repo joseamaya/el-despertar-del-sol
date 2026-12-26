@@ -14,7 +14,7 @@ clip = &"Idle"
 look = ExtResource("look_refugee_man")
 speaker = &"NAME_COMUNERO"
 line = &"BARK_FLEE_1"
-route = PackedVector2Array(1.8, 113.8, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+route = PackedVector2Array(1.8, 113.8, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 5, 140, 4.5, 148, 4, 155.4)
 
 [sub_resource type="Resource" id="Person_1"]
 script = ExtResource("2_person")
@@ -22,7 +22,7 @@ clip = &"Idle"
 look = ExtResource("look_refugee_woman")
 speaker = &"NAME_COMUNERA"
 line = &"BARK_FLEE_2"
-route = PackedVector2Array(2, 112.5, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+route = PackedVector2Array(2, 112.5, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 5, 140, 4.5, 148, 4, 155.4)
 delay = 1.0
 
 [sub_resource type="Resource" id="Person_2"]
@@ -30,14 +30,14 @@ script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_comunero")
 scale = 0.65
-route = PackedVector2Array(4, 113.5, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+route = PackedVector2Array(4, 113.5, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 5, 140, 4.5, 148, 4, 155.4)
 delay = 1.6
 
 [sub_resource type="Resource" id="Person_3"]
 script = ExtResource("2_person")
 clip = &"Idle"
 look = ExtResource("look_refugee_woman")
-route = PackedVector2Array(3, 114.3, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 12, 137, 40, 137)
+route = PackedVector2Array(3, 114.3, 3, 115.5, -3, 117.5, -3, 123.5, 3, 125.5, 3, 131.5, 5, 140, 4.5, 148, 4, 155.4)
 delay = 2.4
 
 [sub_resource type="Resource" id="Person_4"]

@@ -65,6 +65,8 @@ func rebuild() -> void:
 			layout.start.x, layout.height_at(layout.start.x, layout.start.y) + 1.6, layout.start.y
 		)
 		sector.add_child(BackdropBuilder.build(backdrop, layout, palette, eye))
+		if backdrop.below != null:
+			sector.add_child(LowerSector.build(backdrop, palette, ambience))
 		if player != null and player.camera != null:
 			player.camera.far = backdrop.view_distance
 	_build_light()

@@ -292,6 +292,8 @@ func _add_body(model: Node3D) -> void:
 		return
 	var solid := AnimatableBody3D.new()
 	solid.name = "Body"
+	# The person is what moves: synced to physics, the body would stay where they set off.
+	solid.sync_to_physics = false
 	solid.collision_layer = CHARACTER_LAYER
 	solid.collision_mask = 0
 	var shape := CollisionShape3D.new()

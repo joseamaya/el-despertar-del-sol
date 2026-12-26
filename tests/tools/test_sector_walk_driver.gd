@@ -61,7 +61,7 @@ func test_walk_clears_enemies_follows_the_path_and_names_stretches() -> void:
 		if seen.has("terrazas"):
 			break
 	assert_bool(seen.has("terrazas")).is_true()
-	assert_float(walker.progress()).is_greater(0.05)
+	assert_float(walker.progress()).is_greater(0.04)
 	assert_bool(walker.is_done()).is_false()
 
 

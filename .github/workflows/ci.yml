@@ -124,6 +124,12 @@ jobs:
           godot-version: ${{ env.GODOT_VERSION }}
           version: installed
           paths: ${{ matrix.paths }}
+          # Without drawing, as in AGENTS.md. The runners have no GPU and drew every frame on
+          # the CPU: with the characters of F15 the suites that load a level took 7 to 15
+          # times longer and both halves ran out of 40 min (PR #222), with no test failing.
+          # No test needs the picture. gdUnit4 6 asks for --ignoreHeadlessMode.
+          headless: true
+          arguments: "--ignoreHeadlessMode"
           # Minutes per half. The whole suite took 8m44s on PR #32, ~14 min on PR #45 (then
           # split in two). The Carmenca half took ~12.5 min on main by F11 and ran out of
           # time on PR #147 on a runner ~30 % slower, with no test failing. With the landscape

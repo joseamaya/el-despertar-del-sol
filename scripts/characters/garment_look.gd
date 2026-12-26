@@ -6,7 +6,9 @@ extends Resource
 
 ## Material name in the .glb → its colour.
 @export var colors: Dictionary[StringName, Color] = {}
-## Tint of the mannequin's body under the clothes (skin) and of its joints.
+## The skin's tone.
 @export var skin: Color = Color(0.55, 0.38, 0.27)
+## The skin's detail (tools/textures/build_people.py): by age and sex.
+@export var skin_texture: Texture2D = preload("res://assets/characters/people/skin_man.png")
 ## The character's build (trunk width and depth); none keeps the mannequin's.
 @export var body: BodyShape

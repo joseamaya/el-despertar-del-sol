@@ -37,7 +37,8 @@ const BUDGETS: Dictionary[String, int] = {
 	"rocas/r": 90,
 	"rocas/g": 40,
 	"penon/c": 400,
-	"apu/a": 600,
+	# Ten of them in the horizon: under 50 000 triangles in all (DECISIONS/0027).
+	"apu/a": 4800,
 	"casa_grande/g": 3000,
 	"casa_piedra/n": 3000,
 	"casa_piedra/g": 3000,

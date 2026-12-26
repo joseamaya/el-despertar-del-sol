@@ -4,6 +4,13 @@ extends Resource
 ## valley floor with its fields, the town in it, the hills and apus around and the smoke
 ## columns on the horizon. Generic silhouettes: no named apu (licence of the game).
 
+const RELIEF: String = "res://assets/environment/materials/relief.png"
+## Metres the map of the hills spans before it repeats, and the points read across it.
+const RELIEF_SPAN: float = 1800.0
+const RELIEF_SIDE: int = 64
+
+static var _relief: Image
+
 ## Valley floor height and how far the slope below the sector takes to reach it.
 @export_range(-1000.0, 0.0, 1.0, "suffix:m") var floor_height: float = -110.0
 @export var slope_start_z: float = 170.0
@@ -23,6 +30,9 @@ extends Resource
 ## apart the rises are (F15). 0: all as high, a straight horizon that looks like a wall.
 @export_range(0.0, 0.6, 0.01) var hills_wave: float = 0.4
 @export_range(200.0, 3000.0, 10.0, "suffix:m") var hills_wave_length: float = 1000.0
+
+## How deep the rain has cut the hills, from their gullies to their ridges (F15).
+@export_range(0.0, 400.0, 5.0, "suffix:m") var hills_relief: float = 150.0
 ## Size of the field plots in the valley floor.
 @export_range(10.0, 400.0, 1.0, "suffix:m") var plot: float = 80.0
 
@@ -32,15 +42,11 @@ extends Resource
 @export_range(1, 20, 1) var neighbourhoods: int = 7
 @export_range(0, 2000, 1) var houses: int = 320
 
-## The town as it is when one walks it (BackdropTown): its houses, way and water stand round
-## the centre, and the other houses are scattered beyond it. None: rows of houses.
-@export var town_layout: SectorLayout
-## How much lighter the thatch of the town is drawn: from the hill the sun is behind it and
-## the roofs sank into the ground's brown.
-@export_range(0.0, 1.0, 0.05) var roof_light: float = 0.0
-## The way from that town up to the sector (x, z), and the last houses along it (x, z, yaw).
-@export var way_up: PackedVector2Array = PackedVector2Array()
-@export var way_houses: PackedVector3Array = PackedVector3Array()
+## The sector right below this one, built as it is when one walks it (LowerSector), and where
+## its origin stands in this sector's frame. With it, `slope_start_z` is its lower edge and the
+## town is only what lies beyond it. None: the slope goes straight down to the valley.
+@export var below: SectorLayout
+@export var below_at: Vector3 = Vector3.ZERO
 
 ## Apus: (direction in degrees from local -Z towards +X, distance, base radius, height).
 @export var apus: PackedVector4Array = PackedVector4Array()
@@ -79,7 +85,27 @@ func valley_at(x: float, z: float) -> float:
 	var hills: float = clampf((r - hills_start) * hills_grade, 0.0, hills_max)
 	hills *= 1.0 + hills_wave * _wave(x, z)
 	var ripple: float = sin(x * 0.004 + seed) * cos(z * 0.0035) * 12.0
-	return floor_height + hills + ripple * smoothstep(hills_start * 0.5, hills_start, r)
+	var cut: float = (_relief_at(x, z) - 0.5) * hills_relief * hills / maxf(hills_max, 1.0)
+	return floor_height + hills + cut + ripple * smoothstep(hills_start * 0.5, hills_start, r)
+
+
+## Height of the eroded hills (0 to 1) at a point: the same map whose gullies the shader draws.
+static func _relief_at(x: float, z: float) -> float:
+	if _relief == null:
+		_relief = (load(RELIEF) as Image).duplicate() as Image
+		if _relief.is_compressed():
+			_relief.decompress()
+		_relief.resize(RELIEF_SIDE, RELIEF_SIDE, Image.INTERPOLATE_LANCZOS)
+	var at := Vector2(x, z) / RELIEF_SPAN * RELIEF_SIDE - Vector2(0.5, 0.5)
+	var low := Vector2i(at.floor())
+	var t: Vector2 = at - at.floor()
+	var near: float = lerpf(_pixel(low), _pixel(low + Vector2i(1, 0)), t.x)
+	var far: float = lerpf(_pixel(low + Vector2i(0, 1)), _pixel(low + Vector2i(1, 1)), t.x)
+	return lerpf(near, far, t.y)
+
+
+static func _pixel(at: Vector2i) -> float:
+	return _relief.get_pixel(posmod(at.x, RELIEF_SIDE), posmod(at.y, RELIEF_SIDE)).r
 
 
 ## Rises and dips from about -0.35 to 1: mostly up, so the apus keep ground under them.
