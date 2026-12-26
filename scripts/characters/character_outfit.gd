@@ -22,14 +22,22 @@ static var _meshes: Dictionary[CharacterLook, ArrayMesh] = {}
 static var _skins: Dictionary[CharacterLook, Skin] = {}
 static var _colours: Dictionary[Color, StandardMaterial3D] = {}
 static var _pieces: StandardMaterial3D
+static var _turn: int = 0
 
 @export var look: CharacterLook
+## Looks to take turns at, `look` among them, so that a party is not the same man several
+## times. Someone else in the same scene (an ally in a warrior's body) brings a look that is
+## not here, and keeps it.
+@export var variants: Array[CharacterLook] = []
 ## The imported model (the node holding the skeleton).
 @export var model: Node3D
 
 
 func _ready() -> void:
 	assert(look != null and model != null, "CharacterOutfit: look and model.")
+	if look in variants:
+		_turn += 1
+		look = variants[_turn % variants.size()]
 	apply(model, look)
 
 

@@ -17,6 +17,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 import drape
 import garment_common
@@ -200,16 +201,39 @@ PEOPLE = {
         _person(age=0.6, muscle=0.88, weight=0.52, race={"asian": 0.66, "caucasian": 0.14, "african": 0.2}, targets=_face(nose__nose_width2_incr=0.6, chin__chin_width_incr=0.4, cheek__cheek_volume_decr=0.3)),
         cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band,
     ),
+    # Two more warriors, so that a party is not the same man three times. What they wear is
+    # what the first does, and the mantle Cieza gives them (HISTORICAL_REFERENCES.md).
+    "chanca_joven": Look(
+        _person(age=0.5, muscle=0.72, weight=0.38, race={"asian": 0.78, "caucasian": 0.1, "african": 0.12}, targets=_face(
+            head__head_oval=0.8, nose__nose_hump_incr=0.0, nose__nose_width2_incr=0.3, chin__chin_width_decr=0.4, eyes__eye_scale_incr=0.3,
+            mouth__mouth_lowerlip_volume_incr=0.5, eyebrows__eyebrows_trans_up=0.4)),
+        cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"], hem=0.6,
+    ),
+    "chanca_mayor": Look(
+        _person(age=0.8, muscle=0.8, weight=0.56, race={"asian": 0.66, "caucasian": 0.14, "african": 0.2}, targets=_face(
+            head__head_rectangular=0.8, nose__nose_hump_incr=1.0, nose__nose_scale_vert_incr=0.5, chin__chin_width_incr=0.7, cheek__cheek_volume_decr=0.8,
+            eyes__eye_bag_incr=0.7, mouth__mouth_laugh_lines_in=0.7, mouth__mouth_angles_down=0.4)),
+        cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band, manta=True, hem=0.52, width=0.31, skin_tris=4600, step=0.034,
+    ),
     "comunero": Look(
-        _person(age=0.62, muscle=0.62, weight=0.46, targets=_face(nose__nose_width2_incr=0.4)),
+        # Round and broad, with an easy brow.
+        _person(age=0.6, muscle=0.6, weight=0.6, targets=_face(
+            head__head_round=0.8, nose__nose_hump_incr=0.0, nose__nose_width2_incr=0.8, nose__nose_volume_incr=0.4, mouth__mouth_lowerlip_volume_incr=0.7,
+            mouth__mouth_upperlip_volume_incr=0.5, cheek__cheek_volume_incr=0.6, eyebrows__eyebrows_trans_up=0.7, eyebrows__eyebrows_angle_up=0.5)),
         thick=0.013, manta=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "armado": Look(
-        _person(age=0.55, muscle=0.78, weight=0.5, targets=_face(chin__chin_prominent_incr=0.5, nose__nose_hump_incr=0.6)),
+        # Young, long-faced and sharp-nosed.
+        _person(age=0.51, muscle=0.74, weight=0.4, targets=_face(
+            head__head_oval=0.9, head__head_scale_vert_incr=0.4, nose__nose_hump_incr=0.9, nose__nose_scale_vert_incr=0.4, nose__nose_width1_decr=0.4,
+            chin__chin_prominent_incr=0.6, chin__chin_width_decr=0.6, eyes__eye_scale_incr=0.35, eyebrows__eyebrows_trans_up=0.3)),
         thick=0.013, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "leal": Look(
-        _person(age=0.64, muscle=0.84, weight=0.56, targets=_face(chin__chin_width_incr=0.6, nose__nose_width2_incr=0.3)),
+        # Square, heavy-browed, with a nose that has been broken.
+        _person(age=0.68, muscle=0.88, weight=0.58, targets=_face(
+            head__head_square=0.9, chin__chin_width_incr=0.9, chin__chin_height_incr=0.4, chin__chin_cleft_incr=0.6, nose__nose_width1_incr=0.7,
+            nose__nose_curve_concave=0.4, nose__nose_scale_vert_decr=0.3, mouth__mouth_scale_horiz_incr=0.6, eyes__eye_height2_decr=0.4)),
         thick=0.013, headdress=BLACK_BAND, shield=True, sash=(0.98, 1.06, ["sash"], 1), skin_tris=4400, step=0.036,
     ),
     "anciano": Look(
@@ -217,7 +241,11 @@ PEOPLE = {
         cut=hair.ELDER, thick=0.013, manta=True, closed=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "refugiado": Look(
-        _person(age=0.68, muscle=0.5, weight=0.4, targets=_face(cheek__cheek_volume_decr=0.4, nose__nose_width2_incr=0.3)),
+        # Gaunt and tired.
+        _person(age=0.76, muscle=0.45, weight=0.3, targets=_face(
+            head__head_invertedtriangular=0.7, head__head_scale_vert_incr=0.3, cheek__cheek_volume_decr=1.0, cheek__cheek_inner_decr=0.7, eyes__eye_bag_incr=0.9,
+            nose__nose_scale_vert_incr=0.6, nose__nose_point_down=0.5, mouth__mouth_laugh_lines_in=0.8, mouth__mouth_angles_down=0.5, eyebrows__eyebrows_angle_up=0.9,
+            eyebrows__eyebrows_trans_up=0.4)),
         thick=0.013, load=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "refugiada": Look(
@@ -568,7 +596,31 @@ def _skin(look: Look, who: human.Human, armature, shirt) -> None:
     obj.data.shade_smooth()
     obj.data.materials.clear()
     obj.data.materials.append(bpy.data.materials.new("skin"))
+    _blink(obj, who)
     garment_common.bind(obj, armature)
+
+
+def _blink(obj, who: human.Human) -> None:
+    """The shape with both eyes shut. The skin has been thinned out, so each corner moves as
+    the ones that were around it; the eyeballs do not."""
+    move = who.moved({"expression/units/asian/eye-%s-closure" % side: 1.0 for side in ("left", "right")})
+    lids = np.nonzero(np.linalg.norm(move, axis=1) > 1e-5)[0]
+    near = KDTree(len(lids))
+    for i, v in enumerate(lids):
+        near.insert(Vector(who.rest[v]), i)
+    near.balance()
+    ball = {v for p in obj.data.polygons for v in p.vertices if obj.data.color_attributes["Col"].data[p.loop_start].color[0] < 0.5}
+    obj.shape_key_add(name="Basis")
+    shut = obj.shape_key_add(name="blink")
+    for v in obj.data.vertices:
+        if v.index in ball:
+            continue
+        found = near.find_n(v.co, 4)
+        if not found or found[0][2] > 0.004:
+            continue
+        shares = [1.0 / (d + 1e-5) for _co, _i, d in found]
+        step = sum((move[lids[i]] * s for (_co, i, _d), s in zip(found, shares)), np.zeros(3)) / sum(shares)
+        shut.data[v.index].co = v.co + Vector(step)
 
 
 def _thin(obj, look: Look, who: human.Human, order: list) -> None:

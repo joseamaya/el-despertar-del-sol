@@ -13,6 +13,7 @@ const NODE: String = "Garments"
 const SKIN_NODE: String = "Skin"
 const HAIR_NODE: String = "Hair"
 const SHAPER: String = "TrunkShaper"
+const BLINKER: String = "Blinker"
 ## The meshes in a person's .glb, and the node each one becomes.
 const MESHES: Dictionary[String, String] = {
 	"Body": SKIN_NODE,
@@ -70,13 +71,18 @@ static func apply(model: Node3D, clothes: PackedScene, look: GarmentLook) -> Mes
 		node.skeleton = node.get_path_to(skeleton)
 		if part == NODE:
 			garments = node
+		elif node.name == SKIN_NODE:
+			var blinker: Blinker = Blinker.create(node)
+			if blinker != null:
+				blinker.name = BLINKER
+				skeleton.add_child(blinker)
 	root.free()
 	return garments
 
 
 ## Takes off what `apply` put on, if anything, and shows the mannequin again.
 static func undress(skeleton: Skeleton3D) -> void:
-	for old_name: String in MESHES.values() + [SHAPER]:
+	for old_name: String in MESHES.values() + [SHAPER, BLINKER]:
 		var old: Node = skeleton.get_node_or_null(old_name)
 		if old != null:
 			skeleton.remove_child(old)

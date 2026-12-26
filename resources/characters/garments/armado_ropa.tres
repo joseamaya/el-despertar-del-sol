@@ -14,5 +14,5 @@ colors = Dictionary[StringName, Color]({
 &"unku": Color(0.5, 0.43, 0.34, 1),
 &"unku_band": Color(0.3, 0.23, 0.165, 1)
 })
-skin = Color(0.55, 0.36, 0.24, 1)
+skin = Color(0.51, 0.33, 0.22, 1)
 skin_texture = ExtResource("9_skin")
