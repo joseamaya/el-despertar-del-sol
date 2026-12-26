@@ -20,4 +20,4 @@
   cronometrar para F11.
 - Árboles y peñones suman primitivas. El centro ya supera un poco su presupuesto: antes de llevarlos allí hay
   que ahorrar.
-- Los árboles necesitan fila en `HISTORICAL_REFERENCES.md`. Propuestas en `docs/fases/F15-quebrada-viva.md`.
+- Los árboles y los aspectos chancas tienen fila en `HISTORICAL_REFERENCES.md`, aprobada el 2026-12-26.

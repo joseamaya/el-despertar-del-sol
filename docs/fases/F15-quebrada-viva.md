@@ -35,11 +35,11 @@ geografía, y aprobó arreglar los fallos y hacer una muestra en la quebrada de 
 - **Tres chancas** que se turnan: el de siempre, uno joven con faja en el unku y uno mayor con manto. Solo cambia
   el aspecto; vida, armas y ataques son los mismos.
 
-## Lo que decides tú
+## Lo que decidió el desarrollador
 
-**Canon.** Filas propuestas para `HISTORICAL_REFERENCES.md`, sin añadir hasta que las apruebes:
+**Canon.** Filas aprobadas por el desarrollador (2026-12-26) y añadidas a `HISTORICAL_REFERENCES.md`:
 
-| Elemento | Etiqueta propuesta |
+| Elemento | Etiqueta |
 | --- | --- |
 | Alisos junto al arroyo de la quebrada | **Documentado** en la región: el polen de Marcacocha indica mucho aliso (*Alnus*) desde hacia 1100 (Chepstow-Lusty y Winfield, 2000, *Ambio*; leído solo en resumen). **Licencia del juego:** que crezca en esta quebrada |
 | Queñuas en las laderas de la quebrada | **Licencia del juego.** Árbol andino de altura; no encontré fuente que lo ponga en el valle del Cusco en 1438. Revisar con especialista |
