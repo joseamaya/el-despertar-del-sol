@@ -30,6 +30,12 @@ OUT_DIR = os.path.join("assets", "characters", "people")
 TOP = 1.52
 # Where build_people.py puts the eyes in the skin, in shares of the texture.
 EYES = (0.28, 0.28, 0.16)
+# How far the skin sinks under the shirt, by the shoulders.
+SHOULDER_IN = 0.016
+# A mantle that hangs well reaches no further to the sides than this, under the shoulders.
+MANTLE_REACH = 0.28
+# And covers the shoulders at least this far out.
+MANTLE_SHOULDERS = 0.265
 # What each part is made of, for the shader: wool unless said.
 WOOL, METAL, SMOOTH = 0, 1, 2
 MADE_OF = {"ear_spool": METAL, "plaque": METAL, "tupu": METAL, "hide": SMOOTH, "feather": SMOOTH, "feather_tip": SMOOTH}
@@ -246,7 +252,7 @@ def build(name: str) -> None:
     pose = drape.standing(who)
     garments = [(c, human.unskin(c.points, c.weights, pose)) for c in clothes + worn]
     strands, ornaments = _head(look, who)
-    _skin(look, who, armature)
+    _skin(look, who, armature, clothes[0])
     _join("Garments", garments + [(o, o.points) for o in ornaments], who, armature)
     _join("Hair", [(s, s.points) for s in strands], who, armature)
 
@@ -336,14 +342,31 @@ def _tocapu(look: Look):
 
 
 def _mantle(look: Look, who, clothes: list, surface) -> "drape.Cloth":
+    """The simulation is touchy: now and then the same mantle catches on an elbow or slips off
+    a shoulder. So it is opened more or less until it falls well, and the best one stays."""
+    best, least = None, math.inf
+    for fan in (46.0, 44.0, 48.0, 54.0, 45.0, 47.0, 51.0):
+        cloth = _fall(look, who, clothes, surface, fan)
+        x, z = cloth.points[:, 0], cloth.points[:, 2]
+        high = x[z > 1.36]
+        wrong = max(0.0, float(np.abs(x[z < 1.3]).max()) - MANTLE_REACH)
+        wrong += 3.0 * max(0.0, MANTLE_SHOULDERS - float(min(high.max(), -high.min())))
+        if wrong < least:
+            best, least = cloth, wrong
+        if wrong == 0.0:
+            break
+    drape.follow_body(best, who, 0.0, look.long)
+    return best
+
+
+def _fall(look: Look, who, clothes: list, surface, fan: float) -> "drape.Cloth":
     at = surface.at(math.radians(270.0), 1.42, 0.012)
-    cloth, held = drape.mantle(1.1 if look.long else 0.92, look.step * 1.1, at, 0.05)
+    cloth, held = drape.mantle(1.1 if look.long else 0.92, look.step * 1.1, at, 0.05, fan)
     cloth.names = ["lliclla", "lliclla_band"] if look.long else ["manta", "manta_band"]
     drape.rest_on(cloth, who, clothes, [i for i in held if abs(cloth.points[i, 0]) > 0.05 or cloth.points[i, 1] > 0.0], 0.012, 1.0)
     drape.drape(cloth, who, clothes, held, arms=False)
     drape.round_off(cloth, 2)
     drape.behind_arms(cloth)
-    drape.follow_body(cloth, who, 0.0, look.long)
     return cloth
 
 
@@ -479,7 +502,25 @@ def _tie(at) -> "bmesh.types.BMesh":
 # --- Meshes ---------------------------------------------------------------------------------
 
 
-def _skin(look: Look, who: human.Human, armature) -> None:
+def _under_the_shirt(at: np.ndarray, normals: np.ndarray, shirt) -> np.ndarray:
+    """How well the shirt covers each point of the skin: 0, bare; 1, well inside it."""
+    tree = BVHTree.FromPolygons([Vector(p) for p in shirt.points], shirt.faces)
+    covered = np.zeros(len(at))
+    for i in np.nonzero(at[:, 2] > 1.22)[0]:
+        ways = [Vector(normals[i]), (Vector(normals[i]) + Vector((math.copysign(0.7, at[i, 0]), 0.0, 0.0))).normalized()]
+        covered[i] = all(tree.ray_cast(Vector(at[i]) - w * 0.02, w, 0.09)[0] is not None for w in ways)
+    return covered
+
+
+def _normals(points: np.ndarray, faces: list) -> np.ndarray:
+    out = np.zeros_like(points)
+    for f in faces:
+        n = np.cross(points[f[1]] - points[f[0]], points[f[2]] - points[f[0]])
+        out[f] += n
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-12)
+
+
+def _skin(look: Look, who: human.Human, armature, shirt) -> None:
     """The skin nobody's clothes cover, thinned out but for the head and hands, and the eyes."""
     pose = drape.standing(who)
     at = human.skin(who.rest, who.weights, pose)
@@ -498,6 +539,10 @@ def _skin(look: Look, who: human.Human, armature) -> None:
             along = np.clip(((shown - a) @ (b - a)) / ((b - a) @ (b - a)), 0.0, 1.0)
             axis = a + along[:, None] * (b - a)
             shown += (axis - shown) * (under * 0.26)[:, None]
+    # The shoulder too: with the arm up it came out through the shirt.
+    faces = [f for f, _uv in who.base["groups"]["body"]]
+    covered = _under_the_shirt(at, _normals(at, faces), shirt)
+    shown -= _normals(who.rest, faces) * (covered * SHOULDER_IN)[:, None]
     me = bpy.data.meshes.new("Body")
     me.from_pydata([tuple(p) for p in shown[order]], [], [[used[v] for v in f] for f, _uv in kept])
     layer = me.uv_layers.new(name="UVMap")
