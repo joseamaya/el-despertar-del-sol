@@ -1,21 +1,22 @@
 [gd_resource type="Resource" script_class="SectorLayout" format=3]
 
 [ext_resource type="Script" path="res://scripts/world/sector_layout.gd" id="1_layout"]
-[ext_resource type="Resource" path="res://resources/hills/quebrada.tres" id="2_hills"]
+[ext_resource type="Resource" path="res://resources/hills/quebrada_presos.tres" id="2_hills"]
 
 [resource]
 script = ExtResource("1_layout")
 target_art = true
-size = Vector2(80, 270)
+size = Vector2(116, 270)
 has_huaca = false
 has_llamas = false
 hills = ExtResource("2_hills")
 side_max_rise = 22.0
 side_far_grade = 0.2
-side_cell = 6.0
+side_cell = 3.0
 profile = PackedVector2Array(140, -4, 130, 0, 80, 3, 30, 6, -20, 10, -45, 13, -55, 15, -62, 15, -75, 11, -118, 11, -128, 16, -140, 26)
-corridor = PackedVector2Array(140, 16, 80, 14, -40, 12, -60, 14, -80, 20, -120, 20, -140, 12)
-path = PackedVector2Array(2, 128, 3, 100, 1, 70, 3, 40, 2, 10, 4, -20, 3, -45, 2, -58, 0, -75, 0, -95, -1, -104)
+corridor = PackedVector2Array(140, 16, 80, 14, -40, 12, -60, 14, -80, 20, -120, 20, -131, 15, -140, 1)
+bends = PackedVector2Array(140, 0, 116, 0, 80, 11, 38, -10, -4, 11, -40, -5, -66, 0, -140, 0)
+path = PackedVector2Array(2, 128, 2.2, 120, 2.98, 112, 5.8, 104, 9.32, 96, 11.91, 88, 12.52, 80, 10.03, 72, 5.39, 64, 0.17, 56, -4.35, 48, -6.86, 40, -6.01, 32, -2.11, 24, 3.35, 16, 8.86, 8, 12.98, 0, 13.75, -8, 10.75, -16, 5.6, -24, 0.55, -32, -1.9, -40, -1.01, -48, 0.41, -56, 1.34, -64, 0, -75, 0, -85, 0, -95, -1, -104)
 boundary_walls = PackedVector4Array(-17.6, 133, 14.9, 133, -19.0, 133, -17.6, 133, 14.9, 133, 16.3, 133)
 boundary_height = 0.75
 start = Vector2(2, 128)
@@ -24,25 +25,32 @@ ending = Vector2(2, 118)
 cusco_view = Vector2(30, 620)
 points = Dictionary[StringName, Vector2]({
 &"Boca": Vector2(2, 120),
-&"Emboscada": Vector2(2, 20),
-&"Mirador": Vector2(2, -58),
+&"Emboscada": Vector2(0.27, 20),
+&"Mirador": Vector2(0.87, -58),
 &"Campamento": Vector2(0, -100),
 &"Preso_1": Vector2(-5, -108),
 &"Preso_2": Vector2(-1, -111),
 &"Preso_3": Vector2(4, -108)
 })
-checkpoints = PackedVector2Array(2, -52, 0, -94)
-encounters = PackedVector3Array(2, 74, 9, 0, -100, 10, -11.8, 49, 6)
+checkpoints = PackedVector2Array(-0.79, -52, 0, -94)
+encounters = PackedVector3Array(11.84, 74, 9, 0, -100, 10, -18.23, 49, 6)
 encounter_enemies = PackedInt32Array(1, 3, 2)
 encounter_reinforcements = PackedVector3Array(0, 0, 0, 1, -124, 1)
 patrols = Dictionary[int, PackedVector2Array]({
-0: PackedVector2Array(-5, 69, 12, 69)
+0: PackedVector2Array(3.43, 69, 17.43, 69)
 })
-streams = Array[PackedVector2Array]([PackedVector2Array(-7, -45, -8, -10, -6, 30, -8, 70, -7, 100, -6, 135)])
+streams = Array[PackedVector2Array]([PackedVector2Array(-10.95, -45, -11.52, -39, -11.89, -33, -9.93, -27, -5.59, -21, -1.57, -15, 0.87, -9, 2.64, -3, 2.97, 3, -0.04, 9, -5.66, 15, -10.88, 21, -14.84, 27, -18.46, 33, -20.19, 39, -17.66, 45, -12.49, 51, -7.83, 57, -3.91, 63, 0.25, 69, 2.97, 75, 2.15, 81, -0.37, 87, -1.92, 93, -3.28, 99, -5.64, 105, -7.24, 111, -6.58, 117, -6.29, 123, -7.98, 129, -9.47, 135)])
+stream_width = 1.9
+stream_vary = 0.45
+stream_bank = 1.8
+wild = true
 props = PackedVector4Array(2, -103, 0, 0, 5, -100, 40, 2, 6.5, -102, 0, 2, -3, -99, 60, 3, -4.5, -102, 0, 4, 7, -97, 0, 1, 3, -114, 0, 4, -5, -108.33, 0, 4, -1, -111.33, 0, 4, 4, -108.33, 0, 4)
 hearth_smoke_height = 2.5
-crags = PackedVector3Array(-12, 40, 6, -9.5, 43, 5.5, 11, -10, 6, 12, 90, 5, 9, -54, 5, -9, -62, 6, -6, -128, 8, 7, -130, 9)
+crags = PackedVector3Array(-21.86, 40, 6, -18.68, 43, 5.5, 20.81, -10, 6, 20.93, 90, 5, 6.79, -54, 5, -9.32, -62, 6, -6, -128, 8, 7, -130, 9)
 ichu_side_density = 0.95
 ichu_corridor_density = 0.34
 shrub_density = 0.03
-rock_count = 200
+groves = PackedVector4Array(-10, 118, 5, 4, -3.59, 96, 6, 5, 14.85, 104, 5, 4, -8.27, 62, 6, 5, 8.44, 52, 5, 4, -14.56, 24, 7, 6, 7.44, 24, 5, 4, -0.16, 2, 6, 5, 14.67, -24, 5, 4, -9.85, -28, 6, 5, -16.35, -50, 4, 3, 15, -82, 5, 4, -17, -84, 5, 4, -14, -122, 5, 3)
+grove_kinds = PackedInt32Array(0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1)
+rock_count = 340
+outcrops = 110

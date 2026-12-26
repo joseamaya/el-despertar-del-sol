@@ -21,6 +21,10 @@ const EASING_REACH: float = 10.0
 @export var profile: PackedVector2Array = PackedVector2Array()
 ## Half width of the walkable corridor along the slope: points (z, half_width).
 @export var corridor: PackedVector2Array = PackedVector2Array()
+## The corridor's centre line, if it winds (F15): points (z, x), joined in smooth curves.
+## Empty: x = 0 all along. Everything else in the layout is where it says, not relative to it.
+## Only for sectors without terraces, whose walls run straight across.
+@export var bends: PackedVector2Array = PackedVector2Array()
 ## Grade of the sides outside the corridor. Above 1.0 (45°) the player cannot climb them.
 @export_range(0.5, 4.0, 0.05) var side_grade: float = 1.4
 ## The steep sides rise only this high (enough to block the player) and then roll on as
@@ -124,6 +128,17 @@ const EASING_REACH: float = 10.0
 @export var streams: Array[PackedVector2Array] = []
 @export_range(0.5, 6.0, 0.1, "suffix:m") var stream_width: float = 2.4
 @export_range(0.0, 2.0, 0.05, "suffix:m") var stream_depth: float = 0.6
+## How much the width of a stream changes along it (share of it), and how far its banks slope.
+@export_range(0.0, 0.8, 0.05) var stream_vary: float = 0.0
+@export_range(0.5, 5.0, 0.1, "suffix:m") var stream_bank: float = 1.0
+## Wild ground (F15, SectorWild): weathered boulders in groups instead of loose rocks spread
+## evenly, water up to its shore, plants in drifts and trees.
+@export var wild: bool = false
+## Crags of tilted beds breaking out of the hillsides (wild ground).
+@export_range(0, 200, 1) var outcrops: int = 0
+## Groves: (x, z, radius, number of trees), and the kind of each (SectorWild.Species).
+@export var groves: PackedVector4Array = PackedVector4Array()
+@export var grove_kinds: PackedInt32Array = PackedInt32Array()
 ## Huacas that only stand there, without the slice's offering (F9 task 4: the one in the
 ## hub's square): (x, z, yaw in degrees; the opening of the ring faces +Z at yaw 0).
 @export var shrines: PackedVector3Array = PackedVector3Array()
@@ -170,6 +185,8 @@ var _profile_src: PackedVector2Array
 var _profile_sorted: PackedVector2Array
 var _corridor_src: PackedVector2Array
 var _corridor_sorted: PackedVector2Array
+var _bends_src: PackedVector2Array
+var _bends_sorted: PackedVector2Array
 
 
 ## Size of house `index` in `houses`.
@@ -178,7 +195,6 @@ func house_size_at(index: int) -> Vector3:
 	return house_sizes.get(index, common)
 
 
-## True if `xz` is within `reach` of one of the `shrines` (to keep scatter out of them).
 ## Whether `xz` lies in a maize field, or within `margin` of one.
 func in_field(xz: Vector2, margin: float = 0.0) -> bool:
 	for f: Vector4 in fields:
@@ -187,6 +203,7 @@ func in_field(xz: Vector2, margin: float = 0.0) -> bool:
 	return false
 
 
+## True if `xz` is within `reach` of one of the `shrines` (to keep scatter out of them).
 func near_shrine(xz: Vector2, reach: float) -> bool:
 	for s: Vector3 in shrines:
 		if xz.distance_to(Vector2(s.x, s.y)) < reach:
@@ -202,27 +219,58 @@ func height_at(x: float, z: float) -> float:
 	if streams.is_empty():
 		return ground
 	var to_stream: float = distance_to_stream(Vector2(x, z))
-	var bank: float = stream_width * 0.5 + 1.0
-	if to_stream >= bank:
+	var half: float = stream_half_at(z)
+	if to_stream >= half + stream_bank:
 		return ground
-	# The bed follows the profile, below it; the bank slopes up to the ground over 1 m.
+	# The bed follows the profile, below it; the bank slopes up to the ground.
 	var bed: float = h - stream_depth
-	var t: float = clampf((to_stream - stream_width * 0.5) / 1.0, 0.0, 1.0)
+	var t: float = clampf((to_stream - half) / stream_bank, 0.0, 1.0)
 	return minf(ground, lerpf(bed, maxf(ground, h), t))
+
+
+## Half the width of the streams' bed where they cross `z`.
+func stream_half_at(z: float) -> float:
+	var wave: float = sin(z * 0.23 + 1.3) * 0.6 + sin(z * 0.091 + 4.0) * 0.4
+	return stream_width * 0.5 * (1.0 + stream_vary * wave)
 
 
 ## Distance from `xz` to the nearest stream's line (INF without streams).
 func distance_to_stream(xz: Vector2) -> float:
 	var best: float = INF
 	for line: PackedVector2Array in streams:
-		for i: int in line.size() - 1:
-			var near: Vector2 = Geometry2D.get_closest_point_to_segment(xz, line[i], line[i + 1])
-			best = minf(best, xz.distance_to(near))
+		best = SectorLines.distance(xz, line, best)
 	return best
+
+
+## Where the centre of the corridor is (x) at `z`.
+func centre_at(z: float) -> float:
+	if bends.is_empty():
+		return 0.0
+	if _bends_src != bends:
+		_bends_src = bends.duplicate()
+		_bends_sorted = SectorLines.sorted(bends)
+	return SectorLines.interpolate(_bends_sorted, z, true)
+
+
+## How far (x, z) lies beyond the edge of the corridor; negative inside it.
+func outside_at(x: float, z: float) -> float:
+	return absf(x - centre_at(z)) - corridor_half_width(z)
+
+
+## The farthest from x = 0 that the corridor gets; from its centre line, if not `with_bends`.
+func corridor_reach(with_bends: bool = true) -> float:
+	var widest: float = 0.0
+	for p: Vector2 in corridor:
+		widest = maxf(widest, p.y)
+	var turn: float = 0.0
+	for p: Vector2 in bends:
+		turn = maxf(turn, absf(p.y))
+	return widest + (turn if with_bends else 0.0)
 
 
 ## Height over the profile at (x, z), where the corridor is `half` wide to each side.
 func side_height(x: float, z: float, half: float) -> float:
+	x -= centre_at(z)
 	var outside: float = absf(x) - half
 	if hills == null:
 		return side_rise(outside)
@@ -278,15 +326,15 @@ func side_rise(outside: float) -> float:
 func profile_at(z: float) -> float:
 	if _profile_src != profile:
 		_profile_src = profile.duplicate()
-		_profile_sorted = _sorted(profile)
-	return _interpolate(_profile_sorted, z)
+		_profile_sorted = SectorLines.sorted(profile)
+	return SectorLines.interpolate(_profile_sorted, z)
 
 
 func corridor_half_width(z: float) -> float:
 	if _corridor_src != corridor:
 		_corridor_src = corridor.duplicate()
-		_corridor_sorted = _sorted(corridor)
-	return _interpolate(_corridor_sorted, z)
+		_corridor_sorted = SectorLines.sorted(corridor)
+	return SectorLines.interpolate(_corridor_sorted, z)
 
 
 ## Terrace steps found in the profile: Vector3(z_low, height_low, height_high) for each
@@ -294,7 +342,7 @@ func corridor_half_width(z: float) -> float:
 ## downhill edge of the step.
 func terrace_steps() -> PackedVector3Array:
 	var steps := PackedVector3Array()
-	var pts: PackedVector2Array = _sorted(profile)
+	var pts: PackedVector2Array = SectorLines.sorted(profile)
 	for i: int in range(pts.size() - 1):
 		var a: Vector2 = pts[i]
 		var b: Vector2 = pts[i + 1]
@@ -325,11 +373,9 @@ func road_lines() -> Array[PackedVector2Array]:
 ## X where the path or a road crosses `z`, or NAN if none does.
 func path_x_at(z: float) -> float:
 	for line: PackedVector2Array in road_lines():
-		for i: int in range(line.size() - 1):
-			var a: Vector2 = line[i]
-			var b: Vector2 = line[i + 1]
-			if (a.y - z) * (b.y - z) <= 0.0 and not is_equal_approx(a.y, b.y):
-				return lerpf(a.x, b.x, (z - a.y) / (b.y - a.y))
+		var x: float = SectorLines.x_at(line, z)
+		if not is_nan(x):
+			return x
 	return NAN
 
 
@@ -337,38 +383,10 @@ func path_x_at(z: float) -> float:
 func distance_to_path(xz: Vector2) -> float:
 	var best: float = INF
 	for line: PackedVector2Array in road_lines():
-		for i: int in range(line.size() - 1):
-			var near: Vector2 = Geometry2D.get_closest_point_to_segment(xz, line[i], line[i + 1])
-			best = minf(best, xz.distance_to(near))
+		best = SectorLines.distance(xz, line, best)
 	return best
 
 
 ## Total length of the path in metres (horizontal).
 func path_length() -> float:
-	var total: float = 0.0
-	for i: int in range(path.size() - 1):
-		total += path[i].distance_to(path[i + 1])
-	return total
-
-
-## Piecewise-linear interpolation over points already sorted by X (here: z).
-static func _interpolate(pts: PackedVector2Array, at: float) -> float:
-	if pts.is_empty():
-		return 0.0
-	if at <= pts[0].x:
-		return pts[0].y
-	for i: int in range(pts.size() - 1):
-		var a: Vector2 = pts[i]
-		var b: Vector2 = pts[i + 1]
-		if at <= b.x:
-			var t: float = 0.0 if is_equal_approx(a.x, b.x) else (at - a.x) / (b.x - a.x)
-			return lerpf(a.y, b.y, t)
-	return pts[pts.size() - 1].y
-
-
-static func _sorted(points: PackedVector2Array) -> PackedVector2Array:
-	var arr: Array[Vector2] = []
-	for p: Vector2 in points:
-		arr.append(p)
-	arr.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
-	return PackedVector2Array(arr)
+	return SectorLines.length(path)

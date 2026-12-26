@@ -39,12 +39,9 @@ static func bake(sector: Node3D, layout: SectorLayout) -> NavigationRegion3D:
 	return region
 
 
-## Local bounds of the walkable corridor (the widest half width, the whole length).
+## Local bounds of the walkable corridor (as wide as it gets, the whole length).
 static func corridor_bounds(layout: SectorLayout) -> AABB:
-	var widest: float = 0.0
-	for p: Vector2 in layout.corridor:
-		widest = maxf(widest, p.y)
-	var half := Vector2(widest + MARGIN, layout.size.y * 0.5)
+	var half := Vector2(layout.corridor_reach() + MARGIN, layout.size.y * 0.5)
 	var low: float = INF
 	var high: float = -INF
 	for p: Vector2 in layout.profile:

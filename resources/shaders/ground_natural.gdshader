@@ -8,6 +8,9 @@ uniform vec3 earth : source_color = vec3(0.45, 0.38, 0.31);
 uniform vec3 grass : source_color = vec3(0.5, 0.48, 0.34);
 uniform vec3 stone : source_color = vec3(0.5, 0.46, 0.42);
 uniform float patch_size = 26.0;
+// 1: the noise that eats the edge of the bare rock lies on the rock face itself. From above
+// (0) it stretches into upright streaks, which on a long wall look like teeth.
+uniform float edge_on_face : hint_range(0.0, 1.0) = 0.0;
 uniform float relief : hint_range(0.0, 2.0) = 1.0;
 
 varying vec3 world;
@@ -41,7 +44,9 @@ void fragment() {
 		bool wide_x = abs(u.x) < abs(u.z);
 		vec2 face = vec2(wide_x ? world.x : world.z, -world.y);
 		vec4 cliff = texture(surfaces, vec3(face / 6.0, ROCK));
-		float bare = smoothstep(0.35, 0.75, steep * 0.8 + (cliff.a - 0.5) * 0.5 + (n - 0.5));
+		float own = texture(noise_map, face / 9.0).r * 0.5 + texture(noise_map, face.yx / 3.7).r * 0.5;
+		float edge = mix(n, own, edge_on_face);
+		float bare = smoothstep(0.35, 0.75, steep * 0.8 + (cliff.a - 0.5) * 0.5 + (edge - 0.5));
 		col = mix(col, stone * cliff.b * 2.0, bare);
 		vec2 cut = cliff.rg * 2.0 - 1.0;
 		dir = mix(dir, vec3(wide_x ? cut.x : 0.0, -cut.y, wide_x ? 0.0 : cut.x), bare);

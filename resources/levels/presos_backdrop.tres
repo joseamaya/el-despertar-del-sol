@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BackdropLayout" format=4]
+
+[ext_resource type="Script" path="res://scripts/world/backdrop_layout.gd" id="1_pvg52"]
+
+[resource]
+script = ExtResource("1_pvg52")
+hills_start = 620.0
+hills_grade = 0.34
+hills_max = 430.0
+hills_wave = 0.5
+hills_wave_length = 760.0
+hills_relief = 210.0
+town_centre = Vector2(-120, 640)
+town_radius = 260.0
+houses = 0
+plot = 140.0
+floor_height = -45.0
+behind = 1400.0
+apus = PackedVector4Array(162, 4300, 1700, 1080, 196, 5400, 1500, 900, 128, 3900, 1200, 760, 222, 4700, 1300, 780, 84, 4300, 1000, 720, 276, 4000, 1300, 800, 12, 3600, 1300, 900, -34, 4400, 1000, 700)
+haze = 0.0003
+seed = 29

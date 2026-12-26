@@ -34,7 +34,9 @@ func test_the_mission_points_and_no_huaca_or_llamas() -> void:
 
 
 func test_the_stream_keeps_off_the_path() -> void:
-	var clear: float = _layout.stream_width * 0.5 + 0.6 + _layout.path_width * 0.5
+	var clear: float = (
+		_layout.stream_width * 0.5 * (1.0 + _layout.stream_vary) + 0.6 + _layout.path_width * 0.5
+	)
 	for line: PackedVector2Array in _layout.streams:
 		for s: int in line.size() - 1:
 			for p: int in _layout.path.size() - 1:
@@ -56,11 +58,13 @@ func test_every_point_can_be_walked_to_from_the_mouth() -> void:
 	# The navmesh is baked in _ready; the map takes a few physics frames to sync, more
 	# when the machine is busy.
 	var map: RID = level.get_world_3d().navigation_map
-	for i: int in 120:
-		await get_tree().physics_frame
-		if i >= 10 and NavigationServer3D.map_get_iteration_id(map) > 0:
-			break
 	var from: Vector3 = level.to_global_point(_layout.start)
+	for i: int in 240:
+		await get_tree().physics_frame
+		# Its first iteration can still be empty: wait until there is ground under Cusi.
+		if NavigationServer3D.map_get_iteration_id(map) > 0:
+			if NavigationServer3D.map_get_closest_point(map, from).distance_to(from) < REACHED:
+				break
 	# The mission's points, and where its warriors wait and its checkpoints are (F10 6b).
 	var goals: Dictionary[String, Vector3] = {}
 	for key: StringName in _layout.points:

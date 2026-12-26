@@ -32,3 +32,4 @@ tonemapper = 4
 exposure = 1.3
 contrast = 1.1
 saturation = 1.05
+water = Color(0.2, 0.27, 0.27, 1)

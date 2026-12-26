@@ -37,6 +37,13 @@ const MIN_BANK: float = 2.6
 @export_range(1.0, 100.0, 1.0, "suffix:m") var end_run: float = 38.0
 @export var seed: int = 7
 
+@export_group("Rock")
+## Beds of rock that break the slope in ledges: how much of it they shape and how thick each is.
+@export_range(0.0, 1.0, 0.05) var ledge_share: float = 0.0
+@export_range(1.0, 15.0, 0.1, "suffix:m") var ledge_size: float = 4.5
+## Lumps of the slope in every direction, up or down this much.
+@export_range(0.0, 5.0, 0.1, "suffix:m") var lumps: float = 0.0
+
 var _noise: FastNoiseLite
 
 
@@ -65,7 +72,21 @@ func height(outside: float, sgn: float, z: float, to_end: float = INF) -> float:
 	var whole: float = maxf(slope - gully * smoothstep(0.0, 9.0, up), -0.15 * bank)
 	# At the ends the crest is uneven too, or it would draw a ruled line against the sky.
 	var crest: float = end_share * (0.2 + 1.6 * _wave(outside / 15.0, lane + 360.0))
+	if ledge_share > 0.0 or lumps > 0.0:
+		whole = _broken(whole, up, z, lane)
 	return bank + (whole + up * far_grade) * lerpf(crest, 1.0, smoothstep(0.0, end_run, to_end))
+
+
+## The slope `whole` metres high broken in ledges and lumps; its foot stays as it is.
+func _broken(whole: float, up: float, z: float, lane: float) -> float:
+	var share: float = smoothstep(0.0, 6.0, up)
+	whole += (_wave(up / 7.0, lane + z / 7.0 + 450.0) * 2.0 - 1.0) * lumps * share
+	# The beds dip along the valley and come and go.
+	var dip: float = z * 0.11 + _wave(z / 17.0, lane + 540.0) * ledge_size
+	var bed: float = (whole + dip) / ledge_size
+	var step: float = floorf(bed) + smoothstep(0.55, 1.0, bed - floorf(bed))
+	var shown: float = ledge_share * share * smoothstep(0.3, 0.6, _wave(z / 23.0, lane + 630.0))
+	return lerpf(whole, step * ledge_size - dip, shown)
 
 
 ## Smooth noise, 0..1, one lump per unit of `at`.

@@ -23,6 +23,8 @@ const VARIANTS: Dictionary[String, Array] = {
 	"orilla": ["o0", "o1", "o2"],
 	"objetos": ["fogon", "olla0", "olla1", "fardo0", "fardo1", "cesto", "asiento0", "asiento1"],
 	"adoratorio": ["piedra", "cerco", "ofrendas"],
+	"canto": ["s0", "s1", "b0", "b1", "b2", "c0", "c1", "c2"],
+	"arboles": ["a0", "a1", "a2", "a0l", "a1l", "a2l", "q0", "q1", "q2", "q0l", "q1l", "q2l"],
 }
 ## Triangles allowed per variant prefix (the code piece's cost in brackets):
 ## a 2 m terrace module (263), a 2 m x 1 m boundary module plus its cap (696), a step
@@ -53,6 +55,12 @@ const BUDGETS: Dictionary[String, int] = {
 	"adoratorio/p": 400,
 	"adoratorio/c": 1500,
 	"adoratorio/o": 400,
+	# F15, wild ground: worn stones and crags, and trees with a simple one for afar.
+	"canto/s": 80,
+	"canto/b": 320,
+	"canto/c": 1500,
+	"arboles/a": 3700,
+	"arboles/q": 3100,
 }
 ## The two house sizes of the layouts.
 const SMALL: Vector3 = Vector3(4.5, 2.2, 3.6)

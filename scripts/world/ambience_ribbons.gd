@@ -4,6 +4,8 @@ extends RefCounted
 ## running water. Meshes only; their shaders draw the edges and the flow.
 
 const PATH_LIFT: float = 0.045
+## How full of water the bed of a wild stream is (share of its depth).
+const WILD_FILL: float = 0.25
 ## Metres to a free end where a line runs into another one: far enough not to round it.
 const JOINED: float = 100.0
 
@@ -107,12 +109,17 @@ static func water(layout: SectorLayout, half: float) -> ArrayMesh:
 		for i: int in line.size() - 1:
 			var length: float = line[i].distance_to(line[i + 1])
 			var pieces: int = maxi(1, ceili(length / 2.0))
-			var side: Vector2 = (line[i + 1] - line[i]).normalized().orthogonal() * half
+			var across: Vector2 = (line[i + 1] - line[i]).normalized().orthogonal()
 			for k: int in pieces:
 				var strip: Array[Vector3] = []
 				for e: int in 2:
 					var at: Vector2 = line[i].lerp(line[i + 1], float(k + e) / pieces)
 					var y: float = layout.profile_at(at.y) - layout.stream_depth + 0.14
+					var side: Vector2 = across * half
+					if layout.wild:
+						# Wider than the bed and higher: the ground itself draws the shore.
+						y += layout.stream_depth * WILD_FILL
+						side = across * (layout.stream_half_at(at.y) + layout.stream_bank * 0.6)
 					strip.append(Vector3(at.x - side.x, y, at.y - side.y))
 					strip.append(Vector3(at.x + side.x, y, at.y + side.y))
 				var v0: float = along + length * k / pieces

@@ -166,6 +166,11 @@ static func crag(height: float, _seed: int, p: PaletteTuning) -> ArrayMesh:
 	return _scaled(piece("penon", "", p), height)
 
 
+## A crag of tilted beds of rock about `height` m tall, for wild ground.
+static func outcrop(height: float, seed: int, p: PaletteTuning) -> ArrayMesh:
+	return _scaled(_pick("canto", "c", _rng(seed), p), height)
+
+
 ## An apu like LowPolyTerrain.mountain: radius 1, summit at y = 1, painted with the
 ## palette's mountain colour. A new mesh each time: BackdropBuilder bakes the sun into it.
 static func mountain(seed: int, p: PaletteTuning) -> ArrayMesh:
