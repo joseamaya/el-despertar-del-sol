@@ -1,6 +1,6 @@
 # 0029 · Muestra de geografía viva y gente distinta, en la quebrada de los presos
 
-**Fecha:** 2026-12-26 · **Estado:** muestra aprobada para hacerse; su resultado, pendiente del desarrollador
+**Fecha:** 2026-12-26 · **Estado:** aceptada por el desarrollador; extenderla, por decidir
 
 ## Contexto
 - La `0.6-cusco` ya se jugó entera. Antes de cerrar F11, el desarrollador pidió revisar a fondo personajes y

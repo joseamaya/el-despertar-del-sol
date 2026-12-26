@@ -45,7 +45,7 @@ geografía, y aprobó arreglar los fallos y hacer una muestra en la quebrada de 
 | Queñuas en las laderas de la quebrada | **Licencia del juego.** Árbol andino de altura; no encontré fuente que lo ponga en el valle del Cusco en 1438. Revisar con especialista |
 | Tres aspectos de guerrero chanca: unku con franjas y uno con manto | El manto y la camiseta de lana, **según los cronistas** (Cieza, *Crónica*, cap. XC; ya registrado). **Licencia del juego:** las franjas, los colores y quién lo lleva |
 
-**Aspecto.** Qué se queda, qué se suaviza y si se extiende a los demás niveles.
+**Aspecto.** Aprobado por el desarrollador (2026-12-26). Queda por decidir si se extiende a los demás niveles.
 
 ## Comprobado (2026-12-26, equipo de referencia, 3D al 83 %)
 
