@@ -25,6 +25,8 @@ está sin aprobar.
 | 11 | Realismo del escenario: humo, materiales, cerros, apus, hierba y nubes (pedida el 2026-12-24) | Hecha, pendiente de tu revisión (`F15-realismo.md`) |
 | 12 | Realismo de los personajes: cuerpos, tela, pelo y piel (pedida el 2026-12-24) | Hecha y aprobada el 2026-12-24 (`F15-personajes.md`) |
 | 13 | Enlace del prólogo con Carmenca: la misma ciudad abajo y sin muralla (pedida el 2026-12-24) | Hecha, pendiente de tu revisión (`F15-enlace-carmenca.md`) |
+| 14 | Fallos de la revisión del 2026-12-26: claros en los cerros, niebla de la batalla y ropa (`F15-quebrada-viva.md`) | Hecha, pendiente de tu revisión |
+| 15 | Muestra: quebrada con curvas, árboles, rocas y arroyo; rostros propios, parpadeo y tres chancas (`F15-quebrada-viva.md`, `DECISIONS/0029`) | Hecha, pendiente de que la juegues |
 | 10 | Medir todos los niveles y cerrar con `phase-gate` | Medido; cierre pendiente de tu confirmación (`F15-paisaje-y-ambiente.md`) |
 
 ## Decisiones que se te piden

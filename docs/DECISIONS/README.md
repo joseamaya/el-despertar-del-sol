@@ -34,3 +34,4 @@ que la cite.
 | 0026 | Paisaje y ambiente, antes de la prueba de la demo | Aceptada |
 | 0027 | Escenario con materiales y relieve | Aceptada |
 | 0028 | Personajes con cuerpo, tela y piel realistas | Aceptada |
+| 0029 | Muestra de geografía viva y gente distinta | Resultado pendiente |
