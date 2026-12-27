@@ -92,7 +92,7 @@ func _physics_process(delta: float) -> void:
 	if dialogue.is_playing():
 		_release()
 		_wait += delta
-		if _wait >= READ_TIME:
+		if _wait >= _read_time():
 			_wait = 0.0
 			dialogue.advance()
 		return
@@ -135,6 +135,11 @@ func stretch() -> String:
 ## Seconds of play per act.
 func act_times() -> Dictionary:
 	return _act_times
+
+
+## How long the line on screen stays (FilmPlaythroughDriver: as long as it takes to read).
+func _read_time() -> float:
+	return READ_TIME
 
 
 func _on_step_started(step: SliceStep) -> void:
