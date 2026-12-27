@@ -35,9 +35,8 @@ Combate se midió otra vez con los mismos ajustes: 80 y 81 FPS en los encuentros
 pasadas hubo tirones, también con la versión anterior. Se midió en el editor, no en una build exportada.
 
 ## Comprobado
-- Todas las pruebas pasan, por partes; `gdlint` y `gdformat --check` sin errores. Con el equipo muy cargado falló una
-  vez `test_the_cast_of_each_level_is_there`, en el prólogo, que no cambia aquí; sola, pasó las dos veces. Causa sin
-  investigar.
+- Todas las pruebas pasan, por partes; `gdlint` y `gdformat --check` sin errores. Dos pruebas
+  que dependían de la velocidad del equipo (rutas y reparto del prólogo) se corrigieron en el PR de Provisiones.
 - El bot termina las dos misiones, sin ventana.
 
 ## No verificado
