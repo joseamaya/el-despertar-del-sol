@@ -71,11 +71,13 @@ func test_every_point_can_be_walked_to_from_the_arrival() -> void:
 	# The navmesh is baked in _ready; the map takes a few physics frames to sync, more
 	# when the machine is busy (a fixed wait failed once in the full suite).
 	var map: RID = level.get_world_3d().navigation_map
-	for i: int in 120:
-		await get_tree().physics_frame
-		if i >= 10 and NavigationServer3D.map_get_iteration_id(map) > 0:
-			break
 	var from: Vector3 = level.to_global_point(_layout.start)
+	for i: int in 240:
+		await get_tree().physics_frame
+		# Its first iteration can still be empty: wait until there is ground under Cusi.
+		if NavigationServer3D.map_get_iteration_id(map) > 0:
+			if NavigationServer3D.map_get_closest_point(map, from).distance_to(from) < REACHED:
+				break
 	var goals: Dictionary = _layout.points.duplicate()
 	goals[&"Ending"] = _layout.ending
 	for key: StringName in goals:
