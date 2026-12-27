@@ -23,6 +23,9 @@ uniform vec3 snow : source_color = vec3(0.9, 0.92, 0.95);
 uniform float mist = 0.0;
 uniform vec3 mist_color : source_color = vec3(0.8);
 uniform float gullies : hint_range(0.0, 2.0) = 1.0;
+// Under 1, drawn behind all the ground, however near it stands: the foot of an apu, of the
+// colour of the air, showed through the dips of the hills like a hole.
+uniform float depth_share : hint_range(0.01, 1.0) = 1.0;
 
 varying vec3 at;
 varying vec3 up;
@@ -31,7 +34,10 @@ varying float away;
 void vertex() {
 	at = VERTEX;
 	up = NORMAL;
-	away = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	vec4 seen = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	away = length(seen.xyz);
+	POSITION = PROJECTION_MATRIX * seen;
+	POSITION.z *= depth_share;
 }
 
 void fragment() {

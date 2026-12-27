@@ -59,7 +59,8 @@ static func ground_grid(
 	high: Color,
 	seed: int,
 	colour_at: Callable = Callable(),
-	smooth: bool = false
+	smooth: bool = false,
+	warp: Callable = Callable()
 ) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -71,6 +72,8 @@ static func ground_grid(
 	for iz: int in cells.y + 1:
 		for ix: int in row:
 			var xz: Vector2 = origin + Vector2(ix, iz) * step
+			if warp.is_valid():
+				xz = warp.call(xz)
 			grid[iz * row + ix] = Vector3(xz.x, float(height_at.call(xz)), xz.y)
 	if smooth:
 		return _smooth_grid(grid, row, height_at, low)

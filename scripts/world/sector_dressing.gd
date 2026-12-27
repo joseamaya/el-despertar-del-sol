@@ -26,7 +26,10 @@ static func dress(root: Node3D, layout: SectorLayout, palette: PaletteTuning) ->
 	if layout.channel.size() >= 2:
 		_channel(root, layout, palette)
 	_traces(root, layout, palette)
-	_scatter_rocks(root, layout, palette)
+	if layout.wild:
+		SectorWild.build(root, layout, palette)
+	else:
+		_scatter_rocks(root, layout, palette)
 	_edge_path(root, layout, palette)
 
 
@@ -72,10 +75,15 @@ static func _corral(
 
 static func _crag(root: Node3D, layout: SectorLayout, p: PaletteTuning, c: Vector3, i: int) -> void:
 	# Crags stand on the steep sides: sink them so no part floats over the corridor.
-	var at := Vector3(c.x, layout.height_at(c.x, c.y) - c.z * 0.3, c.y)
-	var mesh: ArrayMesh = (
-		BlenderKit.crag(c.z, 70 + i, p) if layout.target_art else KitBuildings.crag(c.z, 70 + i, p)
-	)
+	var sink: float = 0.12 if layout.wild else 0.3
+	var at := Vector3(c.x, layout.height_at(c.x, c.y) - c.z * sink, c.y)
+	var mesh: ArrayMesh
+	if layout.wild:
+		mesh = BlenderKit.outcrop(c.z, 70 + i, p)
+	elif layout.target_art:
+		mesh = BlenderKit.crag(c.z, 70 + i, p)
+	else:
+		mesh = KitBuildings.crag(c.z, 70 + i, p)
 	SectorBuilder.add_mesh(root, "Crag%d" % i, mesh, p, at)
 	var body := SectorBuilder.static_body(root, "CragBody%d" % i)
 	body.position = at + Vector3.UP * c.z * 0.5
@@ -105,7 +113,7 @@ static func _scatter_rocks(root: Node3D, layout: SectorLayout, p: PaletteTuning)
 	var by_size: Array[Array] = rock_placements(layout)
 	for xf: Transform3D in by_size[2]:
 		var local := Vector2(xf.origin.x, xf.origin.z)
-		if absf(local.x) > layout.corridor_half_width(local.y):
+		if layout.outside_at(local.x, local.y) > 0.0:
 			continue
 		var body := SectorBuilder.static_body(root, "RockBody")
 		body.position = xf.origin + Vector3.UP * 0.6
@@ -136,12 +144,12 @@ static func rock_placements(layout: SectorLayout) -> Array[Array]:
 	while placed < layout.rock_count and tries < layout.rock_count * 20:
 		tries += 1
 		var xz := Vector2(rng.randf_range(-half.x, half.x), rng.randf_range(-half.y, half.y))
-		var corridor: float = layout.corridor_half_width(xz.y)
-		var on_side: bool = absf(xz.x) > corridor
-		if on_side and (rng.randf() > SIDE_SHARE or absf(xz.x) > corridor + 25.0):
+		var outside: float = layout.outside_at(xz.x, xz.y)
+		var on_side: bool = outside > 0.0
+		if on_side and (rng.randf() > SIDE_SHARE or outside > 25.0):
 			continue
 		var size: int = _pick_size(rng, on_side)
-		if not _clear(layout, steps, xz, size):
+		if not is_clear_for_rock(layout, steps, xz, size):
 			continue
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(
 			Vector3.ONE * rng.randf_range(0.7, 1.3)
@@ -164,7 +172,9 @@ static func _pick_size(rng: RandomNumberGenerator, on_side: bool) -> int:
 
 ## True if a rock of `size` at `xz` leaves the path, stairs, houses, huaca and (for
 ## medium and large rocks) the encounter zones free.
-static func _clear(layout: SectorLayout, steps: PackedVector3Array, xz: Vector2, size: int) -> bool:
+static func is_clear_for_rock(
+	layout: SectorLayout, steps: PackedVector3Array, xz: Vector2, size: int
+) -> bool:
 	if layout.distance_to_path(xz) < CLEAR_PATH + size:
 		return false
 	for s: Vector3 in steps:
@@ -178,7 +188,7 @@ static func _clear(layout: SectorLayout, steps: PackedVector3Array, xz: Vector2,
 			return false
 	if xz.distance_to(layout.huaca) < CLEAR_HUACA or layout.near_shrine(xz, CLEAR_HUACA):
 		return false
-	if layout.distance_to_stream(xz) < layout.stream_width * 0.5 + 1.5:
+	if layout.distance_to_stream(xz) < layout.stream_half_at(xz.y) + 1.5:
 		return false
 	if layout.in_field(xz, 1.0 + size):
 		return false
@@ -219,7 +229,11 @@ static func _edge_path(root: Node3D, layout: SectorLayout, p: PaletteTuning) -> 
 						Vector3.ONE * rng.randf_range(0.8, 1.25)
 					)
 					transforms.append(Transform3D(basis, at))
-	var pebble: ArrayMesh = BlenderKit.pebble(5, p) if layout.target_art else KitWalls.pebble(5, p)
+	var pebble: ArrayMesh
+	if layout.wild:
+		pebble = SectorWild.pebble(p)
+	else:
+		pebble = BlenderKit.pebble(5, p) if layout.target_art else KitWalls.pebble(5, p)
 	_multimesh(root, "PathEdge", pebble, transforms, p)
 
 

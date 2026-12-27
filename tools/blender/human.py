@@ -277,6 +277,16 @@ class Human:
         self.natural = skin(self.points, self.weights, stretch)
         self.rest = unskin(self.natural, self.weights, pose)
 
+    def moved(self, targets: dict) -> np.ndarray:
+        """How far each vertex goes, in the rest pose, with `targets` on top (a closed eye)."""
+        raw = self.raw.copy()
+        for name, weight in targets.items():
+            index, move = _load_target(name)
+            raw[index] += move * weight
+        lowest = (self.points - to_blender(self.raw))[0]
+        natural = skin(to_blender(raw) + lowest, self.weights, self.stretch)
+        return unskin(natural, self.weights, self.natural_pose) - self.rest
+
     # --- Pieces made for the base mesh (hair, eyes, brows) ------------------------------
 
     def fit_piece(self, path: str) -> dict:

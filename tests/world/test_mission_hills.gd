@@ -31,7 +31,8 @@ func test_the_ground_where_cusi_walks_is_untouched() -> void:
 			if half <= 0.0:
 				continue  # The town's far end: the hills close it.
 			for share: float in [-1.0, -0.5, 0.0, 0.5, 1.0]:
-				assert_float(layout.side_height(half * share, z, half)).is_equal(0.0)
+				var x: float = layout.centre_at(z) + half * share * 0.999
+				assert_float(layout.side_height(x, z, half)).is_equal(0.0)
 
 
 ## Going out from any point of the edge there is a bank too steep and too tall to climb.
@@ -138,10 +139,8 @@ func _push_all_round(scene: String, top: float = INF) -> void:
 		var at: Vector3 = level.sector.to_local(player.global_position)
 		var label: String = "%s: from %s he got to %s" % [scene, t, at]
 		assert_float(absf(at.z)).override_failure_message(label).is_less(end - 0.5)
-		(
-			assert_float(absf(at.x) - layout.corridor_half_width(at.z))
-			. override_failure_message(label)
-			. is_less(wander + 3.0)
+		assert_float(layout.outside_at(at.x, at.z)).override_failure_message(label).is_less(
+			wander + 3.0
 		)
 		assert_float(at.y).override_failure_message(label).is_greater(layout.profile_at(at.z) - 2.0)
 
@@ -162,19 +161,21 @@ func _tries(layout: SectorLayout, highest: float) -> Array[Vector4]:
 		for side: float in [-1.0, 1.0]:
 			for turn: float in [-0.5, 0.5]:
 				var way: Vector2 = Vector2(side, 0).rotated(turn)
-				tries.append(Vector4(side * half, z, way.x, way.y))
+				tries.append(Vector4(layout.centre_at(z) + side * half, z, way.x, way.y))
 	# Slanting into the lower corners from farther back, where a short wall leaves a gap.
 	for back: float in [3.0, 5.0, 7.0]:
 		var edge: float = layout.corridor_half_width(low - back) - 0.8
 		for side: float in [-1.0, 1.0]:
 			var way: Vector2 = Vector2(0, 1).rotated(-0.6 * side)
-			tries.append(Vector4(side * edge, low - back, way.x, way.y))
+			tries.append(
+				Vector4(layout.centre_at(low - back) + side * edge, low - back, way.x, way.y)
+			)
 	for z: float in [top, low]:
 		var half: float = layout.corridor_half_width(z) - 1.0
 		var x: float = -half
 		while x <= half:
 			for turn: float in [-0.6, 0.0, 0.6]:
 				var way: Vector2 = Vector2(0, signf(z)).rotated(turn)
-				tries.append(Vector4(x, z, way.x, way.y))
+				tries.append(Vector4(layout.centre_at(z) + x, z, way.x, way.y))
 			x += 6.0
 	return tries

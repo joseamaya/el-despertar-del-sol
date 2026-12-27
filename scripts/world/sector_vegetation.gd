@@ -79,8 +79,7 @@ static func _fill_chunk(
 	)
 	for i: int in tries:
 		var xz: Vector2 = origin + Vector2(rng.randf() * chunk, rng.randf() * chunk)
-		var corridor: float = layout.corridor_half_width(xz.y)
-		var outside: float = absf(xz.x) - corridor
+		var outside: float = layout.outside_at(xz.x, xz.y)
 		if outside > layout.plant_side_band:
 			continue
 		var on_side: bool = outside > 0.0
@@ -91,7 +90,12 @@ static func _fill_chunk(
 		var density: float = layout.ichu_side_density if on_side else layout.ichu_corridor_density
 		if not is_shrub and roll > density:
 			continue
-		if not is_clear(layout, steps, xz):
+		if (
+			not is_clear(layout, steps, xz)
+			or (layout.wild and not SectorWild.in_drift(xz, on_side))
+		):
+			continue
+		if layout.wild and on_side and SectorWild.is_bare(layout, xz):
 			continue
 		var at := Vector3(xz.x, layout.height_at(xz.x, xz.y) - 0.03, xz.y)
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(
@@ -123,7 +127,7 @@ static func is_clear(layout: SectorLayout, steps: PackedVector3Array, xz: Vector
 			return false
 	if xz.distance_to(layout.huaca) < 3.4 or layout.near_shrine(xz, 3.4):
 		return false
-	if layout.distance_to_stream(xz) < layout.stream_width * 0.5 + 1.0:
+	if layout.distance_to_stream(xz) < layout.stream_half_at(xz.y) + 1.0:
 		return false
 	if layout.in_field(xz, 0.5):
 		return false

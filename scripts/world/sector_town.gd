@@ -100,7 +100,7 @@ static func _shrine_colliders(root: Node3D, xf: Transform3D) -> void:
 ## The water of the streams (a ribbon in the bed) and stones along their eaten banks, in one
 ## mesh; only where Cusi can see them up close (inside the sector's walkable length).
 static func _build_streams(root: Node3D, layout: SectorLayout, palette: PaletteTuning) -> void:
-	if layout.streams.is_empty():
+	if layout.streams.is_empty() or layout.wild:
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77

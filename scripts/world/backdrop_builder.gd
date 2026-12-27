@@ -12,6 +12,8 @@ const HOUSE_SIZE: Vector3 = Vector3(5.0, 2.4, 3.8)
 const SINK: float = 25.0
 ## The apus' colour already carries the air: their relief fades less than the ground's.
 const APU_HAZE: float = 0.3
+## They are drawn behind all the ground (far_ground.gdshader), also behind the hills past them.
+const APU_DEPTH: float = 0.05
 ## Share of the air's colour at the foot of an apu and at its summit.
 const APU_AIR: Vector2 = Vector2(0.72, 0.18)
 ## The highest apus keep snow, from this share of their height up.
@@ -305,6 +307,7 @@ static func _build_apus(
 		mat.set_shader_parameter(&"hills_span", 1.4)
 		mat.set_shader_parameter(&"scrub_span", 0.45)
 		mat.set_shader_parameter(&"haze", b.haze * APU_HAZE)
+		mat.set_shader_parameter(&"depth_share", APU_DEPTH)
 		mat.set_shader_parameter(&"snow_line", SNOW_LINE if a.w >= SNOW_FROM else 2.0)
 		mat.set_shader_parameter(
 			&"snow", p.mountain.lerp(p.fog_color.lightened(0.5), 0.75) * p.far_light

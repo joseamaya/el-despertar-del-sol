@@ -56,9 +56,10 @@ static func placements(layout: SectorLayout, tuning: AmbienceTuning) -> Dictiona
 	var out: Dictionary[Vector2i, Array] = {}
 	for iz: int in int(layout.size.y / step):
 		var z: float = -half.y + iz * step
-		var reach: float = minf(layout.corridor_half_width(z) + BAND, half.x - 1.0)
+		var centre: float = layout.centre_at(z)
+		var reach: float = minf(layout.corridor_half_width(z) + BAND, half.x - 1.0 - absf(centre))
 		for ix: int in int(reach * 2.0 / step):
-			var xz := Vector2(-reach + ix * step, z)
+			var xz := Vector2(centre - reach + ix * step, z)
 			xz += Vector2(rng.randf(), rng.randf()) * step
 			var turn: float = rng.randf() * TAU
 			var size: float = rng.randf_range(0.6, 1.5)

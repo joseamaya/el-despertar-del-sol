@@ -14,6 +14,8 @@ from mathutils.bvhtree import BVHTree
 import drape
 
 AXIS_Y = 0.015
+# The most a band moves from where it was laid to clear the folds under it.
+MOST_LIFT = 0.03
 
 
 class Surface:
@@ -27,6 +29,59 @@ class Surface:
         origin = Vector((0.0, AXIS_Y, z))
         out = Vector((math.cos(angle), math.sin(angle), 0.0))
         return origin + out * (max(drape.ray(t, origin, out, 0.05) for t in self.trees) + off)
+
+
+def lift(surface: Surface, part: "drape.Cloth", off: float, stiff: int = 2) -> None:
+    """Brings a band out to `off` over everything under it, also between its own points: the
+    folds of the cloth came through a band laid only on its corners. Then it is evened out
+    and lifted again, for a band pulls straight across the hollows."""
+    count = len(part.points)
+    laid = part.points.copy()
+    near = [set() for _ in range(count)]
+    for f in part.faces:
+        for i, v in enumerate(f):
+            near[v].update((f[i - 1], f[(i + 1) % len(f)]))
+    for turn in range(stiff + 1):
+        if turn:
+            part.points = np.array([p * 0.5 + part.points[list(n)].mean(axis=0) * 0.5 if n else p for p, n in zip(part.points, near)])
+        for _ in range(3):
+            push = np.zeros((count, 3))
+            for f in part.faces:
+                corners = part.points[f]
+                samples = [(corners[k], [k]) for k in range(len(f))]
+                samples += [((corners[k] + corners[(k + 1) % len(f)]) / 2, [k, (k + 1) % len(f)]) for k in range(len(f))]
+                samples.append((corners.mean(axis=0), list(range(len(f)))))
+                for at, owners in samples:
+                    move = _out_of(surface, Vector(at), off)
+                    if move is None:
+                        continue
+                    for k in owners:
+                        if move.length > np.linalg.norm(push[f[k]]):
+                            push[f[k]] = move
+            if not push.any():
+                break
+            part.points = part.points + push
+            # Never far from where it was laid: by the neck the cloth folds back on itself.
+            gone = part.points - laid
+            far = np.linalg.norm(gone, axis=1, keepdims=True)
+            part.points = laid + gone * np.minimum(1.0, MOST_LIFT / np.maximum(far, 1e-9))
+
+
+def _out_of(surface: Surface, at: Vector, off: float) -> Vector | None:
+    """How far `at` has to move to stand `off` outside of all the surfaces."""
+    worst = None
+    for tree in surface.trees:
+        hit, normal, _face, far = tree.find_nearest(at, 0.08)
+        if hit is None:
+            continue
+        # Cloth is a single sheet and may be wound either way: out is away from the body.
+        out = Vector((at.x, at.y - AXIS_Y, max(0.0, at.z - 1.4) * 2.0)).normalized()
+        if normal.dot(out) < 0.0:
+            normal = -normal
+        height = (at - hit).dot(normal)
+        if height < off and (worst is None or off - height > worst.length):
+            worst = normal * (off - height)
+    return worst
 
 
 def named(bm, names: list) -> "drape.Cloth":
@@ -91,18 +146,22 @@ def lapels(surface: Surface, names: list) -> "drape.Cloth":
             fold += 0.006 if u > 0.06 else 0.0
             row.append(surface.at(angle, top + (low - top) * t, 0.008 + fold))
         rows.append(row)
-    return _grid(rows, False, lambda r: 1 if r >= count - 1 else 0, names, 0.09)
+    front = _grid(rows, False, lambda r: 1 if r >= count - 1 else 0, names, 0.09)
+    lift(surface, front, 0.005, 0)
+    return front
 
 
 def strap(surface: Surface, name: str) -> "drape.Cloth":
     """A band from the left hip across the chest and the back to the right shoulder."""
-    cols, rows = 40, [[], []]
+    cols, rows = 56, [[], [], []]
     for c in range(cols):
         a = 2.0 * math.pi * c / cols
         z = 0.95 + 0.53 * (0.5 - 0.5 * math.cos(a)) ** 0.9
-        for k, dz in enumerate((-0.017, 0.017)):
+        for k, dz in enumerate((-0.019, 0.0, 0.019)):
             rows[k].append(surface.at(a, z + dz, 0.007))
-    return _grid(rows, True, lambda _r: 0, [name])
+    band = _grid(rows, True, lambda _r: 0, [name])
+    lift(surface, band, 0.007)
+    return band
 
 
 def bag(surface: Surface, names: list) -> list:
@@ -152,7 +211,9 @@ def bundle(surface: Surface, names: list, knot_z: float) -> tuple:
         for i, p in enumerate(line):
             half = 0.052 * (1.0 - 0.55 * (i / 13) ** 2)
             cols.append([p + Vector((d * half, 0.0, -0.012 * abs(d) ** 1.5)) for d in (-1.0, -0.4, 0.3, 1.0)])
-        ties.append(_grid(cols, False, lambda _r: 0, names))
+        tie = _grid(cols, False, lambda _r: 0, names)
+        lift(surface, tie, 0.008)
+        ties.append(tie)
     ties.append(knot(surface.at(math.radians(270.0), knot_z, 0.022), 0.03, names[0]))
     return pack, ties
 

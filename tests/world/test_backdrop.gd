@@ -157,3 +157,14 @@ func test_the_horizon_has_no_notch_beside_the_sector() -> void:
 		var before: float = BackdropBuilder.height_at(b, l, x, b.slope_start_z - 1.0)
 		var after: float = BackdropBuilder.height_at(b, l, x, b.slope_start_z + 1.0)
 		assert_float(after).is_equal_approx(before, 3.0)
+
+
+## The foot of an apu has the colour of the air: in front of a dip of the hills it looked
+## like a hole in them. So every apu is drawn behind the ground, and the ground is not.
+func test_apus_are_drawn_behind_the_hills() -> void:
+	for node: Node in _backdrop().get_children():
+		var mat := (node as GeometryInstance3D).material_override as ShaderMaterial
+		if String(node.name).begins_with("Apu"):
+			assert_float(mat.get_shader_parameter(&"depth_share") as float).is_less(0.2)
+		elif node.name == &"Valley":
+			assert_that(mat.get_shader_parameter(&"depth_share")).is_null()

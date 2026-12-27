@@ -17,6 +17,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 import drape
 import garment_common
@@ -30,6 +31,12 @@ OUT_DIR = os.path.join("assets", "characters", "people")
 TOP = 1.52
 # Where build_people.py puts the eyes in the skin, in shares of the texture.
 EYES = (0.28, 0.28, 0.16)
+# How far the skin sinks under the shirt, by the shoulders.
+SHOULDER_IN = 0.016
+# A mantle that hangs well reaches no further to the sides than this, under the shoulders.
+MANTLE_REACH = 0.28
+# And covers the shoulders at least this far out.
+MANTLE_SHOULDERS = 0.265
 # What each part is made of, for the shader: wool unless said.
 WOOL, METAL, SMOOTH = 0, 1, 2
 MADE_OF = {"ear_spool": METAL, "plaque": METAL, "tupu": METAL, "hide": SMOOTH, "feather": SMOOTH, "feather_tip": SMOOTH}
@@ -194,16 +201,39 @@ PEOPLE = {
         _person(age=0.6, muscle=0.88, weight=0.52, race={"asian": 0.66, "caucasian": 0.14, "african": 0.2}, targets=_face(nose__nose_width2_incr=0.6, chin__chin_width_incr=0.4, cheek__cheek_volume_decr=0.3)),
         cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band,
     ),
+    # Two more warriors, so that a party is not the same man three times. What they wear is
+    # what the first does, and the mantle Cieza gives them (HISTORICAL_REFERENCES.md).
+    "chanca_joven": Look(
+        _person(age=0.5, muscle=0.72, weight=0.38, race={"asian": 0.78, "caucasian": 0.1, "african": 0.12}, targets=_face(
+            head__head_oval=0.8, nose__nose_hump_incr=0.0, nose__nose_width2_incr=0.3, chin__chin_width_decr=0.4, eyes__eye_scale_incr=0.3,
+            mouth__mouth_lowerlip_volume_incr=0.5, eyebrows__eyebrows_trans_up=0.4)),
+        cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"], hem=0.6,
+    ),
+    "chanca_mayor": Look(
+        _person(age=0.8, muscle=0.8, weight=0.56, race={"asian": 0.66, "caucasian": 0.14, "african": 0.2}, targets=_face(
+            head__head_rectangular=0.8, nose__nose_hump_incr=1.0, nose__nose_scale_vert_incr=0.5, chin__chin_width_incr=0.7, cheek__cheek_volume_decr=0.8,
+            eyes__eye_bag_incr=0.7, mouth__mouth_laugh_lines_in=0.7, mouth__mouth_angles_down=0.4)),
+        cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band, manta=True, hem=0.52, width=0.31, skin_tris=4600, step=0.034,
+    ),
     "comunero": Look(
-        _person(age=0.62, muscle=0.62, weight=0.46, targets=_face(nose__nose_width2_incr=0.4)),
+        # Round and broad, with an easy brow.
+        _person(age=0.6, muscle=0.6, weight=0.6, targets=_face(
+            head__head_round=0.8, nose__nose_hump_incr=0.0, nose__nose_width2_incr=0.8, nose__nose_volume_incr=0.4, mouth__mouth_lowerlip_volume_incr=0.7,
+            mouth__mouth_upperlip_volume_incr=0.5, cheek__cheek_volume_incr=0.6, eyebrows__eyebrows_trans_up=0.7, eyebrows__eyebrows_angle_up=0.5)),
         thick=0.013, manta=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "armado": Look(
-        _person(age=0.55, muscle=0.78, weight=0.5, targets=_face(chin__chin_prominent_incr=0.5, nose__nose_hump_incr=0.6)),
+        # Young, long-faced and sharp-nosed.
+        _person(age=0.51, muscle=0.74, weight=0.4, targets=_face(
+            head__head_oval=0.9, head__head_scale_vert_incr=0.4, nose__nose_hump_incr=0.9, nose__nose_scale_vert_incr=0.4, nose__nose_width1_decr=0.4,
+            chin__chin_prominent_incr=0.6, chin__chin_width_decr=0.6, eyes__eye_scale_incr=0.35, eyebrows__eyebrows_trans_up=0.3)),
         thick=0.013, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "leal": Look(
-        _person(age=0.64, muscle=0.84, weight=0.56, targets=_face(chin__chin_width_incr=0.6, nose__nose_width2_incr=0.3)),
+        # Square, heavy-browed, with a nose that has been broken.
+        _person(age=0.68, muscle=0.88, weight=0.58, targets=_face(
+            head__head_square=0.9, chin__chin_width_incr=0.9, chin__chin_height_incr=0.4, chin__chin_cleft_incr=0.6, nose__nose_width1_incr=0.7,
+            nose__nose_curve_concave=0.4, nose__nose_scale_vert_decr=0.3, mouth__mouth_scale_horiz_incr=0.6, eyes__eye_height2_decr=0.4)),
         thick=0.013, headdress=BLACK_BAND, shield=True, sash=(0.98, 1.06, ["sash"], 1), skin_tris=4400, step=0.036,
     ),
     "anciano": Look(
@@ -211,7 +241,11 @@ PEOPLE = {
         cut=hair.ELDER, thick=0.013, manta=True, closed=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "refugiado": Look(
-        _person(age=0.68, muscle=0.5, weight=0.4, targets=_face(cheek__cheek_volume_decr=0.4, nose__nose_width2_incr=0.3)),
+        # Gaunt and tired.
+        _person(age=0.76, muscle=0.45, weight=0.3, targets=_face(
+            head__head_invertedtriangular=0.7, head__head_scale_vert_incr=0.3, cheek__cheek_volume_decr=1.0, cheek__cheek_inner_decr=0.7, eyes__eye_bag_incr=0.9,
+            nose__nose_scale_vert_incr=0.6, nose__nose_point_down=0.5, mouth__mouth_laugh_lines_in=0.8, mouth__mouth_angles_down=0.5, eyebrows__eyebrows_angle_up=0.9,
+            eyebrows__eyebrows_trans_up=0.4)),
         thick=0.013, load=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "refugiada": Look(
@@ -246,7 +280,7 @@ def build(name: str) -> None:
     pose = drape.standing(who)
     garments = [(c, human.unskin(c.points, c.weights, pose)) for c in clothes + worn]
     strands, ornaments = _head(look, who)
-    _skin(look, who, armature)
+    _skin(look, who, armature, clothes[0])
     _join("Garments", garments + [(o, o.points) for o in ornaments], who, armature)
     _join("Hair", [(s, s.points) for s in strands], who, armature)
 
@@ -336,14 +370,31 @@ def _tocapu(look: Look):
 
 
 def _mantle(look: Look, who, clothes: list, surface) -> "drape.Cloth":
+    """The simulation is touchy: now and then the same mantle catches on an elbow or slips off
+    a shoulder. So it is opened more or less until it falls well, and the best one stays."""
+    best, least = None, math.inf
+    for fan in (46.0, 44.0, 48.0, 54.0, 45.0, 47.0, 51.0):
+        cloth = _fall(look, who, clothes, surface, fan)
+        x, z = cloth.points[:, 0], cloth.points[:, 2]
+        high = x[z > 1.36]
+        wrong = max(0.0, float(np.abs(x[z < 1.3]).max()) - MANTLE_REACH)
+        wrong += 3.0 * max(0.0, MANTLE_SHOULDERS - float(min(high.max(), -high.min())))
+        if wrong < least:
+            best, least = cloth, wrong
+        if wrong == 0.0:
+            break
+    drape.follow_body(best, who, 0.0, look.long)
+    return best
+
+
+def _fall(look: Look, who, clothes: list, surface, fan: float) -> "drape.Cloth":
     at = surface.at(math.radians(270.0), 1.42, 0.012)
-    cloth, held = drape.mantle(1.1 if look.long else 0.92, look.step * 1.1, at, 0.05)
+    cloth, held = drape.mantle(1.1 if look.long else 0.92, look.step * 1.1, at, 0.05, fan)
     cloth.names = ["lliclla", "lliclla_band"] if look.long else ["manta", "manta_band"]
     drape.rest_on(cloth, who, clothes, [i for i in held if abs(cloth.points[i, 0]) > 0.05 or cloth.points[i, 1] > 0.0], 0.012, 1.0)
     drape.drape(cloth, who, clothes, held, arms=False)
     drape.round_off(cloth, 2)
     drape.behind_arms(cloth)
-    drape.follow_body(cloth, who, 0.0, look.long)
     return cloth
 
 
@@ -479,7 +530,25 @@ def _tie(at) -> "bmesh.types.BMesh":
 # --- Meshes ---------------------------------------------------------------------------------
 
 
-def _skin(look: Look, who: human.Human, armature) -> None:
+def _under_the_shirt(at: np.ndarray, normals: np.ndarray, shirt) -> np.ndarray:
+    """How well the shirt covers each point of the skin: 0, bare; 1, well inside it."""
+    tree = BVHTree.FromPolygons([Vector(p) for p in shirt.points], shirt.faces)
+    covered = np.zeros(len(at))
+    for i in np.nonzero(at[:, 2] > 1.22)[0]:
+        ways = [Vector(normals[i]), (Vector(normals[i]) + Vector((math.copysign(0.7, at[i, 0]), 0.0, 0.0))).normalized()]
+        covered[i] = all(tree.ray_cast(Vector(at[i]) - w * 0.02, w, 0.09)[0] is not None for w in ways)
+    return covered
+
+
+def _normals(points: np.ndarray, faces: list) -> np.ndarray:
+    out = np.zeros_like(points)
+    for f in faces:
+        n = np.cross(points[f[1]] - points[f[0]], points[f[2]] - points[f[0]])
+        out[f] += n
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-12)
+
+
+def _skin(look: Look, who: human.Human, armature, shirt) -> None:
     """The skin nobody's clothes cover, thinned out but for the head and hands, and the eyes."""
     pose = drape.standing(who)
     at = human.skin(who.rest, who.weights, pose)
@@ -498,6 +567,10 @@ def _skin(look: Look, who: human.Human, armature) -> None:
             along = np.clip(((shown - a) @ (b - a)) / ((b - a) @ (b - a)), 0.0, 1.0)
             axis = a + along[:, None] * (b - a)
             shown += (axis - shown) * (under * 0.26)[:, None]
+    # The shoulder too: with the arm up it came out through the shirt.
+    faces = [f for f, _uv in who.base["groups"]["body"]]
+    covered = _under_the_shirt(at, _normals(at, faces), shirt)
+    shown -= _normals(who.rest, faces) * (covered * SHOULDER_IN)[:, None]
     me = bpy.data.meshes.new("Body")
     me.from_pydata([tuple(p) for p in shown[order]], [], [[used[v] for v in f] for f, _uv in kept])
     layer = me.uv_layers.new(name="UVMap")
@@ -523,7 +596,31 @@ def _skin(look: Look, who: human.Human, armature) -> None:
     obj.data.shade_smooth()
     obj.data.materials.clear()
     obj.data.materials.append(bpy.data.materials.new("skin"))
+    _blink(obj, who)
     garment_common.bind(obj, armature)
+
+
+def _blink(obj, who: human.Human) -> None:
+    """The shape with both eyes shut. The skin has been thinned out, so each corner moves as
+    the ones that were around it; the eyeballs do not."""
+    move = who.moved({"expression/units/asian/eye-%s-closure" % side: 1.0 for side in ("left", "right")})
+    lids = np.nonzero(np.linalg.norm(move, axis=1) > 1e-5)[0]
+    near = KDTree(len(lids))
+    for i, v in enumerate(lids):
+        near.insert(Vector(who.rest[v]), i)
+    near.balance()
+    ball = {v for p in obj.data.polygons for v in p.vertices if obj.data.color_attributes["Col"].data[p.loop_start].color[0] < 0.5}
+    obj.shape_key_add(name="Basis")
+    shut = obj.shape_key_add(name="blink")
+    for v in obj.data.vertices:
+        if v.index in ball:
+            continue
+        found = near.find_n(v.co, 4)
+        if not found or found[0][2] > 0.004:
+            continue
+        shares = [1.0 / (d + 1e-5) for _co, _i, d in found]
+        step = sum((move[lids[i]] * s for (_co, i, _d), s in zip(found, shares)), np.zeros(3)) / sum(shares)
+        shut.data[v.index].co = v.co + Vector(step)
 
 
 def _thin(obj, look: Look, who: human.Human, order: list) -> None:

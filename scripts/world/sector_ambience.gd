@@ -19,7 +19,7 @@ const SUN_LEAN: float = 0.35
 static func apply(
 	sector: Node3D, layout: SectorLayout, p: PaletteTuning, tuning: AmbienceTuning
 ) -> void:
-	_ground(sector, p, tuning)
+	_ground(sector, layout.wild, p, tuning)
 	_path(sector, layout, p, tuning)
 	_plants(sector, p, tuning)
 	if tuning.turf > 0.0:
@@ -47,11 +47,12 @@ static func _lit(shader_name: String, tuning: AmbienceTuning) -> ShaderMaterial:
 	return mat
 
 
-static func _ground(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) -> void:
+static func _ground(sector: Node3D, wild: bool, p: PaletteTuning, tuning: AmbienceTuning) -> void:
 	var mat: ShaderMaterial = _lit("ground_natural", tuning)
 	mat.set_shader_parameter(&"earth", p.earth)
 	mat.set_shader_parameter(&"grass", p.dry_grass.lerp(p.ichu_grass, tuning.golden))
 	mat.set_shader_parameter(&"patch_size", tuning.patch_size)
+	mat.set_shader_parameter(&"edge_on_face", 1.0 if wild else 0.0)
 	mat.set_shader_parameter(&"stone", p.stone_light.lerp(p.stone_dark, 0.45))
 	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
 	for node: Node in sector.get_children():
@@ -121,6 +122,7 @@ static func _plants(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) ->
 		var v: int = (int(chunk[1]) + int(chunk[2])) % SectorVegetation.VARIANTS
 		var mesh: ArrayMesh = meshes.get(("i%d" if is_ichu else "s%d") % v)
 		_dress_plants(node as MultiMeshInstance3D, ichu if is_ichu else shrub, mesh)
+	SectorWild.dress_trees(sector, _plant_material(tuning, SectorWild.TREE_HEIGHT, 1.0), sun)
 	for node: Node in sector.find_children("Maize*", "MultiMeshInstance3D", false, false):
 		var v: int = int(String(node.name)) % SectorVegetation.VARIANTS
 		_dress_plants(node as MultiMeshInstance3D, maize, meshes.get("m%d" % v))
@@ -144,6 +146,9 @@ static func _water(
 	var half: float = layout.stream_width * 0.35
 	var mat: ShaderMaterial = _shader("water_stream", tuning)
 	mat.set_shader_parameter(&"water", p.water)
+	if layout.wild:
+		mat.set_shader_parameter(&"streaks", 0.25)
+		mat.set_shader_parameter(&"grain", 1.4)
 	mat.set_shader_parameter(&"foam", p.fog_color.lerp(Color.WHITE, 0.4))
 	mat.set_shader_parameter(&"width", half * 2.0)
 	mat.set_shader_parameter(&"flow", tuning.stream_speed)

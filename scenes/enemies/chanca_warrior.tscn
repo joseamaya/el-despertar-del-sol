@@ -33,6 +33,9 @@
 [ext_resource type="Script" path="res://scripts/characters/character_outfit.gd" id="31_outfit"]
 [ext_resource type="Resource" path="res://resources/characters/chanca.tres" id="32_look"]
 [ext_resource type="Script" path="res://scripts/characters/weapon_model.gd" id="33_weapon"]
+[ext_resource type="Script" path="res://scripts/characters/character_look.gd" id="35_looks"]
+[ext_resource type="Resource" path="res://resources/characters/chanca_young.tres" id="36_young"]
+[ext_resource type="Resource" path="res://resources/characters/chanca_elder.tres" id="37_elder"]
 [ext_resource type="Resource" path="res://resources/equipment/porra.tres" id="34_porra"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vqm3c"]
@@ -320,6 +323,7 @@ enemy_combat = NodePath("../Combat")
 [node name="Outfit" type="Node" parent="." node_paths=PackedStringArray("model")]
 script = ExtResource("31_outfit")
 look = ExtResource("32_look")
+variants = Array[ExtResource("35_looks")]([ExtResource("32_look"), ExtResource("36_young"), ExtResource("37_elder")])
 model = NodePath("../Visual/Model")
 
 [editable path="Visual/Model"]
