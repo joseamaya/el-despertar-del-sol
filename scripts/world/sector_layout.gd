@@ -136,6 +136,8 @@ const EASING_REACH: float = 10.0
 @export var wild: bool = false
 ## Crags of tilted beds breaking out of the hillsides (wild ground).
 @export_range(0, 200, 1) var outcrops: int = 0
+## Wild ground on gentle hills: outcrops sink deeper and plants take the light of their slope.
+@export var gentle: bool = false
 ## Groves: (x, z, radius, number of trees), and the kind of each (SectorWild.Species).
 @export var groves: PackedVector4Array = PackedVector4Array()
 @export var grove_kinds: PackedInt32Array = PackedInt32Array()

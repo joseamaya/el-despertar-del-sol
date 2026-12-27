@@ -23,7 +23,10 @@ static func apply(
 	_path(sector, layout, p, tuning)
 	_plants(sector, p, tuning)
 	if tuning.turf > 0.0:
-		SectorTurf.plant(sector, layout, p, tuning, _plant_material(tuning, SectorTurf.HEIGHT, 1.0))
+		var blades: ShaderMaterial = _plant_material(tuning, SectorTurf.HEIGHT, 1.0)
+		blades.set_shader_parameter(&"dye", tuning.turf_gold)
+		blades.set_shader_parameter(&"dye_color", grass_color(p, tuning).lerp(p.ichu_grass, 0.7))
+		SectorTurf.plant(sector, layout, p, tuning, blades)
 	_water(sector, layout, p, tuning)
 	_smoke(sector, p, tuning)
 	sector.add_child(_clouds(p, tuning))
@@ -50,7 +53,10 @@ static func _lit(shader_name: String, tuning: AmbienceTuning) -> ShaderMaterial:
 static func _ground(sector: Node3D, wild: bool, p: PaletteTuning, tuning: AmbienceTuning) -> void:
 	var mat: ShaderMaterial = _lit("ground_natural", tuning)
 	mat.set_shader_parameter(&"earth", p.earth)
-	mat.set_shader_parameter(&"grass", p.dry_grass.lerp(p.ichu_grass, tuning.golden))
+	mat.set_shader_parameter(&"grass", grass_color(p, tuning))
+	mat.set_shader_parameter(&"soil_banks", tuning.soil_banks)
+	mat.set_shader_parameter(&"far_tussocks", tuning.far_tussocks)
+	mat.set_shader_parameter(&"tussock", p.ichu_grass)
 	mat.set_shader_parameter(&"patch_size", tuning.patch_size)
 	mat.set_shader_parameter(&"edge_on_face", 1.0 if wild else 0.0)
 	mat.set_shader_parameter(&"stone", p.stone_light.lerp(p.stone_dark, 0.45))
@@ -58,6 +64,11 @@ static func _ground(sector: Node3D, wild: bool, p: PaletteTuning, tuning: Ambien
 	for node: Node in sector.get_children():
 		if node is MeshInstance3D and String(node.name).begins_with("Ground"):
 			(node as MeshInstance3D).material_override = mat
+
+
+## The dry grass of the ground.
+static func grass_color(p: PaletteTuning, tuning: AmbienceTuning) -> Color:
+	return p.dry_grass.lerp(p.ichu_grass, tuning.golden)
 
 
 ## Trades the strip of the path for a wider ribbon whose edge the shader eats away, and
@@ -105,6 +116,10 @@ static func _plants(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) ->
 	var shrub: ShaderMaterial = _plant_material(tuning, SectorVegetation.SHRUB_RADIUS, 0.35)
 	# Stiffer than the grass.
 	shrub.set_shader_parameter(&"sway", tuning.sway * 0.35)
+	var ground: Color = grass_color(p, tuning)
+	for mat: ShaderMaterial in [ichu, shrub]:
+		mat.set_shader_parameter(&"far_blend", tuning.far_blend)
+		mat.set_shader_parameter(&"ground_tint", ground)
 	# A blade lets a low sun through: lit a little from its side, not only from above.
 	var sun: Vector3 = PaletteMaterials.sun_direction(p)
 	ichu.set_shader_parameter(&"sun_lean", Vector3(sun.x, 0.0, sun.z).normalized() * SUN_LEAN)

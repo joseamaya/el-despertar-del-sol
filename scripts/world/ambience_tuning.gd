@@ -26,6 +26,20 @@ extends Resource
 ## How far the edge of the path wanders.
 @export_range(0.0, 1.0, 0.05, "suffix:m") var path_wander: float = 0.6
 
+@export_group("Meadow")
+## Natural slopes and meadows (F15, the sample of Provisiones). 0: as before.
+## How far the plants take the colour of the ground they stand on as they recede: up close
+## each tuft is seen, from afar they make one slope.
+@export_range(0.0, 1.0, 0.05) var far_blend: float = 0.0
+## How much of the rock on the steep banks gives way to earth and grass.
+@export_range(0.0, 1.0, 0.05) var soil_banks: float = 0.0
+## Tussocks painted on the ground where the plants are too far to be drawn.
+@export_range(0.0, 1.0, 0.05) var far_tussocks: float = 0.0
+## How far the short grass goes from its green to the gold of the ichu.
+@export_range(0.0, 1.0, 0.05) var turf_gold: float = 0.0
+## How much taller the short grass grows in the thick of its patches (1: twice as tall).
+@export_range(0.0, 2.0, 0.05) var turf_tall: float = 0.0
+
 @export_group("Clouds")
 @export_range(0.0, 1.0, 0.01) var cloud_cover: float = 0.4
 @export_range(0.0, 1.0, 0.01) var cloud_opacity: float = 0.85

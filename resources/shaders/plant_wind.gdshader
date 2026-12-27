@@ -15,7 +15,14 @@ uniform vec3 sun_lean = vec3(0.0);
 uniform float root_dark : hint_range(0.0, 1.0) = 0.3;
 uniform float plant_height = 0.8;
 
+// As they recede, plants take the colour of the ground.
+uniform float far_blend : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 ground_tint : source_color = vec3(0.5, 0.48, 0.34);
+uniform float dye : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 dye_color : source_color = vec3(0.78, 0.66, 0.4);
+
 varying vec3 tint;
+varying float away;
 varying vec3 up_view;
 
 vec3 to_linear(vec3 c) {
@@ -33,7 +40,11 @@ void vertex() {
 	mat3 m = mat3(MODEL_MATRIX);
 	vec3 offset = vec3(push.x, -length(push) * 0.35, push.y) * h * h;
 	VERTEX += (transpose(m) * offset) / dot(m[0], m[0]);
-	up_view = (VIEW_MATRIX * vec4(normalize(vec3(0.0, 1.0, 0.0) + sun_lean), 0.0)).xyz;
+	// The slope the plant stands on, if its MultiMesh carries it (SectorVegetation).
+	vec3 slope = INSTANCE_CUSTOM.xyz;
+	slope = dot(slope, slope) > 0.25 ? slope : vec3(0.0, 1.0, 0.0);
+	up_view = (VIEW_MATRIX * vec4(normalize(slope + sun_lean), 0.0)).xyz;
+	away = far_blend * smoothstep(10.0, 55.0, distance(root, CAMERA_POSITION_WORLD));
 	float own = textureLod(noise_map, root.xz / 5.7, 0.0).r;
 	tint = vec3(mix(1.0 - root_dark, 1.0, clamp(h * 1.4, 0.0, 1.0)));
 	tint *= 0.88 + 0.36 * own;
@@ -43,7 +54,8 @@ void vertex() {
 void fragment() {
 	// Here and not in the vertex: the back of a blade would turn it upside down.
 	NORMAL = normalize(mix(NORMAL, up_view, up_normal));
-	ALBEDO = to_linear(COLOR.rgb) * tint;
+	vec3 own = mix(to_linear(COLOR.rgb), dye_color * (0.7 + 0.5 * COLOR.g), dye);
+	ALBEDO = mix(own, ground_tint, away) * tint;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.1;
 }

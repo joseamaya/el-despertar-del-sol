@@ -150,10 +150,15 @@ static func _multimesh(
 		return
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	# On gentle hills each plant takes the light of its own slope, not of flat ground.
+	mm.use_custom_data = layout.gentle
 	mm.mesh = mesh
 	mm.instance_count = transforms.size()
 	for i: int in transforms.size():
-		mm.set_instance_transform(i, transforms[i] as Transform3D)
+		var xf: Transform3D = transforms[i]
+		mm.set_instance_transform(i, xf)
+		if layout.gentle:
+			mm.set_instance_custom_data(i, _slope_data(layout, xf.origin))
 	var node := MultiMeshInstance3D.new()
 	node.name = node_name
 	node.multimesh = mm
@@ -167,3 +172,10 @@ static func _multimesh(
 	node.visibility_range_end = layout.plant_range + layout.plant_chunk * 0.5
 	node.visibility_range_end_margin = 8.0
 	parent.add_child(node)
+
+
+## The normal of the ground under a plant in world axes, as the plant shader reads it.
+static func _slope_data(layout: SectorLayout, at: Vector3) -> Color:
+	var up: Vector3 = SectorWild.slope_normal(layout, Vector2(at.x, at.z), 1.5)
+	up = up.rotated(Vector3.UP, deg_to_rad(layout.facing_deg))
+	return Color(up.x, up.y, up.z, 0.0)
