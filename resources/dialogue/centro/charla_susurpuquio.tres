@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/chapter/hub_talk.gd" id="1_talk"]
 [ext_resource type="Resource" path="res://resources/dialogue/centro/vicaquirao_noche.tres" id="2_offer"]
+[ext_resource type="Resource" path="res://resources/dialogue/centro/pregunta_noche.tres" id="3_question"]
 
 [resource]
 script = ExtResource("1_talk")
@@ -9,5 +10,6 @@ marker = &"Mentor"
 speaker = &"NAME_VICAQUIRAO"
 mission = &"susurpuquio"
 offer = ExtResource("2_offer")
+question = ExtResource("3_question")
 objective = &"HUB_OBJECTIVE_VICAQUIRAO"
 priority = 1

@@ -153,6 +153,7 @@ const EASING_REACH: float = 10.0
 @export var props: PackedVector4Array = PackedVector4Array()
 ## Height of the thin smoke still rising from each hearth (0: none).
 @export_range(0.0, 10.0, 0.5, "suffix:m") var hearth_smoke_height: float = 0.0
+@export_range(0.0, 1.0, 0.05) var hearth_smoke_opacity: float = 0.4
 ## Irrigation channel: points (x, z) along a terrace.
 @export var channel: PackedVector2Array = PackedVector2Array()
 ## Loose rocks scattered over the sector (deterministic).

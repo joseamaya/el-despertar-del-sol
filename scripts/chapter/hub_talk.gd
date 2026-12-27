@@ -12,6 +12,8 @@ extends Resource
 @export var mission: StringName = &""
 ## Before the question "will you help?": the problem, in 2–3 lines.
 @export var offer: DialogueScript
+## Asked after the offer instead of the hub's own question. Null: that one.
+@export var question: DialogueChoice
 ## While the mission is still locked. Null: nothing to say yet.
 @export var waiting: DialogueScript
 ## While it is still locked but some of the missions that open it are done (F11 task 3c,

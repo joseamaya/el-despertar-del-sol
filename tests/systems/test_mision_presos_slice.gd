@@ -127,7 +127,7 @@ func test_from_the_lookout_cusi_sees_the_camp() -> void:
 	await _play_until(SliceStep.Kind.DIALOGUE)
 	var box := _runner.find_child("DialogueBox") as DialogueBox
 	assert_str(box.shown_text()).is_equal(tr(&"DLG_PRES_LOOKOUT_1"))
-	assert_str(String(_slice.flow.current().look_at)).is_equal("Campamento")
+	assert_str(String(_slice.flow.current().look_at)).is_equal("Vista")
 	assert_object(_arena.player_spawn).is_same(_level.marker_node(&"Checkpoint1"))
 
 

@@ -5,6 +5,9 @@ extends GPUParticles3D
 
 const BOX: Vector3 = Vector3(14.0, 2.5, 14.0)
 const LIFETIME: float = 5.0
+## Metres from the camera at which a blade is gone, and whole.
+const NEAR_GONE: float = 3.0
+const NEAR_WHOLE: float = 6.0
 const BLADE: Vector2 = Vector2(0.09, 0.014)
 
 
@@ -44,6 +47,10 @@ static func create(p: PaletteTuning, tuning: AmbienceTuning) -> WindMotes:
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	# Unshaded: at night it dims like the backdrop.
 	mat.albedo_color = Color(p.ichu_grass.lerp(p.fog_color, 0.25) * p.far_light, 1.0)
+	# Right before the camera a sliver grew into a white bar across the view.
+	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
+	mat.distance_fade_min_distance = NEAR_GONE
+	mat.distance_fade_max_distance = NEAR_WHOLE
 	quad.material = mat
 	node.draw_pass_1 = quad
 	return node

@@ -234,6 +234,7 @@ frozen = [NodePath("../Player/Combat"), NodePath("../Player/Defense")]
 script = ExtResource("19_npc")
 level = NodePath("../SectorLevel")
 face = NodePath("../Player")
+idle_clip = &"Idle"
 look = ExtResource("41_vica")
 
 [node name="Model" parent="Vicaquirao" unique_id=1544120735 instance=ExtResource("20_model")]
@@ -260,9 +261,10 @@ level = NodePath("../SectorLevel")
 slice = NodePath("../SliceDirector")
 model_scene = ExtResource("20_model")
 
-[node name="PassingLine" type="CanvasLayer" parent="." unique_id=1544120802 node_paths=PackedStringArray("crowd")]
+[node name="PassingLine" type="CanvasLayer" parent="." unique_id=1544120802 node_paths=PackedStringArray("crowd", "player")]
 script = ExtResource("48_passing")
 crowd = NodePath("../Crowd")
+player = NodePath("../Player")
 
 [node name="SessionSummary" type="Node" parent="." unique_id=1544120803 node_paths=PackedStringArray("slice", "arena", "rite", "codex_screen")]
 script = ExtResource("49_summary")

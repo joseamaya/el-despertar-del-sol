@@ -3,6 +3,9 @@ extends CanvasLayer
 ## The hint near the bottom of the screen when something can be done (F4 task 4):
 ## «E / A: …». Builds its own label; InteractionPoint decides when it shows.
 
+## Pixels under the lines in passing, whose bottom is its reference (PassingLine).
+const GAP: int = 14
+
 var _label: Label
 
 
@@ -12,8 +15,10 @@ func _ready() -> void:
 	_label.name = "Prompt"
 	_label.anchor_left = 0.0
 	_label.anchor_right = 1.0
-	_label.anchor_top = 0.72
-	_label.anchor_bottom = 0.72
+	_label.anchor_top = 1.0
+	_label.anchor_bottom = 1.0
+	_label.offset_top = GAP - PassingLine.BOTTOM_GAP
+	_label.offset_bottom = _label.offset_top
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.add_theme_font_size_override(&"font_size", 28)
 	_label.add_theme_color_override(&"font_color", Color(0.98, 0.94, 0.86))

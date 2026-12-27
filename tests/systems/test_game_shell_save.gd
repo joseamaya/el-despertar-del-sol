@@ -149,9 +149,9 @@ func test_the_end_screen_goes_on() -> void:
 	await get_tree().process_frame
 	await _wait_loaded(host)
 	assert_str(String(host.current_id())).is_equal("centro")
-	# F10 task 3: the hub says it again, with nothing else on screen.
+	# Said once (F15): repeated in the hub it covered the talk there.
 	var hub_hud := host.current_level().get_node(^"Hud") as Hud
-	assert_str(hub_hud.message_label.text).is_equal(notice)
+	assert_str(hub_hud.message_label.text).is_not_equal(notice)
 
 
 ## F10 task 8: the Apoyo and the choice of mission C reach the hub, and come back with the

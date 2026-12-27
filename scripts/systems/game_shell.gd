@@ -25,8 +25,6 @@ var saves: SaveGame
 var _save_on_load: bool = false
 ## Where Cusi comes back into the hub (a layout marker; empty: the hub's start).
 var _hub_entry: StringName = &""
-## Apoyo notices raised away from the hub, shown again on arriving there, as [key, params].
-var _hub_notices: Array[Array] = []
 ## Codex entries and offerings of the game, as of the last save (F8 tasks 5 and 8).
 var _codex: Array = []
 var _offerings: Array = []
@@ -168,9 +166,6 @@ func _on_level_loaded(id: StringName) -> void:
 		return
 	if id == chapter.hub_level:
 		_hub_entry = &""
-		for notice: Array in _hub_notices:
-			entry.announce(notice[0] as StringName, notice[1] as Dictionary)
-		_hub_notices.clear()
 	elif progress.active() != &"" and _hub_open():
 		entry.offer_hub_return()
 
@@ -248,12 +243,11 @@ func _on_hub_requested(_id: StringName) -> void:
 		return
 	progress.abandon()
 	_hub_entry = mission.hub_return
-	_hub_notices.clear()
 	go_on()
 
 
-## Says which ayllu moved up (F10 task 3). Raised in a mission, it is said again on
-## arriving at the hub, where nothing else is on screen.
+## Says which ayllu moved up (F10 task 3), once: in a mission, on its end
+## screen. Repeated on arriving at the hub, it covered the talk there (F15).
 func _on_support_raised(ayllu_id: StringName, level: SupportLedger.Level) -> void:
 	var tuning: SupportTuning = chapter.support
 	var key: StringName = (
@@ -264,8 +258,6 @@ func _on_support_raised(ayllu_id: StringName, level: SupportLedger.Level) -> voi
 	var entry: LevelEntry = host.current_entry()
 	if entry != null:
 		entry.announce(key, params)
-	if host.current_id() != chapter.hub_level:
-		_hub_notices.append([key, params])
 
 
 static func _strings(names: Array[StringName]) -> Array:
