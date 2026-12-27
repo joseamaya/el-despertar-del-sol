@@ -14,6 +14,9 @@ const BOTTOM_GAP: int = 240
 
 ## Optional: while someone talks to Cusi, or he answers, the lines in passing wait.
 @export var slice: SliceDirector
+## Optional, without `slice`: the same while something holds him still (the talks of the
+## hub, which has no steps).
+@export var player: PlayerController
 
 var _label: Label
 var _queue: Array[String] = []
@@ -69,7 +72,9 @@ func shown_text() -> String:
 
 
 func _in_talk() -> bool:
-	if slice == null or slice.flow == null or slice.flow.current() == null:
+	if slice == null:
+		return player != null and player.is_held()
+	if slice.flow == null or slice.flow.current() == null:
 		return false
 	var kind: SliceStep.Kind = slice.flow.current().kind
 	return kind in [SliceStep.Kind.DIALOGUE, SliceStep.Kind.CHOICE]

@@ -43,6 +43,8 @@ enum CaptionStyle { BAND, CINEMA, BLACK }
 @export var look_at: StringName = &""
 ## Camera pitch while looking (negative looks down).
 @export_range(-1.2, 0.6, 0.01, "suffix:rad") var look_pitch: float = -0.06
+## How much closer what they look at is brought (1: not at all).
+@export_range(1.0, 3.0, 0.1) var look_zoom: float = 1.0
 ## Shown large on screen while the step lasts (translation key): the opening shots
 ## (F5, build 0.1.1). Empty: none.
 @export var caption: StringName = &""

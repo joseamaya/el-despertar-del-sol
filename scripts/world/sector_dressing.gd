@@ -51,7 +51,9 @@ static func _traces(root: Node3D, layout: SectorLayout, p: PaletteTuning) -> voi
 		parts.append([mesh, xf])
 		if kind == KitProps.Kind.HEARTH and layout.hearth_smoke_height > 0.0:
 			var h: float = layout.hearth_smoke_height
-			var smoke := BackdropBuilder.smoke_column(h, p.smoke, 3.0 + k, 0.15, 0.4)
+			var smoke := BackdropBuilder.smoke_column(
+				h, p.smoke, 3.0 + k, 0.15, layout.hearth_smoke_opacity
+			)
 			smoke.name = "HearthSmoke%d" % k
 			smoke.position = at + Vector3.UP * h * 0.5
 			root.add_child(smoke)
@@ -87,17 +89,9 @@ static func _crag(root: Node3D, layout: SectorLayout, p: PaletteTuning, c: Vecto
 	SectorBuilder.add_mesh(root, "Crag%d" % i, mesh, p, at)
 	var body := SectorBuilder.static_body(root, "CragBody%d" % i)
 	var col := CollisionShape3D.new()
-	if layout.wild:
-		# Leaning strata, wider at the foot than any cylinder: Cusi walked into them.
-		body.position = at
-		col.shape = mesh.create_convex_shape()
-		body.add_child(col)
-		return
-	body.position = at + Vector3.UP * c.z * 0.5
-	var cyl := CylinderShape3D.new()
-	cyl.radius = c.z / 2.7 * 1.1
-	cyl.height = c.z
-	col.shape = cyl
+	# Wider at the foot than any cylinder: people walked into them.
+	body.position = at
+	col.shape = mesh.create_convex_shape()
 	body.add_child(col)
 
 

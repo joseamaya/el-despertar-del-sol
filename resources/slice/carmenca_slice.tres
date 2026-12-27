@@ -300,6 +300,7 @@ kind = 3
 radius = 4.0
 dialogue = ExtResource("9_ending")
 look_at = &"CuscoView"
+look_pitch = -0.3
 sound = ExtResource("10_pututu")
 
 [sub_resource type="Resource" id="Step_15"]
@@ -309,6 +310,7 @@ kind = 2
 radius = 4.0
 seconds = 3.0
 look_at = &"CuscoView"
+look_pitch = -0.3
 
 [resource]
 script = ExtResource("1_seq")

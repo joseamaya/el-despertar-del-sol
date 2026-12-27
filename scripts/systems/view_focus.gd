@@ -5,6 +5,9 @@ extends Node
 ## stands still and the mouse does not move the camera; both come back when a step
 ## without it starts or the slice ends.
 
+## Seconds the view takes to open again after a zoom.
+const RETURN_TIME: float = 0.6
+
 @export var slice: SliceDirector
 @export var level: SectorLevel
 @export var camera_rig: CameraController
@@ -29,8 +32,8 @@ func is_focused() -> bool:
 
 
 ## Turns towards `point` over turn_time, with the camera at `pitch` (negative looks
-## down), and holds the player.
-func focus(point: Vector3, pitch: float = -0.06) -> void:
+## down), brought `zoom` times closer, and holds the player.
+func focus(point: Vector3, pitch: float = -0.06, zoom: float = 1.0) -> void:
 	# Again on every step: a conversation lets the player go when it ends.
 	PlayerHold.set_held(player, frozen, true)
 	camera_rig.set_process_unhandled_input(false)
@@ -44,6 +47,7 @@ func focus(point: Vector3, pitch: float = -0.06) -> void:
 	var rig_yaw: float = camera_rig.yaw + wrapf(yaw - camera_rig.yaw, -PI, PI)
 	_tween.tween_property(camera_rig, ^"yaw", rig_yaw, turn_time)
 	_tween.tween_property(camera_rig, ^"pitch", pitch, turn_time)
+	_tween.tween_property(camera_rig, ^"zoom", zoom, turn_time)
 	# The player's front is -Z, like the camera's.
 	var body_yaw: float = player.rotation.y + wrapf(yaw - player.rotation.y, -PI, PI)
 	_tween.tween_property(player, ^"rotation:y", body_yaw, turn_time)
@@ -55,12 +59,14 @@ func release() -> void:
 	_focused = false
 	if _tween != null:
 		_tween.kill()
+	_tween = create_tween().set_trans(Tween.TRANS_SINE)
+	_tween.tween_property(camera_rig, ^"zoom", 1.0, RETURN_TIME)
 	PlayerHold.set_held(player, frozen, false)
 	camera_rig.set_process_unhandled_input(true)
 
 
 func _on_step_started(step: SliceStep) -> void:
 	if step.look_at != &"":
-		focus(level.marker_position(step.look_at), step.look_pitch)
+		focus(level.marker_position(step.look_at), step.look_pitch, step.look_zoom)
 	else:
 		release()

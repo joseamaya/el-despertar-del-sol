@@ -27,7 +27,7 @@ script = ExtResource("2_step")
 act = 1
 kind = 0
 marker = &"Mirador"
-radius = 6.0
+radius = 4.0
 objective = &"OBJ_PRES_LOOKOUT"
 checkpoint = &"Checkpoint1"
 
@@ -36,8 +36,9 @@ script = ExtResource("2_step")
 act = 1
 kind = 3
 dialogue = ExtResource("3_lookout")
-look_at = &"Campamento"
-look_pitch = -0.12
+look_at = &"Vista"
+look_pitch = -0.2
+look_zoom = 2.2
 
 [sub_resource type="Resource" id="Step_Camp"]
 script = ExtResource("2_step")

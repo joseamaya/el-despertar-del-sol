@@ -22,6 +22,8 @@ const ACTION_RELEASE_MOUSE: StringName = &"ui_cancel"
 ## SettingsBinder).
 var look_scale: float = 1.0
 ## Current orbit, radians. Public so tests and cutscenes can set it.
+## How much closer the view is brought (ViewFocus; 1: not at all).
+var zoom: float = 1.0
 var yaw: float = 0.0
 var pitch: float = 0.0
 
@@ -143,7 +145,7 @@ func _apply_framing() -> void:
 	)
 	camera.v_offset = _rng.randf_range(-1.0, 1.0) * tuning.shake_max_offset * shake
 	camera.rotation.z = deg_to_rad(_rng.randf_range(-1.0, 1.0) * tuning.shake_max_roll_deg * shake)
-	camera.fov = tuning.fov
+	camera.fov = tuning.fov / zoom
 
 
 func _pivot_position() -> Vector3:

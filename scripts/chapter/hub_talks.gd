@@ -10,6 +10,9 @@ extends Node
 
 signal mission_chosen(mission_id: StringName)
 signal objective_changed(text: String)
+## The words of the first visit are about to be heard, and are over (HubArrival).
+signal arrival_started
+signal arrival_finished
 
 const ACTION_INTERACT: StringName = &"interact"
 ## Chapter flag set once the arrival has been heard (kept by the saved game).
@@ -60,10 +63,13 @@ func start() -> void:
 			back.append(id)
 	if not first and back.is_empty():
 		return
+	if first:
+		arrival_started.emit()
 	await get_tree().create_timer(arrival_delay, false).timeout
 	if first:
 		progress.set_flag(ARRIVAL_FLAG)
 		await _play(arrival)
+		arrival_finished.emit()
 	for id: StringName in back:
 		progress.set_flag(_after_flag(id))
 		await _play(after_missions[id])
@@ -102,7 +108,7 @@ func talk_to(marker: StringName) -> StringName:
 		ChapterProgress.MissionState.AVAILABLE:
 			await _play(talk.offer)
 			if talk.mission != &"":
-				choice.ask(question)
+				choice.ask(talk.question if talk.question != null else question)
 				var picked: int = await choice.chosen
 				if picked == ACCEPT:
 					accepted = talk.mission
@@ -160,7 +166,7 @@ func nearest_talk() -> HubTalk:
 	var best_distance: float = radius
 	for marker: StringName in _markers():
 		var talk: HubTalk = talk_at(marker)
-		if talk == null:
+		if talk == null or _is_away(marker):
 			continue
 		var to: Vector3 = level.marker_position(marker) - player.global_position
 		var distance: float = Vector2(to.x, to.z).length()
@@ -285,6 +291,13 @@ func _play(script: DialogueScript) -> void:
 		return
 	dialogue.play(script)
 	await dialogue.dialogue_finished
+
+
+## Whoever stands at `marker` is still on the way there (HubArrival).
+func _is_away(marker: StringName) -> bool:
+	return people.any(
+		func(npc: SectorNpc) -> bool: return npc.marker == marker and npc.is_walking()
+	)
 
 
 func _turn_to_player(marker: StringName) -> void:
