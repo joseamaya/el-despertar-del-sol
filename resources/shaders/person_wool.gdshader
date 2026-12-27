@@ -4,6 +4,8 @@ render_mode cull_disabled;
 // vertex colour says which of the look's dyes paints each part (red) and what it is made of
 // (green: wool, metal, or smooth hide and feathers). UV is the flat cloth, in metres.
 
+#include "res://resources/shaders/near_camera.gdshaderinc"
+
 uniform vec4 dyes[24] : source_color;
 // tools/textures/build_people.py: RG slope, B tone, A height.
 uniform sampler2D weave : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -18,6 +20,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (!IN_SHADOW_PASS && too_near(length(VERTEX), FRAGCOORD.xy)) {
+		discard;
+	}
 	vec3 base = dyes[clamp(dye, 0, 23)].rgb;
 	if (made_of == 1) {
 		ALBEDO = base;

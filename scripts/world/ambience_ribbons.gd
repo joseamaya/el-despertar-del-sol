@@ -100,6 +100,15 @@ static func _on_ground(layout: SectorLayout, xz: Vector2) -> Vector3:
 	return Vector3(xz.x, layout.height_at(xz.x, xz.y) + PATH_LIFT, xz.y)
 
 
+## Across the line at its point `i`, halfway between the stretches that meet there, so that
+## their ribbons share an edge (each with its own left a notch on the outside of the bend).
+static func _across(line: PackedVector2Array, i: int) -> Vector2:
+	var before: Vector2 = line[maxi(i - 1, 0)].direction_to(line[maxi(i, 1)])
+	var last: int = line.size() - 1
+	var after: Vector2 = line[mini(i, last - 1)].direction_to(line[mini(i + 1, last)])
+	return (before + after).normalized().orthogonal()
+
+
 ## The streams as ribbons `half` m to each side: UV.x across, UV.y metres along.
 static func water(layout: SectorLayout, half: float) -> ArrayMesh:
 	var st := SurfaceTool.new()
@@ -109,11 +118,13 @@ static func water(layout: SectorLayout, half: float) -> ArrayMesh:
 		for i: int in line.size() - 1:
 			var length: float = line[i].distance_to(line[i + 1])
 			var pieces: int = maxi(1, ceili(length / 2.0))
-			var across: Vector2 = (line[i + 1] - line[i]).normalized().orthogonal()
+			var ends: Array[Vector2] = [_across(line, i), _across(line, i + 1)]
 			for k: int in pieces:
 				var strip: Array[Vector3] = []
 				for e: int in 2:
-					var at: Vector2 = line[i].lerp(line[i + 1], float(k + e) / pieces)
+					var share: float = float(k + e) / pieces
+					var at: Vector2 = line[i].lerp(line[i + 1], share)
+					var across: Vector2 = ends[0].lerp(ends[1], share)
 					var y: float = layout.profile_at(at.y) - layout.stream_depth + 0.14
 					var side: Vector2 = across * half
 					if layout.wild:

@@ -9,6 +9,8 @@
 [ext_resource type="Resource" path="res://resources/chapters/capitulo_1.tres" id="7_chapter"]
 [ext_resource type="Script" path="res://scripts/ui/intro_screen.gd" id="8_intro"]
 [ext_resource type="Resource" path="res://resources/ui/intro_capitulo_1.tres" id="9_intro_data"]
+[ext_resource type="Script" path="res://scripts/audio/menu_audio.gd" id="10_menu_audio"]
+[ext_resource type="Resource" path="res://resources/audio/slice_audio.tres" id="11_audio"]
 
 [node name="Game" type="Node" node_paths=PackedStringArray("host", "title", "intro")]
 script = ExtResource("1_shell")
@@ -32,3 +34,9 @@ script = ExtResource("5_loading")
 [node name="IntroScreen" type="CanvasLayer" parent="."]
 script = ExtResource("8_intro")
 intro = ExtResource("9_intro_data")
+
+[node name="MenuAudio" type="Node" parent="." node_paths=PackedStringArray("title", "intro")]
+script = ExtResource("10_menu_audio")
+tuning = ExtResource("11_audio")
+title = NodePath("../TitleMenu")
+intro = NodePath("../IntroScreen")

@@ -69,3 +69,12 @@ func test_the_outcrops_stay_on_the_hills() -> void:
 
 func test_the_same_layout_grows_the_same() -> void:
 	assert_array(SectorWild.grove_placements(GORGE)).is_equal(SectorWild.grove_placements(GORGE))
+
+
+func test_the_water_has_no_notch_at_the_bends() -> void:
+	var mesh: ArrayMesh = AmbienceRibbons.water(GORGE, 1.0)
+	var points: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	# Two triangles a piece, corners 0 1 3 0 3 2: each piece starts where the last one ended.
+	for i: int in range(6, points.size(), 6):
+		assert_vector(points[i]).is_equal_approx(points[i - 1], Vector3.ONE * 0.001)
+		assert_vector(points[i + 1]).is_equal_approx(points[i - 2], Vector3.ONE * 0.001)

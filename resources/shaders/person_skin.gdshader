@@ -3,12 +3,17 @@ shader_type spatial;
 // colour as it is), so one body serves any tone. Red vertex colour: skin; none: the eyes. Green and blue place
 // the face paint: a band across the eyes and lines on the cheeks.
 
+#include "res://resources/shaders/near_camera.gdshaderinc"
+
 uniform sampler2D detail : source_color, filter_linear_mipmap_anisotropic;
 uniform vec3 tone : source_color = vec3(0.55, 0.36, 0.24);
 uniform vec4 paint : source_color = vec4(0.0);
 uniform vec4 cheeks : source_color = vec4(0.0);
 
 void fragment() {
+	if (!IN_SHADOW_PASS && too_near(length(VERTEX), FRAGCOORD.xy)) {
+		discard;
+	}
 	vec3 tex = texture(detail, UV).rgb;
 	if (COLOR.r > 0.5) {
 		// The warm light of the levels adds its own red: the tone alone would turn orange.

@@ -311,7 +311,8 @@ func _show_end(copied: bool = false) -> void:
 		return
 	if _chapter_end:
 		message_label.text = tr(&"MISSION_DONE")
-		hint_label.text = "%s\n\n%s" % [tr(&"MISSION_GO_ON"), tr(&"CREDITS_CONCH")]
+		# The conch's licence asks for its credit: it is in the chapter's own (CreditsRoll).
+		hint_label.text = tr(&"MISSION_GO_ON")
 		message_panel.visible = true
 		return
 	message_label.text = tr(&"SLICE_THE_END")
