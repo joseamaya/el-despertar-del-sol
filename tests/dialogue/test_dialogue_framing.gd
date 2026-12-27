@@ -82,6 +82,11 @@ func test_the_cast_of_each_level_is_there() -> void:
 	}
 	for level: String in casts:
 		_load("res://scenes/levels/%s.tscn" % level)
+		# A crowd hides who is far from the camera, and the prologue's court waits far from the
+		# start: nobody is hidden here, whatever the speed of the machine.
+		for node: Node in _framing.cast:
+			if node is SectorCrowd:
+				node.set_physics_process(false)
 		await _runner.simulate_frames(5)
 		for speaker: StringName in casts[level] as Array:
 			(

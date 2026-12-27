@@ -145,11 +145,13 @@ func test_the_spring_can_be_walked_to_from_the_arrival() -> void:
 	var level := runner.find_child("SectorLevel") as SectorLevel
 	# The navmesh is baked in _ready; the map takes a few physics frames to sync.
 	var map: RID = level.get_world_3d().navigation_map
-	for i: int in 120:
-		await get_tree().physics_frame
-		if i >= 10 and NavigationServer3D.map_get_iteration_id(map) > 0:
-			break
 	var from: Vector3 = level.to_global_point(_layout.start)
+	for i: int in 240:
+		await get_tree().physics_frame
+		# Its first iteration can still be empty: wait until there is ground under Cusi.
+		if NavigationServer3D.map_get_iteration_id(map) > 0:
+			if NavigationServer3D.map_get_closest_point(map, from).distance_to(from) < REACHED:
+				break
 	for key: StringName in [&"Rezo", &"Mirador"]:
 		var goal: Vector3 = level.to_global_point(_layout.points[key])
 		var path: PackedVector3Array = NavigationServer3D.map_get_path(map, from, goal, true)
