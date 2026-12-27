@@ -1,7 +1,7 @@
 # F15 · Muestra: laderas y suelo naturales en Provisiones
 
 **Fecha:** 2026-12-27 (tarea 17). El desarrollador aprobó hacer una muestra en un solo nivel, después de repasar
-el video del capítulo. **Estado:** pendiente de su revisión. Extenderla a otros niveles, por decidir.
+el video del capítulo. **Estado:** aprobada por el desarrollador el 2026-12-27. Extenderla a otros niveles, por decidir.
 
 ![Izquierda, antes; derecha, ahora](../img/f15/laderas-provisiones.jpg)
 
