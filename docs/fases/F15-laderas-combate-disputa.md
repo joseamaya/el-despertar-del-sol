@@ -1,7 +1,7 @@
 # F15 · Laderas y suelo naturales en Combate y Disputa
 
 **Fecha:** 2026-12-27 (tarea 18). Extiende a dos niveles la muestra aprobada en Provisiones
-(`F15-laderas-provisiones.md`). **Estado:** pendiente de la revisión del desarrollador, cada nivel por separado.
+(`F15-laderas-provisiones.md`). **Estado:** los dos niveles, aprobados por el desarrollador el 2026-12-27.
 
 ## Combate
 ![Izquierda, antes; derecha, ahora](../img/f15/laderas-combate-natural.jpg)
