@@ -103,3 +103,32 @@ func test_the_path_keeps_clear_of_the_prisoners() -> void:
 				. override_failure_message("the path runs into %s" % marker)
 				. is_greater(2.5)
 			)
+
+
+## Cusi and a Chanca fought inside a crag, out of sight (the film of the chapter): from any
+## side, whoever walks into one is stopped at its surface.
+func test_nobody_walks_into_a_crag() -> void:
+	var level := scene_runner(SCENE).find_child("SectorLevel") as SectorLevel
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var space: PhysicsDirectSpaceState3D = level.get_world_3d().direct_space_state
+	for node: Node in level.find_children("Crag*", "MeshInstance3D", true, false):
+		var crag := node as MeshInstance3D
+		var number: String = crag.name.trim_prefix("Crag")
+		var body := level.find_child("CragBody" + number, true, false) as StaticBody3D
+		var faces: PackedVector3Array = crag.mesh.get_faces()
+		var to_body: Transform3D = body.global_transform.affine_inverse() * crag.global_transform
+		var hull := (body.get_child(0) as CollisionShape3D).shape as ConvexPolygonShape3D
+		assert_object(hull).is_not_null()
+		var solid: AABB = AABB(hull.points[0], Vector3.ZERO)
+		for point: Vector3 in hull.points:
+			solid = solid.expand(point)
+		for point: Vector3 in faces:
+			assert_bool(solid.grow(0.05).has_point(to_body * point)).is_true()
+	assert_int(_layout.crags.size()).is_greater(0)
+	# The crags by the stream, where it happened.
+	var down := PhysicsRayQueryParameters3D.create(
+		level.to_global_point(Vector2(-18.68, 43)) + Vector3.UP * 12.0,
+		level.to_global_point(Vector2(-18.68, 43)) + Vector3.DOWN * 2.0
+	)
+	assert_str((space.intersect_ray(down)["collider"] as Node).name).starts_with("CragBody")

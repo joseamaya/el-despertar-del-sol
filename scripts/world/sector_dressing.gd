@@ -86,8 +86,14 @@ static func _crag(root: Node3D, layout: SectorLayout, p: PaletteTuning, c: Vecto
 		mesh = KitBuildings.crag(c.z, 70 + i, p)
 	SectorBuilder.add_mesh(root, "Crag%d" % i, mesh, p, at)
 	var body := SectorBuilder.static_body(root, "CragBody%d" % i)
-	body.position = at + Vector3.UP * c.z * 0.5
 	var col := CollisionShape3D.new()
+	if layout.wild:
+		# Leaning strata, wider at the foot than any cylinder: Cusi walked into them.
+		body.position = at
+		col.shape = mesh.create_convex_shape()
+		body.add_child(col)
+		return
+	body.position = at + Vector3.UP * c.z * 0.5
 	var cyl := CylinderShape3D.new()
 	cyl.radius = c.z / 2.7 * 1.1
 	cyl.height = c.z

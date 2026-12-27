@@ -142,6 +142,8 @@ func test_the_end_screen_goes_on() -> void:
 	var notice: String = tr(&"NOTICE_SUPPORT_SYMPATHIZER").format({"ayllu": tr(&"AYLLU_CARMENCA")})
 	assert_str(hud.hint_label.text).contains(notice)
 	assert_str(hud.hint_label.text).contains(tr(&"MISSION_GO_ON"))
+	# The conch is credited at the end of the chapter, not on every mission.
+	assert_str(hud.hint_label.text).not_contains(tr(&"CREDITS_CONCH"))
 	slice.continue_requested.emit()
 	await get_tree().process_frame
 	await get_tree().process_frame

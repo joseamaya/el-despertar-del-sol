@@ -63,7 +63,9 @@ func test_the_night_ends_the_chapter_and_the_credits_lead_to_the_title() -> void
 	# The credits, not the panel.
 	assert_bool(credits.is_rolling()).is_true()
 	assert_bool(hud.message_panel.visible).is_false()
-	assert_array(Array(credits.shown_lines())).contains([tr(&"CREDITS_CONCH")])
+	assert_array(Array(credits.shown_lines())).contains(
+		[tr(&"CREDITS_CONCH"), tr(&"CREDITS_BODIES")]
+	)
 	credits.end()
 	await get_tree().process_frame
 	assert_object(host.current_level()).is_null()
