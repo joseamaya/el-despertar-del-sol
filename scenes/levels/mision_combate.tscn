@@ -46,3 +46,6 @@ script = ExtResource("91_crowd")
 people = ExtResource("92_curacas")
 level = NodePath("../SectorLevel")
 model_scene = ExtResource("93_model")
+
+[node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+cast = [NodePath("../Vicaquirao"), NodePath("../Curacas")]

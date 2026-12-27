@@ -53,6 +53,7 @@ static func create(p: PaletteTuning, tuning: AmbienceTuning) -> WindMotes:
 	mat.distance_fade_max_distance = NEAR_WHOLE
 	quad.material = mat
 	node.draw_pass_1 = quad
+	node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	return node
 
 

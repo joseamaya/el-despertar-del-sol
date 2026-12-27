@@ -52,6 +52,10 @@ arena = NodePath("../ArenaController")
 slice = NodePath("../SliceDirector")
 interaction = NodePath("../InteractionPoint")
 markers = Array[StringName]([&"Preso_1", &"Preso_2", &"Preso_3"])
+speakers = Array[StringName]([&"NAME_PRISONER", &"NAME_PRISONER_ELDER"])
 
 [node name="SupportAllies" parent="."]
 tuning = ExtResource("90_allies")
+
+[node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+cast = [NodePath("../EscortParty")]

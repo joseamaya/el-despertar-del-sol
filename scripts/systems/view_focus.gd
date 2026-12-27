@@ -17,6 +17,7 @@ const RETURN_TIME: float = 0.6
 @export_range(0.1, 6.0, 0.1, "suffix:s") var turn_time: float = 2.0
 
 var _focused: bool = false
+var _point: Vector3 = Vector3.ZERO
 var _tween: Tween
 
 
@@ -31,6 +32,11 @@ func is_focused() -> bool:
 	return _focused
 
 
+## The place being looked at while focused.
+func focus_point() -> Vector3:
+	return _point
+
+
 ## Turns towards `point` over turn_time, with the camera at `pitch` (negative looks
 ## down), brought `zoom` times closer, and holds the player.
 func focus(point: Vector3, pitch: float = -0.06, zoom: float = 1.0) -> void:
@@ -38,6 +44,7 @@ func focus(point: Vector3, pitch: float = -0.06, zoom: float = 1.0) -> void:
 	PlayerHold.set_held(player, frozen, true)
 	camera_rig.set_process_unhandled_input(false)
 	_focused = true
+	_point = point
 	var to: Vector3 = point - player.global_position
 	var yaw: float = atan2(-to.x, -to.z)
 	if _tween != null:

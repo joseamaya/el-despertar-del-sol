@@ -48,6 +48,7 @@ script = ExtResource("5_npc")
 level = NodePath("../SectorLevel")
 marker = &"Mujer"
 face = NodePath("../Player")
+speaker = &"NAME_COMUNERA"
 look = ExtResource("7_woman")
 
 [node name="Model" parent="Mujer" instance=ExtResource("6_model")]
@@ -57,6 +58,7 @@ script = ExtResource("5_npc")
 level = NodePath("../SectorLevel")
 marker = &"Anciano"
 face = NodePath("../Player")
+speaker = &"NAME_ANCIANO"
 idle_clip = &"Idle"
 look = ExtResource("8_elder")
 
@@ -70,3 +72,6 @@ markers = Array[StringName]([&"Fardo_maiz", &"Fardo_chuno", &"Fardo_charqui"])
 
 [node name="SupportAllies" parent="."]
 tuning = ExtResource("90_allies")
+
+[node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+cast = [NodePath("../Mujer"), NodePath("../Anciano")]

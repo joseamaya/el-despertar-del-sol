@@ -37,8 +37,24 @@ func test_loads_and_hosts_a_level() -> void:
 	assert_object(level).is_not_null()
 	assert_object(level.get_parent()).is_same(_host)
 	assert_bool((level.get_node(^"LevelEntry") as LevelEntry).is_hosted()).is_true()
+	# The first frames of the level are drawn under the cover (F15).
+	assert_bool(_loading.is_showing()).is_true()
+	await _covered()
 	assert_bool(_loading.is_showing()).is_false()
 	assert_float(_host.last_load_seconds).is_greater_equal(0.0)
+
+
+func test_leaving_while_covered_lifts_the_cover() -> void:
+	_host.load_level(&"fixture")
+	await _wait_loaded()
+	_host.unload()
+	await _covered()
+	assert_bool(_loading.is_showing()).is_false()
+
+
+func _covered() -> void:
+	for i: int in LevelHost.COVERED_FRAMES + 2:
+		await get_tree().process_frame
 
 
 func test_refuses_unknown_ids_and_double_loads() -> void:

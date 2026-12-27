@@ -111,6 +111,14 @@ func body(index: int) -> Node3D:
 	return _bodies[index] if index < _bodies.size() else null
 
 
+## Whoever answers to `speaker` (a dialogue's name), or null.
+func body_of(speaker: StringName) -> Node3D:
+	for i: int in _bodies.size():
+		if _bodies[i] != null and people.people[i].speaker == speaker:
+			return _bodies[i]
+	return null
+
+
 func count() -> int:
 	return _bodies.size()
 
@@ -135,6 +143,7 @@ func _spawn_all() -> void:
 		var start: Vector2 = person.route[0] if walks else person.at
 		model.global_position = _ground(level.to_global_point(start))
 		model.global_rotation.y = level.sector.global_rotation.y + deg_to_rad(person.yaw_deg)
+		model.reset_physics_interpolation()
 		_add_body(model)
 		_bodies.append(model)
 		_anims.append(model.find_child("AnimationPlayer", true, false) as AnimationPlayer)

@@ -91,6 +91,7 @@ script = ExtResource("5_npc")
 level = NodePath("../SectorLevel")
 marker = &"ApoMayta"
 face = NodePath("../Player")
+speaker = &"NAME_APO_MAYTA"
 look = ExtResource("7_apo")
 
 [node name="Model" parent="ApoMayta" instance=ExtResource("6_model")]
@@ -100,6 +101,7 @@ script = ExtResource("5_npc")
 level = NodePath("../SectorLevel")
 marker = &"Curaca_valle"
 face = NodePath("../Player")
+speaker = &"NAME_CURACA_VALLEY"
 look = ExtResource("8_llamas")
 
 [node name="Model" parent="CuracaValle" instance=ExtResource("6_model")]
@@ -109,6 +111,7 @@ script = ExtResource("5_npc")
 level = NodePath("../SectorLevel")
 marker = &"Curaca_quilescachis"
 face = NodePath("../Player")
+speaker = &"NAME_CURACA_QUILESCACHIS"
 look = ExtResource("9_prisioneros")
 
 [node name="Model" parent="CuracaQuilescachis" instance=ExtResource("6_model")]
@@ -118,6 +121,7 @@ script = ExtResource("5_npc")
 level = NodePath("../SectorLevel")
 marker = &"Curaca_camino"
 face = NodePath("../Player")
+speaker = &"NAME_CURACA_ROAD"
 look = ExtResource("10_disputa")
 
 [node name="Model" parent="CuracaCamino" instance=ExtResource("6_model")]
@@ -143,3 +147,6 @@ model_scene = ExtResource("6_model")
 
 [node name="SupportAllies" parent="."]
 tuning = ExtResource("90_allies")
+
+[node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+cast = [NodePath("../Vicaquirao"), NodePath("../ApoMayta"), NodePath("../CuracaValle"), NodePath("../CuracaQuilescachis"), NodePath("../CuracaCamino")]

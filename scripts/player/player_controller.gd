@@ -154,6 +154,7 @@ func respawn(at: Vector3, yaw: float) -> void:
 	velocity = Vector3.ZERO
 	global_position = at
 	rotation.y = yaw
+	reset_physics_interpolation()
 
 
 ## Horizontal speed in m/s, ignoring falling.

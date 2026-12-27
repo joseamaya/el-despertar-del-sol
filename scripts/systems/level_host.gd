@@ -21,6 +21,10 @@ signal mission_chosen(mission_id: StringName)
 ## A mission: the player chose to leave it for the hub (F10 task 3).
 signal hub_requested(id: StringName)
 
+## Frames of the new level drawn under the loading screen: the first ones prepare its
+## materials and set its people down, and froze the picture for a tenth of a second.
+const COVERED_FRAMES: int = 8
+
 @export var catalog: LevelCatalog
 @export var loading: LoadingScreen
 
@@ -145,9 +149,18 @@ func _swap_in(scene: PackedScene) -> void:
 			# After the level has placed the player at its own start (deferred too).
 			entry.enter.call_deferred(_current_entry)
 	last_load_seconds = (Time.get_ticks_usec() - _started_usec) / 1_000_000.0
-	if loading != null:
-		loading.hide_loading()
 	level_loaded.emit(_current_id)
+	if loading != null:
+		_uncover(_current)
+
+
+## Lifts the loading screen once `level` has been drawn a few times, unless another one is
+## on its way.
+func _uncover(level: Node) -> void:
+	for i: int in COVERED_FRAMES:
+		await get_tree().process_frame
+	if not is_loading() and (_current == level or _current == null):
+		loading.hide_loading()
 
 
 func _on_hub_requested() -> void:
