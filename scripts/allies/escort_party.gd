@@ -19,6 +19,8 @@ signal member_fell
 @export var interaction: InteractionPoint
 ## The markers (layout points) where they sit tied, one each.
 @export var markers: Array[StringName] = []
+## The names they speak with in the dialogues: the freed one nearest to Cusi says it.
+@export var speakers: Array[StringName] = []
 
 var _members: Array[Prisoner] = []
 ## Chanca drawn to a prisoner -> that prisoner.
@@ -54,17 +56,35 @@ func member_at(marker: StringName) -> Prisoner:
 	return _members[i] if i >= 0 and i < _members.size() else null
 
 
+## Who says the lines of `speaker`, or null.
+func body_of(speaker: StringName) -> Node3D:
+	if not speakers.has(speaker):
+		return null
+	var best: Prisoner = null
+	var best_distance: float = INF
+	for p: Prisoner in free_members():
+		var distance: float = p.global_position.distance_to(arena.player.global_position)
+		if distance < best_distance:
+			best = p
+			best_distance = distance
+	return best
+
+
 func _physics_process(_delta: float) -> void:
 	var followers: Array[Prisoner] = free_members()
 	if followers.is_empty():
 		return
 	var fighting: bool = arena.is_in_combat()
+	var talking: bool = arena.player.is_held()
 	var player: Node3D = arena.player
 	var forward: Vector3 = _away_from(followers)
 	for i: int in followers.size():
 		var p: Prisoner = followers[i]
 		if fighting:
 			p.crouch()
+		elif talking:
+			# Whoever kept walking to their place crossed in front of the one speaking.
+			p.stand()
 		else:
 			p.go_to(
 				EscortRules.follow_slot(

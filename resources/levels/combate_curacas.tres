@@ -11,6 +11,7 @@ script = ExtResource("2_person")
 at = Vector2(-7, -62)
 clip = &"Idle"
 look = ExtResource("look_0")
+speaker = &"NAME_CURACA_VALLEY"
 ayllus = Array[StringName]([&"ayllu_valle"])
 min_level = 1
 
@@ -19,6 +20,7 @@ script = ExtResource("2_person")
 at = Vector2(0, -64)
 clip = &"Idle"
 look = ExtResource("look_1")
+speaker = &"NAME_CURACA_QUILESCACHIS"
 ayllus = Array[StringName]([&"quilescachis"])
 min_level = 1
 
@@ -27,6 +29,7 @@ script = ExtResource("2_person")
 at = Vector2(7, -62)
 clip = &"Idle"
 look = ExtResource("look_2")
+speaker = &"NAME_CURACA_ROAD"
 ayllus = Array[StringName]([&"pueblo_camino"])
 min_level = 1
 

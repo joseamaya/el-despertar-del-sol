@@ -110,6 +110,7 @@ func _flash(at: Vector3, color: Color, size: float, time: float, on_top: bool = 
 	flash.top_level = true
 	add_child(flash)
 	flash.global_position = at
+	flash.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	flash.scale = Vector3.ONE * (size * 0.35 if on_top else 0.1)
 	var tween: Tween = flash.create_tween().set_parallel(true).set_ignore_time_scale(true)
 	tween.tween_property(flash, "scale", Vector3.ONE * size, time)
@@ -133,6 +134,7 @@ func _sparks(at: Vector3) -> void:
 		spark.top_level = true
 		add_child(spark)
 		spark.global_position = at
+		spark.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		spark.look_at(at + dir, Vector3.UP if absf(dir.y) < 0.95 else Vector3.RIGHT)
 		var tween: Tween = spark.create_tween().set_parallel(true).set_ignore_time_scale(true)
 		tween.tween_property(spark, "global_position", at + dir * feel.block_spark_reach, time)

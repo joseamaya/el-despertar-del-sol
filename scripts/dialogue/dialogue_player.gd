@@ -52,6 +52,11 @@ func is_playing() -> bool:
 	return _script != null
 
 
+## The line on screen, or null.
+func current_line() -> DialogueLine:
+	return _script.lines[_index] if is_playing() and _index >= 0 else null
+
+
 func _finish() -> void:
 	_script = null
 	_index = -1

@@ -38,7 +38,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var target: Variant = target_position()
 	var wanted: float = 0.0
-	if target != null:
+	# While a conversation is filmed (DialogueFraming), the player's view is not the one shown.
+	if target != null and camera.current:
 		var flat := Vector2(
 			(target as Vector3).x - player.global_position.x,
 			(target as Vector3).z - player.global_position.z
@@ -74,7 +75,7 @@ func target_position() -> Variant:
 func _draw_marker() -> void:
 	_label.visible = false
 	var target: Variant = target_position()
-	if target == null or _alpha <= 0.01:
+	if target == null or _alpha <= 0.01 or not camera.current:
 		return
 	_draw_edge(target as Vector3, Color(tuning.color, _alpha))
 

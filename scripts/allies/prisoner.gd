@@ -95,6 +95,7 @@ func revive(at: Vector3) -> void:
 	_desired = Vector3.ZERO
 	velocity = Vector3.ZERO
 	global_position = at
+	reset_physics_interpolation()
 	visible = true
 	_play(tuning.tied_clip if tied else tuning.idle_clip)
 

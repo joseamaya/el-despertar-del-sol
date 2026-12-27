@@ -177,3 +177,9 @@ func test_the_ribbon_measures_its_way_to_the_end() -> void:
 		most = maxf(most, uv.y)
 	assert_float(least).is_equal_approx(0.0, 0.001)
 	assert_float(most).is_greater(20.0)
+
+
+## The puffs stand on the ground: centred on it, it cut them in a straight line (F15).
+func test_the_dust_stands_on_the_ground() -> void:
+	var quad: QuadMesh = FootDust._puff(PaletteTuning.new())
+	assert_float(quad.center_offset.y - quad.size.y * 0.5).is_greater(-0.1)

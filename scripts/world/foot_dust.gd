@@ -4,9 +4,16 @@ extends GPUParticles3D
 ## body it follows and only reads its velocity.
 
 const LIFETIME: float = 0.9
-const PUFF: float = 0.6
+const PUFF: float = 0.8
+## Opacity of one puff: many thin ones make the cloud.
+const THICKNESS: float = 0.24
+## Puffs per side in the picture, and the pixels of each.
+const SHEET: int = 2
+const FRAME: int = 64
 ## Speed at which the dust is at its thickest.
 const FULL_SPEED: float = 7.5
+
+static var _sheet: ImageTexture
 
 var _body: CharacterBody3D
 var _from_speed: float
@@ -35,18 +42,13 @@ static func attach(body: CharacterBody3D, p: PaletteTuning, tuning: AmbienceTuni
 	process.damping_max = 1.2
 	process.scale_min = 0.6
 	process.scale_max = 1.2
-	var growth := Curve.new()
-	growth.add_point(Vector2(0.0, 0.35))
-	growth.add_point(Vector2(1.0, 1.0))
-	var growth_map := CurveTexture.new()
-	growth_map.curve = growth
-	process.scale_curve = growth_map
-	var fade := Gradient.new()
-	fade.set_color(0, Color(1, 1, 1, 0.4))
-	fade.set_color(1, Color(1, 1, 1, 0.0))
-	var fade_map := GradientTexture1D.new()
-	fade_map.gradient = fade
-	process.color_ramp = fade_map
+	# Each puff is one of the four of the picture and keeps it.
+	process.anim_offset_max = 1.0
+	process.scale_curve = _curve(PackedVector2Array([Vector2(0, 0.3), Vector2(1, 1)]))
+	process.alpha_curve = _curve(
+		PackedVector2Array([Vector2(0, 0), Vector2(0.15, 1), Vector2(0.45, 0.6), Vector2(1, 0)])
+	)
+	process.color = Color(1, 1, 1, THICKNESS)
 	node.process_material = process
 	node.draw_pass_1 = _puff(p)
 	body.add_child(node)
@@ -64,25 +66,47 @@ static func wants_dust(speed: float, on_floor: bool, from_speed: float) -> bool:
 	return on_floor and speed >= from_speed
 
 
+static func _curve(points: PackedVector2Array) -> CurveTexture:
+	var curve := Curve.new()
+	for at: Vector2 in points:
+		curve.add_point(at)
+	var map := CurveTexture.new()
+	map.curve = curve
+	return map
+
+
 static func _puff(p: PaletteTuning) -> QuadMesh:
-	var soft := Gradient.new()
-	soft.set_color(0, Color.WHITE)
-	soft.set_color(1, Color(1, 1, 1, 0))
-	var disc := GradientTexture2D.new()
-	disc.gradient = soft
-	disc.width = 64
-	disc.height = 64
-	disc.fill = GradientTexture2D.FILL_RADIAL
-	disc.fill_from = Vector2(0.5, 0.5)
-	disc.fill_to = Vector2(1.0, 0.5)
 	var mat := StandardMaterial3D.new()
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.particles_anim_h_frames = SHEET
+	mat.particles_anim_v_frames = SHEET
 	mat.vertex_color_use_as_albedo = true
-	mat.albedo_color = Color(p.earth.lightened(0.22) * p.far_light, 1.0)
-	mat.albedo_texture = disc
+	mat.albedo_color = Color(p.earth.lightened(0.12) * p.far_light, 1.0)
+	mat.albedo_texture = _puffs()
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * PUFF
+	# Standing on its lower edge: centred, the ground cut every puff in a straight line.
+	quad.center_offset = Vector3(0.0, PUFF * 0.42, 0.0)
 	quad.material = mat
 	return quad
+
+
+## Four torn puffs in one picture: round and even, they read as a row of discs.
+static func _puffs() -> ImageTexture:
+	if _sheet != null:
+		return _sheet
+	var noise: Image = TilingNoise.image()
+	var side: int = SHEET * FRAME
+	var image := Image.create_empty(side, side, true, Image.FORMAT_RGBA8)
+	for y: int in side:
+		for x: int in side:
+			var at := Vector2(x % FRAME + 0.5, y % FRAME + 0.5) / FRAME * 2.0 - Vector2.ONE
+			var torn: float = noise.get_pixel(x * 2, y * 2).r
+			var body: float = smoothstep(1.0, 0.1, at.length() + (0.5 - torn) * 0.9)
+			var edge: float = smoothstep(1.0, 0.7, at.length())
+			image.set_pixel(x, y, Color(1, 1, 1, body * edge))
+	image.generate_mipmaps()
+	_sheet = ImageTexture.create_from_image(image)
+	return _sheet

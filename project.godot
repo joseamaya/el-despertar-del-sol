@@ -194,8 +194,10 @@ locale/fallback="es"
 
 [physics]
 
+common/physics_interpolation=true
 3d/physics_engine="GodotPhysics3D"
 
 [rendering]
 
 renderer/rendering_method="mobile"
+anti_aliasing/quality/msaa_3d=2

@@ -58,6 +58,8 @@
 [ext_resource type="Script" path="res://scripts/core/scene_warmup.gd" id="70_warmup"]
 [ext_resource type="Resource" path="res://resources/ambience/carmenca.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/carmenca.tres" id="83_sounds"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_framing.gd" id="84_framing"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="85_shot"]
 
 [node name="Carmenca" type="Node3D" unique_id=1002510060]
 
@@ -235,6 +237,7 @@ script = ExtResource("19_npc")
 level = NodePath("../SectorLevel")
 face = NodePath("../Player")
 idle_clip = &"Idle"
+speaker = &"NAME_VICAQUIRAO"
 look = ExtResource("41_vica")
 
 [node name="Model" parent="Vicaquirao" unique_id=1544120735 instance=ExtResource("20_model")]
@@ -250,6 +253,7 @@ level = NodePath("../SectorLevel")
 marker = &"Family"
 face = NodePath("../Player")
 idle_clip = &"Idle"
+speaker = &"NAME_COMUNERO"
 look = ExtResource("42_comunero")
 
 [node name="Model" parent="Comunero" unique_id=1544120744 instance=ExtResource("20_model")]
@@ -281,6 +285,16 @@ level = NodePath("../SectorLevel")
 camera_rig = NodePath("../CameraRig")
 player = NodePath("../Player")
 frozen = [NodePath("../Player/Combat"), NodePath("../Player/Defense")]
+
+[node name="DialogueFraming" type="Node" parent="." node_paths=PackedStringArray("dialogue", "choice", "player", "camera_rig", "view_focus", "cast")]
+script = ExtResource("84_framing")
+tuning = ExtResource("85_shot")
+dialogue = NodePath("../DialoguePlayer")
+choice = NodePath("../ChoiceBox")
+player = NodePath("../Player")
+camera_rig = NodePath("../CameraRig")
+view_focus = NodePath("../ViewFocus")
+cast = [NodePath("../Vicaquirao"), NodePath("../Comunero")]
 
 [node name="TrainingDrill" type="Node" parent="." unique_id=1544120771 node_paths=PackedStringArray("slice", "player", "npc")]
 script = ExtResource("44_drill")

@@ -100,3 +100,17 @@ func test_look_scale_multiplies_mouse_look() -> void:
 	_rig.look_scale = 2.0
 	_rig.add_look_input(Vector2(10.0, 0.0))
 	assert_float(absf(_rig.yaw)).is_equal_approx(once * 2.0, 0.0001)
+
+
+## F15: the body is drawn between physics steps, and the camera goes after it as drawn.
+func test_motion_is_smooth_between_physics_steps() -> void:
+	assert_bool(get_tree().physics_interpolation).is_true()
+	assert_bool(_player.is_physics_interpolated_and_enabled()).is_true()
+	assert_bool(_rig.camera.is_physics_interpolated()).is_false()
+
+
+func test_a_teleport_is_not_drawn_on_the_way() -> void:
+	_player.respawn(Vector3(5, 0.05, 8), 0.0)
+	_rig.snap_to_target()
+	var pivot: Vector3 = Vector3(5, 0.05, 8) + Vector3.UP * _rig.tuning.pivot_height
+	assert_float(_rig.global_position.distance_to(pivot)).is_less(0.01)

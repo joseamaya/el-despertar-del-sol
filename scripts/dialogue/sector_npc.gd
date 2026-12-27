@@ -15,6 +15,9 @@ const WALK_PACE: float = 1.4
 @export var face: Node3D
 ## Looping clip of the model's AnimationPlayer.
 @export var idle_clip: StringName = &"Idle_Talking"
+## Their name in the dialogues (translation key), so the camera finds them when they speak
+## (DialogueFraming). Empty: they have no lines.
+@export var speaker: StringName = &""
 ## Optional: how they look (F4 task 10), applied to their child model.
 @export var look: CharacterLook
 
@@ -84,6 +87,7 @@ func _place() -> void:
 		var to: Vector3 = face.global_position - global_position
 		# The model's front is +Z.
 		global_rotation.y = atan2(to.x, to.z)
+	reset_physics_interpolation()
 
 
 func _play(clip: StringName, pace: float = 1.0) -> void:

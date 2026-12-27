@@ -1,7 +1,8 @@
 class_name CameraController
 extends Node3D
 ## Third-person camera rig: follows `target`, orbits with mouse and right stick,
-## and is pulled in by walls through its SpringArm3D. While a lock target is set it frames
+## and is pulled in by walls through its SpringArm3D. It moves on every drawn frame, after the
+## player as drawn, not only on the physics steps. While a lock target is set it frames
 ## player and target automatically and ignores look input (look flicks switch target instead).
 
 const ACTION_LOOK_LEFT: StringName = &"look_left"
@@ -37,6 +38,8 @@ func _ready() -> void:
 	assert(target != null, "CameraController needs a target to follow.")
 	assert(spring_arm != null and camera != null, "CameraController needs its arm and camera.")
 	top_level = true
+	# It already moves on every drawn frame: smoothing it too would only delay it.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	pitch = deg_to_rad(tuning.initial_pitch_deg)
 	var body: CollisionObject3D = target as CollisionObject3D
 	if body != null:
@@ -46,7 +49,7 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	tick(delta)
 
 
@@ -91,7 +94,7 @@ func get_lock_target() -> LockOnTarget:
 	return _lock_target
 
 
-## Advances the rig: stick look, follow and framing. Called every physics frame.
+## Advances the rig: stick look, follow and framing. Called every drawn frame.
 func tick(delta: float) -> void:
 	var stick: Vector2 = Input.get_vector(
 		ACTION_LOOK_LEFT, ACTION_LOOK_RIGHT, ACTION_LOOK_UP, ACTION_LOOK_DOWN
@@ -149,4 +152,7 @@ func _apply_framing() -> void:
 
 
 func _pivot_position() -> Vector3:
-	return target.global_position + Vector3.UP * tuning.pivot_height
+	var at: Vector3 = target.global_position
+	if target.is_physics_interpolated_and_enabled():
+		at = target.get_global_transform_interpolated().origin
+	return at + Vector3.UP * tuning.pivot_height
