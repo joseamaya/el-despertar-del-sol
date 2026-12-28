@@ -14,9 +14,9 @@ NAME_VICAQUIRAO,Vicaquirao,Vicaquirao
 NAME_CUSI,Cusi Yupanqui,Cusi Yupanqui
 DIALOGUE_CONTINUE,E / A: continuar,E / A: continue
 DLG_OPENING_1,"Mira abajo, Cusi. El Cusco despierta sin su Inca.","Look down there, Cusi. Cusco wakes without its Inca."
-DLG_OPENING_2,"Viracocha se ha ido a Xaquixaguana con Urco y su corte. Dicen que el Cusco ya está perdido.","Viracocha has gone to Xaquixaguana with Urco and his court. They say Cusco is already lost."
-DLG_OPENING_3,"Esos humos son los chancas. Uscovilca viene desde Andahuaylas.","That smoke is the Chancas. Uscovilca is coming from Andahuaylas."
-DLG_OPENING_4,Entonces nos quedamos nosotros.,Then we are the ones who stay.
+DLG_OPENING_2,Los que se quedaron preguntan quién los va a defender.,Those who stayed are asking who will defend them.
+DLG_OPENING_3,Y esos humos son los chancas. Uscovilca ya viene.,And that smoke is the Chancas. Uscovilca is on his way.
+DLG_OPENING_4,Los defenderemos nosotros.,We will defend them.
 DLG_OPENING_5,"Sube por las terrazas. Si sus exploradores ya están aquí, que nos encuentren de pie.","Climb the terraces. If their scouts are already here, let them find us standing."
 DLG_OPENING_6,"Y al subir, detente en la huaca de la ladera. Déjale coca: hoy vamos a necesitar su fuerza.","And on the way up, stop at the huaca on the slope. Leave it coca: today we will need its strength."
 DLG_OPENING_7,"Mis guerreros y yo guardaremos el mirador: por aquí no bajarán al Cusco. Las terrazas son tuyas.","My warriors and I will hold the lookout: they will not come down to Cusco this way. The terraces are yours."
@@ -201,7 +201,7 @@ HUB_PROVISIONS_1,"Unos exploradores chancas han saqueado nuestros depósitos: ma
 HUB_PROVISIONS_2,"Se lo llevan cuesta arriba. Si lo recuperas, mi ayllu estará contigo.",They are carrying it uphill. Bring it back and my ayllu will stand with you.
 HUB_PROVISIONS_THANKS,Mi gente no pasará hambre. No olvidará quién se lo devolvió.,My people will not go hungry. They will not forget who brought it back.
 HUB_PRISONERS_1,Los chancas han apresado en Conchacalla a hombres de mi ayllu.,The Chancas have taken men of my ayllu prisoner at Conchacalla.
-HUB_PRISONERS_2,Quieren que les enseñen el camino al Cusco. Tráelos de vuelta y sabré que no luchas solo.,They want them to show the way to Cusco. Bring them back and I will know you do not fight alone.
+HUB_PRISONERS_2,"Quieren que les enseñen otra entrada al Cusco, lejos de Carmenca. Tráelos de vuelta y sabré que no luchas solo.","They want to be shown another way into Cusco, far from Carmenca. Bring them back and I will know you do not fight alone."
 HUB_PRISONERS_THANKS,Mis hombres han vuelto. Cuenta con ellos.,My men are back. Count on them.
 HUB_DISPUTE_1,"Mi pueblo está partido: unos quieren seguir al Inca a Caquia Xaquixaguana, otros quedarse.","My village is split: some want to follow the Inca to Caquia Xaquixaguana, others to stay."
 HUB_DISPUTE_2,Ven a hablar con ellos. Lo que decidas pesará en lo que yo haga.,Come and speak to them. What you decide will weigh on what I do.
@@ -215,11 +215,11 @@ NAME_ANCIANA,Anciana,Old woman
 NAME_GUERRERO,Guerrero,Warrior
 HUB_PEOPLE_ELDER,Mis hijos se fueron con la corte. Yo ya no tengo piernas para ese camino.,My sons left with the court. My legs are too old for that road.
 HUB_PEOPLE_LEFT_BEHIND,Se llevaron lo que podían cargar. Lo demás se quedó aquí.,They took what they could carry. The rest stayed here.
-HUB_PEOPLE_WARRIOR,"Si vuelven los chancas, bajarán por Carmenca.","If the Chancas come back, they will come down through Carmenca."
-HUB_PEOPLE_CURACAS,Los curacas no vendrán hasta ver quién gana.,The curacas will not come until they see who wins.
-HUB_SUPPORT_VALLE,"Hemos vuelto a casa. Lo que dejaron los chancas, lo guardamos para tus hombres.","We have come home. What the Chancas left, we keep for your men."
+HUB_PEOPLE_WARRIOR,"Cuando bajen los chancas, será por Carmenca.","When the Chancas come down, it will be through Carmenca."
+HUB_PEOPLE_CURACAS,"Los curacas han venido, pero solo a mirar.","The curacas have come, but only to watch."
+HUB_SUPPORT_VALLE,Los depósitos están llenos otra vez. Guardamos una parte para tus hombres.,Our stores are full again. We are keeping a share for your men.
 HUB_SUPPORT_QUILESCACHIS,Los nuestros ya están en casa. Ninguno enseñará el camino a los chancas.,Our men are home. None of them will show the Chancas the way.
-HUB_SUPPORT_CAMINO_STAY,"Aquí siguen nuestras chacras, y aquí seguimos nosotros.","Our fields are still here, and so are we."
+HUB_SUPPORT_CAMINO_STAY,"Allá siguen nuestras chacras, y allá sigue nuestra gente.","Our fields are still there, and so are our people."
 HUB_SUPPORT_CAMINO_LEFT,"Somos menos, pero los que quedamos estamos contigo.","We are fewer, but those of us who stayed are with you."
 HUB_SUPPORT_CAMINO_BACK,Te dije que volveríamos a tu lado. Aquí estamos.,I told you we would come back to your side. Here we are.
 HUB_SUPPORT_ARMED,Nos manda nuestro curaca. Iremos donde tú vayas.,Our curaca sends us. We will go wherever you go.
@@ -261,7 +261,7 @@ DLG_PRES_LOOKOUT_2,No los quieren muertos. Los quieren de guías.,They do not wa
 OBJ_PRES_CAMP,Echa a los chancas del campamento ({count}),Drive the Chancas out of the camp ({count})
 OBJ_PRES_FREE,Desata a los presos,Untie the prisoners
 PROMPT_UNTIE,E / A: desatar,E / A: untie
-DLG_PRES_FREED_1,Nos agarraron en Conchacalla. Querían que les enseñáramos el camino al Cusco.,They caught us at Conchacalla. They wanted us to show them the way to Cusco.
+DLG_PRES_FREED_1,Nos agarraron en Conchacalla. Querían que les mostráramos otro camino al Cusco.,They caught us at Conchacalla. They wanted us to show them another way into Cusco.
 DLG_PRES_FREED_2,"Pues lo andarán conmigo, de vuelta con su gente. Síganme y no se separen.","Then you will walk it with me, back to your people. Follow me and stay close."
 OBJ_PRES_LEAD,Lleva a los presos quebrada abajo,Lead the prisoners down the ravine
 OBJ_PRES_AMBUSH,¡Una emboscada! Protege a los presos ({count}),An ambush! Protect the prisoners ({count})
@@ -270,7 +270,7 @@ DLG_PRES_END_1,"Señor, creí que acabaríamos llevándolos hasta el Cusco.","My
 DLG_PRES_END_2,Los quilescachis no olvidan a quien no los deja atrás.,The Quilescachis do not forget those who do not leave them behind.
 DLG_PRES_END_3,Ve con nuestro curaca. Le diremos lo que has hecho.,Go to our curaca. We will tell him what you have done.
 OBJ_DISP_SQUARE,Sube a la plazuela del pueblo,Go up to the village square
-DLG_DISP_GO_1,"El Inca se ha ido a Caquia Xaquixaguana, y con él los más de los pueblos de alrededor.","The Inca has gone to Caquia Xaquixaguana, and most of the villages around have gone with him."
+DLG_DISP_GO_1,"El Inca ya se puso a salvo. Si él no espera a los chancas, ¿por qué vamos a esperarlos nosotros?","The Inca is already safe. If he does not wait for the Chancas, why should we?"
 DLG_DISP_GO_2,"Si los chancas nos encuentran aquí, no quedará nadie. El que se queda, muere.","If the Chancas find us here, no one will be left. Whoever stays, dies."
 DLG_DISP_STAY_1,Aquí están nuestras chacras. Aquí están nuestros muertos.,Our fields are here. Our dead are here.
 DLG_DISP_STAY_2,"¿Quién los cuidará si nos vamos? Yo no me voy.","Who will look after them if we go? I am not leaving."
