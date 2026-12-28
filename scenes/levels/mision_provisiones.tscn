@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://resources/levels/provisiones_backdrop.tres" id="81_backdrop"]
 [ext_resource type="Resource" path="res://resources/ambience/provisiones.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/provisiones.tres" id="83_sounds"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="99_shot"]
 
 [node name="MisionProvisiones" instance=ExtResource("1_carmenca")]
 
@@ -74,4 +75,5 @@ markers = Array[StringName]([&"Fardo_maiz", &"Fardo_chuno", &"Fardo_charqui"])
 tuning = ExtResource("90_allies")
 
 [node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+tuning = ExtResource("99_shot")
 cast = [NodePath("../Mujer"), NodePath("../Anciano")]

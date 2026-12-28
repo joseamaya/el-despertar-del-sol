@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://resources/levels/prologo_corte.tres" id="6_court"]
 [ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="7_model"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_guia.tres" id="8_guide"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="99_shot"]
 
 [node name="Prologo" instance=ExtResource("1_carmenca")]
 
@@ -61,4 +62,5 @@ model_scene = ExtResource("7_model")
 slice = NodePath("../SliceDirector")
 
 [node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+tuning = ExtResource("99_shot")
 cast = [NodePath("../Corte"), NodePath("../Guia")]

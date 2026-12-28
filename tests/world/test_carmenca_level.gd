@@ -124,8 +124,9 @@ func test_kit_dressing_is_in_place_and_cheap_to_draw() -> void:
 		func(n: Node) -> bool: return n.get_parent().name not in [&"Vegetation", &"Turf"]
 	)
 	# One draw call per mesh node (shadows double it): far below the 350 budget.
-	# The clouds of F15 are one more.
-	assert_int(meshes + multis.size()).is_less(62)
+	# The clouds of F15 are one more, and the grass at the foot of the walls and the straw of
+	# the eaves two (DECISIONS/0030).
+	assert_int(meshes + multis.size()).is_less(64)
 	var rocks: int = 0
 	var edge: int = 0
 	for node: Node in multis:

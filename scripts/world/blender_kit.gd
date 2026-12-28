@@ -156,6 +156,18 @@ static func loose_rock(size: int, _seed: int, p: PaletteTuning) -> ArrayMesh:
 	return _scaled(piece("rocas", "r%d" % i, p), ROCK_RADII[i])
 
 
+## The same rock, weathered: rolled stones and, the largest, a boulder of the wild ground.
+static func worn_rock(size: int, p: PaletteTuning) -> ArrayMesh:
+	var i: int = clampi(size, 0, 2)
+	var rock: ArrayMesh = piece("canto", "b0", p) if i == 2 else piece("canto_rodado", "p%d" % i, p)
+	return _scaled(rock, ROCK_RADII[i])
+
+
+## A rolled stone that edges the path.
+static func worn_pebble(p: PaletteTuning) -> ArrayMesh:
+	return _scaled(piece("canto_rodado", "p2", p), PEBBLE_RADIUS)
+
+
 ## The pebble that edges the path, like KitWalls.pebble.
 static func pebble(_seed: int, p: PaletteTuning) -> ArrayMesh:
 	return _scaled(piece("rocas", "g0", p), PEBBLE_RADIUS)

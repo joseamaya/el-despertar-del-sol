@@ -19,14 +19,25 @@ const SUN_LEAN: float = 0.35
 static func apply(
 	sector: Node3D, layout: SectorLayout, p: PaletteTuning, tuning: AmbienceTuning
 ) -> void:
-	_ground(sector, layout.wild, p, tuning)
+	var ground: ShaderMaterial = _ground(sector, layout.wild, p, tuning)
 	_path(sector, layout, p, tuning)
 	_plants(sector, p, tuning)
 	if tuning.turf > 0.0:
 		var blades: ShaderMaterial = _plant_material(tuning, SectorTurf.HEIGHT, 1.0)
 		blades.set_shader_parameter(&"dye", tuning.turf_gold)
 		blades.set_shader_parameter(&"dye_color", grass_color(p, tuning).lerp(p.ichu_grass, 0.7))
+		if tuning.grass_cards:
+			blades = _card_material(p, tuning, GrassCards.Kind.TURF)
 		SectorTurf.plant(sector, layout, p, tuning, blades)
+	if tuning.contact > 0.0:
+		SectorContact.shade(ground, layout, tuning.contact)
+		var straw: ShaderMaterial = _card_material(p, tuning, GrassCards.Kind.TURF)
+		straw.set_shader_parameter(&"green", p.ichu.darkened(0.25))
+		straw.set_shader_parameter(&"straw", p.ichu.lightened(0.05))
+		straw.set_shader_parameter(&"sway", tuning.sway * 0.08)
+		straw.set_shader_parameter(&"far_blend", 0.0)
+		straw.set_shader_parameter(&"on_roof", 1.0)
+		SectorContact.plant(sector, layout, _card_material(p, tuning, GrassCards.Kind.TURF), straw)
 	_water(sector, layout, p, tuning)
 	_smoke(sector, p, tuning)
 	sector.add_child(_clouds(p, tuning))
@@ -50,7 +61,9 @@ static func _lit(shader_name: String, tuning: AmbienceTuning) -> ShaderMaterial:
 	return mat
 
 
-static func _ground(sector: Node3D, wild: bool, p: PaletteTuning, tuning: AmbienceTuning) -> void:
+static func _ground(
+	sector: Node3D, wild: bool, p: PaletteTuning, tuning: AmbienceTuning
+) -> ShaderMaterial:
 	var mat: ShaderMaterial = _lit("ground_natural", tuning)
 	mat.set_shader_parameter(&"earth", p.earth)
 	mat.set_shader_parameter(&"grass", grass_color(p, tuning))
@@ -60,10 +73,11 @@ static func _ground(sector: Node3D, wild: bool, p: PaletteTuning, tuning: Ambien
 	mat.set_shader_parameter(&"patch_size", tuning.patch_size)
 	mat.set_shader_parameter(&"edge_on_face", 1.0 if wild else 0.0)
 	mat.set_shader_parameter(&"stone", p.stone_light.lerp(p.stone_dark, 0.45))
-	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
+	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces(tuning.photo_surfaces))
 	for node: Node in sector.get_children():
 		if node is MeshInstance3D and String(node.name).begins_with("Ground"):
 			(node as MeshInstance3D).material_override = mat
+	return mat
 
 
 ## The dry grass of the ground.
@@ -83,7 +97,7 @@ static func _path(
 	)
 	path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat: ShaderMaterial = _lit("path_natural", tuning)
-	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
+	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces(tuning.photo_surfaces))
 	mat.set_shader_parameter(&"ribbon_half", half + PATH_MARGIN)
 	mat.set_shader_parameter(&"path_half", half)
 	mat.set_shader_parameter(&"edge_wander", tuning.path_wander)
@@ -123,6 +137,8 @@ static func _plants(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) ->
 	# A blade lets a low sun through: lit a little from its side, not only from above.
 	var sun: Vector3 = PaletteMaterials.sun_direction(p)
 	ichu.set_shader_parameter(&"sun_lean", Vector3(sun.x, 0.0, sun.z).normalized() * SUN_LEAN)
+	if tuning.grass_cards:
+		ichu = _card_material(p, tuning, GrassCards.Kind.ICHU)
 	var maize: ShaderMaterial = _plant_material(tuning, SectorFields.HEIGHT, 0.6)
 	maize.set_shader_parameter(&"sway", tuning.sway * 1.2)
 	var meshes: Dictionary[String, ArrayMesh] = {}
@@ -136,6 +152,8 @@ static func _plants(sector: Node3D, p: PaletteTuning, tuning: AmbienceTuning) ->
 		var chunk: PackedStringArray = String(node.name).split("_")
 		var v: int = (int(chunk[1]) + int(chunk[2])) % SectorVegetation.VARIANTS
 		var mesh: ArrayMesh = meshes.get(("i%d" if is_ichu else "s%d") % v)
+		if is_ichu and tuning.grass_cards:
+			mesh = GrassCards.mesh(GrassCards.Kind.ICHU, v)
 		_dress_plants(node as MultiMeshInstance3D, ichu if is_ichu else shrub, mesh)
 	SectorWild.dress_trees(sector, _plant_material(tuning, SectorWild.TREE_HEIGHT, 1.0), sun)
 	for node: Node in sector.find_children("Maize*", "MultiMeshInstance3D", false, false):
@@ -182,6 +200,29 @@ static func llama(wool: Color, dark: Color, p: PaletteTuning) -> ArrayMesh:
 	var mesh: ArrayMesh = KitGlb.merged(load(LLAMA) as PackedScene, paint)
 	mesh.surface_set_material(0, PaletteMaterials.material_for(p, PaletteMaterials.Role.VERTEX))
 	return mesh
+
+
+## The grass on cards: between the green of the shrubs and the straw of the ichu.
+static func _card_material(
+	p: PaletteTuning, tuning: AmbienceTuning, kind: GrassCards.Kind
+) -> ShaderMaterial:
+	var mat: ShaderMaterial = _lit("grass_cards", tuning)
+	var turf: bool = kind == GrassCards.Kind.TURF
+	mat.set_shader_parameter(&"clumps", load(GrassCards.SHEET))
+	mat.set_shader_parameter(&"green", p.dry_grass.lerp(p.shrub, 0.6))
+	mat.set_shader_parameter(&"straw", p.ichu_grass)
+	mat.set_shader_parameter(&"plant_height", GrassCards.SIZE[kind].y)
+	mat.set_shader_parameter(&"sway", tuning.sway * (0.4 if turf else 1.0))
+	mat.set_shader_parameter(&"flutter", tuning.flutter * (0.5 if turf else 1.0))
+	mat.set_shader_parameter(&"gust_size", tuning.gust_size)
+	mat.set_shader_parameter(&"gust_speed", tuning.gust_speed)
+	mat.set_shader_parameter(&"far_blend", 1.0 if turf else tuning.far_blend)
+	mat.set_shader_parameter(&"ground_tint", grass_color(p, tuning))
+	var sun: Vector3 = PaletteMaterials.sun_direction(p)
+	mat.set_shader_parameter(&"sun_dir", sun)
+	mat.set_shader_parameter(&"sun_lean", Vector3(sun.x, 0.0, sun.z).normalized() * SUN_LEAN)
+	mat.set_shader_parameter(&"glow", p.sun_color)
+	return mat
 
 
 static func _plant_material(tuning: AmbienceTuning, height: float, up: float) -> ShaderMaterial:

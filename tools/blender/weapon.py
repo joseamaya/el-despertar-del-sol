@@ -10,7 +10,7 @@ import math
 import os
 
 import bmesh
-from mathutils import Vector
+from mathutils import Vector, noise
 
 import kit_common
 
@@ -78,6 +78,31 @@ def ring(bm, x: float, inner: float, outer: float, half: float, material: int, s
         ],
         sides, wobble, seed,
     )
+
+
+def lathe(bm, rows: list, sides: int, lumps: float = 0.0, grain: float = 20.0, seed: int = 1, sway: float = 0.0) -> None:
+    """Like `turned`, for things seen close: its unevenness is one soft surface, `lumps` deep
+    and `grain` to the metre, and the axis may `sway`, as a branch does."""
+    offset = Vector((seed * 7.3, seed * 3.1, seed * 1.7))
+    before = set(bm.verts)
+    turned(bm, rows, sides)
+    for v in set(bm.verts) - before:
+        lump = noise.noise(v.co * grain + offset) + 0.5 * noise.noise(v.co * grain * 2.3 + offset)
+        out = Vector((0.0, v.co.y, v.co.z))
+        v.co += out * lump * lumps
+        v.co.y += sway * math.sin(v.co.x * 7.0 + seed)
+        v.co.z += sway * math.sin(v.co.x * 5.0 + seed * 2.0)
+
+
+def cord(bm, x0: float, x1: float, radius: float, turns: int, material: int, sides: int) -> None:
+    """A round cord wound tight on a haft of `radius`: `binding`, for things seen close."""
+    half = (x1 - x0) / turns * 0.5
+    rows = [(x0, radius - 0.004, material)]
+    for t in range(turns):
+        x = x0 + half * (2 * t + 1)
+        rows += [(x + half * math.sin(a), radius + half * 1.5 * math.cos(a), material) for a in (-1.1, 0.0, 1.1)]
+    rows.append((x1, radius - 0.004, material))
+    turned(bm, rows, sides)
 
 
 def star(bm, x: float, points: int, root: float, tip: float, half: float, material: int, edge: int) -> None:

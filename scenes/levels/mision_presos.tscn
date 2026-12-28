@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://resources/levels/presos_backdrop.tres" id="81_backdrop"]
 [ext_resource type="Resource" path="res://resources/ambience/quebrada.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/quebrada.tres" id="83_sounds"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="99_shot"]
 
 [node name="MisionPresos" instance=ExtResource("1_carmenca")]
 
@@ -58,4 +59,5 @@ speakers = Array[StringName]([&"NAME_PRISONER", &"NAME_PRISONER_ELDER"])
 tuning = ExtResource("90_allies")
 
 [node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+tuning = ExtResource("99_shot")
 cast = [NodePath("../EscortParty")]

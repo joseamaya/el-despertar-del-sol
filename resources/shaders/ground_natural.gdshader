@@ -18,6 +18,12 @@ uniform float far_tussocks : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 tussock : source_color = vec3(0.78, 0.66, 0.4);
 uniform float relief : hint_range(0.0, 2.0) = 1.0;
 
+// How close the spot is to a wall, a house or a rock (SectorContact).
+uniform sampler2D contact : filter_linear, repeat_disable, hint_default_black;
+uniform float contact_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 sector_size = vec2(1.0);
+uniform vec2 sector_turn = vec2(1.0, 0.0);
+
 varying vec3 world;
 varying vec3 up;
 
@@ -66,6 +72,13 @@ void fragment() {
 		float drift = smoothstep(0.36, 0.6, n) * (1.0 - steep * 0.5);
 		float mask = smoothstep(0.42, 0.62, tufts) * drift * away * far_tussocks;
 		col = mix(col * mix(1.0, 0.86, drift * away * far_tussocks), tussock, mask * 0.6);
+	}
+	if (contact_amount > 0.0) {
+		vec2 own = vec2(at.x * sector_turn.x - at.y * sector_turn.y, at.x * sector_turn.y + at.y * sector_turn.x);
+		float near = texture(contact, own / sector_size + 0.5).r * contact_amount;
+		float worn = smoothstep(0.1, 0.8, near + (soil.a - 0.5) * 0.5);
+		col = mix(col, bare_earth * soil.b * 1.5, worn * 0.7);
+		col *= 1.0 - 0.55 * near * near;
 	}
 	col *= 0.85 + 0.35 * wide;
 	col *= mix(0.85, 1.15, broad);

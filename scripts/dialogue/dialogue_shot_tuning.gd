@@ -13,6 +13,12 @@ extends Resource
 @export_range(0.0, 3.0, 0.05) var fill_light: float = 1.2
 @export var fill_color: Color = Color(1.0, 0.93, 0.84)
 @export_range(15.0, 70.0, 1.0, "suffix:°") var fov: float = 25.0
+## How soft what is behind the speaker looks (0: sharp). Only while someone speaks: it costs
+## about 4 ms on the reference GPU (docs/auditoria-visual.md).
+@export_range(0.0, 0.3, 0.01) var blur: float = 0.0
+## Where it starts to soften, behind the speaker's head, and how gradually.
+@export_range(0.2, 10.0, 0.1, "suffix:m") var blur_from: float = 1.2
+@export_range(0.5, 30.0, 0.5, "suffix:m") var blur_over: float = 9.0
 ## The camera's height over the speaker's head.
 @export_range(-0.5, 0.5, 0.01, "suffix:m") var height: float = 0.0
 ## The shot is centred this far under the head: the dialogue box covers the bottom.

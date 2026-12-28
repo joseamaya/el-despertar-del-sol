@@ -25,6 +25,7 @@ import hair
 import head
 import headdress
 import human
+import tufts
 import wardrobe
 
 OUT_DIR = os.path.join("assets", "characters", "people")
@@ -45,8 +46,13 @@ MADE_OF = {"ear_spool": METAL, "plaque": METAL, "tupu": METAL, "hide": SMOOTH, "
 @dataclass
 class Look:
     body: human.Person
-    cut: list = field(default_factory=lambda: hair.FRINGE)
+    # How the hair is cut (tufts.py): None, cropped; else how far down it falls.
+    cut: list | None = field(default_factory=lambda: tufts.STRAIGHT)
     thick: float = 0.012
+    # A hat that hides the crown.
+    hat: bool = False
+    # Upper edge of the band over the eyes: where the hair of the crown begins.
+    band_top: float = 0.09
     # Heights of the unku's hem and half its breadth.
     hem: float = 0.56
     width: float = 0.3
@@ -173,33 +179,33 @@ PEOPLE = {
     # Young, athletic, a clean face.
     "cusi": Look(
         _person(age=0.52, muscle=0.86, weight=0.48, targets=_face(chin__chin_jaw_drop_decr=0.2, chin__chin_width_incr=0.25, eyes__eye_height2_incr=0.25)),
-        cut=hair.CROPPED, thick=0.009, pattern="tocapu", names=TOCAPU, spools=True, headdress=llautu(INCA_BAND),
+        cut=None, thick=0.009, pattern="tocapu", names=TOCAPU, spools=True, headdress=llautu(INCA_BAND),
         skin_tris=7000, step=0.0225,
     ),
     # His brother the heir: softer, heavier, with the heir's own band.
     "urco": Look(
         _person(age=0.56, muscle=0.45, weight=0.72, targets=_face(head__head_fat_incr=0.6, mouth__mouth_lowerlip_volume_incr=0.5, chin__chin_prominent_decr=0.4)),
-        cut=hair.CROPPED, thick=0.009, pattern="tocapu", names=TOCAPU, spools=True, headdress=llautu(INCA_BAND), hem=0.5, width=0.315,
+        cut=None, thick=0.009, pattern="tocapu", names=TOCAPU, spools=True, headdress=llautu(INCA_BAND), hem=0.5, width=0.315,
     ),
     "viracocha": Look(
         _person(age=0.88, muscle=0.42, weight=0.56, targets=_face(head__head_age_incr=0.5, nose__nose_hump_incr=0.8, eyes__eye_bag_incr=0.6)),
-        cut=hair.CROPPED, thick=0.01, hem=0.4, width=0.315, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"],
+        cut=None, thick=0.01, hem=0.4, width=0.315, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"],
         wrap=True, spools=True, headdress=llautu(INCA_BAND),
     ),
     # Lean and tall, a strategist past his prime.
     "apo_mayta": Look(
         _person(age=0.74, muscle=0.55, weight=0.3, targets=_face(cheek__cheek_volume_decr=0.6, nose__nose_scale_vert_incr=0.5, forehead__forehead_scale_vert_incr=0.3)),
-        cut=hair.CROPPED, thick=0.009, hem=0.42, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"],
+        cut=None, thick=0.009, hem=0.42, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"],
         wrap=True, spools=True, headdress=llautu(INCA_BAND),
     ),
     # A broad veteran.
     "vicaquirao": Look(
         _person(age=0.78, muscle=0.9, weight=0.66, targets=_face(chin__chin_width_incr=0.6, nose__nose_width2_incr=0.5, nose__nose_scale_horiz_incr=0.5, eyes__eye_bag_incr=0.4)),
-        cut=hair.MID_EAR, thick=0.014, manta=True, headdress=llautu(["llautu"] * 4), width=0.315,
+        cut=tufts.MID_EAR, thick=0.014, manta=True, headdress=llautu(["llautu"] * 4), width=0.315,
     ),
     "chanca": Look(
         _person(age=0.6, muscle=0.88, weight=0.52, race={"asian": 0.66, "caucasian": 0.14, "african": 0.2}, targets=_face(nose__nose_width2_incr=0.6, chin__chin_width_incr=0.4, cheek__cheek_volume_decr=0.3)),
-        cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band,
+        cut=tufts.LONG, thick=0.012, braids=True, headdress=_chanka_band,
     ),
     # Two more warriors, so that a party is not the same man three times. What they wear is
     # what the first does, and the mantle Cieza gives them (HISTORICAL_REFERENCES.md).
@@ -207,13 +213,13 @@ PEOPLE = {
         _person(age=0.5, muscle=0.72, weight=0.38, race={"asian": 0.78, "caucasian": 0.1, "african": 0.12}, targets=_face(
             head__head_oval=0.8, nose__nose_hump_incr=0.0, nose__nose_width2_incr=0.3, chin__chin_width_decr=0.4, eyes__eye_scale_incr=0.3,
             mouth__mouth_lowerlip_volume_incr=0.5, eyebrows__eyebrows_trans_up=0.4)),
-        cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"], hem=0.6,
+        cut=tufts.LONG, thick=0.012, braids=True, headdress=_chanka_band, pattern="bands", names=["unku", "unku_band", "waist_1", "waist_2"], hem=0.6,
     ),
     "chanca_mayor": Look(
         _person(age=0.8, muscle=0.8, weight=0.56, race={"asian": 0.66, "caucasian": 0.14, "african": 0.2}, targets=_face(
             head__head_rectangular=0.8, nose__nose_hump_incr=1.0, nose__nose_scale_vert_incr=0.5, chin__chin_width_incr=0.7, cheek__cheek_volume_decr=0.8,
             eyes__eye_bag_incr=0.7, mouth__mouth_laugh_lines_in=0.7, mouth__mouth_angles_down=0.4)),
-        cut=hair.LONG, thick=0.012, braids=True, headdress=_chanka_band, manta=True, hem=0.52, width=0.31, skin_tris=4600, step=0.034,
+        cut=tufts.LONG, thick=0.012, braids=True, headdress=_chanka_band, manta=True, hem=0.52, width=0.31, skin_tris=4600, step=0.034,
     ),
     "comunero": Look(
         # Round and broad, with an easy brow.
@@ -238,7 +244,7 @@ PEOPLE = {
     ),
     "anciano": Look(
         _person(age=0.97, muscle=0.34, weight=0.36, targets=_face(head__head_age_incr=0.7, cheek__cheek_volume_decr=0.5, eyes__eye_bag_incr=0.6)),
-        cut=hair.ELDER, thick=0.013, manta=True, closed=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
+        cut=tufts.ELDER, thick=0.013, manta=True, closed=True, headdress=BLACK_BAND, skin_tris=4400, step=0.036,
     ),
     "refugiado": Look(
         # Gaunt and tired.
@@ -250,20 +256,20 @@ PEOPLE = {
     ),
     "refugiada": Look(
         _person(gender=0.0, age=0.56, muscle=0.45, weight=0.5, targets={"cheek/l-cheek-bones-incr": 0.3, "cheek/r-cheek-bones-incr": 0.3, "nose/nose-scale-horiz-incr": 0.2}),
-        cut=hair.LONG, thick=0.012, hem=0.16, width=0.3, names=["anacu", "anacu_band"], long=True, load=True, tupu=True,
-        sash=(0.99, 1.09, ["chumpi", "chumpi_stripe"], 5), headdress=llautu(["vincha"], 0.0085), skin_tris=4600, step=0.034,
+        cut=tufts.LONG, thick=0.012, hem=0.16, width=0.3, names=["anacu", "anacu_band"], long=True, load=True, tupu=True,
+        sash=(0.99, 1.09, ["chumpi", "chumpi_stripe"], 5), headdress=llautu(["vincha"], 0.0085), band_top=0.066, skin_tris=4600, step=0.034,
     ),
     "curaca_valle": Look(
         _person(age=0.84, muscle=0.5, weight=0.86, targets=_face(head__head_fat_incr=0.7, nose__nose_volume_incr=0.5, nose__nose_width2_incr=0.5)),
-        cut=hair.MID_EAR, thick=0.013, hem=0.47, width=0.335, manta=True, bag=True, sash=(0.98, 1.05, ["waist"], 1), headdress=_turban,
+        cut=tufts.MID_EAR, thick=0.013, hem=0.47, width=0.335, manta=True, bag=True, sash=(0.98, 1.05, ["waist"], 1), headdress=_turban, hat=True,
     ),
     "curaca_quilescachis": Look(
         _person(age=0.72, muscle=0.66, weight=0.42, targets=_face(nose__nose_hump_incr=0.9, nose__nose_scale_vert_incr=0.3, chin__chin_prominent_incr=0.4, cheek__cheek_volume_decr=0.5)),
-        cut=hair.MID_EAR, thick=0.013, sash=(0.98, 1.05, ["waist"], 1), headdress=_tall_hat,
+        cut=tufts.MID_EAR, thick=0.013, sash=(0.98, 1.05, ["waist"], 1), headdress=_tall_hat, hat=True,
     ),
     "curaca_camino": Look(
         _person(age=0.5, muscle=0.6, weight=0.44, targets=_face(nose__nose_width2_incr=0.3, eyes__eye_height2_incr=0.3)),
-        cut=hair.MID_EAR, thick=0.013, sash=(0.98, 1.05, ["waist"], 1), headdress=_feathers,
+        cut=tufts.MID_EAR, thick=0.013, sash=(0.98, 1.05, ["waist"], 1), headdress=_feathers,
     ),
 }
 
@@ -450,9 +456,12 @@ def _head(look: Look, who: human.Human) -> tuple:
     head.HEAD_CENTRE = Vector((0.0, 0.018, eye_z))
     head.SKULL_ORIGIN = Vector((0.0, 0.0, eye_z - 0.01))
     headdress.BASE_Z = eye_z + 0.062
-    strands = [hair.cap(tree, eye_z, look.cut, look.thick)]
+    if look.cut is None:
+        strands = tufts.cropped(tree, eye_z)
+    else:
+        strands = tufts.combed(tree, eye_z, look.thick, look.cut, look.hat, look.band_top)
     if look.long:
-        strands.append(hair.falls(_loose(eye_z)))
+        strands.append(tufts.loose(tree, eye_z, _loose(eye_z)))
     ornaments = []
     if look.braids:
         for i, path in enumerate(_braids(eye_z)):
@@ -499,11 +508,11 @@ def _loose(eye: float) -> list:
     for side in (1.0, -1.0):
         for k in range(3):
             x = 0.062 + 0.012 * k
-            path = [((side * x, -0.004 + 0.02 * k, eye - 0.1), 0.02), ((side * (x + 0.012), -0.05, 1.54), 0.026), ((side * (x + 0.006), -0.128, 1.47), 0.028),
+            path = [((side * (x + 0.012), 0.012 + 0.02 * k, eye - 0.06), 0.016), ((side * (x + 0.012), -0.05, 1.54), 0.026), ((side * (x + 0.006), -0.128, 1.47), 0.028),
                     ((side * (x + 0.004 - 0.01 * k), -0.168, 1.38), 0.027), ((side * (x - 0.004), -0.176, 1.24), 0.022), ((side * (x - 0.012), -0.17, 1.12 + 0.03 * k), 0.012)]
             out.append((path, (side * 0.25, -1.0, 0.2)))
-    for x in (-0.055, 0.0, 0.055):
-        path = [((x, 0.085, eye - 0.1), 0.045), ((x * 1.1, 0.12, 1.54), 0.05), ((x * 1.2, 0.17, 1.45), 0.052), ((x * 1.2, 0.2, 1.3), 0.045)]
+    for x in (-0.045, 0.0, 0.045):
+        path = [((x, 0.098, eye - 0.05), 0.022), ((x * 1.1, 0.125, 1.54), 0.032), ((x * 1.2, 0.17, 1.45), 0.038), ((x * 1.2, 0.2, 1.3), 0.036)]
         out.append((path, (0.0, 1.0, 0.0)))
     return out
 
@@ -668,7 +677,8 @@ def _eyes(who):
 
 
 def _join(name: str, parts: list, who, armature) -> None:
-    """`parts` in one mesh. Red: which of its dyes paints each face; green: what it is made of."""
+    """`parts` in one mesh. Red: which of its dyes paints each face; green: what it is made of;
+    blue: a coat or a card of hair (tufts.py). Parts with normals of their own keep them."""
     points, faces, colours, uvs, weights, dyes = [], [], [], [], [], []
     for part, rest in parts:
         base = len(points)
@@ -679,12 +689,16 @@ def _join(name: str, parts: list, who, armature) -> None:
             if dye not in dyes:
                 dyes.append(dye)
             faces.append([base + v for v in face])
-            colours.append(((dyes.index(dye) * 8 + 4) / 255.0, (MADE_OF.get(dye, WOOL) * 64 + 32) / 255.0, 0.0, 1.0))
+            colours.append(((dyes.index(dye) * 8 + 4) / 255.0, (MADE_OF.get(dye, WOOL) * 64 + 32) / 255.0, getattr(part, "kind", 0.0), 1.0))
             uvs += [tuple(part.pattern[v]) for v in face]
     me = bpy.data.meshes.new(name)
     me.from_pydata(points, [], faces)
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.array(uvs).ravel())
     me.shade_smooth()
+    if any(hasattr(part, "normals") for part, _rest in parts):
+        smooth = [tuple(v.normal) for v in me.vertices]
+        own = [n for part, rest in parts for n in getattr(part, "normals", np.full((len(rest), 3), np.nan))]
+        me.normals_split_custom_set_from_vertices([s if np.isnan(n[0]) else tuple(n) for s, n in zip(smooth, own)])
     obj = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(obj)
     obj["dyes"] = ",".join(dyes)

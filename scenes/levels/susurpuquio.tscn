@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://resources/ui/credits_capitulo_1.tres" id="14_credits"]
 [ext_resource type="Resource" path="res://resources/ambience/susurpuquio.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/susurpuquio.tres" id="83_sounds"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="99_shot"]
 
 [node name="Susurpuquio" instance=ExtResource("1_carmenca")]
 
@@ -65,3 +66,6 @@ model_scene = ExtResource("12_model")
 script = ExtResource("13_credits")
 slice = NodePath("../SliceDirector")
 credits = ExtResource("14_credits")
+
+[node name="DialogueFraming" parent="."]
+tuning = ExtResource("99_shot")

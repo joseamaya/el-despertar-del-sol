@@ -10,13 +10,18 @@ uniform vec4 dyes[24] : source_color;
 // tools/textures/build_people.py: RG slope, B tone, A height.
 uniform sampler2D weave : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float yarn = 15.0;
+// Worn in the open (CharacterGarments.wear): faded dyes, dust from the hem up. 0: as new.
+uniform float wear : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 dust : source_color = vec3(0.45, 0.35, 0.25);
 
 varying flat int dye;
 varying flat int made_of;
+varying float height;
 
 void vertex() {
 	dye = int(COLOR.r * 255.0 / 8.0);
 	made_of = int(COLOR.g * 255.0 / 64.0);
+	height = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y - MODEL_MATRIX[3].y;
 }
 
 void fragment() {
@@ -35,6 +40,14 @@ void fragment() {
 		vec4 cloth = texture(weave, UV * yarn);
 		// Hand-dyed wool is never one even colour.
 		float dyeing = texture(weave, UV * 0.37 + 0.3).b + texture(weave, UV.yx * 0.9).b;
+		if (wear > 0.0) {
+			// Cochineal and earths, not modern reds: under the low sun a pure dye glows.
+			float grey = dot(base, vec3(0.3, 0.55, 0.15));
+			base = mix(base, vec3(grey), 0.2 * wear) * mix(1.0, 0.82, wear);
+			float stain = texture(weave, UV * 1.3 + 0.17).b * 0.6 + dyeing * 0.35;
+			float low = 1.0 - smoothstep(0.35, 1.25, height + (stain - 0.6) * 0.9);
+			base = mix(base, dust * (0.6 + 0.5 * stain), wear * (0.04 + 0.32 * low));
+		}
 		ALBEDO = base * (0.35 + 1.3 * cloth.b) * (0.7 + 0.3 * dyeing);
 		NORMAL_MAP = vec3(cloth.rg, 1.0);
 		NORMAL_MAP_DEPTH = 0.9;
@@ -42,6 +55,6 @@ void fragment() {
 		SPECULAR = 0.0;
 		// Loose fibre catches the light at the edges.
 		float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-		ALBEDO += base * rim * 0.35;
+		ALBEDO += base * rim * mix(0.35, 0.18, wear);
 	}
 }

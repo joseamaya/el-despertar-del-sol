@@ -91,38 +91,84 @@ def _bundle(name: str, rand, kind: int) -> None:
     bm = bmesh.new()
     half = Vector((0.31, 0.22, 0.0)) if kind == 0 else Vector((0.25, 0.24, 0.0))
     height = 0.3 if kind == 0 else 0.36
-    # Rings from the ground up: a soft sack, fullest a third of the way up.
-    profile = [(0.0, 0.86), (0.3, 1.0), (0.7, 0.9), (0.93, 0.55)]
-    sides = 14
-    band = (3, 10)  # one woven band, up the front, over the top and down the back
+    sides, rows = 36, 10
+    # One woven band, up the front, over the top and down the back.
+    band = range(-1, 2)
+    phase = [rand.uniform(0.0, math.tau) for _ in range(5)]
     grid = []
-    for t, k in profile:
+    for j in range(rows):
+        t = (j / rows) ** 1.15
+        # A soft sack, fullest a third of the way up, that sags on the ground.
+        k = 0.8 + 0.21 * math.sin(math.pi * t / 0.62) ** 0.6 if t < 0.31 else math.cos((t - 0.31) / 0.69 * math.pi * 0.5) ** 0.62 * 1.01
         ring = []
         for i in range(sides):
             a = math.tau * i / sides
             c, s = math.cos(a), math.sin(a)
-            # A rounded box rather than an ellipse.
-            r = 1.0 / max(abs(c), abs(s)) ** 0.55
-            wob = rand.uniform(0.96, 1.05) if t > 0 else 1.0
-            ring.append(bm.verts.new((half.x * k * r * c * wob, half.y * k * r * s * wob, height * t)))
+            r = 1.0 / max(abs(c), abs(s)) ** 0.4
+            # What is inside pushes out here and there; the folds run up and gather at the knot.
+            r *= 1.0 + 0.04 * math.sin(a * 2 + phase[0] + t * 2) + 0.025 * math.sin(a * 3 + phase[1] - t * 5)
+            fold = math.sin(a * 11 + phase[2] + 1.6 * math.sin(t * 3 + phase[3])) + 0.6 * math.sin(a * 17 + phase[4] - t * 2)
+            r *= 1.0 + (0.012 + 0.11 * t ** 1.5) * fold * 0.75
+            ring.append(bm.verts.new((half.x * k * r * c, half.y * k * r * s, height * (t + 0.012 * math.sin(a * 5 + phase[1]) * (j > 0)))))
         grid.append(ring)
     top = bm.verts.new((0.0, 0.0, height))
-    for j in range(len(grid) - 1):
+    front = sides * 3 // 4
+    striped = {(front + d) % sides for d in band} | {(front + sides // 2 + d) % sides for d in band}
+    for j in range(rows - 1):
         for i in range(sides):
             f = bm.faces.new([grid[j][i], grid[j][(i + 1) % sides], grid[j + 1][(i + 1) % sides], grid[j + 1][i]])
-            f.material_index = 1 if i in band else 0
+            f.material_index = 1 if i in striped else 0
     for i in range(sides):
         f = bm.faces.new([grid[-1][i], grid[-1][(i + 1) % sides], top])
-        f.material_index = 1 if i in band else 0
+        f.material_index = 1 if i in striped else 0
     for a in ((0.6, 2.4, 3.7, 5.5) if kind == 0 else (0.2, 1.9, 3.4, 5.0)):
-        out = Vector((math.cos(a), math.sin(a), 0.0))
-        base = Vector((0, 0, height + 0.02))
-        tip = base + out * rand.uniform(0.11, 0.16) + Vector((0, 0, rand.uniform(0.0, 0.05)))
-        _leaf(bm, base, tip, 0.05, 0)
-    knot = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.05, matrix=Matrix.Translation((0, 0, height + 0.03)))
-    for f in {f for v in knot["verts"] for f in v.link_faces}:
-        f.material_index = 2
-    kit_common.new_object(name, bm, ["inca_red|earth|0.45", "inca_yellow|earth|0.45", "inca_red|earth|0.75"])
+        _corner(bm, rand, a, height, rand.uniform(0.13, 0.18))
+    _knot(bm, Vector((0, 0, height + 0.018)), rand.uniform(0.0, math.pi))
+    kit_common.soften(bm, 1.2)
+    kit_common.new_object(name, bm, ["inca_red|earth|0.45|cloth", "inca_yellow|earth|0.45|cloth", "inca_red|earth|0.6|cloth"])
+
+
+def _corner(bm, rand, angle: float, height: float, reach: float) -> None:
+    """A corner of the manta that comes out of the knot, folded along, and falls on the bundle."""
+    out = Vector((math.cos(angle), math.sin(angle), 0.0))
+    side = Vector((-out.y, out.x, 0.0))
+    twist = rand.uniform(-0.25, 0.25)
+    rows = []
+    for k in range(6):
+        t = k / 5
+        mid = out * (0.015 + reach * t) + side * twist * reach * t * t
+        mid.z = height + 0.03 + 0.05 * math.sin(math.pi * min(t * 1.25, 1.0)) - 0.06 * t * t
+        # Narrow at the knot, widest past the middle, and to a point.
+        wide = 0.014 + 0.05 * math.sin(math.pi * min(t * 0.92 + 0.06, 1.0)) ** 1.2 if k < 5 else 0.003
+        rows.append([mid + side * wide * d + Vector((0, 0, 0.02 * (1 - abs(d)) * (1 - 0.6 * t))) for d in (-1.0, -0.45, 0.0, 0.45, 1.0)])
+    for up in (True, False):
+        drop = Vector((0, 0, 0.0 if up else -0.004))
+        verts = [[bm.verts.new(p + drop) for p in row] for row in rows]
+        for a, b in zip(verts, verts[1:]):
+            for i in range(4):
+                q = [a[i], b[i], b[i + 1], a[i + 1]]
+                bm.faces.new(q if up else list(reversed(q))).material_index = 0
+
+
+def _knot(bm, at: Vector, turn: float) -> None:
+    """Two loops of twisted cloth, one over the other."""
+    for n, (tilt, lift) in enumerate(((0.45, 0.0), (-0.5, 0.012))):
+        frame = Matrix.Translation(at + Vector((0, 0, lift))) @ Matrix.Rotation(turn + n * 1.5, 4, "Z") @ Matrix.Rotation(tilt, 4, "X")
+        loops = []
+        for i in range(12):
+            a = math.tau * i / 12
+            c, s = math.cos(a), math.sin(a)
+            thick = 0.02 + 0.004 * math.sin(a * 3 + n)
+            ring = []
+            for k in range(6):
+                b = math.tau * k / 6
+                r = thick * (1.0 + 0.14 * math.sin(b * 2 + a * 3))
+                ring.append(bm.verts.new(frame @ Vector((c * (0.034 + r * math.cos(b)), s * (0.024 + r * math.cos(b)), r * math.sin(b)))))
+            loops.append(ring)
+        for i in range(12):
+            p, q = loops[i], loops[(i + 1) % 12]
+            for k in range(6):
+                bm.faces.new([p[k], q[k], q[(k + 1) % 6], p[(k + 1) % 6]]).material_index = 2
 
 
 def _basket(rand) -> None:

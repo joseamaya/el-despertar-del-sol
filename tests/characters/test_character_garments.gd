@@ -87,6 +87,26 @@ func test_dressing_a_mannequin_replaces_its_mesh_once() -> void:
 	assert_object(skeleton.get_node_or_null(CharacterGarments.SKIN_NODE)).is_null()
 
 
+## Everybody wears their hair in tufts over a coat that follows the skull; the coat
+## stays in the part of the texture with locks: past it, it had holes (DECISIONS/0030).
+func test_the_hair_in_tufts_has_a_whole_coat_under_it() -> void:
+	for look: CharacterLook in _people():
+		var data: Array = _meshes(look.clothes)[2].mesh.surface_get_arrays(0)
+		var colours: PackedColorArray = data[Mesh.ARRAY_COLOR]
+		var uvs: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+		var tufts: int = 0
+		var coat: int = 0
+		for i: int in colours.size():
+			if colours[i].b > 0.75:
+				tufts += 1
+			elif colours[i].b > 0.25:
+				coat += 1
+				assert_float(uvs[i].x).is_between(0.0, 0.751)
+		# Those with a hat have none on the crown, where it hides them.
+		assert_int(tufts).override_failure_message(look.resource_path).is_greater(500)
+		assert_int(coat).override_failure_message(look.resource_path).is_greater(100)
+
+
 func test_the_skin_and_the_paint_come_from_the_look() -> void:
 	var model: Node3D = auto_free(UAL1.instantiate())
 	add_child(model)
@@ -133,3 +153,16 @@ func _meshes(clothes: PackedScene) -> Array[MeshInstance3D]:
 		assert_object(node).is_not_null()
 		out.append(node)
 	return out
+
+
+## The open air shows on people only while a level asks for it (DECISIONS/0030).
+func test_wear_reaches_the_dressed_and_those_dressed_later() -> void:
+	CharacterGarments.wear(1.0)
+	var model := auto_free(UAL1.instantiate()) as Node3D
+	var clothes: MeshInstance3D = CharacterGarments.apply(model, CLOTHES, LOOK)
+	var cloth := clothes.get_surface_override_material(0) as ShaderMaterial
+	if cloth == null:
+		cloth = clothes.material_override as ShaderMaterial
+	assert_float(cloth.get_shader_parameter(&"wear") as float).is_equal(1.0)
+	CharacterGarments.wear(0.0)
+	assert_float(cloth.get_shader_parameter(&"wear") as float).is_equal(0.0)

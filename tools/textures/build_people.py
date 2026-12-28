@@ -1,19 +1,22 @@
 """Builds the textures of the people (docs/fases/F15-personajes.md).
 
-    python3 tools/textures/build_people.py
+    python3 tools/textures/build_people.py [hair | tufts | weave]...
 
 Needs numpy, scipy and Pillow, and MakeHuman's CC0 "system assets" pack (MPFB_ASSETS).
 
 - skin_<who>.png: MakeHuman's skin with its own colour divided out (mid grey: the colour of
   the character's GarmentLook as it is), and the eyes in the part of the trunk nobody sees.
 - hair.png: locks drawn here from seeded noise (B: tone, A: cover), and the brows.
+- tufts.png: two short tufts and a long one, one under the other, for the cards of hair of
+  tools/blender/tufts.py (B: tone, A: cover).
 - weave.png: wool woven by hand, drawn here. R, G: slope; B: tone; A: height.
 """
 
 import os
+import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 import build_materials as materials
@@ -101,6 +104,46 @@ def hair() -> np.ndarray:
     return out
 
 
+def tufts() -> np.ndarray:
+    return np.vstack([tuft(np.random.default_rng(77 + k), 512, k == 2) for k in range(3)])
+
+
+def tuft(rng, side: int, lock: bool) -> np.ndarray:
+    """Strands from the root, at the top: a short tuft that opens, or a lock that closes."""
+    scale = 2
+    n = side * scale
+    tone, cover = Image.new("L", (n, n), 0), Image.new("L", (n, n), 0)
+    draw, mask = ImageDraw.Draw(tone), ImageDraw.Draw(cover)
+    count = 150 if lock else 105
+    for _ in range(count):
+        root = rng.uniform(0.12, 0.88) if lock else rng.uniform(0.2, 0.8)
+        close = 0.72 if lock else 1.2
+        tip = 0.5 + (root - 0.5) * close + rng.normal(0.0, 0.035 if lock else 0.05)
+        length = rng.uniform(0.62, 0.97) if lock else rng.uniform(0.5, 0.96)
+        bow = rng.normal(0.0, 0.05)
+        light = rng.normal(0.5, 0.13)
+        wide = rng.uniform(3.2, 6.0) * scale
+        steps = 14
+        line = []
+        for s in range(steps + 1):
+            t = s / steps
+            x = root + (tip - root) * t * t + bow * np.sin(np.pi * t)
+            line.append((float(np.clip(x, 0.04, 0.96)) * n, (0.01 + length * t) * n))
+        for s in range(steps):
+            t = s / steps
+            w = max(1, round(wide * (1.0 - 0.75 * t)))
+            shade = int(np.clip(light * (0.5 + 0.75 * t), 0.05, 1.0) * 255)
+            draw.line([line[s], line[s + 1]], fill=shade, width=w)
+            mask.line([line[s], line[s + 1]], fill=255, width=w)
+    cover = np.asarray(cover.resize((side, side), Image.BOX), float) / 255.0
+    drawn = np.asarray(tone.resize((side, side), Image.BOX), float) / 255.0
+    # Between the strands, the tone of those around: no dark or pale rims.
+    spread, weight = ndimage.gaussian_filter(drawn, 8.0), ndimage.gaussian_filter(cover, 8.0)
+    around = np.where(weight > 1e-3, spread / np.maximum(weight, 1e-3), 0.4)
+    value = drawn + around * (1.0 - cover)
+    return np.stack([value, value, value, cover], axis=-1)
+
+
 def weave() -> np.ndarray:
     """A weft-faced plain weave, sixteen warps to the tile, its yarn uneven as hand-spun is."""
     rng = np.random.default_rng(7)
@@ -122,9 +165,13 @@ def weave() -> np.ndarray:
 
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
-    for who, name in SKINS.items():
+    only = sys.argv[1:]
+    for who, name in SKINS.items() if not only else ():
         Image.fromarray((skin(name) * 255.0 + 0.5).astype(np.uint8)).save("%s/skin_%s.png" % (OUT, who))
-    for name, tex in (("hair", hair()), ("weave", weave())):
+    for name, make in (("hair", hair), ("tufts", tufts), ("weave", weave)):
+        if only and name not in only:
+            continue
+        tex = make()
         if tex.dtype != np.uint8:
             tex = (np.clip(tex, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8)
         Image.fromarray(tex, "RGBA").save("%s/%s.png" % (OUT, name))

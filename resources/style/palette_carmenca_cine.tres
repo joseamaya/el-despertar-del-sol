@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="PaletteTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/palette_tuning.gd" id="1_oaqe0"]
+
+[resource]
+script = ExtResource("1_oaqe0")
+stone_light = Color(0.55, 0.52, 0.47, 1)
+stone_dark = Color(0.41, 0.385, 0.355, 1)
+inca_red = Color(0.42, 0.13, 0.1, 1)
+inca_yellow = Color(0.6, 0.44, 0.2, 1)
+earth = Color(0.46, 0.38, 0.3, 1)
+dry_grass = Color(0.55, 0.52, 0.37, 1)
+ichu = Color(0.62, 0.54, 0.39, 1)
+ichu_grass = Color(0.74, 0.65, 0.45, 1)
+adobe = Color(0.6, 0.48, 0.37, 1)
+ground_mix = 0.5
+sky_top = Color(0.26, 0.42, 0.68, 1)
+sky_horizon = Color(0.86, 0.74, 0.62, 1)
+ground_horizon = Color(0.42, 0.36, 0.3, 1)
+shadow_splits = 2
+sun_color = Color(1, 0.8, 0.6, 1)
+sun_energy = 2.4
+sun_elevation_deg = 10.0
+sun_azimuth_deg = 58.0
+sun_halo_deg = 22.0
+ambient_color = Color(0.62, 0.62, 0.66, 1)
+ambient_energy = 1.0
+ambient_sky_contribution = 0.8
+fog_color = Color(0.74, 0.72, 0.72, 1)
+fog_density = 0.0009
+fog_height_density = 0.02
+fog_sun_scatter = 0.18
+glow_enabled = true
+glow_intensity = 0.45
+glow_threshold = 1.0
+tonemapper = 4
+contrast = 1.12
+exposure = 1.05
+saturation = 1.08
+sunrise_deg = 4.0
+fill_color = Color(0.72, 0.78, 0.9, 1)
+fill_energy = 0.3
+fill_elevation_deg = 30.0

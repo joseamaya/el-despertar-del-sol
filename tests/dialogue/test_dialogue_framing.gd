@@ -107,3 +107,17 @@ func test_a_freed_prisoner_speaks() -> void:
 
 func _sees(body: Node3D) -> bool:
 	return _framing.camera().is_position_in_frustum(DialogueFraming.head_of(body))
+
+
+## Soft behind the speaker only in the sample (DECISIONS/0030): the levels inherit
+## Carmenca's scene, and it costs milliseconds.
+func test_only_carmenca_softens_what_is_behind() -> void:
+	for level: String in DirAccess.get_files_at("res://scenes/levels"):
+		if level.get_extension() != "tscn" or level == "mision_esbozo.tscn":
+			continue
+		var scene := load("res://scenes/levels".path_join(level)) as PackedScene
+		var root := auto_free(scene.instantiate()) as Node
+		var framing := root.find_child("DialogueFraming", true, false) as DialogueFraming
+		assert_bool(framing.tuning.blur > 0.0).override_failure_message(level).is_equal(
+			level == "carmenca.tscn"
+		)

@@ -34,6 +34,7 @@
 
 
 [ext_resource type="Script" path="res://scripts/chapter/hub_arrival.gd" id="93_arrival"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="99_shot"]
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
 
@@ -149,4 +150,5 @@ model_scene = ExtResource("6_model")
 tuning = ExtResource("90_allies")
 
 [node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
+tuning = ExtResource("99_shot")
 cast = [NodePath("../Vicaquirao"), NodePath("../ApoMayta"), NodePath("../CuracaValle"), NodePath("../CuracaQuilescachis"), NodePath("../CuracaCamino")]
