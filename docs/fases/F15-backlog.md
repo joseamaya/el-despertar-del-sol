@@ -32,6 +32,7 @@ está sin aprobar.
 | 18 | Laderas y suelo naturales en Combate y Disputa (pedida el 2026-12-27, `F15-laderas-combate-disputa.md`) | Hecha y aprobada el 2026-12-27 |
 | 19 | Muestra de realismo cinematográfico, solo en la apertura de Carmenca (pedida el 2026-12-27, `F15-muestra-cinematica.md`, `DECISIONS/0030`) | Dirección aprobada el 2026-12-27; más de 60 FPS medidos el 2026-12-28. Pelo de los diecisiete personajes rehecho. Porra, escudo y fardos, sin facetas |
 | 10 | Medir todos los niveles y cerrar con `phase-gate` | Medido; cierre pendiente de tu confirmación (`F15-paisaje-y-ambiente.md`) |
+| 20 | Hilo de los diálogos: diez frases que contaban lo ya vivido o se contradecían (pedida el 2026-12-28, `F15-hilo-de-los-dialogos.md`) | Hecha, pendiente de tu revisión |
 
 ## Decisiones que se te piden
 1. **Al jugar la muestra:** qué se queda, qué se suaviza y qué se quita.

@@ -10,7 +10,7 @@ const SCENE: String = "res://scenes/levels/centro.tscn"
 const CHAPTER: String = "res://resources/chapters/capitulo_1.tres"
 ## The three curacas of the hub, and Carmenca's ayllu.
 const HUB_AYLLUS: Array[StringName] = [&"ayllu_valle", &"quilescachis", &"pueblo_camino"]
-## In `centro_people.tres`: «Los curacas no vendrán hasta ver quién gana».
+## In `centro_people.tres`: «Los curacas han venido, pero solo a mirar».
 const CURACAS_LINE: int = 3
 
 var _support: SupportLedger
