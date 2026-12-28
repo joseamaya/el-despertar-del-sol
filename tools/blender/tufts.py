@@ -1,6 +1,7 @@
 """Hair in tufts (docs/DECISIONS/0030): small cards of strands rooted all over the scalp, over
-a dark coat that follows the skull, instead of one smooth sheet. Cropped like the Inca's kin,
-or combed down from the band to mid-ear. In the rest pose; the face looks to -Y.
+a dark coat that follows the skull, instead of one smooth sheet. Cut as the chroniclers
+describe each people's: cropped, or combed down from the band to mid-ear, straight all round
+with a fringe, or long. In the rest pose; the face looks to -Y.
 """
 
 import math
@@ -17,12 +18,15 @@ LOCK = 2
 CELLS = 3
 # What the shader is told of each part, in the blue of its vertices (0: a sheet of locks).
 COAT, CARD = 0.5, 1.0
-# Heights of the hairline over the eyes by the angle from the front, as in hair.py; but these
-# lie on the skin, so the nape is that of a trimmed head.
+# Heights of the hairline over the eyes by the angle from the front (radians): the forehead,
+# the temple, the ear and the nape.
 CROPPED = [(0.0, 0.074), (0.5, 0.07), (0.78, 0.05), (0.98, 0.03), (1.12, 0.004), (1.28, 0.012), (1.45, 0.03), (1.8, 0.022), (2.05, -0.02), (2.3, -0.05), (3.15, -0.062)]
-MID_EAR = [(0.0, 0.074), (0.5, 0.07), (0.78, 0.045), (0.98, 0.02), (1.12, 0.0), (1.28, 0.012), (1.45, 0.03), (1.8, 0.022), (2.05, -0.02), (2.3, -0.055), (3.15, -0.07)]
+HAIRLINE = [(0.0, 0.074), (0.5, 0.07), (0.78, 0.045), (0.98, 0.02), (1.12, 0.0), (1.28, 0.012), (1.45, 0.03), (1.8, 0.022), (2.05, -0.02), (2.3, -0.055), (3.15, -0.07)]
 # How far down the combed locks fall.
-FALL = [(0.0, 0.07), (0.8, 0.05), (0.95, 0.0), (1.1, -0.026), (1.95, -0.026), (2.2, -0.07), (3.15, -0.085)]
+MID_EAR = [(0.0, 0.07), (0.8, 0.05), (0.95, 0.0), (1.1, -0.026), (1.95, -0.026), (2.2, -0.07), (3.15, -0.085)]
+STRAIGHT = [(0.0, 0.034), (0.72, 0.031), (0.86, -0.05), (1.0, -0.082), (3.15, -0.095)]
+ELDER = [(0.0, 0.034), (0.72, 0.031), (0.86, -0.07), (1.0, -0.115), (3.15, -0.13)]
+LONG = [(0.0, 0.06), (0.62, 0.05), (0.8, 0.0), (0.92, -0.06), (1.1, -0.155), (3.15, -0.17)]
 # Where the hair turns round, high on the back of the head.
 WHORL = Vector((0.16, 0.62, 0.8)).normalized()
 
@@ -69,12 +73,12 @@ class Cards:
         self.scalp = scalp
         self.points, self.faces, self.uvs, self.normals = [], [], [], []
 
-    def add(self, path: list, widths: list, cell: int, flip: bool, twist: float = 0.0) -> None:
-        """A card along `path`, from its root, facing out of the head."""
+    def add(self, path: list, widths: list, cell: int, flip: bool, twist: float = 0.0, facing: Vector | None = None) -> None:
+        """A card along `path`, from its root, facing out of the head unless told where."""
         start = len(self.points)
         last = len(path) - 1
         for r, p in enumerate(path):
-            out = (p - self.scalp.centre).normalized()
+            out = facing or (p - self.scalp.centre).normalized()
             down = (path[min(r + 1, last)] - path[max(r - 1, 0)]).normalized()
             across = (down.cross(out).normalized() + out * twist).normalized()
             for side in (0, 1):
@@ -113,8 +117,10 @@ def coat(scalp: Scalp, off: float, band: float, columns: int = 32, rows: int = 1
             t = turn * r / rows
             d = Vector((0.0, 0.0, 1.0)) * math.cos(t) + out * math.sin(t)
             points.append(scalp.at(d, band if _under_the_band(scalp.at(d), scalp.eye_z) else off))
-            # Once round: past LOCKS the texture has other things.
-            uvs.append((c / columns * hair.LOCKS, 0.02 + 0.93 * r / rows))
+            # Once round: past LOCKS the texture has other things. Down to its ragged ends but
+            # on the forehead, where a band covers the edge.
+            end = 0.82 if out.y < -0.65 else 0.93
+            uvs.append((c / columns * hair.LOCKS, 0.02 + end * r / rows))
     for c in range(columns):
         for r in range(rows):
             i = c * (rows + 1) + r
@@ -151,14 +157,18 @@ def cropped(tree, eye_z: float, count: int = 1720) -> list:
     return [coat(scalp, 0.003, 0.0075), cards.cloth()]
 
 
-def combed(tree, eye_z: float, thick: float) -> list:
-    """Hair to mid-ear: combed down over the crown, and in loose locks from under the band."""
+def combed(tree, eye_z: float, thick: float, fall: list, hat: bool = False, band_top: float = 0.09) -> list:
+    """Hair combed down over the crown, unless a `hat` hides it, and in loose locks from under
+    the band, whose upper edge is `band_top` over the eyes, down to `fall`."""
+    # Where the forehead shows, no lock hangs over it; long hair hangs straight.
+    bare = 0.86 if fall in (MID_EAR, LONG) else 0.0
+    close = 0.9 if fall is MID_EAR else 0.955
     rng = np.random.default_rng(1439)
-    scalp = Scalp(tree, eye_z, MID_EAR)
+    scalp = Scalp(tree, eye_z, HAIRLINE)
     cards = Cards(scalp)
-    for d in scalp.spread(560):
+    for d in scalp.spread(0 if hat else 560):
         p = scalp.at(d, 0.004)
-        if p.z + 0.09 * max(p.y, 0.0) < eye_z + 0.078:
+        if p.z + 0.09 * max(p.y, 0.0) < eye_z + band_top - 0.012:
             continue
         way = scalp.comb(d) + d.cross(scalp.comb(d)) * rng.normal(0.0, 0.3)
         length, rise = rng.uniform(0.04, 0.07), rng.uniform(0.003, 0.011)
@@ -166,7 +176,7 @@ def combed(tree, eye_z: float, thick: float) -> list:
         for r in range(1, 4):
             q = p + way.normalized() * (length * r / 3)
             path.append(scalp.at((q - scalp.centre).normalized(), 0.005 + rise * r / 3))
-        if path[-1].z < eye_z + 0.066:
+        if path[-1].z < eye_z + band_top - 0.024:
             # It would come out under the band.
             continue
         width = rng.uniform(0.016, 0.026)
@@ -175,18 +185,38 @@ def combed(tree, eye_z: float, thick: float) -> list:
         for k in range(locks):
             a = 2.0 * math.pi * (k + rng.uniform(-0.35, 0.35)) / locks
             front = abs((a + math.pi) % (2.0 * math.pi) - math.pi)
-            if front < 0.86 + 0.05 * layer:
+            if bare and front < bare + 0.05 * layer:
                 continue
-            low = eye_z + float(np.interp(front, *zip(*FALL))) + rng.normal(0.0, 0.007) + 0.006 * layer
+            low = eye_z + float(np.interp(front, *zip(*fall))) + rng.normal(0.0, 0.007) + 0.006 * layer
             drift = rng.normal(0.0, 0.05)
-            path = _hanging(scalp, a, drift, eye_z + 0.07 - 0.02 * math.cos(math.pi - front), low, thick * off)
+            high = eye_z + band_top - 0.02 - 0.02 * math.cos(math.pi - front)
+            path = _hanging(scalp, a, drift, high, low, thick * off, close, 0.1 if hat else 0.45)
             width = rng.uniform(0.018, 0.029)
             cards.add(path, [width, width * 1.1, width, width * 0.9, width * 0.6], LOCK, rng.random() < 0.5, rng.normal(0.0, 0.15))
-    return [coat(scalp, 0.005, 0.012), cards.cloth()]
+    return [coat(scalp, 0.005, 0.005 if hat else 0.012), cards.cloth()]
 
 
-def _hanging(scalp: Scalp, a: float, drift: float, high: float, low: float, off: float) -> list:
-    """From under the band down: over the skull and the ear, then straight."""
+def loose(tree, eye_z: float, paths: list) -> "drape.Cloth":
+    """Very long hair over the shoulders and the back: several locks along each of `paths`,
+    given as (((x, y, z), half width)..., the way it faces)."""
+    rng = np.random.default_rng(1440)
+    cards = Cards(Scalp(tree, eye_z, HAIRLINE))
+    for path, facing in paths:
+        facing = Vector(facing).normalized()
+        line = drape.resample([Vector(p) for p, _w in path], 8)
+        half = np.interp(np.linspace(0, 1, 8), np.linspace(0, 1, len(path)), [w for _p, w in path])
+        for k in range(5):
+            across = (line[-1] - line[0]).cross(facing).normalized()
+            side, sway = (k - 2) / 2 * 0.62 + rng.normal(0.0, 0.08), rng.normal(0.0, 0.006)
+            card = [p + across * (half[r] * side + sway * r / 7) + facing * (0.004 + 0.007 * (1.0 - side * side) + 0.002 * (k % 2)) for r, p in enumerate(line)]
+            # Narrow where they come out of the rest and at their ends.
+            cards.add(card, [half[r] * (0.55 + 0.5 * math.sin(math.pi * (0.12 + 0.76 * r / 7))) for r in range(8)], LOCK, rng.random() < 0.5, rng.normal(0.0, 0.12), facing)
+    return cards.cloth()
+
+
+def _hanging(scalp: Scalp, a: float, drift: float, high: float, low: float, off: float, close: float, tucked: float) -> list:
+    """From under the band down: over the skull and the ear, then straight. `tucked`: the
+    share of `off` it has under the band."""
     path = []
     reach = 0.0
     for r in range(5):
@@ -195,6 +225,6 @@ def _hanging(scalp: Scalp, a: float, drift: float, high: float, low: float, off:
         out = Vector((math.sin(turn), -math.cos(turn), 0.0))
         axis = Vector((0.0, scalp.centre.y, high + (low - high) * t))
         own = drape.ray(scalp.tree, axis, out, 0.0)
-        reach = max(own, reach * 0.9)
-        path.append(axis + out * (reach + off * min(1.0, 0.45 + 1.5 * t) + 0.002 * t))
+        reach = max(own, reach * close)
+        path.append(axis + out * (reach + off * min(1.0, tucked + 1.5 * t) + 0.002 * t))
     return path

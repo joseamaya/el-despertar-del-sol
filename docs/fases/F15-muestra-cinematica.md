@@ -63,7 +63,23 @@ los cortes ya registrados en `HISTORICAL_REFERENCES.md`: Cusi, de un dedo (antes
 Vicaquirao, a media oreja. **Se ve en todos los niveles**, no solo en Carmenca: el modelo del personaje es uno. Cusi tiene
 18 396 triángulos (tope: 18 500) y Vicaquirao, 16 158.
 
+## Pelo de los demás personajes (2026-12-28)
+![En cada par, el pelo anterior a la izquierda y el nuevo a la derecha](../img/muestra-cinematica/pelo-todos.jpg)
+
+Los otros quince modelos usan la misma herramienta, cada uno con su corte ya registrado: de un dedo (Urco, Viracocha y
+Apo Mayta), a media oreja (los curacas), recto y con flequillo (los comuneros y el leal), largo y gris (el anciano), largo
+con trenzas (los chancas) y muy largo y suelto (la refugiada). Desaparecen los huecos de la nuca. Ninguno pasa de 17 548
+triángulos.
+
+**Coste, contra el pelo anterior en el mismo proceso** (mediana y 5 % peor, 1080p, 3D al 83 %):
+
+| Lugar | Pelo anterior | Pelo nuevo |
+| --- | --- | --- |
+| Centro | 9,7 y 11,1 ms | 9,7 y 11,2 ms |
+| Combate del paso (Carmenca) | 13,0 y 15,1 ms | 13,4 y 15,4 ms |
+| Misión de los presos | 8,2 y 12,3 ms | 8,2 y 12,5 ms |
+
 ## Queda pendiente
-- El pelo de los otros trece personajes sigue siendo el casco. Además, sus coordenadas de textura caen en parte en una
-  zona transparente y dejan huecos en la nuca, que ya estaban antes de la muestra.
+- Las trenzas de los chancas conservan su forma anterior, y los mechones delanteros de la refugiada atraviesan un poco la
+  manta. Entre las vueltas del turbante del curaca del valle asoma algo de pelo por detrás.
 - La porra, el escudo y los fardos conservan sus facetas.

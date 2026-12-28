@@ -1,6 +1,6 @@
-"""Hair as sheets of locks (F15), cut as the chroniclers describe each people's: cropped, to
-mid-ear, straight all round with a fringe, or long. The texture (hair.png) hangs from the
-crown to the edge, where its ends are ragged. In the rest pose; the face looks to -Y.
+"""Plaits, and the sheet over the skull that hats are made from (F15); the hair itself is in
+tufts.py. The texture (hair.png) hangs from the crown to the edge. In the rest pose; the
+face looks to -Y.
 """
 
 import math
@@ -13,14 +13,6 @@ import drape
 # The part of the texture with locks; the brows are beside it.
 LOCKS = 0.75
 COLUMNS = 44
-
-# Height of the edge over the eyes, by the angle from the front (radians): the forehead, the
-# temple, the ear and the nape.
-CROPPED = [(0.0, 0.078), (0.62, 0.074), (0.95, 0.045), (1.2, 0.0), (1.4, 0.028), (1.95, 0.02), (2.2, -0.05), (3.15, -0.072)]
-MID_EAR = [(0.0, 0.078), (0.62, 0.07), (0.95, 0.03), (1.2, -0.02), (1.5, -0.012), (1.95, -0.02), (2.2, -0.075), (3.15, -0.09)]
-FRINGE = [(0.0, 0.036), (0.72, 0.033), (0.86, -0.05), (1.0, -0.082), (3.15, -0.095)]
-ELDER = [(0.0, 0.036), (0.72, 0.033), (0.86, -0.07), (1.0, -0.115), (3.15, -0.13)]
-LONG = [(0.0, 0.056), (0.45, 0.05), (0.72, 0.026), (0.92, -0.06), (1.1, -0.155), (3.15, -0.17)]
 
 
 def cap(tree, eye_z: float, edge: list, thick: float, rows: int = 13, layers: int = 2) -> "drape.Cloth":
@@ -69,28 +61,6 @@ def _comb(tree, centre: Vector, out: Vector, low: float, off: float, rows: int) 
     if len(cut) < 2:
         cut = line[:2]
     return drape.resample(cut, rows + 1)
-
-
-def falls(paths: list) -> "drape.Cloth":
-    """Loose locks: ribbons along paths of ((x, y, z), half width), a little curved across."""
-    points, faces, uvs = [], [], []
-    for k, (path, facing) in enumerate(paths):
-        facing = Vector(facing).normalized()
-        line = drape.resample([Vector(p) for p, _w in path], 12)
-        widths = np.interp(np.linspace(0, 1, 12), np.linspace(0, 1, len(path)), [w for _p, w in path])
-        start = len(points)
-        for r, p in enumerate(line):
-            down = (line[min(r + 1, 11)] - line[max(r - 1, 0)]).normalized()
-            across = down.cross(facing).normalized()
-            for c in range(5):
-                t = c / 2.0 - 1.0
-                points.append(p + across * (t * widths[r]) + facing * (0.012 * (1.0 - t * t)))
-                uvs.append((((k * 0.29) % 1.0 + c / 4.0 * max(widths) * 3.0) * LOCKS, 0.05 + 0.9 * r / 11))
-        for r in range(11):
-            for c in range(4):
-                i = start + r * 5 + c
-                faces.append([i, i + 1, i + 6, i + 5])
-    return _hair(points, faces, uvs)
 
 
 def braid(path: list, radius: float, turn: float) -> "drape.Cloth":

@@ -87,12 +87,11 @@ func test_dressing_a_mannequin_replaces_its_mesh_once() -> void:
 	assert_object(skeleton.get_node_or_null(CharacterGarments.SKIN_NODE)).is_null()
 
 
-## Cusi and Vicaquirao wear their hair in tufts over a coat that follows the skull; the coat
+## Everybody wears their hair in tufts over a coat that follows the skull; the coat
 ## stays in the part of the texture with locks: past it, it had holes (DECISIONS/0030).
 func test_the_hair_in_tufts_has_a_whole_coat_under_it() -> void:
-	for person: String in ["cusi", "vicaquirao"]:
-		var clothes := load("res://assets/characters/people/%s.glb" % person) as PackedScene
-		var data: Array = _meshes(clothes)[2].mesh.surface_get_arrays(0)
+	for look: CharacterLook in _people():
+		var data: Array = _meshes(look.clothes)[2].mesh.surface_get_arrays(0)
 		var colours: PackedColorArray = data[Mesh.ARRAY_COLOR]
 		var uvs: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
 		var tufts: int = 0
@@ -103,8 +102,9 @@ func test_the_hair_in_tufts_has_a_whole_coat_under_it() -> void:
 			elif colours[i].b > 0.25:
 				coat += 1
 				assert_float(uvs[i].x).is_between(0.0, 0.751)
-		assert_int(tufts).override_failure_message(person).is_greater(1000)
-		assert_int(coat).override_failure_message(person).is_greater(100)
+		# Those with a hat have none on the crown, where it hides them.
+		assert_int(tufts).override_failure_message(look.resource_path).is_greater(500)
+		assert_int(coat).override_failure_message(look.resource_path).is_greater(100)
 
 
 func test_the_skin_and_the_paint_come_from_the_look() -> void:
