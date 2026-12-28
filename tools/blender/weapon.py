@@ -105,28 +105,42 @@ def cord(bm, x0: float, x1: float, radius: float, turns: int, material: int, sid
     turned(bm, rows, sides)
 
 
-def star(bm, x: float, points: int, root: float, tip: float, half: float, material: int, edge: int) -> None:
-    """A cast star in the plane across X: a hub and `points` sharp points, each a pyramid
-    that rises from the hub and comes to an edge."""
-    middle = []
-    for i in range(points * 2):
-        a = math.pi * i / points
-        r = tip if i % 2 == 0 else root
-        middle.append(bm.verts.new((x, math.sin(a) * r, math.cos(a) * r)))
+def star(bm, x: float, points: int, root: float, tip: float, half: float, neck: float, material: int, edge: int, seed: int) -> None:
+    """A cast star in the plane across X, round a socket of radius `neck`: every point a
+    blunted pyramid that falls from the middle to a thin rim, uneven as a casting is. The
+    `edge` material is the rim, where it is ground and wears bright."""
+    rand = kit_common.rng(seed)
+    rim = []
+    for p in range(points):
+        a0 = 2.0 * math.pi * p / points + rand.uniform(-0.015, 0.015)
+        reach = tip * rand.uniform(0.975, 1.0)
+        # From one valley to the next: two vertices at the tip, so that the ridge is worn.
+        for across, out in ((-1.0, 0.0), (-0.72, 0.13), (-0.4, 0.42), (-0.16, 0.76), (-0.035, 0.995), (0.035, 0.995), (0.16, 0.76), (0.4, 0.42), (0.72, 0.13)):
+            rim.append((a0 + across * math.pi / points, root + (reach - root) * out))
+    # Share of the way from the socket to the rim, and of the thickness left there.
+    profile = ((0.0, 1.0), (0.45, 0.66), (0.87, 0.25), (1.0, 0.07))
+    n = len(rim)
     faces = []
+    edges = []
     for side in (-1.0, 1.0):
-        hub = []
-        for i in range(points * 2):
-            a = math.pi * i / points
-            r = root * 0.62
-            hub.append(bm.verts.new((x + side * half, math.sin(a) * r, math.cos(a) * r)))
-        for i in range(points * 2):
-            j = (i + 1) % (points * 2)
-            f = bm.faces.new([middle[i], middle[j], hub[j], hub[i]])
-            f.material_index = edge if (i % 2 == 0) == (side > 0.0) else material
-            faces.append(f)
-        f = bm.faces.new(hub)
-        f.material_index = material
+        rings = []
+        for t, left in profile:
+            ring = []
+            for a, r in rim:
+                d = neck + (r - neck) * t
+                ring.append(bm.verts.new((x + side * half * left * rand.uniform(0.97, 1.03), math.sin(a) * d, math.cos(a) * d)))
+            rings.append(ring)
+        for k in range(len(rings) - 1):
+            for i in range(n):
+                j = (i + 1) % n
+                f = bm.faces.new([rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]])
+                f.material_index = edge if k == len(rings) - 2 else material
+                faces.append(f)
+        edges.append(rings[-1])
+    for i in range(n):
+        j = (i + 1) % n
+        f = bm.faces.new([edges[0][i], edges[0][j], edges[1][j], edges[1][i]])
+        f.material_index = edge
         faces.append(f)
     bmesh.ops.recalc_face_normals(bm, faces=faces)
 

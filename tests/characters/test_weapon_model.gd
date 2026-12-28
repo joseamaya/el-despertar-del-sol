@@ -26,8 +26,8 @@ func test_each_weapon_is_one_surface_with_every_colour_and_within_budget() -> vo
 
 
 ## The shader reads in the colour's alpha what each part is made of.
-func test_the_club_and_the_shield_say_what_they_are_made_of() -> void:
-	for weapon: String in ["porra", "huallcanca"]:
+func test_the_rounded_weapons_say_what_they_are_made_of() -> void:
+	for weapon: String in ["champi", "porra", "huallcanca"]:
 		var look := load(LOOKS % weapon) as WeaponLook
 		var mesh: ArrayMesh = WeaponModel.mesh_for(look)
 		assert_object(mesh.surface_get_material(0)).is_instanceof(ShaderMaterial)

@@ -15,6 +15,8 @@ const MADE_OF: Dictionary[StringName, int] = {
 	&"motif_dark": 4,
 	&"hide": 5,
 	&"palm": 6,
+	&"metal": 7,
+	&"metal_edge": 7,
 }
 
 ## Built once per look (saved looks only: their paths name them).

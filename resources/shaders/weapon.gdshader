@@ -29,6 +29,7 @@ void fragment() {
 	vec2 slope = vec2(0.0);
 	float tone = 1.0;
 	float rough = roughness;
+	float metal = 0.0;
 	if (made_of == 1) {
 		// Pecked all over with a harder stone; three sides blended, for it is round.
 		vec3 w = pow(a, vec3(4.0));
@@ -64,9 +65,24 @@ void fragment() {
 		slope = (s.rg * 2.0 - 1.0) * 0.5;
 		tone = 0.55 + 0.9 * s.b;
 		rough = roughness * 0.75;
+	} else if (made_of == 7) {
+		// Cast copper: small pits, brown where hands and blows do not reach, bright at the points.
+		vec2 face = a.x > 0.35 ? at.yz : vec2(at.x, around * 0.06);
+		vec4 pits = texture(surfaces, vec3(face * 6.5, ROCK));
+		float stain = texture(surfaces, vec3(face * 1.7 + 0.2, EARTH)).b;
+		float worn = clamp(smoothstep(0.045, 0.115, length(at.yz)) + (stain - 0.5) * 0.9, 0.0, 1.0);
+		slope = (pits.rg * 2.0 - 1.0) * 0.13;
+		if (a.x > 0.35) {
+			u = vec3(0.0, 1.0, 0.0);
+			v = vec3(0.0, 0.0, 1.0);
+		}
+		tone = mix(0.42, 1.1, worn) * (0.7 + 0.6 * pits.b);
+		rough = mix(0.62, 0.36, worn);
+		metal = mix(0.45, 0.8, worn);
 	}
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * MODEL_NORMAL_MATRIX * (u * slope.x + v * slope.y));
 	ALBEDO = col * tone;
 	ROUGHNESS = rough;
+	METALLIC = metal;
 	SPECULAR = 0.25;
 }
