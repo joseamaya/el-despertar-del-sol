@@ -10,3 +10,7 @@ spread = 16.0
 wander = 5.0
 gully_depth = 2.6
 seed = 43
+bank_grade = 1.5
+ledge_share = 0.45
+ledge_size = 4.0
+lumps = 1.3

@@ -6,8 +6,12 @@
 script = ExtResource("1_hills")
 bank_rise = 3.0
 bank_vary = 0.2
-rise = 9.0
+rise = 13.0
 spread = 20.0
-wander = 4.0
-gully_depth = 1.4
+wander = 5.5
+gully_depth = 2.4
 seed = 31
+bank_grade = 1.5
+ledge_share = 0.45
+ledge_size = 4.0
+lumps = 1.0

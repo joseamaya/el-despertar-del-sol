@@ -28,7 +28,8 @@ está sin aprobar.
 | 14 | Fallos de la revisión del 2026-12-26: claros en los cerros, niebla de la batalla y ropa (`F15-quebrada-viva.md`) | Hecha |
 | 15 | Muestra: quebrada con curvas, árboles, rocas y arroyo; rostros propios, parpadeo y tres chancas (`F15-quebrada-viva.md`, `DECISIONS/0029`) | Aprobada por el desarrollador, con su canon (2026-12-26) |
 | 16 | Fluidez y diálogos: cámara que muestra a quien habla, movimiento suave, bordes, polvo y entrada sin tirón (pedida el 2026-12-27, `F15-fluidez-y-dialogos.md`) | Hecha, pendiente de tu revisión |
-| 17 | Muestra: laderas y suelo naturales, solo en Provisiones (pedida el 2026-12-27, `F15-laderas-provisiones.md`) | Hecha y aprobada el 2026-12-27; extenderla, por decidir |
+| 17 | Muestra: laderas y suelo naturales, solo en Provisiones (pedida el 2026-12-27, `F15-laderas-provisiones.md`) | Hecha y aprobada el 2026-12-27; extendida en la 18 |
+| 18 | Laderas y suelo naturales en Combate y Disputa (pedida el 2026-12-27, `F15-laderas-combate-disputa.md`) | Hecha y aprobada el 2026-12-27 |
 | 10 | Medir todos los niveles y cerrar con `phase-gate` | Medido; cierre pendiente de tu confirmación (`F15-paisaje-y-ambiente.md`) |
 
 ## Decisiones que se te piden
