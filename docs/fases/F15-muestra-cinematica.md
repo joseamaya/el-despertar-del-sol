@@ -99,7 +99,15 @@ cobre pardo junto al asta y brillante en las puntas, que son las que golpean. El
 un rojo algo más apagado. **Se ve en todos los niveles** y también en el comunero armado. 2 298 triángulos y 0,1 ms
 de GPU más, dentro del ruido (alternado con el anterior en el mismo proceso, con el equipo cargado).
 
+## Lanza chanca (2026-12-28)
+![A la izquierda, la lanza anterior; en el centro, la nueva; a la derecha, en manos de un lancero](../img/muestra-cinematica/lanza.jpg)
+
+La misma lanza de una sola madera, de 2,56 m y con la punta en el mismo sitio, de donde sale el golpe. Es una vara
+redonda, con algún nudo y no del todo recta. El fuego la oscurece poco a poco, subiendo por la veta, donde antes había dos
+anillos de color (`WeaponLook.fired`). **Se ve en todos los niveles.** 1 430 triángulos, sin coste medible
+(13,3 ms de GPU antes y ahora, alternadas en el mismo proceso).
+
 ## Queda pendiente
 - Las trenzas de los chancas conservan su forma anterior, y los mechones delanteros de la refugiada atraviesan un poco la
   manta. Entre las vueltas del turbante del curaca del valle asoma algo de pelo por detrás.
-- La lanza y las ollas y cestos del suelo conservan sus facetas y colores lisos.
+- Las ollas y cestos del suelo conservan sus facetas y colores lisos.

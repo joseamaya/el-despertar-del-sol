@@ -6,6 +6,9 @@ shader_type spatial;
 
 uniform sampler2D weave : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float roughness : hint_range(0.0, 1.0) = 0.9;
+// Between these metres along X the wood goes from its colour to the charred one.
+uniform vec2 fired = vec2(1000.0, 1001.0);
+uniform vec3 charred : source_color = vec3(0.13, 0.1, 0.08);
 
 varying vec3 at;
 varying vec3 facing;
@@ -50,6 +53,12 @@ void fragment() {
 		// Dark with hands where it is held.
 		tone *= made_of == 2 ? mix(0.75, 1.0, smoothstep(0.05, 0.2, abs(at.x - 0.02))) : 1.0;
 		rough = roughness * 0.85;
+		if (made_of == 2) {
+			// Fire runs up the grain in tongues.
+			float burnt = smoothstep(fired.x, fired.y, at.x + (streak - 1.0) * 0.45);
+			col = mix(col, charred, burnt);
+			tone = mix(tone, 0.6 + 0.4 * tone, burnt);
+		}
 	} else if (made_of == 3) {
 		// Two strands twisted together.
 		float strand = abs(fract(around * 5.0 + at.x * 75.0) * 2.0 - 1.0);

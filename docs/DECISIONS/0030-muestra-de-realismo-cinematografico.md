@@ -26,7 +26,7 @@
 
 ## Consecuencias
 - El pelo en mechones de los diecisiete personajes es la excepción: forma parte de cada modelo y se ve en todos los niveles.
-- Tampoco la porra, el escudo, el champi y los fardos son solo de Carmenca: cada pieza es una y se ve en todos los niveles.
+- Tampoco la porra, el escudo, el champi, la lanza y los fardos son solo de Carmenca: cada pieza es una y se ve en todos los niveles.
 - Los niveles heredan la escena de Carmenca, así que cada uno fija su propio plano de diálogo.
 - Los materiales del escenario y de la gente son compartidos: cada nivel los ajusta al construirse.
 - `mision_esbozo` (el boceto de F8) usa el ambiente de Carmenca y por eso también cambia.
