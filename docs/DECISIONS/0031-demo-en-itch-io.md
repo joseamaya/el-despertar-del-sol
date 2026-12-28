@@ -1,6 +1,6 @@
 # 0031 · La demo del Capítulo I, también en itch.io
 
-**Fecha:** 2026-12-27 · **Estado:** propuesta (la acepta el desarrollador)
+**Fecha:** 2026-12-27 · **Estado:** aceptada (2026-12-28: el desarrollador pidió hacer pública la página)
 
 ## Contexto
 - **La demo ya es para cualquiera** (`0025`), pero solo está en las versiones de GitHub. La más descargada, la
@@ -15,7 +15,8 @@
    GitHub sigue como descarga alternativa.
 2. **Descarga para Windows y Linux,** sin versión web: usaría otro renderer (`0004`) y habría que rehacer la luz y
    las medidas.
-3. **Condición previa:** una partida entera y cronometrada en Windows con la build que se suba.
+3. **Condición previa:** una partida entera y cronometrada en Windows con la build que se suba. **No se cumplió:** el
+   desarrollador decidió publicar antes (2026-12-28). La partida sigue pendiente, también para cerrar F11.
 4. **Acceso libre desde el primer día** (decisión del desarrollador, 2026-12-27): quien entre a la página puede
    descargar y jugar, sin contraseña, pago ni registro. No hay etapa restringida: del borrador se pasa a pública.
    El anuncio con el video espera a tener 5–10 respuestas y ningún fallo grave.

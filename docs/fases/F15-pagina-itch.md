@@ -1,19 +1,21 @@
 # Página de itch.io · textos, capturas y lista de publicación
 
-**Fecha:** 2026-12-27 · **Decisión:** `DECISIONS/0031` (propuesta) · **Estado:** lista para revisar;
-**borrador guardado en itch.io, nada público**.
+**Fecha:** 2026-12-27 · **Decisión:** `DECISIONS/0031` · **Estado:** **pública desde el 2026-12-28** en
+`https://joseamaya.itch.io/el-despertar-del-sol`, por decisión del desarrollador.
 
 Lo marcado con `<…>` lo completa el desarrollador. La cuenta, el formulario y el botón de publicar
 también son suyos.
 
 ## 1. Antes de publicar
 
+Se publicó con las casillas vacías aún pendientes: ahora se resuelven con la página abierta. Comprobado sin cuenta, nada
+más publicarla: la página abre y las dos descargas son idénticas a la build.
+
 - [x] **Elegir la build.** `0.7-demo`, exportada el 2026-12-28 de `main` en `f3d3e37` (PR #226 a #230), en
   `build/demo-itch/` (no se versiona). Reemplaza a las del 27, que están en `build/demo-itch/anteriores/`: no tienen
   las laderas nuevas, la muestra de Carmenca, el pelo ni las armas. Si `main` cambia antes de publicar, se exporta de
   nuevo y se repasan las capturas.
-- [x] **Cambiar en el borrador la portada, las cinco capturas y los créditos** (Poly Haven). Hecho el 2026-12-28; sigue
-  en *Draft*.
+- [x] **Cambiar en el borrador la portada, las cinco capturas y los créditos** (Poly Haven). Hecho el 2026-12-28.
 - [x] **Subir la build al borrador.** Hecho el 2026-12-28 con `butler`, canales `windows` y `linux`, versión `0.7-demo`.
   Cada `.zip` lleva un `LEEME.txt`: con un solo archivo, itch.io entrega el ejecutable suelto, sin comprimir y, en
   Linux, sin permiso de ejecución. Para actualizar: `butler push <carpeta> joseamaya/el-despertar-del-sol:windows`.
@@ -46,7 +48,7 @@ también son suyos.
 | Comentarios | Activados |
 | Visibilidad | Pública, sin contraseña: cualquiera puede descargar y jugar. Se activa después del primer guardado, que queda en borrador |
 
-Guardado en itch.io como borrador (*Draft*) desde el 2026-12-27; desde el 28, con la portada y las capturas nuevas y la
+Guardado en itch.io como borrador (*Draft*) el 2026-12-27 y público desde el 28, con la portada y las capturas nuevas y la
 build `0.7-demo`, sin encuesta ni video: `https://joseamaya.itch.io/el-despertar-del-sol`. Todas las etiquetas existen
 en itch.io salvo `inca` y `peru`, que se añadieron como nuevas. El uso de IA pide marcar tipos: se marcaron
 «Graphics», «Text & Dialog» y «Code», y el texto de la sección 4 va en su propio campo.
