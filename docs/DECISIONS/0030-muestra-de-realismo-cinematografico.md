@@ -1,6 +1,6 @@
 # 0030 · Muestra de realismo cinematográfico, en la apertura de Carmenca
 
-**Fecha:** 2026-12-27 · **Estado:** muestra aprobada por el desarrollador; extenderla, por decidir
+**Fecha:** 2026-12-27 · **Estado:** la muestra convence al desarrollador (2026-12-27); extenderla, por decidir
 
 ## Contexto
 - El desarrollador pidió acercar el juego a referentes de realismo cinematográfico (*God of War* de 2018,
@@ -20,7 +20,7 @@
   hierba. Arquitectura, ropa y armas siguen siendo propias.
 
 ## Pendiente de decidir
-- Si la muestra convence: el GDD §10 dice «low poly detallado con iluminación cinematográfica». Habría que
+- El GDD §10 dice «low poly detallado con iluminación cinematográfica». Habría que
   cambiarlo y dar a este trabajo una fase propia, con su estimación.
 
 ## Consecuencias

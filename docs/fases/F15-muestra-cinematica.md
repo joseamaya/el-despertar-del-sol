@@ -1,7 +1,7 @@
 # F15 · Muestra de realismo cinematográfico en la apertura de Carmenca
 
 **Fecha:** 2026-12-27 (tarea 19, `DECISIONS/0030`). Primera etapa de la propuesta de `docs/auditoria-visual.md`.
-**Estado:** pendiente de tu revisión.
+**Estado:** dirección aprobada por el desarrollador el 2026-12-27. Falta confirmar los 60 FPS con el equipo libre.
 
 ![Izquierda, antes; derecha, ahora](../img/muestra-cinematica/antes-ahora.jpg)
 
