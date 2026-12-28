@@ -22,10 +22,34 @@
 Camino, combates, casas, textos y cámara de juego están como estaban.
 
 ## Medido
-MEDIDAS
+**Falta la cifra que decide: 60 FPS con el equipo libre.** Otra tarea ocupaba el procesador y la GPU, así que
+los FPS absolutos de la muestra completa no son válidos. Lo que sí se sabe:
+
+- **Luz e ichu nuevos** (medidos antes, 1080p, 3D al 83 %, en los dos órdenes): mediana de 12,6 a 15,8 ms, frente a
+  13,4 a 15,0 ms del aspecto anterior. El 5 % peor queda entre 14,6 y 18,7 ms: el margen sobre 16,7 ms es escaso.
+- **Suciedad, sombra al pie, pasto del muro, paja y desgaste** (alternados cada pocos fotogramas en el mismo
+  proceso): 17,9 ms sin ellos y 18,2 ms con ellos en el paso; en el inicio, la diferencia queda dentro del ruido.
+- **Desenfoque del diálogo:** unos 4 ms según `docs/auditoria-visual.md`, solo mientras alguien habla. Sin medir en
+  este nivel.
+- Primitivas por fotograma, antes y ahora: inicio 0,98 y 0,90 M; primer combate 1,24 y 1,05 M; paso 1,05 y
+  0,92 M (medidas antes de cambiar los cantos rodados).
+
+El bot recorre Carmenca de principio a fin sin errores (4 min 56 s de juego).
 
 ## No verificado
 - Jugarlo a mano, una build exportada y Windows.
+
+## Materiales CC0 propuestos (sin descargar: esperan tu aprobación)
+Todos de Poly Haven, licencia CC0, a 2K en JPG (color, normales y ARM):
+
+| Uso | Material | Autoría | Tamaño |
+| --- | --- | --- | --- |
+| Roca y peñones | [Rock Boulder Dry](https://polyhaven.com/a/rock_boulder_dry) | Dimitrios Savva, Rico Cilliers | 9,9 MB |
+| Camino | [Aerial Ground Rock](https://polyhaven.com/a/aerial_ground_rock) | Rob Tuytel | 5,8 MB |
+| Tierra seca | [Brown Mud Dry](https://polyhaven.com/a/brown_mud_dry) | Rob Tuytel | 9,6 MB |
+| Pasto ralo | [Grass Ground](https://polyhaven.com/a/grass_ground) | Charlotte Baglioni | 13,6 MB |
+
+Ninguno es de los Andes: se eligieron por sus etiquetas y habría que ajustar su color al del nivel.
 
 ## Queda pendiente
 - El pelo aún se ve como un casco: hay que modelarlo de nuevo.
