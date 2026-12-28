@@ -50,6 +50,9 @@ extends Resource
 ## How much the open air shows on people: faded and dusty cloth, relief on the skin and loose
 ## hair (CharacterGarments.wear). 0: as before.
 @export_range(0.0, 1.0, 0.05) var people_wear: float = 0.0
+## Earth, grass, path and stone photographed (CC0, docs/ASSET_SOURCES.md) instead of drawn. The
+## colour is still the palette's.
+@export var photo_surfaces: bool = false
 
 @export_group("Clouds")
 @export_range(0.0, 1.0, 0.01) var cloud_cover: float = 0.4

@@ -62,6 +62,7 @@ func test_only_carmenca_has_the_new_looks() -> void:
 		assert_bool(tuning.grass_cards).override_failure_message(file).is_equal(sample)
 		assert_bool(tuning.contact > 0.0).override_failure_message(file).is_equal(sample)
 		assert_bool(tuning.people_wear > 0.0).override_failure_message(file).is_equal(sample)
+		assert_bool(tuning.photo_surfaces).override_failure_message(file).is_equal(sample)
 
 
 func test_the_shared_materials_go_back_with_the_next_level() -> void:

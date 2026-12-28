@@ -16,6 +16,23 @@ func test_the_array_has_a_layer_for_every_kind_but_plain() -> void:
 	assert_int(SurfaceKind.surfaces().get_layers()).is_equal(SurfaceKind.Kind.size() - 1)
 
 
+func test_the_photographed_array_has_the_same_layers() -> void:
+	var drawn: TextureLayered = SurfaceKind.surfaces()
+	var photo: TextureLayered = SurfaceKind.surfaces(true)
+	assert_object(photo).is_not_same(drawn)
+	assert_int(photo.get_layers()).is_equal(drawn.get_layers())
+	assert_int(photo.get_width()).is_equal(drawn.get_width())
+
+
+func test_the_next_level_gets_the_drawn_surfaces_back() -> void:
+	SurfaceKind.lay(true)
+	var shown: Variant = SurfaceKind.material().get_shader_parameter(&"surfaces")
+	assert_object(shown as Object).is_same(SurfaceKind.surfaces(true))
+	SurfaceKind.lay(false)
+	shown = SurfaceKind.material().get_shader_parameter(&"surfaces")
+	assert_object(shown as Object).is_same(SurfaceKind.surfaces())
+
+
 func test_the_tag_outlives_mixing_and_darkening() -> void:
 	var p: PaletteTuning = SurfaceKind.tagged(PALETTE)
 	var stone: Color = p.stone_light.lerp(p.stone_dark, 0.4).darkened(0.3)

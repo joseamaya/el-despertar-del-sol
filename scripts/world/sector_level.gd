@@ -69,6 +69,7 @@ func rebuild() -> void:
 			sector.add_child(LowerSector.build(backdrop, palette, ambience))
 		if player != null and player.camera != null:
 			player.camera.far = backdrop.view_distance
+	SurfaceKind.lay(ambience != null and ambience.photo_surfaces)
 	SectorContact.settle(layout, ambience.contact if ambience != null else 0.0)
 	CharacterGarments.wear(ambience.people_wear if ambience != null else 0.0)
 	_build_light()

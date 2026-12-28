@@ -73,7 +73,7 @@ static func _ground(
 	mat.set_shader_parameter(&"patch_size", tuning.patch_size)
 	mat.set_shader_parameter(&"edge_on_face", 1.0 if wild else 0.0)
 	mat.set_shader_parameter(&"stone", p.stone_light.lerp(p.stone_dark, 0.45))
-	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
+	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces(tuning.photo_surfaces))
 	for node: Node in sector.get_children():
 		if node is MeshInstance3D and String(node.name).begins_with("Ground"):
 			(node as MeshInstance3D).material_override = mat
@@ -97,7 +97,7 @@ static func _path(
 	)
 	path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mat: ShaderMaterial = _lit("path_natural", tuning)
-	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
+	mat.set_shader_parameter(&"surfaces", SurfaceKind.surfaces(tuning.photo_surfaces))
 	mat.set_shader_parameter(&"ribbon_half", half + PATH_MARGIN)
 	mat.set_shader_parameter(&"path_half", half)
 	mat.set_shader_parameter(&"edge_wander", tuning.path_wander)

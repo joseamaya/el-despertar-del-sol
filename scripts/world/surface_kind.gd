@@ -8,6 +8,8 @@ extends RefCounted
 enum Kind { PLAIN, STONE, THATCH, ADOBE, EARTH, GRASS, ROCK, PATH, HILLS, FIELDS }
 
 const ARRAY: String = "res://assets/environment/materials/surfaces.png"
+## The same layers with the ground and the rock photographed (DECISIONS/0030).
+const PHOTO_ARRAY: String = "res://assets/environment/materials/surfaces_photo.png"
 const SHADER: String = "res://resources/shaders/scenery.gdshader"
 ## Between the alpha of a kind and the next.
 const STEP: float = 0.1
@@ -61,8 +63,14 @@ static func _same(palette: PaletteTuning, copy: PaletteTuning) -> bool:
 	return true
 
 
-static func surfaces() -> TextureLayered:
-	return load(ARRAY) as TextureLayered
+static func surfaces(photo: bool = false) -> TextureLayered:
+	return load(PHOTO_ARRAY if photo else ARRAY) as TextureLayered
+
+
+## Which surfaces the scenery shows. Its material is shared by every level, so the one being
+## built always says it.
+static func lay(photo: bool) -> void:
+	material().set_shader_parameter(&"surfaces", surfaces(photo))
 
 
 ## The material of everything built from vertex colours: walls, houses, rocks.

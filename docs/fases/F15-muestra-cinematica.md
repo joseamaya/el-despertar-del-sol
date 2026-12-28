@@ -1,7 +1,7 @@
 # F15 · Muestra de realismo cinematográfico en la apertura de Carmenca
 
 **Fecha:** 2026-12-27 (tarea 19, `DECISIONS/0030`). Primera etapa de la propuesta de `docs/auditoria-visual.md`.
-**Estado:** dirección aprobada por el desarrollador el 2026-12-27. Falta confirmar los 60 FPS con el equipo libre.
+**Estado:** dirección aprobada por el desarrollador el 2026-12-27. Más de 60 FPS medidos el 2026-12-28 con el equipo libre.
 
 ![Izquierda, antes; derecha, ahora](../img/muestra-cinematica/antes-ahora.jpg)
 
@@ -17,14 +17,22 @@
 | Aleros con dientes de sierra | Paja suelta sobre cada capa del techo | `contact` |
 | Rocas con filo de cuchillo | Rocas y peñones gastados; cantos redondos junto al camino | `worn_stones` en `levels/carmenca_layout.tres` |
 | Ropa de color puro, piel lisa | Tintes apagados, polvo desde el ruedo, poros y relieve en la piel, pelo más suelto | `people_wear` |
+| Suelo, camino y roca dibujados por código | Grava, tierra pisada y roca con vetas, de fotografías | `photo_surfaces` |
 | Fondo tan nítido como la cara al hablar | Fondo suave, solo durante el diálogo | `blur` en `tuning/dialogue_shot_carmenca.tres` |
 
 Camino, combates, casas, textos y cámara de juego están como estaban.
 
 ## Medido
-**Falta la cifra que decide: 60 FPS con el equipo libre.** Otra tarea ocupaba el procesador y la GPU, así que
-los FPS absolutos de la muestra completa no son válidos. Lo que sí se sabe:
+**La muestra supera los 60 FPS con el equipo libre** (2026-12-28, 1080p, 3D al 83 %, dos pasadas por versión, antes de
+añadir las fotos):
 
+| Lugar | Aspecto anterior: mediana y 5 % peor | Muestra: mediana y 5 % peor |
+| --- | --- | --- |
+| Inicio | 11,3 y 12,3 ms (88 y 81 FPS) | 14,9 y 15,6 ms (67 y 64 FPS) |
+| Combate del paso | 10,6 y 12,4 ms (94 y 81 FPS) | 12,4 y 14,3 ms (81 y 70 FPS) |
+
+- **Superficies fotografiadas:** de 0,1 a 0,3 ms de GPU, alternadas con las dibujadas en el mismo proceso. Se midió con
+  otras tareas en la máquina: vale la diferencia, no el total. En el inicio quedan unos 1,7 ms de margen.
 - **Luz e ichu nuevos** (medidos antes, 1080p, 3D al 83 %, en los dos órdenes): mediana de 12,6 a 15,8 ms, frente a
   13,4 a 15,0 ms del aspecto anterior. El 5 % peor queda entre 14,6 y 18,7 ms: el margen sobre 16,7 ms es escaso.
 - **Suciedad, sombra al pie, pasto del muro, paja y desgaste** (alternados cada pocos fotogramas en el mismo
@@ -39,19 +47,14 @@ El bot recorre Carmenca de principio a fin sin errores (4 min 56 s de juego).
 ## No verificado
 - Jugarlo a mano, una build exportada y Windows.
 
-## Materiales CC0 propuestos (sin descargar: esperan tu aprobación)
-Todos de Poly Haven, licencia CC0, a 2K en JPG (color, normales y ARM):
+## Superficies fotografiadas (2026-12-28)
+![Superficies dibujadas, a la izquierda, y fotografiadas, a la derecha](../img/muestra-cinematica/suelo-fotografiado.jpg)
 
-| Uso | Material | Autoría | Tamaño |
-| --- | --- | --- | --- |
-| Roca y peñones | [Rock Boulder Dry](https://polyhaven.com/a/rock_boulder_dry) | Dimitrios Savva, Rico Cilliers | 9,9 MB |
-| Camino | [Aerial Ground Rock](https://polyhaven.com/a/aerial_ground_rock) | Rob Tuytel | 5,8 MB |
-| Tierra seca | [Brown Mud Dry](https://polyhaven.com/a/brown_mud_dry) | Rob Tuytel | 9,6 MB |
-| Pasto ralo | [Grass Ground](https://polyhaven.com/a/grass_ground) | Charlotte Baglioni | 13,6 MB |
-
-Ninguno es de los Andes: se eligieron por sus etiquetas y habría que ajustar su color al del nivel.
+El desarrollador aprobó la descarga de cuatro materiales CC0 de Poly Haven (39 MB; `docs/ASSET_SOURCES.md`): roca, camino,
+tierra y pasto. Ninguno es de los Andes, así que solo dan el tono y el relieve: el color sigue siendo el de la paleta. Se
+encienden con `photo_surfaces` en `ambience/carmenca.tres`. La paja, el adobe, los cerros y las chacras siguen dibujados.
+Añaden 12 MB de textura.
 
 ## Queda pendiente
 - El pelo aún se ve como un casco: hay que modelarlo de nuevo.
 - La porra, el escudo y los fardos conservan sus facetas.
-- El suelo, la roca y el pasto siguen dibujados por código. Lo siguiente sería usar materiales fotográficos CC0.

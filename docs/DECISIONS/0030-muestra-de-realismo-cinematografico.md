@@ -11,13 +11,14 @@
 
 ## Decisión
 - **La muestra vive solo en Carmenca.** Cada aspecto nuevo es un valor de los datos del nivel, apagado por
-  defecto: `AmbienceTuning.grass_cards`, `contact` y `people_wear`, `SectorLayout.worn_stones` y
+  defecto: `AmbienceTuning.grass_cards`, `contact`, `people_wear` y `photo_surfaces`, `SectorLayout.worn_stones` y
   `DialogueShotTuning.blur`.
 - **Se mantienen el renderer Mobile y la UHD 770** (`0004`).
 - **El desenfoque de fondo, solo en los diálogos.** En el juego costaría unos 4 ms.
 - La identidad es la andina del siglo XV ya registrada: la muestra no añade plantas, prendas ni edificios.
 - Los materiales CC0 de terceros se descargan solo con la aprobación del desarrollador, y solo roca, tierra y
-  hierba. Arquitectura, ropa y armas siguen siendo propias.
+  hierba. Arquitectura, ropa y armas siguen siendo propias. Aprobó los cuatro primeros el 2026-12-28; el color
+  sigue siendo el de la paleta del nivel.
 
 ## Pendiente de decidir
 - El GDD §10 dice «low poly detallado con iluminación cinematográfica». Habría que
