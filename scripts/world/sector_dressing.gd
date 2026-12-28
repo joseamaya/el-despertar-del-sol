@@ -77,10 +77,11 @@ static func _corral(
 
 static func _crag(root: Node3D, layout: SectorLayout, p: PaletteTuning, c: Vector3, i: int) -> void:
 	# Crags stand on the steep sides: sink them so no part floats over the corridor.
-	var sink: float = 0.12 if layout.wild else 0.3
+	var worn: bool = layout.wild or layout.worn_stones
+	var sink: float = 0.12 if worn else 0.3
 	var at := Vector3(c.x, layout.height_at(c.x, c.y) - c.z * sink, c.y)
 	var mesh: ArrayMesh
-	if layout.wild:
+	if worn:
 		mesh = BlenderKit.outcrop(c.z, 70 + i, p)
 	elif layout.target_art:
 		mesh = BlenderKit.crag(c.z, 70 + i, p)
@@ -128,6 +129,8 @@ static func _scatter_rocks(root: Node3D, layout: SectorLayout, p: PaletteTuning)
 			if layout.target_art
 			else KitBuildings.loose_rock(size, 90 + size, p)
 		)
+		if layout.worn_stones:
+			rock = BlenderKit.worn_rock(size, p)
 		_multimesh(root, "Rocks%d" % size, rock, by_size[size], p)
 
 
@@ -230,7 +233,9 @@ static func _edge_path(root: Node3D, layout: SectorLayout, p: PaletteTuning) -> 
 					)
 					transforms.append(Transform3D(basis, at))
 	var pebble: ArrayMesh
-	if layout.wild:
+	if layout.worn_stones:
+		pebble = BlenderKit.worn_pebble(p)
+	elif layout.wild:
 		pebble = SectorWild.pebble(p)
 	else:
 		pebble = BlenderKit.pebble(5, p) if layout.target_art else KitWalls.pebble(5, p)

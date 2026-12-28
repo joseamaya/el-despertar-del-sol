@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world/sector_level.gd" id="1_qfxwa"]
 [ext_resource type="Script" path="res://scripts/systems/level_entry.gd" id="60_entry"]
 [ext_resource type="Resource" path="res://resources/levels/carmenca_layout.tres" id="2_kauwi"]
-[ext_resource type="Resource" path="res://resources/style/palette_amanecer_calido.tres" id="3_coolg"]
+[ext_resource type="Resource" path="res://resources/style/palette_carmenca_cine.tres" id="3_coolg"]
 [ext_resource type="Resource" path="res://resources/levels/carmenca_backdrop.tres" id="4_kauwi"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_pfx8d"]
 [ext_resource type="PackedScene" path="res://scenes/player/camera_rig.tscn" id="5_5c2pn"]
@@ -59,7 +59,7 @@
 [ext_resource type="Resource" path="res://resources/ambience/carmenca.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/carmenca.tres" id="83_sounds"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_framing.gd" id="84_framing"]
-[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="85_shot"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot_carmenca.tres" id="85_shot"]
 
 [node name="Carmenca" type="Node3D" unique_id=1002510060]
 

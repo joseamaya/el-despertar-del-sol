@@ -6,6 +6,8 @@ const VALLEY: SectorLayout = preload("res://resources/levels/provisiones_layout.
 const NATURAL: PackedStringArray = ["provisiones", "combate", "disputa"]
 const LEVELS: String = "res://resources/levels/"
 const AMBIENCES: String = "res://resources/ambience/"
+## Where the cinematic look is being tried (DECISIONS/0030).
+const SAMPLE: String = "carmenca"
 
 
 func test_only_the_approved_levels_are_gentle() -> void:
@@ -13,13 +15,14 @@ func test_only_the_approved_levels_are_gentle() -> void:
 		var layout := load(LEVELS + file) as SectorLayout
 		if layout != null:
 			var natural: bool = NATURAL.has(file.trim_suffix("_layout.tres"))
+			natural = natural or file == SAMPLE + "_layout.tres"
 			assert_bool(layout.gentle).override_failure_message(file).is_equal(natural)
 
 
 func test_only_the_approved_levels_have_a_meadow() -> void:
 	for file: String in ResourceLoader.list_directory(AMBIENCES):
 		var tuning := load(AMBIENCES + file) as AmbienceTuning
-		if tuning == null or NATURAL.has(file.trim_suffix(".tres")):
+		if tuning == null or file == SAMPLE + ".tres" or NATURAL.has(file.trim_suffix(".tres")):
 			continue
 		var sum: float = tuning.far_blend + tuning.soil_banks + tuning.far_tussocks
 		sum += tuning.turf_gold + tuning.turf_tall

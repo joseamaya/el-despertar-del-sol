@@ -24,6 +24,7 @@ const VARIANTS: Dictionary[String, Array] = {
 	"objetos": ["fogon", "olla0", "olla1", "fardo0", "fardo1", "cesto", "asiento0", "asiento1"],
 	"adoratorio": ["piedra", "cerco", "ofrendas"],
 	"canto": ["s0", "s1", "b0", "b1", "b2", "c0", "c1", "c2"],
+	"canto_rodado": ["p0", "p1", "p2"],
 	"arboles": ["a0", "a1", "a2", "a0l", "a1l", "a2l", "q0", "q1", "q2", "q0l", "q1l", "q2l"],
 }
 ## Triangles allowed per variant prefix (the code piece's cost in brackets):
@@ -57,6 +58,7 @@ const BUDGETS: Dictionary[String, int] = {
 	"adoratorio/o": 400,
 	# F15, wild ground: worn stones and crags, and trees with a simple one for afar.
 	"canto/s": 80,
+	"canto_rodado/p": 80,
 	"canto/b": 320,
 	"canto/c": 1500,
 	"arboles/a": 3700,
@@ -256,7 +258,9 @@ func test_every_level_has_the_target_art() -> void:
 
 
 func test_carmencas_scenery_costs_fewer_triangles_than_with_the_code_kit() -> void:
-	var target: SectorLayout = load(CARMENCA) as SectorLayout
+	var target: SectorLayout = (load(CARMENCA) as SectorLayout).duplicate() as SectorLayout
+	# The worn stones are neither kit's, and have a budget of their own (test_sector_contact).
+	target.worn_stones = false
 	var code: SectorLayout = target.duplicate() as SectorLayout
 	code.target_art = false
 	var with_blender: int = _kit_triangles(auto_free(SectorBuilder.build(target, PALETTE)))

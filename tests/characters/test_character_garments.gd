@@ -133,3 +133,16 @@ func _meshes(clothes: PackedScene) -> Array[MeshInstance3D]:
 		assert_object(node).is_not_null()
 		out.append(node)
 	return out
+
+
+## The open air shows on people only while a level asks for it (DECISIONS/0030).
+func test_wear_reaches_the_dressed_and_those_dressed_later() -> void:
+	CharacterGarments.wear(1.0)
+	var model := auto_free(UAL1.instantiate()) as Node3D
+	var clothes: MeshInstance3D = CharacterGarments.apply(model, CLOTHES, LOOK)
+	var cloth := clothes.get_surface_override_material(0) as ShaderMaterial
+	if cloth == null:
+		cloth = clothes.material_override as ShaderMaterial
+	assert_float(cloth.get_shader_parameter(&"wear") as float).is_equal(1.0)
+	CharacterGarments.wear(0.0)
+	assert_float(cloth.get_shader_parameter(&"wear") as float).is_equal(0.0)

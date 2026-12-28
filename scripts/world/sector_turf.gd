@@ -27,7 +27,13 @@ static func plant(
 	var chunks: Dictionary[Vector2i, Array] = placements(layout, tuning)
 	var meshes: Array[ArrayMesh] = []
 	for v: int in SectorVegetation.VARIANTS:
-		meshes.append(KitGlb.mesh_from(scene, p, "t%d" % v))
+		meshes.append(
+			(
+				GrassCards.mesh(GrassCards.Kind.TURF, v)
+				if tuning.grass_cards
+				else KitGlb.mesh_from(scene, p, "t%d" % v)
+			)
+		)
 	for at: Vector2i in chunks:
 		var spots: Array = chunks[at]
 		var mm := MultiMesh.new()

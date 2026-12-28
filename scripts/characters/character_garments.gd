@@ -39,6 +39,16 @@ const LOCKS: Texture2D = preload("res://assets/characters/people/hair.png")
 
 ## Built once per look (saved ones: their paths name them) and shared by all who wear it.
 static var _materials: Dictionary[String, ShaderMaterial] = {}
+## How much the open air shows on everyone in the level (AmbienceTuning.people_wear).
+static var _wear: float = 0.0
+
+
+## Wears the clothes, the skin and the hair of everyone, dressed already or later. The
+## materials outlive the level, so every level sets it.
+static func wear(amount: float) -> void:
+	_wear = amount
+	for mat: ShaderMaterial in _materials.values():
+		mat.set_shader_parameter(&"wear", amount)
 
 
 ## Dresses `model` as the person in `clothes`; dressing again replaces them. If the look has a
@@ -123,6 +133,7 @@ static func _material(
 		SKIN_NODE:
 			out.shader = SKIN
 			out.set_shader_parameter(&"detail", look.skin_texture)
+			out.set_shader_parameter(&"grain", TilingNoise.texture())
 			out.set_shader_parameter(&"tone", look.skin)
 			out.set_shader_parameter(&"paint", look.colors.get(PAINT, Color.TRANSPARENT))
 			out.set_shader_parameter(&"cheeks", look.colors.get(CHEEKS, Color.TRANSPARENT))
@@ -132,6 +143,7 @@ static func _material(
 		_:
 			out.shader = WOOL
 			out.set_shader_parameter(&"weave", WEAVE)
+	out.set_shader_parameter(&"wear", _wear)
 	if DYES.has(node):
 		out.set_shader_parameter(&"dyes", colours_for(dyes_of(source), look, DYES[node]))
 	if saved:

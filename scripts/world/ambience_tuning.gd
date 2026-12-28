@@ -40,6 +40,17 @@ extends Resource
 ## How much taller the short grass grows in the thick of its patches (1: twice as tall).
 @export_range(0.0, 2.0, 0.05) var turf_tall: float = 0.0
 
+@export_group("Cinematic")
+## Looks of the cinematic sample (DECISIONS/0030). Off: as before.
+## Ichu and short grass as clumps of thin blades on cards instead of the modelled tufts.
+@export var grass_cards: bool = false
+## How far walls, houses and rocks settle in the ground: shade and bare earth around them, damp
+## and dust up their foot, grass against them and loose straw on the eaves (SectorContact).
+@export_range(0.0, 1.0, 0.05) var contact: float = 0.0
+## How much the open air shows on people: faded and dusty cloth, relief on the skin and loose
+## hair (CharacterGarments.wear). 0: as before.
+@export_range(0.0, 1.0, 0.05) var people_wear: float = 0.0
+
 @export_group("Clouds")
 @export_range(0.0, 1.0, 0.01) var cloud_cover: float = 0.4
 @export_range(0.0, 1.0, 0.01) var cloud_opacity: float = 0.85

@@ -40,6 +40,7 @@ func _ready() -> void:
 	_camera = Camera3D.new()
 	_camera.name = "Shot"
 	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	_camera.attributes = _lens()
 	add_child(_camera)
 	_fill = OmniLight3D.new()
 	_fill.name = "Fill"
@@ -61,6 +62,19 @@ func _process(delta: float) -> void:
 		return
 	_from = CameraMath.follow(_from, head_of(_speaker), tuning.follow_sharpness, delta)
 	_aim()
+
+
+## Soft behind the speaker, if the tuning asks for it. The face stays sharp: the camera is
+## always as far from it as the tuning says, or nearer.
+func _lens() -> CameraAttributes:
+	if tuning.blur <= 0.0:
+		return null
+	var out := CameraAttributesPractical.new()
+	out.dof_blur_far_enabled = true
+	out.dof_blur_far_distance = tuning.distance + tuning.blur_from
+	out.dof_blur_far_transition = tuning.blur_over
+	out.dof_blur_amount = tuning.blur
+	return out
 
 
 func is_framing() -> bool:
