@@ -36,6 +36,7 @@ const SKIN: Shader = preload("res://resources/shaders/person_skin.gdshader")
 const HAIR: Shader = preload("res://resources/shaders/person_hair.gdshader")
 const WEAVE: Texture2D = preload("res://assets/characters/people/weave.png")
 const LOCKS: Texture2D = preload("res://assets/characters/people/hair.png")
+const TUFTS: Texture2D = preload("res://assets/characters/people/tufts.png")
 
 ## Built once per look (saved ones: their paths name them) and shared by all who wear it.
 static var _materials: Dictionary[String, ShaderMaterial] = {}
@@ -140,6 +141,7 @@ static func _material(
 		HAIR_NODE:
 			out.shader = HAIR
 			out.set_shader_parameter(&"locks", LOCKS)
+			out.set_shader_parameter(&"tufts", TUFTS)
 		_:
 			out.shader = WOOL
 			out.set_shader_parameter(&"weave", WEAVE)

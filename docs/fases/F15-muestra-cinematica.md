@@ -23,16 +23,16 @@
 Camino, combates, casas, textos y cámara de juego están como estaban.
 
 ## Medido
-**La muestra supera los 60 FPS con el equipo libre** (2026-12-28, 1080p, 3D al 83 %, dos pasadas por versión, antes de
-añadir las fotos):
+**La muestra supera los 60 FPS con el equipo libre** (2026-12-28, 1080p, 3D al 83 %, build del editor; la
+muestra, con las fotos y el pelo nuevo):
 
 | Lugar | Aspecto anterior: mediana y 5 % peor | Muestra: mediana y 5 % peor |
 | --- | --- | --- |
-| Inicio | 11,3 y 12,3 ms (88 y 81 FPS) | 14,9 y 15,6 ms (67 y 64 FPS) |
-| Combate del paso | 10,6 y 12,4 ms (94 y 81 FPS) | 12,4 y 14,3 ms (81 y 70 FPS) |
+| Inicio | 11,3 y 12,3 ms (88 y 81 FPS) | 14,7 y 15,7 ms (68 y 64 FPS) |
+| Combate del paso | 10,6 y 12,4 ms (94 y 81 FPS) | 12,5 y 14,5 ms (80 y 69 FPS) |
 
 - **Superficies fotografiadas:** de 0,1 a 0,3 ms de GPU, alternadas con las dibujadas en el mismo proceso. Se midió con
-  otras tareas en la máquina: vale la diferencia, no el total. En el inicio quedan unos 1,7 ms de margen.
+  otras tareas en la máquina: vale la diferencia, no el total. En el inicio queda cerca de 1 ms de margen en el 5 % peor.
 - **Luz e ichu nuevos** (medidos antes, 1080p, 3D al 83 %, en los dos órdenes): mediana de 12,6 a 15,8 ms, frente a
   13,4 a 15,0 ms del aspecto anterior. El 5 % peor queda entre 14,6 y 18,7 ms: el margen sobre 16,7 ms es escaso.
 - **Suciedad, sombra al pie, pasto del muro, paja y desgaste** (alternados cada pocos fotogramas en el mismo
@@ -55,6 +55,15 @@ tierra y pasto. Ninguno es de los Andes, así que solo dan el tono y el relieve:
 encienden con `photo_surfaces` en `ambience/carmenca.tres`. La paja, el adobe, los cerros y las chacras siguen dibujados.
 Añaden 12 MB de textura.
 
+## Pelo de Cusi y Vicaquirao (2026-12-28)
+![De lado y de atrás: en cada par, el pelo anterior a la izquierda y el nuevo a la derecha](../img/muestra-cinematica/pelo.jpg)
+
+Mechones sueltos sobre un casco oscuro que sigue el cráneo (`tools/blender/tufts.py`), en vez de una lámina lisa. Siguen
+los cortes ya registrados en `HISTORICAL_REFERENCES.md`: Cusi, de un dedo (antes le colgaba una melena en la nuca);
+Vicaquirao, a media oreja. **Se ve en todos los niveles**, no solo en Carmenca: el modelo del personaje es uno. Cusi tiene
+18 396 triángulos (tope: 18 500) y Vicaquirao, 16 158.
+
 ## Queda pendiente
-- El pelo aún se ve como un casco: hay que modelarlo de nuevo.
+- El pelo de los otros trece personajes sigue siendo el casco. Además, sus coordenadas de textura caen en parte en una
+  zona transparente y dejan huecos en la nuca, que ya estaban antes de la muestra.
 - La porra, el escudo y los fardos conservan sus facetas.

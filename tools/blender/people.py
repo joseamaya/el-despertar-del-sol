@@ -25,6 +25,7 @@ import hair
 import head
 import headdress
 import human
+import tufts
 import wardrobe
 
 OUT_DIR = os.path.join("assets", "characters", "people")
@@ -47,6 +48,8 @@ class Look:
     body: human.Person
     cut: list = field(default_factory=lambda: hair.FRINGE)
     thick: float = 0.012
+    # Hair in tufts instead of a sheet: cropped or combed (tufts.py).
+    tufts: str = ""
     # Heights of the unku's hem and half its breadth.
     hem: float = 0.56
     width: float = 0.3
@@ -173,7 +176,7 @@ PEOPLE = {
     # Young, athletic, a clean face.
     "cusi": Look(
         _person(age=0.52, muscle=0.86, weight=0.48, targets=_face(chin__chin_jaw_drop_decr=0.2, chin__chin_width_incr=0.25, eyes__eye_height2_incr=0.25)),
-        cut=hair.CROPPED, thick=0.009, pattern="tocapu", names=TOCAPU, spools=True, headdress=llautu(INCA_BAND),
+        tufts="cropped", thick=0.009, pattern="tocapu", names=TOCAPU, spools=True, headdress=llautu(INCA_BAND),
         skin_tris=7000, step=0.0225,
     ),
     # His brother the heir: softer, heavier, with the heir's own band.
@@ -195,7 +198,7 @@ PEOPLE = {
     # A broad veteran.
     "vicaquirao": Look(
         _person(age=0.78, muscle=0.9, weight=0.66, targets=_face(chin__chin_width_incr=0.6, nose__nose_width2_incr=0.5, nose__nose_scale_horiz_incr=0.5, eyes__eye_bag_incr=0.4)),
-        cut=hair.MID_EAR, thick=0.014, manta=True, headdress=llautu(["llautu"] * 4), width=0.315,
+        tufts="combed", thick=0.014, manta=True, headdress=llautu(["llautu"] * 4), width=0.315,
     ),
     "chanca": Look(
         _person(age=0.6, muscle=0.88, weight=0.52, race={"asian": 0.66, "caucasian": 0.14, "african": 0.2}, targets=_face(nose__nose_width2_incr=0.6, chin__chin_width_incr=0.4, cheek__cheek_volume_decr=0.3)),
@@ -450,7 +453,12 @@ def _head(look: Look, who: human.Human) -> tuple:
     head.HEAD_CENTRE = Vector((0.0, 0.018, eye_z))
     head.SKULL_ORIGIN = Vector((0.0, 0.0, eye_z - 0.01))
     headdress.BASE_Z = eye_z + 0.062
-    strands = [hair.cap(tree, eye_z, look.cut, look.thick)]
+    if look.tufts == "cropped":
+        strands = tufts.cropped(tree, eye_z)
+    elif look.tufts == "combed":
+        strands = tufts.combed(tree, eye_z, look.thick)
+    else:
+        strands = [hair.cap(tree, eye_z, look.cut, look.thick)]
     if look.long:
         strands.append(hair.falls(_loose(eye_z)))
     ornaments = []
@@ -668,7 +676,8 @@ def _eyes(who):
 
 
 def _join(name: str, parts: list, who, armature) -> None:
-    """`parts` in one mesh. Red: which of its dyes paints each face; green: what it is made of."""
+    """`parts` in one mesh. Red: which of its dyes paints each face; green: what it is made of;
+    blue: a coat or a card of hair (tufts.py). Parts with normals of their own keep them."""
     points, faces, colours, uvs, weights, dyes = [], [], [], [], [], []
     for part, rest in parts:
         base = len(points)
@@ -679,12 +688,16 @@ def _join(name: str, parts: list, who, armature) -> None:
             if dye not in dyes:
                 dyes.append(dye)
             faces.append([base + v for v in face])
-            colours.append(((dyes.index(dye) * 8 + 4) / 255.0, (MADE_OF.get(dye, WOOL) * 64 + 32) / 255.0, 0.0, 1.0))
+            colours.append(((dyes.index(dye) * 8 + 4) / 255.0, (MADE_OF.get(dye, WOOL) * 64 + 32) / 255.0, getattr(part, "kind", 0.0), 1.0))
             uvs += [tuple(part.pattern[v]) for v in face]
     me = bpy.data.meshes.new(name)
     me.from_pydata(points, [], faces)
     me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.array(uvs).ravel())
     me.shade_smooth()
+    if any(hasattr(part, "normals") for part, _rest in parts):
+        smooth = [tuple(v.normal) for v in me.vertices]
+        own = [n for part, rest in parts for n in getattr(part, "normals", np.full((len(rest), 3), np.nan))]
+        me.normals_split_custom_set_from_vertices([s if np.isnan(n[0]) else tuple(n) for s, n in zip(smooth, own)])
     obj = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(obj)
     obj["dyes"] = ",".join(dyes)

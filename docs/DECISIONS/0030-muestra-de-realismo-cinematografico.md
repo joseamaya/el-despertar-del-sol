@@ -25,6 +25,7 @@
   cambiarlo y dar a este trabajo una fase propia, con su estimación.
 
 ## Consecuencias
+- El pelo en mechones de Cusi y Vicaquirao es la excepción: forma parte de su modelo y se ve en todos los niveles.
 - Los niveles heredan la escena de Carmenca, así que cada uno fija su propio plano de diálogo.
 - Los materiales del escenario y de la gente son compartidos: cada nivel los ajusta al construirse.
 - `mision_esbozo` (el boceto de F8) usa el ambiente de Carmenca y por eso también cambia.
