@@ -91,7 +91,23 @@ ven en todos los niveles.** Triángulos: porra, 2 304; escudo, 2 124; fardo, uno
 los totales. Inicio de Carmenca, 16,0 y 16,2 ms de mediana (antes, 16,6 y 16,7); combate del paso, 13,7 y 14,0 ms (antes,
 14,7 y 14,8).
 
+## Champi (2026-12-28)
+![A la izquierda, el champi anterior; en el centro, el nuevo; a la derecha, en la mano de Cusi, en Carmenca y en Susurpuquio](../img/muestra-cinematica/champi.jpg)
+
+La misma estrella de cobre de seis puntas, de 24 cm, y la misma zona de golpe. Ahora parece fundida: puntas algo gastadas,
+cobre pardo junto al asta y brillante en las puntas, que son las que golpean. El asta tiene veta y el cordón va torcido, de
+un rojo algo más apagado. **Se ve en todos los niveles** y también en el comunero armado. 2 298 triángulos y 0,1 ms
+de GPU más, dentro del ruido (alternado con el anterior en el mismo proceso, con el equipo cargado).
+
+## Lanza chanca (2026-12-28)
+![A la izquierda, la lanza anterior; en el centro, la nueva; a la derecha, en manos de un lancero](../img/muestra-cinematica/lanza.jpg)
+
+La misma lanza de una sola madera, de 2,56 m y con la punta en el mismo sitio, de donde sale el golpe. Es una vara
+redonda, con algún nudo y no del todo recta. El fuego la oscurece poco a poco, subiendo por la veta, donde antes había dos
+anillos de color (`WeaponLook.fired`). **Se ve en todos los niveles.** 1 430 triángulos, sin coste medible
+(13,3 ms de GPU antes y ahora, alternadas en el mismo proceso).
+
 ## Queda pendiente
 - Las trenzas de los chancas conservan su forma anterior, y los mechones delanteros de la refugiada atraviesan un poco la
   manta. Entre las vueltas del turbante del curaca del valle asoma algo de pelo por detrás.
-- El champi de Cusi, la lanza y las ollas y cestos del suelo conservan sus facetas y colores lisos.
+- Las ollas y cestos del suelo conservan sus facetas y colores lisos.

@@ -6,6 +6,9 @@ shader_type spatial;
 
 uniform sampler2D weave : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float roughness : hint_range(0.0, 1.0) = 0.9;
+// Between these metres along X the wood goes from its colour to the charred one.
+uniform vec2 fired = vec2(1000.0, 1001.0);
+uniform vec3 charred : source_color = vec3(0.13, 0.1, 0.08);
 
 varying vec3 at;
 varying vec3 facing;
@@ -29,6 +32,7 @@ void fragment() {
 	vec2 slope = vec2(0.0);
 	float tone = 1.0;
 	float rough = roughness;
+	float metal = 0.0;
 	if (made_of == 1) {
 		// Pecked all over with a harder stone; three sides blended, for it is round.
 		vec3 w = pow(a, vec3(4.0));
@@ -49,6 +53,12 @@ void fragment() {
 		// Dark with hands where it is held.
 		tone *= made_of == 2 ? mix(0.75, 1.0, smoothstep(0.05, 0.2, abs(at.x - 0.02))) : 1.0;
 		rough = roughness * 0.85;
+		if (made_of == 2) {
+			// Fire runs up the grain in tongues.
+			float burnt = smoothstep(fired.x, fired.y, at.x + (streak - 1.0) * 0.45);
+			col = mix(col, charred, burnt);
+			tone = mix(tone, 0.6 + 0.4 * tone, burnt);
+		}
 	} else if (made_of == 3) {
 		// Two strands twisted together.
 		float strand = abs(fract(around * 5.0 + at.x * 75.0) * 2.0 - 1.0);
@@ -64,9 +74,24 @@ void fragment() {
 		slope = (s.rg * 2.0 - 1.0) * 0.5;
 		tone = 0.55 + 0.9 * s.b;
 		rough = roughness * 0.75;
+	} else if (made_of == 7) {
+		// Cast copper: small pits, brown where hands and blows do not reach, bright at the points.
+		vec2 face = a.x > 0.35 ? at.yz : vec2(at.x, around * 0.06);
+		vec4 pits = texture(surfaces, vec3(face * 6.5, ROCK));
+		float stain = texture(surfaces, vec3(face * 1.7 + 0.2, EARTH)).b;
+		float worn = clamp(smoothstep(0.045, 0.115, length(at.yz)) + (stain - 0.5) * 0.9, 0.0, 1.0);
+		slope = (pits.rg * 2.0 - 1.0) * 0.13;
+		if (a.x > 0.35) {
+			u = vec3(0.0, 1.0, 0.0);
+			v = vec3(0.0, 0.0, 1.0);
+		}
+		tone = mix(0.42, 1.1, worn) * (0.7 + 0.6 * pits.b);
+		rough = mix(0.62, 0.36, worn);
+		metal = mix(0.45, 0.8, worn);
 	}
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * MODEL_NORMAL_MATRIX * (u * slope.x + v * slope.y));
 	ALBEDO = col * tone;
 	ROUGHNESS = rough;
+	METALLIC = metal;
 	SPECULAR = 0.25;
 }

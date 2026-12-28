@@ -11,4 +11,7 @@ extends Resource
 ## Its materials show their relief (weapon.gdshader), by their names in MADE_OF. Off: plain
 ## colours.
 @export var relief: bool = false
+## Metres along the weapon between which fire browns its wood, up to the colour of its
+## `wood_charred`. Both 0: none.
+@export var fired: Vector2 = Vector2.ZERO
 @export_range(0.0, 1.0, 0.05) var roughness: float = 0.8

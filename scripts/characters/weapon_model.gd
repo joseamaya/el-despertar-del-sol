@@ -9,12 +9,15 @@ const SHADER: String = "res://resources/shaders/weapon.gdshader"
 const MADE_OF: Dictionary[StringName, int] = {
 	&"stone": 1,
 	&"wood": 2,
+	&"wood_charred": 2,
 	&"cord": 3,
 	&"cloth": 4,
 	&"motif": 4,
 	&"motif_dark": 4,
 	&"hide": 5,
 	&"palm": 6,
+	&"metal": 7,
+	&"metal_edge": 7,
 }
 
 ## Built once per look (saved looks only: their paths name them).
@@ -62,6 +65,9 @@ static func _material(weapon: WeaponLook) -> Material:
 		shaded.set_shader_parameter(&"surfaces", SurfaceKind.surfaces())
 		shaded.set_shader_parameter(&"weave", load(SurfaceKind.WEAVE) as Texture2D)
 		shaded.set_shader_parameter(&"roughness", weapon.roughness)
+		if weapon.fired != Vector2.ZERO:
+			shaded.set_shader_parameter(&"fired", weapon.fired)
+			shaded.set_shader_parameter(&"charred", weapon.colors[&"wood_charred"])
 		return shaded
 	var out := StandardMaterial3D.new()
 	out.vertex_color_use_as_albedo = true
