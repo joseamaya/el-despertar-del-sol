@@ -15,6 +15,10 @@ uniform sampler2D ground_height : filter_linear, repeat_disable;
 uniform vec2 sector_size = vec2(1.0);
 uniform vec2 sector_turn = vec2(1.0, 0.0);
 
+// Cloth: the weave of people's clothes, and its threads to the metre.
+uniform sampler2D weave : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float yarn = 24.0;
+
 varying vec3 world;
 varying float foot;
 varying flat float kind;
@@ -74,6 +78,21 @@ void fragment() {
 			col *= mix(1.0, 0.72 + 0.56 * runs, grime * 0.5);
 		}
 		AO = mix(0.75, 1.0, smoothstep(0.0, 0.5, s.a));
+	}
+	if (kind > 9.5) {
+		vec3 face = abs(INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+		// On its flattest side; the threads run level and upright.
+		bool lies = face.y > max(face.x, face.z);
+		vec3 across = face.x > face.z && !lies ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+		vec3 up = lies ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+		vec2 uv = vec2(dot(world, across), dot(world, up));
+		vec4 cloth = texture(weave, uv * yarn);
+		// Hand-dyed, and dirty from the road; the stains run on from one side to the next.
+		vec2 stain = vec2(world.x + world.z, world.y + 0.5 * (world.x - world.z));
+		float dyeing = texture(surfaces, vec3(stain * 0.6, EARTH)).b;
+		vec2 slope = (cloth.rg * 2.0 - 1.0) * 0.8;
+		NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * (across * slope.x + up * slope.y));
+		col *= (0.25 + 1.3 * cloth.b) * (0.62 + 0.45 * dyeing);
 	}
 	ALBEDO = col;
 	ROUGHNESS = 1.0;

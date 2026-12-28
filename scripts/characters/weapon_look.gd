@@ -8,4 +8,7 @@ extends Resource
 @export var model: PackedScene
 ## Material name in the .glb → its colour.
 @export var colors: Dictionary[StringName, Color] = {}
+## Its materials show their relief (weapon.gdshader), by their names in MADE_OF. Off: plain
+## colours.
+@export var relief: bool = false
 @export_range(0.0, 1.0, 0.05) var roughness: float = 0.8

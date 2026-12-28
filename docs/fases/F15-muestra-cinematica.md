@@ -79,7 +79,19 @@ triángulos.
 | Combate del paso (Carmenca) | 13,0 y 15,1 ms | 13,4 y 15,4 ms |
 | Misión de los presos | 8,2 y 12,3 ms | 8,2 y 12,5 ms |
 
+## Porra, escudo y fardos (2026-12-28)
+![En cada par, la pieza anterior a la izquierda y la nueva a la derecha](../img/muestra-cinematica/objetos.jpg)
+
+Las mismas piezas, con las mismas medidas, dibujos y zonas de golpe, pero redondeadas y con el relieve de lo que son
+(`resources/shaders/weapon.gdshader`): piedra picada, madera con veta, cordón torcido, cuero, palma y tejido. Los
+cuadros del escudo ya no sobresalen: van en la tela. Los fardos son una manta con pliegues, anudada por sus puntas. **Se
+ven en todos los niveles.** Triángulos: porra, 2 304; escudo, 2 124; fardo, unos 1 300 (el prólogo tiene 22).
+
+**Sin coste medible**, alternando el commit anterior y este con otro programa usando la gráfica: valen las diferencias, no
+los totales. Inicio de Carmenca, 16,0 y 16,2 ms de mediana (antes, 16,6 y 16,7); combate del paso, 13,7 y 14,0 ms (antes,
+14,7 y 14,8).
+
 ## Queda pendiente
 - Las trenzas de los chancas conservan su forma anterior, y los mechones delanteros de la refugiada atraviesan un poco la
   manta. Entre las vueltas del turbante del curaca del valle asoma algo de pelo por detrás.
-- La porra, el escudo y los fardos conservan sus facetas.
+- El champi de Cusi, la lanza y las ollas y cestos del suelo conservan sus facetas y colores lisos.

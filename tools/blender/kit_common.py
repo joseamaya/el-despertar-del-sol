@@ -44,6 +44,15 @@ def rng(seed: int) -> random.Random:
     return random.Random(seed)
 
 
+def soften(bm: bmesh.types.BMesh, crease: float = 0.7) -> None:
+    """Shades `bm` as one rounded thing, but for the edges sharper than `crease` radians."""
+    bm.normal_update()
+    for f in bm.faces:
+        f.smooth = True
+    for e in bm.edges:
+        e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(0.0) < crease
+
+
 def export_glb(path: str) -> None:
     """Exports the whole scene as a binary glTF, Y up, modifiers applied, no extras."""
     bpy.ops.export_scene.gltf(

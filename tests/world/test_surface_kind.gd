@@ -12,8 +12,11 @@ func test_every_kind_survives_eight_bits() -> void:
 		assert_int(SurfaceKind.of(stored)).is_equal(kind)
 
 
-func test_the_array_has_a_layer_for_every_kind_but_plain() -> void:
-	assert_int(SurfaceKind.surfaces().get_layers()).is_equal(SurfaceKind.Kind.size() - 1)
+## Cloth is the last, and has its own texture: the weave.
+func test_the_array_has_a_layer_for_every_kind_but_plain_and_cloth() -> void:
+	assert_int(SurfaceKind.surfaces().get_layers()).is_equal(SurfaceKind.Kind.CLOTH - 1)
+	assert_int(SurfaceKind.Kind.CLOTH).is_equal(SurfaceKind.Kind.size() - 1)
+	assert_object(SurfaceKind.material().get_shader_parameter(&"weave") as Object).is_not_null()
 
 
 func test_the_photographed_array_has_the_same_layers() -> void:
@@ -63,3 +66,16 @@ func test_a_house_is_made_of_stone_adobe_and_thatch() -> void:
 			if not seen.has(kind):
 				seen.append(kind)
 		assert_array(seen).contains([SurfaceKind.Kind.STONE, SurfaceKind.Kind.THATCH])
+
+
+## Their manta is woven, though its red and yellow paint other things elsewhere, and it is
+## shaded as one soft thing: neighbours share their normals (DECISIONS/0030).
+func test_the_bundles_are_cloth_and_have_no_facets() -> void:
+	for name: String in ["fardo0", "fardo1"]:
+		var data: Array = BlenderKit.piece("objetos", name, PALETTE).surface_get_arrays(0)
+		var colours: PackedColorArray = data[Mesh.ARRAY_COLOR]
+		for c: Color in colours:
+			assert_int(SurfaceKind.of(c)).is_equal(SurfaceKind.Kind.CLOTH)
+		# Flat faces would need nearly three vertices for each triangle.
+		var triangles: int = (data[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		assert_int(colours.size()).is_less(triangles)

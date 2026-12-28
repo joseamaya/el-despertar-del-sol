@@ -5,11 +5,13 @@ extends RefCounted
 ## else uses, names the layer of the surface array that gives the relief and the tone. The
 ## colour is still the palette's.
 
-enum Kind { PLAIN, STONE, THATCH, ADOBE, EARTH, GRASS, ROCK, PATH, HILLS, FIELDS }
+enum Kind { PLAIN, STONE, THATCH, ADOBE, EARTH, GRASS, ROCK, PATH, HILLS, FIELDS, CLOTH }
 
 const ARRAY: String = "res://assets/environment/materials/surfaces.png"
 ## The same layers with the ground and the rock photographed (DECISIONS/0030).
 const PHOTO_ARRAY: String = "res://assets/environment/materials/surfaces_photo.png"
+## CLOTH is not in the array: it is the weave of people's clothes.
+const WEAVE: String = "res://assets/characters/people/weave.png"
 const SHADER: String = "res://resources/shaders/scenery.gdshader"
 ## Between the alpha of a kind and the next.
 const STEP: float = 0.1
@@ -79,4 +81,5 @@ static func material() -> ShaderMaterial:
 		_material = ShaderMaterial.new()
 		_material.shader = load(SHADER) as Shader
 		_material.set_shader_parameter(&"surfaces", surfaces())
+		_material.set_shader_parameter(&"weave", load(WEAVE) as Texture2D)
 	return _material

@@ -49,7 +49,8 @@ const BUDGETS: Dictionary[String, int] = {
 	"puerta_tapiada/p": 260,
 	"jamba/j": 400,
 	"orilla/o": 90,
-	"objetos/f": 400,
+	# The bundles are soft (DECISIONS/0030); the prologue has 22.
+	"objetos/f": 1350,
 	"objetos/o": 400,
 	"objetos/c": 400,
 	"objetos/a": 400,

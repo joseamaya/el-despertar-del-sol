@@ -5,7 +5,8 @@ extends RefCounted
 ## code, so it costs one draw call and SectorBuilder can merge it. Each material of the
 ## .glb is named after a PaletteTuning colour (stone_light, ichu...): the colour comes
 ## from the palette, not from the file, so the night palettes still apply. A material named
-## "a|b|t" mixes palette colour a towards b by t (F12 task 6: stones in more than two tones).
+## "a|b|t" mixes palette colour a towards b by t (F12 task 6: stones in more than two tones),
+## and "a|b|t|cloth" is woven, whatever its colours paint elsewhere.
 ## A .glb can hold several variants of a piece as top-level objects; `only` takes one.
 
 ## Colour of a surface whose material names no palette colour: impossible to miss.
@@ -65,13 +66,16 @@ static func color_for(material: Material, palette: PaletteTuning) -> Color:
 	if material == null:
 		return MISSING
 	var parts: PackedStringArray = material.resource_name.split("|")
-	if parts.size() == 3 and parts[2].is_valid_float():
+	if parts.size() in [3, 4] and parts[2].is_valid_float():
 		var a: Color = _palette_colour(parts[0], palette)
 		var b: Color = _palette_colour(parts[1], palette)
 		if a == MISSING or b == MISSING:
 			return MISSING
+		var mix: Color = a.lerp(b, parts[2].to_float())
+		if parts.size() == 4:
+			return SurfaceKind.tag(mix, SurfaceKind.Kind.CLOTH) if parts[3] == "cloth" else MISSING
 		# Made of the first: the tag of a mix would be that of something else.
-		return Color(a.lerp(b, parts[2].to_float()), a.a)
+		return Color(mix, a.a)
 	return _palette_colour(material.resource_name, palette)
 
 
