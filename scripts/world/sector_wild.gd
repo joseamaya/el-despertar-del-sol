@@ -88,7 +88,11 @@ static func outcrop_placements(layout: SectorLayout) -> Dictionary[String, Array
 		up = Vector3.UP.lerp(up, 0.75).normalized()
 		var lean := Basis(Quaternion(Vector3.UP, up))
 		var basis: Basis = lean * turn * Basis.from_scale(size)
-		var spot := Vector3(x, layout.height_at(x, z), z) - up * tall * 0.16
+		# On a gentle slope most of it is underground, or it would lie there like a ball.
+		var sink: float = 0.16
+		if layout.gentle:
+			sink = lerpf(0.16, 0.42, smoothstep(0.78, 0.95, up.y))
+		var spot := Vector3(x, layout.height_at(x, z), z) - up * tall * sink
 		out[OUTCROPS[rng.randi() % OUTCROPS.size()]].append(Transform3D(basis, spot))
 	return out
 

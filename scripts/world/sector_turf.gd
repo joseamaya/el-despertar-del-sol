@@ -69,6 +69,8 @@ static func placements(layout: SectorLayout, tuning: AmbienceTuning) -> Dictiona
 			var grassy: float = wide * 0.6 + _noise_at(noise, at / 7.3) * 0.4
 			if grassy < GRASS_FROM or not SectorVegetation.is_clear(layout, steps, xz):
 				continue
+			# Short at the edge of a patch, taller towards its middle.
+			size *= 1.0 + tuning.turf_tall * smoothstep(GRASS_FROM, GRASS_FROM + 0.14, grassy)
 			var spot := Vector3(xz.x, layout.height_at(xz.x, xz.y) - 0.02, xz.y)
 			var chunk := Vector2i((xz / CHUNK).floor())
 			if not out.has(chunk):

@@ -11,6 +11,11 @@ uniform float patch_size = 26.0;
 // 1: the noise that eats the edge of the bare rock lies on the rock face itself. From above
 // (0) it stretches into upright streaks, which on a long wall look like teeth.
 uniform float edge_on_face : hint_range(0.0, 1.0) = 0.0;
+// Share of the bare rock of the banks that is earth with grass on it instead.
+uniform float soil_banks : hint_range(0.0, 1.0) = 0.0;
+// Tussocks painted from where the real ones are no longer drawn.
+uniform float far_tussocks : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 tussock : source_color = vec3(0.78, 0.66, 0.4);
 uniform float relief : hint_range(0.0, 2.0) = 1.0;
 
 varying vec3 world;
@@ -47,9 +52,20 @@ void fragment() {
 		float own = texture(noise_map, face / 9.0).r * 0.5 + texture(noise_map, face.yx / 3.7).r * 0.5;
 		float edge = mix(n, own, edge_on_face);
 		float bare = smoothstep(0.35, 0.75, steep * 0.8 + (cliff.a - 0.5) * 0.5 + (edge - 0.5));
-		col = mix(col, stone * cliff.b * 2.0, bare);
+		// Earth has slid over most of the bank; the rock shows only in some stretches.
+		float slid = soil_banks * smoothstep(0.62, 0.38, own * 0.5 + wide * 0.5);
+		vec3 slope_soil = mix(bare_earth, grass, 0.45 * smoothstep(0.35, 0.65, own)) * cliff.b * 2.0;
+		vec3 rock = mix(stone, bare_earth, soil_banks * 0.35) * cliff.b * 2.0;
+		col = mix(col, mix(rock, slope_soil, slid), bare);
 		vec2 cut = cliff.rg * 2.0 - 1.0;
 		dir = mix(dir, vec3(wide_x ? cut.x : 0.0, -cut.y, wide_x ? 0.0 : cut.x), bare);
+	}
+	if (far_tussocks > 0.0) {
+		float away = smoothstep(28.0, 75.0, distance(world, CAMERA_POSITION_WORLD));
+		float tufts = texture(surfaces, vec3(at / 9.0, HILLS)).b;
+		float drift = smoothstep(0.36, 0.6, n) * (1.0 - steep * 0.5);
+		float mask = smoothstep(0.42, 0.62, tufts) * drift * away * far_tussocks;
+		col = mix(col * mix(1.0, 0.86, drift * away * far_tussocks), tussock, mask * 0.6);
 	}
 	col *= 0.85 + 0.35 * wide;
 	col *= mix(0.85, 1.15, broad);
