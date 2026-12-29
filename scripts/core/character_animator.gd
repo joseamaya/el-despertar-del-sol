@@ -89,13 +89,17 @@ func play_attack(clip: StringName, speed: float) -> void:
 
 
 ## Plays `clip` once and stays on its last pose until stop_attack() (the player's fall:
-## the body stays down until the retry instead of standing up again).
-func play_and_hold(clip: StringName, speed: float) -> void:
+## the body stays down until the retry instead of standing up again). With `at`, it stays on
+## that second of the clip instead: kneeling, halfway through one that stands up again.
+func play_and_hold(clip: StringName, speed: float, at: float = -1.0) -> void:
 	play_attack(clip, speed)
 	var tree_root: AnimationNodeBlendTree = animation_tree.tree_root as AnimationNodeBlendTree
 	var shot: AnimationNodeOneShot = tree_root.get_node(NODE_ATTACK) as AnimationNodeOneShot
 	var length: float = animation_tree.get_animation(clip).length
 	var speed_safe: float = maxf(speed, 0.01)
+	if at >= 0.0:
+		_hold_left = at / speed_safe
+		return
 	_hold_left = maxf(0.0, (length - shot.fadeout_time) / speed_safe - HOLD_MARGIN)
 
 

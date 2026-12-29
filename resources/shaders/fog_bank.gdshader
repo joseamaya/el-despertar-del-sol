@@ -9,6 +9,10 @@ uniform float opacity : hint_range(0.0, 1.0) = 0.0;
 // Metres per second it drifts, and metres its noise spans before it repeats.
 uniform float drift = 0.7;
 uniform float span = 17.0;
+// Metres from the camera at which a bank starts to show and shows in full.
+uniform vec2 near_fade = vec2(2.0, 7.0);
+// 1: gone before its upper edge.
+uniform float top_fade : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 lie;
 
@@ -31,8 +35,10 @@ void fragment() {
 	float edge = (1.0 - smoothstep(0.25, 1.0, x)) * smoothstep(0.04, 0.42, y);
 	// Its top is ragged: the noise says how high it reaches.
 	edge *= 1.0 - smoothstep(0.1, 0.9, y - (n - 0.5) * 1.2);
+	// A low card would show its upper edge, straight as a ruler.
+	edge *= 1.0 - top_fade * smoothstep(0.72, 0.98, y);
 	// Never a card across the face of the camera.
-	edge *= smoothstep(2.0, 7.0, length(VERTEX));
+	edge *= smoothstep(near_fade.x, near_fade.y, length(VERTEX));
 	ALBEDO = fog_color * (0.72 + 0.2 * n);
 	ALPHA = opacity * edge * smoothstep(0.18, 0.7, n + 0.15);
 }

@@ -71,6 +71,7 @@ func _run() -> void:
 	await _frames(SETTLE_FRAMES)
 	var vision := _level.find_child("SpringVision", true, false) as SpringVision
 	if _vision and vision != null:
+		vision.films = false
 		vision.appear()
 		await vision.vision_done
 	for shot: String in _shots:

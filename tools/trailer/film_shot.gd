@@ -142,7 +142,10 @@ func _process(delta: float) -> bool:
 	var before: float = _time
 	_time += delta
 	if _vision_at >= before and _vision_at < _time:
-		(_scene.find_child("SpringVision", true, false) as SpringVision).appear()
+		var spring := _scene.find_child("SpringVision", true, false) as SpringVision
+		# This tool has its own camera, unless it films what the player sees.
+		spring.films = _play_camera
+		spring.appear()
 	if _rite_at >= before and _rite_at < _time:
 		(_scene.find_child("HuacaRite", true, false) as HuacaRite).perform(&"Huaca")
 	if _leave_at >= before and _leave_at < _time:

@@ -49,6 +49,8 @@ class Look:
     # How the hair is cut (tufts.py): None, cropped; else how far down it falls.
     cut: list | None = field(default_factory=lambda: tufts.STRAIGHT)
     thick: float = 0.012
+    # Parted in the middle and long, with no band to hold it (tufts.parted).
+    parted: bool = False
     # A hat that hides the crown.
     hat: bool = False
     # Upper edge of the band over the eyes: where the hair of the crown begins.
@@ -271,6 +273,12 @@ PEOPLE = {
         _person(age=0.5, muscle=0.6, weight=0.44, targets=_face(nose__nose_width2_incr=0.3, eyes__eye_height2_incr=0.3)),
         cut=tufts.MID_EAR, thick=0.013, sash=(0.98, 1.05, ["waist"], 1), headdress=_feathers,
     ),
+    # The figure of light of Susurpuquio (SpringVision). Who it is is never said (GDD §3.3):
+    # a tunic to the feet, a mantle and loose hair; no headdress, ear spools nor emblem.
+    "figura": Look(
+        _person(gender=0.62, age=0.62, muscle=0.5, weight=0.42, targets=_face(head__head_oval=0.5, nose__nose_scale_vert_incr=0.3, cheek__cheek_volume_decr=0.3, mouth__mouth_angles_up=0.35, eyebrows__eyebrows_angle_up=0.8, eyebrows__eyebrows_trans_up=0.4)),
+        parted=True, hem=0.1, width=0.3, long=True, skin_tris=7000, step=0.026,
+    ),
 }
 
 
@@ -457,13 +465,17 @@ def _head(look: Look, who: human.Human, clothes: list, pose: np.ndarray) -> tupl
     head.HEAD_CENTRE = Vector((0.0, 0.018, eye_z))
     head.SKULL_ORIGIN = Vector((0.0, 0.0, eye_z - 0.01))
     headdress.BASE_Z = eye_z + 0.062
-    if look.cut is None:
+    if look.parted:
+        strands = tufts.parted(tree, eye_z)
+    elif look.cut is None:
         strands = tufts.cropped(tree, eye_z)
     else:
         strands = tufts.combed(tree, eye_z, look.thick, look.cut, look.hat, look.band_top)
     lie = _lying(who, clothes)
     if look.long:
-        strands.append(tufts.loose(tree, eye_z, _loose(eye_z), lie))
+        # Parted, what falls in front already comes down from the temples.
+        paths = _loose(eye_z)[6:] if look.parted else _loose(eye_z)
+        strands.append(tufts.loose(tree, eye_z, paths, lie))
     ornaments = []
     hanging = strands[-1:] if look.long else []
     if look.braids:
