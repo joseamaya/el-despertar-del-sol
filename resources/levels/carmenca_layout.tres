@@ -17,6 +17,7 @@ start = Vector2(8, 153)
 huaca = Vector2(-16, 61)
 family = Vector2(-4, 30)
 huaca_smoke_height = 12.0
+standing_stones = PackedVector3Array(-21, 49.5, 2.3, -26.5, 51, 2.1, -31.5, 53.5, 2.4, -18, 42, 2.2, -24, 43.5, 2.5, -30.5, 45.5, 2.2, -21, 35, 2.4, -27.5, 36.5, 2.2, -34, 40, 2.5)
 llamas = Vector2(-20, -27)
 mentor = Vector2(11, 152)
 ending = Vector2(0, -140)

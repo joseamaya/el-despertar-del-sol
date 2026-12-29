@@ -1,11 +1,11 @@
 extends GdUnitTestSuite
 ## Integration: the huaca in Carmenca (F4 task 4). The offering prompt shows only near
-## the huaca; the offering raises stamina for good; the vision thickens the fog, raises
-## the stone figures and puts everything back; then the codex entry unlocks, Cusi speaks
+## the huaca; the offering raises stamina for good; the vision thickens the fog, turns
+## the stones of the slope into warriors and puts everything back; then the codex entry unlocks, Cusi speaks
 ## and the slice goes on.
 
 const SCENE: String = "res://scenes/levels/carmenca.tscn"
-## The rite lasts ~7 s of game time: run it faster.
+## The rite lasts ~11 s of game time: run it faster.
 const TIME_SCALE: float = 4.0
 
 var _runner: GdUnitSceneRunner
@@ -89,18 +89,25 @@ func test_offering_and_vision_then_cusi_speaks() -> void:
 	Engine.time_scale = TIME_SCALE
 	# Peak of the vision: thick fog, short view, figures standing.
 	var t: HuacaRiteTuning = _rite.tuning
-	await get_tree().create_timer(t.offering_time + t.fade_in + t.hold * 0.5).timeout
+	var v: StoneVisionTuning = t.stones
+	var sun := _level.get_node(^"Sun") as DirectionalLight3D
+	var sun_energy: float = sun.light_energy
+	var stones: Array[MeshInstance3D] = StandingStones.of(_level.sector)
+	assert_int(stones.size()).is_equal(_level.layout.standing_stones.size())
+	await get_tree().create_timer(t.offering_time + v.sleep_at - 0.7).timeout
 	assert_float(env.fog_density).is_greater(rest_density * 5.0)
 	# The far hills, the clouds and the smoke are as deep in it as the ground (F15).
 	var far: Array[ShaderMaterial] = MistVeil.new(env, _level.sector).materials()
 	assert_int(far.size()).is_greater(3)
 	for mat: ShaderMaterial in far:
 		var veiled: float = mat.get_shader_parameter(&"mist")
-		assert_float(veiled).is_equal_approx(t.fog_density - rest_density, 0.0005)
-		assert_float(mat.get_shader_parameter(&"mist_sky") as float).is_equal_approx(1.0, 0.001)
-	var figures: Node = _level.sector.get_node_or_null(^"VisionFigures")
-	assert_object(figures).is_not_null()
-	assert_int(figures.get_child_count()).is_equal(t.figures)
+		assert_float(veiled).is_equal_approx(env.fog_density - rest_density, 0.0005)
+		assert_float(mat.get_shader_parameter(&"mist_sky") as float).is_greater(0.98)
+	for stone: MeshInstance3D in stones:
+		assert_float(StandingStones.shown(stone)).is_equal_approx(1.0, 0.001)
+	assert_float(sun.light_energy).is_less(sun_energy * 0.5)
+	var rig := _runner.find_child("CameraRig") as CameraController
+	assert_bool(rig.camera.current).is_false()
 	assert_bool(_player.get_node(^"Combat").is_physics_processing()).is_false()
 	# After: everything as before, and Cusi speaks.
 	while _rite.is_playing():
@@ -112,7 +119,10 @@ func test_offering_and_vision_then_cusi_speaks() -> void:
 	for mat: ShaderMaterial in far:
 		assert_float(mat.get_shader_parameter(&"mist") as float).is_equal_approx(0.0, 0.00001)
 		assert_float(mat.get_shader_parameter(&"mist_sky") as float).is_equal(0.0)
-	assert_object(_level.sector.get_node_or_null(^"VisionFigures")).is_null()
+	for stone: MeshInstance3D in stones:
+		assert_float(StandingStones.shown(stone)).is_equal(0.0)
+	assert_float(sun.light_energy).is_equal_approx(sun_energy, 0.0001)
+	assert_object(_rite.get_node_or_null(^"StoneVision")).is_null()
 	assert_int(_slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
 	var box := _runner.find_child("DialogueBox") as DialogueBox
 	assert_str(box.shown_text()).is_equal(tr(&"DLG_HUACA_1"))

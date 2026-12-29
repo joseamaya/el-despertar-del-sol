@@ -66,6 +66,8 @@ const EASING_REACH: float = 10.0
 ## (F4 task 6): where it rises from (offset from the huaca) and how high. 0: none.
 @export var huaca_smoke_offset: Vector2 = Vector2(0.6, 1.8)
 @export_range(0.0, 30.0, 0.5, "suffix:m") var huaca_smoke_height: float = 0.0
+## Boulders on end that the huaca's vision wakes (F15, StandingStones): (x, z, height).
+@export var standing_stones: PackedVector3Array = PackedVector3Array()
 ## Slice story points (F4 task 2): where the family asks for help (Apoyo) and where the
 ## slice ends.
 @export var family: Vector2 = Vector2.ZERO

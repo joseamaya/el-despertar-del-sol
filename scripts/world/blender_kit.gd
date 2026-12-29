@@ -173,6 +173,15 @@ static func pebble(_seed: int, p: PaletteTuning) -> ArrayMesh:
 	return _scaled(piece("rocas", "g0", p), PEBBLE_RADIUS)
 
 
+## The huaca of Carmenca, like KitBuildings.huaca: its split rock, in the same ring of pirca
+## and with the same offerings as the war stone.
+static func rock_huaca(p: PaletteTuning) -> ArrayMesh:
+	var parts: Array[Array] = [[piece("piedras_huaca", "huaca", p), Transform3D.IDENTITY]]
+	for part: String in ["cerco", "ofrendas"]:
+		parts.append([piece("adoratorio", part, p), Transform3D.IDENTITY])
+	return KitWalls.merge(parts)
+
+
 ## A crag about `height` m tall, like KitBuildings.crag.
 static func crag(height: float, _seed: int, p: PaletteTuning) -> ArrayMesh:
 	return _scaled(piece("penon", "", p), height)
