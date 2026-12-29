@@ -35,5 +35,5 @@ que la cite.
 | 0027 | Escenario con materiales y relieve | Aceptada |
 | 0028 | Personajes con cuerpo, tela y piel realistas | Aceptada |
 | 0029 | Muestra de geografía viva y gente distinta | Aceptada |
-| 0030 | Muestra de realismo cinematográfico en Carmenca | Muestra aprobada; extenderla, por decidir |
+| 0030 | Muestra de realismo cinematográfico en Carmenca | Aprobada y extendida a todos los niveles; cambia el estilo del GDD |
 | 0031 | La demo del Capítulo I, también en itch.io | Aceptada |

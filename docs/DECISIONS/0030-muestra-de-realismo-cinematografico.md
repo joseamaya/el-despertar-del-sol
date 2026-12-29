@@ -24,11 +24,12 @@
 - El desarrollador pidió llevar el aspecto a los otros siete niveles (`fases/F15-extension-del-aspecto.md`). Lo de «solo en
   Carmenca» ya no vale; los ajustes siguen siendo datos de cada nivel.
 - **Ningún nivel usa luz de relleno:** un segundo sol cuesta unos 3 ms. Las sombras se aclaran con la luz del cielo.
+- **El estilo del GDD pasa de «low poly detallado» a «realismo cinematográfico»** (ficha y §10), aprobado por el
+  desarrollador el 2026-12-28. En esto sustituye a `0026`, que decía que el estilo no cambiaba.
 - El desenfoque de los diálogos vale para todos los niveles, con el mismo plano (`tuning/dialogue_shot.tres`).
 
 ## Pendiente de decidir
-- El GDD §10 dice «low poly detallado con iluminación cinematográfica». Habría que
-  cambiarlo y dar a este trabajo una fase propia, con su estimación.
+- Si este trabajo tiene una fase propia, con su estimación.
 
 ## Consecuencias
 - El pelo en mechones de los diecisiete personajes es la excepción: forma parte de cada modelo y se ve en todos los niveles.

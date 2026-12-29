@@ -16,7 +16,7 @@ El GDD 1.1 ajusta el proyecto a un desarrollador solo con agentes de IA y fija u
 | Motor | Godot 4.7.2 estable, renderer Mobile (`docs/DECISIONS/0001`, `0004`) |
 | Lenguaje | GDScript tipado |
 | Herramientas 3D | Blender |
-| Estilo visual | Low poly detallado con iluminación cinematográfica |
+| Estilo visual | Realismo cinematográfico, a la medida del equipo de referencia (`docs/DECISIONS/0030`) |
 | Plataformas | PC (Windows y Linux), teclado/ratón y mando |
 | Modo | Un jugador |
 | Equipo | 1 desarrollador + agentes de IA |
@@ -391,11 +391,11 @@ Cuatro capítulos de 1–2 horas cada uno (5–8 horas en total). La visión de 
 
 ## 10. Dirección artística
 
-Low poly detallado con iluminación cinematográfica: es el estilo que un desarrollador solo puede producir con calidad y coherencia, y envejece bien.
+Realismo cinematográfico, a la medida de un desarrollador solo y del equipo de referencia (`docs/DECISIONS/0030`): materiales creíbles, luz dirigida y primeros planos que aguanten, a 60 FPS. No se busca igualar a las grandes producciones.
 
 ### 10.1. Principios
 
-- Geometría estilizada y siluetas claras. El escenario, con texturas y relieve propios sobre los colores de la paleta (`docs/DECISIONS/0027`); los personajes, de momento, con colores planos.
+- Formas naturales, sin facetas a la vista, y siluetas claras. Texturas y relieve sobre los colores de la paleta (`docs/DECISIONS/0027`), en el escenario y en los personajes, con el desgaste, el polvo y la tierra del uso.
 - La luz hace el trabajo: niebla, luz rasante de altura, cielos dramáticos.
 - Un kit modular de arquitectura reutilizado en todo el juego.
 
