@@ -25,8 +25,8 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
 - [ ] **Corregir la duración de la página** con ese tiempo. «30–40 minutos» es una estimación.
 - [ ] **Crear la encuesta** y pegar el enlace, o quitar esa línea. La de F5 es de otra versión.
 - [ ] **Confirmar el texto sobre IA** (sección 4).
-- [ ] **Subir el video a YouTube** si se quiere en la página: `build/trailer/promo-enlace/promo-horizontal.mp4`
-  (76 s). Es de la `0.6-cusco` y cierra con el enlace de GitHub.
+- [ ] **Subir el video a YouTube** si se quiere en la página: `build/trailer/promo-realismo/promo-horizontal.mp4`
+  (78 s). Es de `main` `9f5ac2a` y cierra con el enlace de itch.io: antes hay que subir una build con lo que enseña.
 
 ## 2. Campos del formulario
 

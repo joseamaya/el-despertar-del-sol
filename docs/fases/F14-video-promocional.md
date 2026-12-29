@@ -9,15 +9,29 @@ cosa del desarrollador.
 La primera versión (51 s) enseñaba poco del juego. Esta segunda, a petición del desarrollador,
 enseña todo lo que se puede jugar, con un rótulo grande por cada cosa.
 
+## Versión del 2026-12-29 (F15)
+
+Grabada entera de nuevo sobre `main` `9f5ac2a`, con el aspecto de Carmenca en todos los niveles.
+Mismo guion y mismos rótulos, con estos cambios:
+
+- **Huaca:** la ofrenda se graba en Carmenca, con las piedras que se vuelven guerreros. Ningún
+  texto encima de ellas (`0017`).
+- **Diálogos:** se ve el rostro de quien habla.
+- **Cierre:** el enlace es el de itch.io, `joseamaya.itch.io/el-despertar-del-sol`.
+- **Salida,** en `build/trailer/promo-realismo/`: horizontal de 77,6 s y vertical de 50,7 s.
+
+La build publicada en itch.io (`0.7-demo`, `f3d3e37`) es anterior a lo que se ve: antes de
+publicar el video hay que subir una nueva.
+
 ## Cómo se hace
 
 1. `bash tools/trailer/film_promo.sh h && bash tools/trailer/film_promo.sh v`: graba las
    tomas (varios minutos cada formato). Cada toma es una línea de `promo_takes_h.sh` o
    `promo_takes_v.sh`; con sus nombres detrás se graban solo esas. No se graban los dos
    formatos a la vez: el tamaño va en un `override.cfg` temporal, que el guion borra al acabar.
-2. `bash tools/trailer/film_play.sh`: graba los siete niveles tal como se juegan, con su
-   interfaz (más de 20 minutos y unos 16 GB). Los planos usan solo trozos: Carmenca, Lo que se
-   llevaron y Los presos se cortaron antes de terminar.
+2. `bash tools/trailer/film_play.sh`: graba cuatro niveles tal como se juegan, con su interfaz,
+   hasta el último segundo que usa el video (casi media hora). Cada toma se comprime al
+   terminar (`compact.sh`): todo junto ocupa unos 15 GB, que se borran al dar el video por bueno.
 3. `bash tools/trailer/make_promo.sh`: monta (unos 4 minutos). Los planos, sus tiempos y los
    textos están en `promo_shots.sh`.
 
@@ -92,7 +106,7 @@ La figura de Susurpuquio sale sin texto: nada la explica (`0017`).
 > 📜 Descubre en el códice qué cuentan las crónicas y qué es licencia del juego.
 >
 > El Capítulo I se juega entero en unos 30–40 minutos. Gratis, para Windows y Linux:
-> https://github.com/joseamaya/el-despertar-del-sol/releases
+> https://joseamaya.itch.io/el-despertar-del-sol
 >
 > Juega y cuéntanos qué te parece. Juego en desarrollo; imágenes reales, con cámara de video.
 >

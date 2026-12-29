@@ -29,3 +29,5 @@ take alba carmenca --place=8,153,14,220 --start=2 --length=5 --fov=56 \
 	--from=8.6,148.4,2.6:12,196,12 --to=8.4,149.1,2.6:12,196,12
 take curaca_valle centro $SUPPORT --start=2 --length=3 --fov=46 \
 	--from=-20.0,-24.9,1.5:-20.9,-22,1.38 --to=-20.2,-24.3,1.55:-21,-22,1.42
+take rito carmenca --slice-flag=llamas_freed --play-camera --rite=1 --place=-13.4,63.4,-16,61 \
+	--start=1 --length=13

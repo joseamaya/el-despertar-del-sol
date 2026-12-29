@@ -26,6 +26,8 @@ if [[ -e "$CFG" ]]; then
 	echo "There is already an override.cfg: move it away first." >&2
 	exit 1
 fi
+# shellcheck source=/dev/null
+source "$ROOT/tools/trailer/compact.sh"
 trap 'rm -f "$CFG"' EXIT
 cat > "$CFG" <<EOF
 [display]
@@ -46,7 +48,7 @@ take() {
 		godot --path "$ROOT" --resolution "$SIZE" --fixed-fps 60 \
 			--write-movie "$OUT/$SHAPE/$name.avi" -s res://tools/trailer/film_shot.gd -- \
 			--scene="res://scenes/levels/$level.tscn" --size="$SIZE" "$@" \
-			> "$OUT/$SHAPE/$name.log" 2>&1 && echo "$name ok" || echo "$name FAILED"
+			> "$OUT/$SHAPE/$name.log" 2>&1 && compact "$OUT/$SHAPE/$name" && echo "$name ok" || echo "$name FAILED"
 	} &
 }
 
