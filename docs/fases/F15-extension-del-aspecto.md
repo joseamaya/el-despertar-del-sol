@@ -41,6 +41,14 @@ mediana y 5 % más lento, en el peor de los dos o tres puntos medidos de cada ni
 «Antes» usa los ajustes anteriores con los techos y cercos nuevos. Presos, Provisiones y Susurpuquio se midieron una vez de cada
 modo; los demás, dos. Las medidas son previas a un último recorte de triángulos en los techos.
 
+## Corrección en Susurpuquio (2026-12-29)
+![A la izquierda, antes; a la derecha, ahora](../img/f15/susurpuquio-niebla.jpg)
+
+Al revisar la versión de Windows aparecieron dos fallos mirando hacia la luna:
+- **Motas negras en el pasto:** nuevas con el ichu fino. La luz que atraviesa las hojas se calcula ahora por mata, no por píxel.
+- **Loma más clara que el cielo:** ya estaba antes. El brillo de la luna en la niebla baja de 0,35 a 0,08 (`fog_sun_scatter`), así
+  que el cielo alrededor de la luna también queda más oscuro.
+
 ## Límites que cambian
 - Las piedras de un módulo de cerco: de 140 a 300 triángulos.
 
