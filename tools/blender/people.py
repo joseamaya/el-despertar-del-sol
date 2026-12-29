@@ -148,7 +148,7 @@ def _turban(bm, tree, thick: float) -> list:
     for z, tube, tilt, m in ((-0.004, 0.017, -0.12, 0), (0.014, 0.018, 0.05, 1), (0.029, 0.017, -0.08, 0), (0.041, 0.014, 0.0, 1)):
         _cord(bm, tree, headdress.BASE_Z + z, tube, m, thick, tilt)
     # The crown, under the turns.
-    top = hair.cap(tree, head.HEAD_CENTRE.z, [(0.0, 0.075), (3.15, 0.06)], thick + 0.012, 8, 1)
+    top = hair.cap(tree, head.HEAD_CENTRE.z, [(0.0, 0.07), (3.15, 0.043)], thick + 0.012, 8, 1)
     verts = [bm.verts.new(p) for p in top.points]
     for f in top.faces:
         try:
@@ -285,10 +285,10 @@ def build(name: str) -> None:
     clothes, worn = _dress(look, who)
     pose = drape.standing(who)
     garments = [(c, human.unskin(c.points, c.weights, pose)) for c in clothes + worn]
-    strands, ornaments = _head(look, who)
+    strands, ornaments = _head(look, who, clothes, pose)
     _skin(look, who, armature, clothes[0])
-    _join("Garments", garments + [(o, o.points) for o in ornaments], who, armature)
-    _join("Hair", [(s, s.points) for s in strands], who, armature)
+    _join("Garments", garments + [(o, getattr(o, "rest", o.points)) for o in ornaments], who, armature)
+    _join("Hair", [(s, getattr(s, "rest", s.points)) for s in strands], who, armature)
 
 
 def _dress(look: Look, who: human.Human) -> tuple:
@@ -445,8 +445,9 @@ def _rigid(part, who, bone: str):
     return part
 
 
-def _head(look: Look, who: human.Human) -> tuple:
-    """Hair and brows; and the headdress and ear spools. In the rest pose."""
+def _head(look: Look, who: human.Human, clothes: list, pose: np.ndarray) -> tuple:
+    """Hair and brows; and the headdress and ear spools. In the rest pose, but for what falls
+    over the clothes, which hangs in the standing one and has its `rest` apart."""
     brows = who.fit_piece(human.find_asset("eyebrows", "eyebrow001", "*.mhclo"))
     eyes = who.fit_piece(human.find_asset("eyes", "low-poly", "*.mhclo"))
     eye_z = float(eyes["rest"][:, 2].mean())
@@ -460,13 +461,16 @@ def _head(look: Look, who: human.Human) -> tuple:
         strands = tufts.cropped(tree, eye_z)
     else:
         strands = tufts.combed(tree, eye_z, look.thick, look.cut, look.hat, look.band_top)
+    lie = _lying(who, clothes)
     if look.long:
-        strands.append(tufts.loose(tree, eye_z, _loose(eye_z)))
+        strands.append(tufts.loose(tree, eye_z, _loose(eye_z), lie))
     ornaments = []
+    hanging = strands[-1:] if look.long else []
     if look.braids:
-        for i, path in enumerate(_braids(eye_z)):
-            strands.append(hair.braid(path, 0.0105, i * 0.9))
-            ornaments.append(wardrobe.named(_tie(path[-1]), ["hair_cord"]))
+        for i, (path, facing, front) in enumerate(_braids(eye_z, lie)):
+            strands.append(hair.braid(path, facing, 0.0105, i * 0.9))
+            ornaments.append(wardrobe.named(_tie(drape.resample(path, 21), facing[-1], front), ["hair_cord"]))
+            hanging += [strands[-1], ornaments[-1]]
     if look.headdress:
         bm = bmesh.new()
         names = look.headdress(bm, tree, look.thick)
@@ -481,11 +485,24 @@ def _head(look: Look, who: human.Human) -> tuple:
     chest = 1.47
     for part in strands + ornaments:
         _rigid(part, who, "Head")
-        if (part.names[0] == "hair" and (look.long or look.braids)) or part.names == ["hair_cord"]:
+        if part.names[0] == "hair" and (look.long or look.braids) or part in hanging:
             # What hangs below the chin goes with the chest little by little.
             low = np.clip((part.points[:, 2] - chest) / (eye_z - 0.09 - chest), 0.0, 1.0)
             part.weights[:, who.bones.index("Head")] = low
             part.weights[:, who.bones.index("spine_03")] = 1.0 - low
+        if part in hanging:
+            # And with the clothes it lies on, so that they do not come through.
+            under = drape.Cloth(part.points, part.faces, part.kinds, part.pattern)
+            nearest = [np.linalg.norm(part.points[:, None] - c.points[None], axis=2).min(axis=1) for c in clothes]
+            own = np.zeros_like(part.weights)
+            for c, d in zip(clothes, nearest):
+                drape.follow(under, c)
+                own += under.weights * (d <= np.min(nearest, axis=0))[:, None]
+            own /= np.maximum(own.sum(axis=1, keepdims=True), 1e-9)
+            head_ = np.zeros_like(own)
+            head_[:, who.bones.index("Head")] = 1.0
+            part.weights = human.prune(head_ * low[:, None] + own * (1.0 - low[:, None]))
+            part.rest = human.unskin(part.points, part.weights, pose)
     strands.append(_brows(brows, who))
     return strands, ornaments
 
@@ -517,22 +534,78 @@ def _loose(eye: float) -> list:
     return out
 
 
-def _braids(eye: float) -> list:
-    """Two plaits in front of each ear and four down the back."""
-    out = []
+def _lying(who, clothes: list):
+    """A function that brings a point out over the clothes, before or behind."""
+    surface = wardrobe.Surface(who, clothes)
+
+    def lie(p: Vector, facing: Vector, off: float) -> Vector:
+        way = 1.0 if facing.y > 0.0 else -1.0
+        if p.z > 1.56:
+            return p
+        origin = Vector((p.x, 0.02, p.z))
+        reach = max(drape.ray(t, origin, Vector((0.0, way, 0.0)), 0.0) for t in surface.trees)
+        y = 0.02 + way * (reach + off)
+        return Vector((p.x, max(p.y, y) if way > 0.0 else min(p.y, y), p.z))
+
+    return lie
+
+
+def _braids(eye: float, lie) -> list:
+    """Two plaits in front of each ear and four down the back: the path of each, which way it
+    faces along it, and whether it falls in front."""
+    plans = []
     for side in (1.0, -1.0):
-        for y, z in ((-0.052, 1.5), (-0.03, 1.47)):
-            out.append([(side * 0.078, y, eye + 0.02), (side * 0.086, y - 0.004, eye - 0.08), (side * 0.092, y - 0.03, 1.56), (side * 0.098, y - 0.075, z)])
-    for x in (-0.055, -0.02, 0.02, 0.055):
-        out.append([(x, 0.1, eye - 0.06), (x * 1.1, 0.115, eye - 0.15), (x * 1.25, 0.15, 1.5), (x * 1.3, 0.2, 1.4)])
+        for x, y, z in ((0.0, -0.052, 1.37), (0.02, -0.03, 1.33)):
+            plans.append(([(side * 0.078, y, eye + 0.02), (side * 0.086, y - 0.004, eye - 0.08), (side * (0.088 + x), y - 0.02, 1.55), (side * (0.084 + x), y - 0.04, z)], -1.0))
+    for x, z in ((-0.058, 1.31), (-0.02, 1.26), (0.021, 1.28), (0.057, 1.33)):
+        plans.append(([(x, 0.078, eye - 0.06), (x * 1.1, 0.106, eye - 0.15), (x * 1.3, 0.12, z)], 1.0))
+    out = []
+    for path, way in plans:
+        line, last = [], None
+        for p in drape.resample([Vector(p) for p in path], 14):
+            q = lie(p, Vector((0.0, way, 0.0)), 0.009)
+            # Once out it hangs plumb: it does not follow the cloth back in.
+            if last is not None and p.z < 1.5:
+                q.y = max(q.y, last - 0.004) if way > 0.0 else min(q.y, last + 0.004)
+            last = q.y
+            line.append(q)
+        # The corners rounded off.
+        for _ in range(2):
+            line = [line[0]] + [a * 0.25 + b * 0.5 + c * 0.25 for a, b, c in zip(line, line[1:], line[2:])] + [line[-1]]
+        facing = []
+        for i, p in enumerate(line):
+            aside = Vector((math.copysign(1.0, p.x), 0.0, 0.0))
+            back = Vector((0.0, way, 0.0))
+            facing.append(aside if way < 0.0 and p.z > 1.55 else back)
+        out.append((line, facing, way < 0.0))
     return out
 
 
-def _tie(at) -> "bmesh.types.BMesh":
+def _tie(line: list, facing: Vector, front: bool) -> "bmesh.types.BMesh":
+    """Wool wound round the end of a plait; the cords of those in front hang loose below the
+    chin (Cieza, HISTORICAL_REFERENCES.md)."""
     bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=True, segments=7, radius1=0.005, radius2=0.0095, depth=0.05)
-    for v in bm.verts:
-        v.co += Vector(at) + Vector((0.0, 0.0, -0.012))
+
+    def tube(path: list, sizes: list, sides: int) -> None:
+        rings = []
+        for r, p in enumerate(path):
+            down = (path[min(r + 1, len(path) - 1)] - path[max(r - 1, 0)]).normalized()
+            across = down.cross(facing).normalized()
+            out = across.cross(down).normalized()
+            rings.append([bm.verts.new(p + (across * math.cos(a) + out * math.sin(a)) * sizes[r]) for a in (2.0 * math.pi * s / sides for s in range(sides))])
+        for a, b in zip(rings, rings[1:]):
+            for s in range(sides):
+                bm.faces.new([a[s], a[(s + 1) % sides], b[(s + 1) % sides], b[s]])
+
+    top, low = line[17], line[19]
+    # Three turns.
+    turns = [top.lerp(low, r / 6) for r in range(7)]
+    tube(turns, [0.0072 if r % 2 == 0 else 0.0092 for r in range(7)], 6)
+    if front:
+        for side in (-1.0, 1.0):
+            loose = [low + Vector((side * (0.003 + 0.008 * t), facing.y * 0.004, -0.075 * t * (1.0 + 0.15 * side))) for t in (0.0, 0.3, 0.65, 1.0)]
+            tube(loose, [0.0032, 0.003, 0.003, 0.0042], 4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     return bm
 
 

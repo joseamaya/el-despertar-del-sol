@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StoneVisionTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/stone_vision_tuning.gd" id="1_vision"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactWood_heavy_000.ogg" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactWood_heavy_001.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactWood_heavy_002.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactMetal_medium_000.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactMetal_medium_001.ogg" id="s4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactMetal_medium_002.ogg" id="s5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactSoft_heavy_000.ogg" id="s6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactSoft_heavy_001.ogg" id="s7"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactSoft_heavy_002.ogg" id="s8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactPunch_heavy_000.ogg" id="s9"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactPunch_heavy_001.ogg" id="s10"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactPunch_heavy_002.ogg" id="s11"]
+
+[resource]
+script = ExtResource("1_vision")
+blows = Array[AudioStream]([ExtResource("s0"), ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4"), ExtResource("s5"), ExtResource("s6"), ExtResource("s7"), ExtResource("s8"), ExtResource("s9"), ExtResource("s10"), ExtResource("s11")])

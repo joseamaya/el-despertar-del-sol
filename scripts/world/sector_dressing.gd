@@ -66,7 +66,12 @@ static func _corral(
 ) -> void:
 	var at := Vector3(c.x, layout.height_at(c.x, c.y), c.y)
 	var gap: float = 40.0
-	SectorBuilder.add_mesh(root, "Corral%d" % i, KitWalls.corral(c.z, 1.0, gap, 60 + i, p), p, at)
+	var mesh: ArrayMesh = (
+		BlenderKit.corral(c.z, 1.0, gap, 60 + i, p)
+		if layout.target_art
+		else KitWalls.corral(c.z, 1.0, gap, 60 + i, p)
+	)
+	SectorBuilder.add_mesh(root, "Corral%d" % i, mesh, p, at)
 	for seg: Array in KitWalls.corral_segments(c.z, gap):
 		var xf: Transform3D = seg[0]
 		var length: float = seg[1]

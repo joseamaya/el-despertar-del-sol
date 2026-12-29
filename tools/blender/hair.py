@@ -63,25 +63,41 @@ def _comb(tree, centre: Vector, out: Vector, low: float, off: float, rows: int) 
     return drape.resample(cut, rows + 1)
 
 
-def braid(path: list, radius: float, turn: float) -> "drape.Cloth":
-    """A thin plait: three strands that swell and cross along `path`."""
-    count, sides = 22, 6
+def braid(path: list, facing: list, radius: float, turn: float) -> "drape.Cloth":
+    """A thin plait along `path`, lying flat against what it `facing`s away from: three strands
+    that cross in turn, closing at the end."""
+    count, sides, crossings = 17, 3, 3.0
     line = drape.resample([Vector(p) for p in path], count)
-    points, faces, uvs = [], [], []
-    for r, p in enumerate(line):
-        t = r / (count - 1)
-        swell = 0.78 + 0.32 * abs(math.sin(t * math.pi * 7.0 + turn))
-        sway = math.sin(t * math.pi * 14.0 + turn) * radius * 0.35
-        size = radius * swell * (1.0 - 0.35 * t)
-        for s in range(sides):
-            a = 2.0 * math.pi * s / sides
-            points.append(p + Vector((math.cos(a) * size + sway, math.sin(a) * size, 0.0)))
-            uvs.append(((s / sides * 0.12 + t * 0.35 + turn) % 1.0 * LOCKS, 0.05 + 0.8 * t))
-    for r in range(count - 1):
-        for s in range(sides):
-            n = (s + 1) % sides
-            faces.append([r * sides + s, r * sides + n, (r + 1) * sides + n, (r + 1) * sides + s])
-    return _hair(points, faces, uvs)
+    points, faces, uvs, normals = [], [], [], []
+    for k in range(3):
+        start = len(points)
+        for r, p in enumerate(line):
+            t = r / (count - 1)
+            down = (line[min(r + 1, count - 1)] - line[max(r - 1, 0)]).normalized()
+            out = facing[min(int(t * len(facing)), len(facing) - 1)]
+            out = (out - down * out.dot(down)).normalized()
+            across = down.cross(out)
+            a = 2.0 * math.pi * (t * crossings + k / 3.0) + turn
+            size = radius * (1.0 - 0.3 * t) * (1.0 if t < 0.9 else 1.0 - 6.0 * (t - 0.9))
+            # It comes out of the rest of the hair little by little.
+            size *= min(1.0, 0.35 + t * 5.0)
+            at = p + across * (math.sin(a) * size * 0.72) + out * (math.sin(2.0 * a) * size * 0.4)
+            for s in range(sides):
+                b = 2.0 * math.pi * (s + 0.5) / sides
+                n = across * math.cos(b) + out * math.sin(b)
+                points.append(at + across * (math.cos(b) * size * 0.72) + out * (math.sin(b) * size * 0.6))
+                normals.append(tuple(n))
+                uvs.append(((s * 0.05 + k * 0.23 + turn) % 1.0 * LOCKS, 0.05 + 0.8 * t))
+        for r in range(count - 1):
+            for s in range(sides):
+                n = (s + 1) % sides
+                a, b = start + r * sides, start + (r + 1) * sides
+                faces.append([a + s, a + n, b + n, b + s])
+    cloth = _hair(points, faces, uvs)
+    cloth.normals = np.array(normals)
+    # Not a sheet: no strand of it parts with the wear (person_hair.gdshader).
+    cloth.kind = 0.5
+    return cloth
 
 
 def _hair(points: list, faces: list, uvs: list) -> "drape.Cloth":

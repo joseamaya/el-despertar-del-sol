@@ -6,6 +6,11 @@ extends Node3D
 
 signal llamas_freed
 
+## Seconds a llama takes to turn to the opening before it trots.
+const TURN_TIME: float = 0.7
+## Share of the way over which it breaks into its trot, and slows down out of it.
+const EASE: float = 0.12
+
 @export var tuning: LlamaPenTuning
 @export var level: SectorLevel
 ## Optional: the point whose interaction at `marker` frees them.
@@ -55,9 +60,11 @@ func free_llamas() -> void:
 		var to: Vector2 = from + Vector2((i - (_llamas.size() - 1) * 0.5) * 2.0, 0.0)
 		to.y += tuning.trot_distance
 		var llama: MeshInstance3D = _llamas[i]
-		llama.rotation.y = atan2(to.x - from.x, to.y - from.y)
+		var facing: float = atan2(to.x - from.x, to.y - from.y)
+		facing = llama.rotation.y + wrapf(facing - llama.rotation.y, -PI, PI)
 		var trot := create_tween()
 		trot.tween_interval(0.3 * i)
+		trot.tween_property(llama, ^"rotation:y", facing, TURN_TIME).set_trans(Tween.TRANS_SINE)
 		trot.tween_method(_place.bind(llama, from, to), 0.0, 1.0, tuning.trot_time)
 	llamas_freed.emit()
 
@@ -77,25 +84,37 @@ func _build() -> void:
 	for i: int in _homes.size():
 		var wool: Color = tuning.wool[i % tuning.wool.size()]
 		var llama := SectorBuilder.add_mesh(
-			self, "Llama%d" % i, _mesh(wool, tuning.seed + i), level.palette, Vector3.ZERO
+			self, "Llama%d" % i, _mesh(wool, i), level.palette, Vector3.ZERO
 		)
+		if _is_modelled():
+			llama.material_override = null
 		llama.rotation.y = rng.randf_range(-PI, PI)
 		_llamas.append(llama)
 		_place(0.0, llama, _homes[i], _homes[i])
 
 
-func _mesh(wool: Color, seed: int) -> ArrayMesh:
-	if level.ambience != null and level.ambience.blender_llamas:
-		return SectorAmbience.llama(wool, tuning.dark, level.palette)
-	return KitAnimals.llama(wool, tuning.dark, seed)
+## Whether they are the modelled ones, whose own coats walk them.
+func _is_modelled() -> bool:
+	return level.ambience != null and level.ambience.blender_llamas
+
+
+func _mesh(wool: Color, index: int) -> ArrayMesh:
+	if _is_modelled():
+		return KitLlama.mesh(wool, tuning, index)
+	return KitAnimals.llama(wool, tuning.dark, tuning.seed + index)
 
 
 func _place(t: float, llama: MeshInstance3D, from: Vector2, to: Vector2) -> void:
 	var xz: Vector2 = from.lerp(to, t)
+	var at: Vector3 = level.to_global_point(xz)
+	if _is_modelled():
+		var share: float = smoothstep(0.0, EASE, t) * (1.0 - smoothstep(1.0 - EASE, 1.0, t))
+		KitLlama.step(llama, from.distance_to(xz), share)
+		llama.global_position = at
+		return
 	var bob: float = absf(sin(t * tuning.trot_time * TAU * 1.5)) * tuning.bob
 	if t <= 0.0 or t >= 1.0:
 		bob = 0.0
-	var at: Vector3 = level.to_global_point(xz)
 	llama.global_position = at + Vector3.UP * bob
 
 

@@ -9,7 +9,6 @@ hold = 3.5
 distance_min = 7.0
 figure_color = Color(0.24, 0.26, 0.3, 1)
 seed = 23
-shape = 1
 rows = 3
 per_row = 4
 row_gap = 2.4

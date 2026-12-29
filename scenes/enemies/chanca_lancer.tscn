@@ -25,7 +25,7 @@ data = ExtResource("5_data")
 [node name="Model" parent="Visual/Model/Armature/GeneralSkeleton/RightHandSocket/Mace" index="0"]
 visible = false
 
-[node name="ThrustPose" type="SkeletonModifier3D" parent="Visual/Model/Armature/GeneralSkeleton" index="3" node_paths=PackedStringArray("combat", "spear", "body")]
+[node name="ThrustPose" type="SkeletonModifier3D" parent="Visual/Model/Armature/GeneralSkeleton" index="5" node_paths=PackedStringArray("combat", "spear", "body")]
 script = ExtResource("2_thrust")
 tuning = ExtResource("3_tuning")
 combat = NodePath("../../../../../Combat")

@@ -2,8 +2,8 @@ class_name HuacaRite
 extends Node
 ## An offering at a huaca and its brief vision (F4 task 4, GDD §8.4, §14.1): Cusi leaves
 ## the offering, gains a little stamina for good, and for a few seconds the fog rises and
-## stone figures stand on the terraces below, then fade (a foreshadowing of the
-## Pururaucas, never explained, GDD §3.3). The figures exist only during the vision.
+## shows something, never explained (GDD §3.3): in Carmenca the stones of the slope as
+## warriors (StoneVision); at the war stone, rows of spearmen who exist only meanwhile.
 
 signal offering_made(marker: StringName)
 signal rite_finished
@@ -70,34 +70,29 @@ func perform(marker: StringName) -> void:
 	rite_finished.emit()
 
 
-## The figures' places on the layout (x, z) around the layout's huaca. Pure.
-static func figure_places(layout: SectorLayout, t: HuacaRiteTuning) -> PackedVector2Array:
-	return places_around(layout.huaca, t)
-
-
-## The figures' places (x, z) around `origin`: an arc, or rows one behind the other, in
-## the tuning's direction (0: downhill, +Z). Pure.
+## The figures' places (x, z) around `origin`: rows one behind the other, in the tuning's
+## direction (0: downhill, +Z). Pure.
 static func places_around(origin: Vector2, t: HuacaRiteTuning) -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = t.seed
 	var turn: float = deg_to_rad(t.direction_deg)
 	var out := PackedVector2Array()
-	if t.rows > 0:
-		for r: int in t.rows:
-			for c: int in t.per_row:
-				var across: float = (c - (t.per_row - 1) * 0.5) * t.column_gap
-				var along: float = t.distance_min + r * t.row_gap + rng.randf_range(-0.3, 0.3)
-				out.append(origin + Vector2(across, along).rotated(-turn))
-		return out
-	for i: int in t.figures:
-		var share: float = 0.5 if t.figures == 1 else float(i) / (t.figures - 1)
-		var angle: float = deg_to_rad(lerpf(-t.arc_deg, t.arc_deg, share) * 0.5) + turn
-		var dist: float = rng.randf_range(t.distance_min, t.distance_max)
-		out.append(origin + Vector2(sin(angle), cos(angle)) * dist)
+	for r: int in t.rows:
+		for c: int in t.per_row:
+			var across: float = (c - (t.per_row - 1) * 0.5) * t.column_gap
+			var along: float = t.distance_min + r * t.row_gap + rng.randf_range(-0.3, 0.3)
+			out.append(origin + Vector2(across, along).rotated(-turn))
 	return out
 
 
 func _vision(marker: StringName) -> void:
+	if tuning.stones != null:
+		var stones := StoneVision.new()
+		stones.name = "StoneVision"
+		add_child(stones)
+		await stones.play(tuning.stones, level, player, camera_rig)
+		stones.queue_free()
+		return
 	var mist := MistVeil.new(level.environment, level.sector)
 	var thicken := func(share: float) -> void:
 		mist.set_share(share, tuning.fog_density, tuning.fog_color)
@@ -170,31 +165,23 @@ func _walk_figures(origin: Vector2) -> void:
 		walk.tween_property(node, ^"position", end, time)
 
 
-## A standing stone shaped like a warrior: a tall body stone and a head stone. As a
-## spearman (LANCER): a slimmer body, a head and the long spear held upright.
+## A spearman of stone: a slim body, a head and the long spear held upright.
 func _figure_mesh(seed: int) -> ArrayMesh:
 	# A rock is 2 × radius × squash tall, standing on y = 0.
 	var h: float = tuning.figure_height
-	if tuning.shape == HuacaRiteTuning.Shape.LANCER:
-		var torso: ArrayMesh = LowPolyMesh.rock(0.27, h * 0.78 / 0.54, seed, Color.WHITE, 0.15)
-		var top: ArrayMesh = LowPolyMesh.rock(0.15, 1.0, seed + 50, Color.WHITE, 0.1)
-		var spear: ArrayMesh = LowPolyMesh.box(Vector3(0.06, h * 1.7, 0.06), Color.WHITE)
-		var at_top := Transform3D(Basis.IDENTITY, Vector3(0.0, h * 0.8, 0.0))
-		var at_spear := Transform3D(Basis(Vector3.RIGHT, -0.12), Vector3(0.32, h * 0.8, 0.1))
-		return KitWalls.merge([[torso, Transform3D.IDENTITY], [top, at_top], [spear, at_spear]])
-	var body: ArrayMesh = LowPolyMesh.rock(0.38, h * 0.8 / 0.76, seed, Color.WHITE, 0.2)
-	var head: ArrayMesh = LowPolyMesh.rock(0.19, 1.0, seed + 50, Color.WHITE, 0.15)
-	var at_head := Transform3D(Basis.IDENTITY, Vector3(0.0, h * 0.78, 0.0))
-	return KitWalls.merge([[body, Transform3D.IDENTITY], [head, at_head]])
+	var torso: ArrayMesh = LowPolyMesh.rock(0.27, h * 0.78 / 0.54, seed, Color.WHITE, 0.15)
+	var top: ArrayMesh = LowPolyMesh.rock(0.15, 1.0, seed + 50, Color.WHITE, 0.1)
+	var spear: ArrayMesh = LowPolyMesh.box(Vector3(0.06, h * 1.7, 0.06), Color.WHITE)
+	var at_top := Transform3D(Basis.IDENTITY, Vector3(0.0, h * 0.8, 0.0))
+	var at_spear := Transform3D(Basis(Vector3.RIGHT, -0.12), Vector3(0.32, h * 0.8, 0.1))
+	return KitWalls.merge([[torso, Transform3D.IDENTITY], [top, at_top], [spear, at_spear]])
 
 
 func _face_figures(marker: StringName, origin: Vector2) -> void:
 	if camera_rig == null:
 		return
 	var huaca: Vector3 = level.marker_position(marker)
-	var reach: float = tuning.distance_max
-	if tuning.rows > 0:
-		reach = tuning.distance_min + (tuning.rows - 1) * tuning.row_gap * 0.5
+	var reach: float = tuning.distance_min + (tuning.rows - 1) * tuning.row_gap * 0.5
 	var turn: float = deg_to_rad(tuning.direction_deg)
 	var centre: Vector2 = origin + Vector2(sin(turn), cos(turn)) * reach
 	var target: Vector3 = level.to_global_point(centre)

@@ -39,6 +39,7 @@ static func build(layout: SectorLayout, plain: PaletteTuning) -> Node3D:
 	_build_houses(root, layout, palette)
 	if layout.has_huaca:
 		_build_huaca(root, layout, palette)
+	StandingStones.build(root, layout, palette)
 	SectorTown.build(root, layout, palette)
 	SectorDressing.dress(root, layout, palette)
 	SectorFields.build(root, layout, palette)
@@ -262,7 +263,10 @@ static func _build_huaca(root: Node3D, layout: SectorLayout, palette: PaletteTun
 	var at := Vector3(
 		layout.huaca.x, layout.height_at(layout.huaca.x, layout.huaca.y), layout.huaca.y
 	)
-	add_mesh(root, "HuacaMesh", KitBuildings.huaca(40, palette), palette, at)
+	var mesh: ArrayMesh = (
+		BlenderKit.rock_huaca(palette) if layout.target_art else KitBuildings.huaca(40, palette)
+	)
+	add_mesh(root, "HuacaMesh", mesh, palette, at)
 	# Low ring of pirca around it: colliders per segment, the opening stays walkable.
 	for seg: Array in KitWalls.corral_segments(2.6, 50.0):
 		var xf: Transform3D = seg[0]

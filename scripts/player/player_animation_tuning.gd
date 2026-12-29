@@ -16,3 +16,9 @@ extends Resource
 @export_range(1.0, 40.0, 0.5) var blend_sharpness: float = 12.0
 ## Upper limit for speeding clips up when moving faster than the sprint cycle.
 @export_range(1.0, 2.0, 0.05) var max_time_scale: float = 1.3
+## One gait at a time, played at the pace of the ground (F15), instead of a mix of two clips
+## of different lengths, whose steps fall out of time with each other.
+@export var match_stride: bool = false
+## Speed at which the walk becomes a jog, and the jog a sprint, with `match_stride`.
+@export_range(0.5, 5.0, 0.05, "suffix:m/s") var jog_from: float = 2.4
+@export_range(3.0, 10.0, 0.05, "suffix:m/s") var sprint_from: float = 6.6

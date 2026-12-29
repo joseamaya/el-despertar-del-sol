@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="HuacaRiteTuning" format=3]
 
 [ext_resource type="Script" path="res://scripts/interaction/huaca_rite_tuning.gd" id="1_rite"]
+[ext_resource type="Resource" path="res://resources/tuning/huaca_piedras.tres" id="2_stones"]
 
 [resource]
 script = ExtResource("1_rite")
 codex_entry = &"huaca"
+stones = ExtResource("2_stones")

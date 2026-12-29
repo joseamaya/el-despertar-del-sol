@@ -2,10 +2,6 @@ class_name HuacaRiteTuning
 extends Resource
 ## Values of an offering at a huaca and its vision (F4 task 4, GDD §8.4, §14.1).
 
-## What stands in the vision: Carmenca's stone warriors, or the Chancas' spearmen of the
-## war stone (F11 task 4, `F11-diseno-susurpuquio.md` §6).
-enum Shape { STONE, LANCER }
-
 @export_group("Offering")
 ## Extra maximum stamina for good (GDD §8.4: a small physical improvement).
 @export_range(0.0, 50.0, 1.0) var stamina_bonus: float = 10.0
@@ -16,6 +12,9 @@ enum Shape { STONE, LANCER }
 @export var codex_entry: StringName = &""
 
 @export_group("Vision")
+## The stones of the slope that wake (F15). With it, the rest of the vision's values, those
+## of the spearmen of the war stone (F11 task 4), are not used.
+@export var stones: StoneVisionTuning
 ## Fog thickens, the stones stand, everything fades back.
 @export_range(0.1, 5.0, 0.1, "suffix:s") var fade_in: float = 1.5
 @export_range(0.1, 10.0, 0.1, "suffix:s") var hold: float = 3.0
@@ -23,21 +22,16 @@ enum Shape { STONE, LANCER }
 ## Fog density at the peak of the vision (the palette's is the rest value).
 @export_range(0.0, 0.2, 0.001) var fog_density: float = 0.06
 @export var fog_color: Color = Color(0.82, 0.82, 0.8)
-## Stone figures: how many, how far from the huaca (m), and the angle of the arc they
-## stand on, centred downhill over the terraces.
-@export_range(1, 12, 1) var figures: int = 6
+## The nearest row's distance from the huaca (m).
 @export_range(3.0, 40.0, 0.5, "suffix:m") var distance_min: float = 8.0
-@export_range(3.0, 40.0, 0.5, "suffix:m") var distance_max: float = 13.0
-@export_range(10.0, 180.0, 1.0, "suffix:°") var arc_deg: float = 80.0
 @export_range(1.0, 3.0, 0.05, "suffix:m") var figure_height: float = 1.9
 @export var figure_color: Color = Color(0.3, 0.3, 0.32)
 @export var seed: int = 11
 
 @export_group("Vision layout")
-@export var shape: Shape = Shape.STONE
-## 0: the figures stand on an arc. More: in this many rows of `per_row`, one behind the
-## other (a column coming down), `row_gap` and `column_gap` metres apart.
-@export_range(0, 8, 1) var rows: int = 0
+## Rows of `per_row`, one behind the other (a column coming down), `row_gap` and
+## `column_gap` metres apart.
+@export_range(1, 8, 1) var rows: int = 3
 @export_range(1, 12, 1) var per_row: int = 4
 @export_range(0.5, 6.0, 0.1, "suffix:m") var row_gap: float = 2.2
 @export_range(0.5, 6.0, 0.1, "suffix:m") var column_gap: float = 1.6

@@ -51,9 +51,10 @@ const BUDGETS: Dictionary[String, int] = {
 	"orilla/o": 90,
 	# The bundles are soft (DECISIONS/0030); the prologue has 22.
 	"objetos/f": 1350,
-	"objetos/o": 400,
-	"objetos/c": 400,
-	"objetos/a": 400,
+	# Round pots and a woven basket, without facets (F15); a level has a couple of dozen.
+	"objetos/o": 1400,
+	"objetos/c": 1400,
+	"objetos/a": 1400,
 	"adoratorio/p": 400,
 	"adoratorio/c": 1500,
 	"adoratorio/o": 400,
