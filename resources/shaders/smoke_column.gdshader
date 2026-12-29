@@ -45,13 +45,14 @@ void fragment() {
 	float t = TIME * rise_speed;
 	float s = seed * 0.173;
 	// The thread swings more the higher it is; slow waves that climb with the smoke.
-	float swing = texture(noise_map, vec2(s, y * 0.55 - t * 0.6)).r - 0.5;
-	float curl = texture(noise_map, vec2(s + 0.5, y * 1.7 - t * 1.1)).r - 0.5;
+	float swing = 0.3 * sin(y * 4.3 - t * 4.1 + seed) + 0.2 * sin(y * 7.9 - t * 6.7 + seed * 2.7);
+	float curl = 0.3 * sin(y * 15.1 - t * 14.0 + seed * 1.9) + 0.2 * sin(y * 23.7 - t * 19.0 + seed * 4.1);
 	float centre = drift * pow(y, 1.4) + swing * 0.62 * pow(y, 1.1) + curl * 0.16 * y;
 	float width = 0.018 + 0.2 * pow(y, 0.85);
 	float r = (x - centre) / width;
-	// Slower at the sides: the puffs roll outwards.
-	vec2 uv = vec2((x - centre) * 0.9 + s, y * 0.85 - t * (1.15 - 0.35 * min(abs(r), 1.0)));
+	// The puffs hang back at the sides. A fixed lag, not a slower climb: that would shear them
+	// more every second, into threads.
+	vec2 uv = vec2((x - centre) * 0.9 + s, y * 0.85 - t * 1.15 + 0.07 * min(r * r, 1.5));
 	uv += (vec2(puffs(uv * 1.3), puffs(uv.yx * 1.3 + 0.4)) - 0.5) * 0.22 * (0.3 + y);
 	float n = puffs(uv);
 	float body = exp(-r * r * 1.5);
