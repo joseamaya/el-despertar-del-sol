@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="3_beolg"]
 [ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="4_1go4i"]
 [ext_resource type="Script" path="res://scripts/core/character_animator.gd" id="4_pu4yp"]
-[ext_resource type="Resource" path="res://resources/tuning/player_animation.tres" id="5_proj7"]
+[ext_resource type="Resource" path="res://resources/tuning/enemy_animation.tres" id="5_proj7"]
 [ext_resource type="Script" path="res://scripts/enemies/perception_component.gd" id="6_b1el8"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="7_w414e"]
 [ext_resource type="Resource" path="res://resources/tuning/chanca_warrior_health.tres" id="8_1go4i"]
@@ -37,6 +37,9 @@
 [ext_resource type="Resource" path="res://resources/characters/chanca_young.tres" id="36_young"]
 [ext_resource type="Resource" path="res://resources/characters/chanca_elder.tres" id="37_elder"]
 [ext_resource type="Resource" path="res://resources/equipment/porra.tres" id="34_porra"]
+[ext_resource type="Script" path="res://scripts/combat/stride_pose.gd" id="38_stride"]
+[ext_resource type="Script" path="res://scripts/combat/foot_plant.gd" id="39_plant"]
+[ext_resource type="Resource" path="res://resources/tuning/enemy_stride.tres" id="40_stride"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vqm3c"]
 radius = 0.35
@@ -177,6 +180,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.08, 0)
 visible = false
 mesh = SubResource("SphereMesh_vqm3c")
 
+[node name="StridePose" type="SkeletonModifier3D" parent="Visual/Model/Armature/GeneralSkeleton" index="3" node_paths=PackedStringArray("animator")]
+script = ExtResource("38_stride")
+tuning = ExtResource("40_stride")
+animator = NodePath("../../../../../Animator")
+
+[node name="FootPlant" type="SkeletonModifier3D" parent="Visual/Model/Armature/GeneralSkeleton" index="4"]
+script = ExtResource("39_plant")
+tuning = ExtResource("40_stride")
+
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=624980808]
 root_node = NodePath("../Visual/Model")
 callback_mode_process = 0
@@ -195,6 +207,7 @@ script = ExtResource("4_pu4yp")
 tuning = ExtResource("5_proj7")
 body = NodePath("..")
 animation_tree = NodePath("../AnimationTree")
+stride = ExtResource("40_stride")
 
 [node name="NavAgent" type="NavigationAgent3D" parent="." unique_id=1732170438]
 path_desired_distance = 0.5

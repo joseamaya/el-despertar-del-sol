@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="StrideTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/stride_tuning.gd" id="1_stride"]
+
+[resource]
+script = ExtResource("1_stride")

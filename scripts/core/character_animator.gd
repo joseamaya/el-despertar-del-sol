@@ -18,6 +18,9 @@ const GUARD_SHARPNESS: float = 18.0
 @export var tuning: PlayerAnimationTuning
 @export var body: CharacterBody3D
 @export var animation_tree: AnimationTree
+## Optional, for who moves without facing where he goes (F15): the legs turn there
+## (StridePose reads get_stride_turn) and step backwards when he backs off.
+@export var stride: StrideTuning
 
 var _blend: float = 0.0
 var _guard_target: float = 0.0
@@ -25,6 +28,8 @@ var _guard: float = 0.0
 ## Seconds until a held clip freezes (< 0: nothing to freeze).
 var _hold_left: float = -1.0
 var _held: bool = false
+var _stride_turn: float = 0.0
+var _backwards: bool = false
 
 
 func _ready() -> void:
@@ -45,7 +50,10 @@ func tick(delta: float) -> void:
 	var target: float = LocomotionAnimMath.blend_position(speed, tuning)
 	_blend = LocomotionAnimMath.smooth(_blend, target, tuning.blend_sharpness, delta)
 	animation_tree.set(PARAM_BLEND, _blend)
-	animation_tree.set(PARAM_TIME_SCALE, LocomotionAnimMath.time_scale(speed, tuning))
+	var rate: float = LocomotionAnimMath.time_scale(speed, tuning, _blend)
+	if stride != null:
+		_turn_stride(speed, delta)
+	animation_tree.set(PARAM_TIME_SCALE, -rate if _backwards else rate)
 	_guard = LocomotionAnimMath.smooth(_guard, _guard_target, GUARD_SHARPNESS, delta)
 	animation_tree.set(PARAM_GUARD_BLEND, _guard)
 	if _hold_left >= 0.0:
@@ -113,3 +121,25 @@ func get_guard() -> float:
 
 func get_blend() -> float:
 	return _blend
+
+
+## How far the legs are turned from the front, in radians (positive: to the left).
+func get_stride_turn() -> float:
+	return _stride_turn
+
+
+func is_stepping_back() -> bool:
+	return _backwards
+
+
+func _turn_stride(speed: float, delta: float) -> void:
+	var goal: float = 0.0
+	# A blow moves the whole body, legs and all: they face it.
+	if speed > stride.standing_speed and not is_attack_playing():
+		var way: Vector3 = body.global_basis.inverse() * body.velocity
+		var legs: Array = StridePose.legs_for(atan2(-way.x, -way.z), _backwards, stride)
+		goal = legs[0]
+		_backwards = legs[1]
+	else:
+		_backwards = false
+	_stride_turn = LocomotionAnimMath.smooth(_stride_turn, goal, stride.turn_sharpness, delta)
