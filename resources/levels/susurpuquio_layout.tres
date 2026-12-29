@@ -30,3 +30,4 @@ crags = PackedVector3Array(-4, -44.5, 9, -12, -43, 6, 5, -45, 5, -20, -30, 4, 18
 rock_count = 60
 ichu_corridor_density = 0.12
 ichu_side_density = 0.5
+worn_stones = true

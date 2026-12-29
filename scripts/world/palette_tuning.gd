@@ -56,6 +56,8 @@ extends Resource
 ## Light on the far backdrop, which is drawn unshaded with the sun baked into its colours
 ## (F11 task 2: dark at night). Multiplies `BackdropLayout.far_brightness`.
 @export_range(0.0, 1.5, 0.01) var far_light: float = 1.0
+## Tint of that far ground, which no light reaches: bluish by night.
+@export var far_tint: Color = Color.WHITE
 
 @export_group("Light")
 @export var sun_color: Color = Color(1.0, 0.78, 0.55)

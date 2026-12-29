@@ -35,7 +35,8 @@ const VARIANTS: Dictionary[String, Array] = {
 const BUDGETS: Dictionary[String, int] = {
 	"pirca_terraza/v": 263,
 	"pirca_linde/v": 380,
-	"pirca_linde/c": 140,
+	# Rounded field stones, not split ones (DECISIONS/0030).
+	"pirca_linde/c": 300,
 	"escalon/s": 40,
 	"rocas/r": 90,
 	"rocas/g": 40,

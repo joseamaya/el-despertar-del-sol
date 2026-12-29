@@ -107,3 +107,4 @@ props = PackedVector4Array(13.14, 46.99, 245.39, 3, 12.26, 43.92, 345.38, 2, 4.3
 rock_count = 60
 ichu_corridor_density = 0.05
 ichu_side_density = 0.12
+worn_stones = true

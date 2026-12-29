@@ -140,6 +140,13 @@ static func _relief_material(b: BackdropLayout, p: PaletteTuning) -> ShaderMater
 	mat.set_shader_parameter(&"field_b", p.field_ochre)
 	mat.set_shader_parameter(&"haze", b.haze)
 	mat.set_shader_parameter(&"hills_span", BackdropLayout.RELIEF_SPAN)
+	var hill: Color = p.earth.lerp(p.dry_grass, 0.5).srgb_to_linear()
+	var straw: Color = p.ichu_grass.srgb_to_linear()
+	mat.set_shader_parameter(
+		&"tussock", Vector3(straw.r / hill.r, straw.g / hill.g, straw.b / hill.b)
+	)
+	mat.set_shader_parameter(&"tussocks", 1.0)
+	mat.set_shader_parameter(&"tint", p.far_tint)
 	return mat
 
 

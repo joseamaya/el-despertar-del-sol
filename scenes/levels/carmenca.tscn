@@ -59,7 +59,7 @@
 [ext_resource type="Resource" path="res://resources/ambience/carmenca.tres" id="82_ambience"]
 [ext_resource type="Resource" path="res://resources/audio/places/carmenca.tres" id="83_sounds"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_framing.gd" id="84_framing"]
-[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot_carmenca.tres" id="85_shot"]
+[ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="85_shot"]
 
 [node name="Carmenca" type="Node3D" unique_id=1002510060]
 

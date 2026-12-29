@@ -20,3 +20,7 @@ soil_banks = 0.85
 far_tussocks = 0.7
 turf_gold = 0.6
 turf_tall = 1.0
+grass_cards = true
+contact = 1.0
+people_wear = 1.0
+photo_surfaces = true

@@ -13,6 +13,8 @@ const CLEAR_HOUSE: float = 5.5
 const CLEAR_HUACA: float = 4.5
 ## Share of rocks placed on the steep sides, outside the corridor.
 const SIDE_SHARE: float = 0.35
+## Opening of the pens.
+const CORRAL_GAP_DEG: float = 40.0
 
 
 static func dress(root: Node3D, layout: SectorLayout, palette: PaletteTuning) -> void:
@@ -65,7 +67,7 @@ static func _corral(
 	root: Node3D, layout: SectorLayout, p: PaletteTuning, c: Vector3, i: int
 ) -> void:
 	var at := Vector3(c.x, layout.height_at(c.x, c.y), c.y)
-	var gap: float = 40.0
+	var gap: float = CORRAL_GAP_DEG
 	var mesh: ArrayMesh = (
 		BlenderKit.corral(c.z, 1.0, gap, 60 + i, p)
 		if layout.target_art
