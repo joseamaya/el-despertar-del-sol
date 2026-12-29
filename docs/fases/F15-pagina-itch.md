@@ -22,7 +22,7 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
 - [ ] **Subir la `0.8-demo`,** que es la que muestra el video. Exportada el 2026-12-29 en `build/demo-itch/0.8-demo/` (no se
   versiona), de `main` en `6276409` más el cambio de versión: aspecto de Carmenca en todos los niveles y visión de la
   huaca.
-- [ ] **Renovar las capturas y la portada:** son de `f3d3e37`, anteriores al aspecto nuevo de siete de los ocho niveles.
+- [ ] **Cambiar en la página la portada y las cinco capturas,** a la vez que la build. Ya están hechas (sección 5).
 - [ ] **Decidir la etiqueta `low-poly`:** el GDD §10 ya dice «realismo cinematográfico» (`DECISIONS/0030`).
 - [ ] **Jugar esa build entera en Windows, con reloj.** La `0.6-cusco` ya se jugó entera en Windows, pero sin
   cronometrar, y los arreglos posteriores no se han probado allí. Cierra también lo que falta de F11.
@@ -151,21 +151,22 @@ En `docs/img/itch/`. itch.io recomienda de 3 a 5 capturas y una portada de 630×
 | Orden | Archivo | Qué muestra | Uso |
 | --- | --- | --- | --- |
 | Portada | `portada-630x500.png` | El título, Cusi y Vicaquirao sobre el Cusco | Portada |
-| 1 | `01-cusco-al-atardecer.jpg` | Cusi mira la ciudad; diálogo | Elegida |
-| 2 | `03-ante-los-curacas.jpg` | Combate con aliados | Elegida |
-| 3 | `09-terrazas-de-carmenca.jpg` | Las terrazas y la gente que huye, con el aspecto nuevo | Elegida |
-| 4 | `05-la-quebrada.jpg` | Paisaje de la quebrada | Elegida |
-| 5 | `07-irse-o-quedarse.jpg` | Cusi elige qué decirle al pueblo | Elegida |
-| — | `02-campamento-chanca.jpg` | Combate contra tres, con los avisos de golpe | Reserva |
-| — | `04-la-partida-del-inca.jpg` | La corte se va | Reserva |
-| — | `06-centro-del-cusco.jpg` | El centro | Reserva |
-| — | `08-susurpuquio.jpg` | La visión | Reserva: enseña el final del capítulo |
+| 1 | `01-duelo-en-las-terrazas.jpg` | Cusi golpea a un chanca, de cerca | Propuesta |
+| 2 | `02-la-partida-del-inca.jpg` | La corte deja el Cusco al atardecer | Propuesta |
+| 3 | `03-ante-los-curacas.jpg` | Combate con aliados, con la interfaz | Propuesta |
+| 4 | `04-terrazas-de-carmenca.jpg` | Las terrazas y las casas | Propuesta |
+| 5 | `05-un-curaca-pide-ayuda.jpg` | Conversación con respuesta a elegir | Propuesta |
+| — | `06-irse-o-quedarse.jpg` | Cusi elige qué decirle al pueblo | Reserva |
+| — | `07-la-quebrada.jpg` | Paisaje de la quebrada | Reserva |
+| — | `08-defensa-del-pueblo.jpg` | Combate con los avisos de golpe | Reserva |
+| — | `09-el-codice.jpg` | El códice abierto | Reserva |
+| — | `10-la-huaca.jpg` | Las siluetas en la niebla | Reserva: adelanta una sorpresa |
 
-- **Origen:** fotogramas a 1080p de los niveles que jugó el bot el 2026-12-28 con `main` en `f3d3e37`, con la interfaz
-  del juego y sin retoques. La portada es la toma `titulo` de `tools/trailer/promo_takes_h.sh`, filmada con esa
-  misma versión, con el título puesto encima.
-- **El 3D está al 100 %;** los ajustes medidos en el equipo de referencia lo ponen al 83 %, algo menos nítido.
-- **Para mejorarlas:** convienen un primer plano de Cusi golpeando y el códice abierto, que no salen en esas partidas.
+- **Origen:** fotogramas a 1080p grabados el 2026-12-29 con el código de la `0.8-demo`, sin retoques. La 1 es la toma
+  `bloqueo` de `tools/trailer/promo_takes_h.sh`, con cámara de video y sin interfaz; las demás usan la cámara del
+  juego. La portada es la toma `titulo`, con el título puesto encima.
+- **El 3D está al 100 % o más;** los ajustes medidos en el equipo de referencia lo ponen al 83 %, algo menos nítido.
+- **Se suben junto con la `0.8-demo`,** no antes: la `0.7-demo` publicada no se ve así.
 
 ## 6. Orden de publicación
 
