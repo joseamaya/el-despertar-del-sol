@@ -196,9 +196,10 @@ def combed(tree, eye_z: float, thick: float, fall: list, hat: bool = False, band
     return [coat(scalp, 0.005, 0.005 if hat else 0.012), cards.cloth()]
 
 
-def loose(tree, eye_z: float, paths: list) -> "drape.Cloth":
+def loose(tree, eye_z: float, paths: list, lie) -> "drape.Cloth":
     """Very long hair over the shoulders and the back: several locks along each of `paths`,
-    given as (((x, y, z), half width)..., the way it faces)."""
+    given as (((x, y, z), half width)..., the way it faces). `lie(p, facing, off)` brings a
+    point out over the clothes."""
     rng = np.random.default_rng(1440)
     cards = Cards(Scalp(tree, eye_z, HAIRLINE))
     for path, facing in paths:
@@ -209,6 +210,7 @@ def loose(tree, eye_z: float, paths: list) -> "drape.Cloth":
             across = (line[-1] - line[0]).cross(facing).normalized()
             side, sway = (k - 2) / 2 * 0.62 + rng.normal(0.0, 0.08), rng.normal(0.0, 0.006)
             card = [p + across * (half[r] * side + sway * r / 7) + facing * (0.004 + 0.007 * (1.0 - side * side) + 0.002 * (k % 2)) for r, p in enumerate(line)]
+            card = [lie(p, facing, 0.005 + 0.006 * (1.0 - side * side) + 0.002 * (k % 2)) for p in card]
             # Narrow where they come out of the rest and at their ends.
             cards.add(card, [half[r] * (0.55 + 0.5 * math.sin(math.pi * (0.12 + 0.76 * r / 7))) for r in range(8)], LOCK, rng.random() < 0.5, rng.normal(0.0, 0.12), facing)
     return cards.cloth()
