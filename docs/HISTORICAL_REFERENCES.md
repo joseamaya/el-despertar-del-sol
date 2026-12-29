@@ -61,7 +61,7 @@ Columna vertebral: Juan de Betanzos, *Suma y narración de los incas* (1551).
 | Exploradores chancas en las terrazas de Carmenca antes del asalto; el ejército de Uscovilca llega después (pututus del final del slice) | Licencia del juego apoyada en el asalto por Carmenca (Betanzos); revisar con especialista | F4, GDD §14.1 |
 | Ofrenda de hojas de coca a la huaca antes de combatir | Práctica andina documentada; su uso en este momento concreto es licencia del juego | F4, tarea 4 |
 | Visión en la huaca: siluetas de piedra en la niebla que anticipan los Pururaucas | Licencia del juego | GDD §14.1, F4 tarea 4 |
-| Nueve piedras hincadas en la ladera sobre la huaca de Carmenca, que en la visión se ven como guerreros con porra y escudo. Ningún texto las explica | Licencia del juego, **propuesta, pendiente del visto bueno del desarrollador** | F15, tarea 21 |
+| Nueve piedras hincadas en la ladera sobre la huaca de Carmenca, que en la visión se ven como guerreros con porra y escudo. Ningún texto las explica | **Licencia del juego,** aprobada por el desarrollador (2026-12-28) | F15, tarea 21 |
 | Ayllu de Carmenca al que los chancas roban las llamas al alba; si Cusi las recupera, sus hombres le ayudan a defender el paso | Licencia del juego (base del sistema de Apoyo, inspirado en los curacas que esperan a ver quién gana) | F4, tarea 6, `DECISIONS/0012` |
 | Pututus como señal de ataque chanca | Instrumento documentado en los Andes; su uso como llamada de ataque chanca es licencia del juego | GDD §11.2, F4 tareas 9 y 12b |
 | Entrenamiento de Cusi con Vicaquirao en el mirador antes de subir | Licencia del juego (la personalidad de Vicaquirao ya figura como inventada en «Aliados») | F4, tarea 12a |
