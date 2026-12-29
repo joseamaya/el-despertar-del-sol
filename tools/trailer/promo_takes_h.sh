@@ -41,8 +41,11 @@ take vision susurpuquio --vision=1.5 --place=-4,-34.4,-4,-38 --start=1 --length=
 take titulo carmenca --place=8,153,14,220 --start=2 --length=6 --fov=45 \
 	--from=9.2,147.4,2.35:14,220,29 --to=9.2,148.2,2.3:14,220,29
 # The duel: parries, a dodge and the execution, at the stores the chancas plundered.
+# From second 8 the camera of "duelo" is inside a house: "esquiva" is from the other side.
 take duelo mision_provisiones --fight=1 --duel --place=-10,68,-10,58 --follow --start=18 \
 	--length=0.5 --fov=42 --from=-3.4,1.6,1.6:0.2,-0.6,1.1
+take esquiva mision_provisiones --fight=1 --duel --place=-10,68,-10,58 --follow --start=18 \
+	--length=0.5 --fov=42 --from=3.4,1.6,1.6:-0.2,-0.6,1.1
 take bloqueo carmenca --fight=1 --duel --place=3,109.5,-3,99.5 --follow --start=19 --length=0.5 \
 	--fov=42 --from=-3.6,2.0,1.6:0,-0.8,1.1
 take maizales mision_provisiones --fight=3 --place=0,-60,1,-70 --follow --start=13 --length=0.5 \
@@ -57,3 +60,6 @@ take charla centro --support=1 --chapter-flag=hub_arrival_heard --done=prologo,c
 	--length=8
 take codice carmenca --play-camera --codex --place=0,60,0,40 --press=codex@6,ui_down@7.5,ui_down@9 \
 	--length=10
+# The offering at the huaca of Carmenca: the vision has its own camera (StoneVision).
+take rito carmenca --slice-flag=llamas_freed --play-camera --rite=1 --place=-13.4,63.4,-16,61 \
+	--start=1 --length=13

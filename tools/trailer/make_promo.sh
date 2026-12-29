@@ -2,7 +2,7 @@
 # Builds the promotional video (December 2026) in two cuts, 16:9 and 9:16, at 60 fps, with
 # its cover images. Needs ffmpeg.
 #
-# 1. Film the takes (some minutes each) and the levels as they are played (~20 min):
+# 1. Film the takes (some minutes each) and the levels as they are played (~30 min):
 #      bash tools/trailer/film_promo.sh h && bash tools/trailer/film_promo.sh v
 #      bash tools/trailer/film_play.sh
 # 2. bash tools/trailer/make_promo.sh [h|v]   (both by default)
@@ -140,7 +140,7 @@ clip() {
 }
 CROP=""
 
-# The levels that were played may be .mkv (an .avi over 4 GB has to be rewrapped).
+# The takes are .mkv once compressed (compact.sh).
 footage() {
 	if [[ -e "$OUT/$1.mkv" ]]; then echo "$OUT/$1.mkv"; else echo "$OUT/$1.avi"; fi
 }
@@ -192,7 +192,7 @@ cover() {
 		make_shade
 		shade=(-i "$DIR/shade-$n.png") graph+="[v];[v][1:v]overlay=format=rgb"
 	fi
-	ffmpeg -loglevel error -y -ss "$3" -i "$OUT/$SHAPE/$2.avi" "${shade[@]}" -frames:v 1 \
+	ffmpeg -loglevel error -y -ss "$3" -i "$(footage "$SHAPE/$2")" "${shade[@]}" -frames:v 1 \
 		-filter_complex "$graph$TEXTS" "$OUT/$1.png"
 	SHADE=none
 	TEXTS=""
