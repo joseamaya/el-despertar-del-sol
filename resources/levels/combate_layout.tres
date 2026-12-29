@@ -47,3 +47,4 @@ outcrops = 26
 ichu_corridor_density = 0.27
 ichu_side_density = 0.6
 shrub_density = 0.016
+worn_stones = true

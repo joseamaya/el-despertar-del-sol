@@ -40,7 +40,8 @@ func test_the_gorge_has_wind_ground_clouds_and_dust() -> void:
 	assert_int(grounds).is_equal(3)
 	assert_str(_shader_of(level.sector.get_node(^"Path"))).is_equal("path_natural")
 	for node: Node in level.sector.get_node(^"Vegetation").get_children():
-		assert_str(_shader_of(node)).is_equal("plant_wind")
+		var ichu: bool = String(node.name).begins_with("Ichu")
+		assert_str(_shader_of(node)).is_equal("grass_cards" if ichu else "plant_wind")
 	assert_str(_shader_of(level.sector.get_node(^"Clouds"))).is_equal("cloud_dome")
 	assert_object(level.sector.get_node_or_null(^"WindMotes")).is_not_null()
 	assert_object(level.player.get_node_or_null(^"FootDust")).is_not_null()

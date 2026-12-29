@@ -13,6 +13,9 @@ const REACH: float = 1.3
 const FOOT_STEP: float = 0.45
 const FOOT_SHARE: float = 0.55
 const HALF_DOOR: float = 0.9
+## Half the thickness of the boundary walls and the pens, and the longest piece of one (m).
+const FENCE_HALF: float = 0.25
+const FENCE_PIECE: float = 6.0
 ## The roof of the kit's houses (tools/blender/house.py): rise, overhang, thickness, courses.
 const ROOF_RISE: float = 1.7
 const OVERHANG: float = 0.4
@@ -62,6 +65,8 @@ static func contact_map(layout: SectorLayout) -> Image:
 		for run: Vector2 in SectorTerraces.runs(layout, step.x, -left - 1.0, right + 1.0):
 			var half := Vector2((run.y - run.x) * 0.5, layout.wall_thickness * 0.5)
 			_stamp(image, layout, Vector2((run.x + run.y) * 0.5, step.x), half, 0.0)
+	for piece: Array in _fences(layout):
+		_stamp(image, layout, piece[0], Vector2(piece[1] * 0.5, FENCE_HALF), piece[2])
 	for c: Vector3 in layout.crags:
 		_stamp(image, layout, Vector2(c.x, c.y), Vector2.ONE * c.z * 0.35, 0.0)
 	if not layout.wild:
@@ -71,6 +76,25 @@ static func contact_map(layout: SectorLayout) -> Image:
 				var half: Vector2 = Vector2.ONE * BlenderKit.ROCK_RADII[size] * 0.6
 				_stamp(image, layout, Vector2(xf.origin.x, xf.origin.z), half, 0.0, 0.7)
 	return image
+
+
+## The boundary walls and the pens in short pieces: [middle, length, turn around +Y].
+static func _fences(layout: SectorLayout) -> Array[Array]:
+	var out: Array[Array] = []
+	for w: Vector4 in layout.boundary_walls:
+		var from := Vector2(w.x, w.y)
+		var along: Vector2 = Vector2(w.z, w.w) - from
+		var count: int = maxi(1, ceili(along.length() / FENCE_PIECE))
+		for i: int in count:
+			var at: Vector2 = from + along * (i + 0.5) / count
+			out.append([at, along.length() / count, -along.angle()])
+	for c: Vector3 in layout.corrals:
+		for seg: Array in KitWalls.corral_segments(c.z, SectorDressing.CORRAL_GAP_DEG):
+			var xf: Transform3D = seg[0]
+			var length: float = seg[1]
+			var at: Vector3 = xf.origin + xf.basis.x * length * 0.5
+			out.append([Vector2(c.x + at.x, c.y + at.z), length, xf.basis.get_euler().y])
+	return out
 
 
 ## Marks a box of half-extents `half` turned by `yaw` around the vertical, and its surroundings.
@@ -92,7 +116,7 @@ static func _stamp(
 				image.set_pixel(x, y, Color(close, 0.0, 0.0))
 
 
-## Where the grass grows at the foot of the houses and the terrace walls. Pure data.
+## Where the grass grows at the foot of the houses, the walls and the pens. Pure data.
 static func foot_placements(layout: SectorLayout) -> Array[Transform3D]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = layout.plant_seed + 11
@@ -122,6 +146,14 @@ static func foot_placements(layout: SectorLayout) -> Array[Transform3D]:
 				if not is_nan(stairs) and absf(x - stairs) < 1.6:
 					continue
 				_grow(out, layout, rng, Vector2(x, step.x + 0.2 + rng.randf() * 0.25))
+	for piece: Array in _fences(layout):
+		var length: float = piece[1]
+		for k: int in int(length / FOOT_STEP) * 2:
+			var side: float = 1.0 if k % 2 == 0 else -1.0
+			var spot := Vector2(
+				(rng.randf() - 0.5) * length, side * (FENCE_HALF + 0.1 + rng.randf() * 0.2)
+			)
+			_grow(out, layout, rng, (piece[0] as Vector2) + spot.rotated(-(piece[2] as float)))
 	return out
 
 

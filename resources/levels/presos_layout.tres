@@ -56,3 +56,4 @@ groves = PackedVector4Array(-10, 118, 5, 4, -3.59, 96, 6, 5, 14.85, 104, 5, 4, -
 grove_kinds = PackedInt32Array(0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1)
 rock_count = 340
 outcrops = 110
+worn_stones = true

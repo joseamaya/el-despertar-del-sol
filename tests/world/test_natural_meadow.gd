@@ -6,7 +6,7 @@ const VALLEY: SectorLayout = preload("res://resources/levels/provisiones_layout.
 const NATURAL: PackedStringArray = ["provisiones", "combate", "disputa"]
 const LEVELS: String = "res://resources/levels/"
 const AMBIENCES: String = "res://resources/ambience/"
-## Where the cinematic look is being tried (DECISIONS/0030).
+## Where the cinematic look was first tried (DECISIONS/0030).
 const SAMPLE: String = "carmenca"
 
 
@@ -19,14 +19,15 @@ func test_only_the_approved_levels_are_gentle() -> void:
 			assert_bool(layout.gentle).override_failure_message(file).is_equal(natural)
 
 
+## The distant ground is painted in every level (DECISIONS/0030); the tall golden turf is not.
 func test_only_the_approved_levels_have_a_meadow() -> void:
 	for file: String in ResourceLoader.list_directory(AMBIENCES):
 		var tuning := load(AMBIENCES + file) as AmbienceTuning
 		if tuning == null or file == SAMPLE + ".tres" or NATURAL.has(file.trim_suffix(".tres")):
 			continue
-		var sum: float = tuning.far_blend + tuning.soil_banks + tuning.far_tussocks
-		sum += tuning.turf_gold + tuning.turf_tall
-		assert_float(sum).override_failure_message(file).is_equal(0.0)
+		assert_float(tuning.turf_gold + tuning.turf_tall).override_failure_message(file).is_equal(
+			0.0
+		)
 
 
 func test_the_boulders_leave_the_path_the_fields_and_the_houses_free() -> void:

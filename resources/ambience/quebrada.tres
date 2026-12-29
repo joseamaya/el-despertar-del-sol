@@ -5,3 +5,8 @@
 [resource]
 script = ExtResource("1_ambience")
 wind_deg = 25.0
+far_blend = 0.8
+grass_cards = true
+contact = 1.0
+people_wear = 1.0
+photo_surfaces = true

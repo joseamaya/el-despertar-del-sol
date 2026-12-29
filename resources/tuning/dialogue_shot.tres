@@ -4,3 +4,4 @@
 
 [resource]
 script = ExtResource("1_shot")
+blur = 0.08
