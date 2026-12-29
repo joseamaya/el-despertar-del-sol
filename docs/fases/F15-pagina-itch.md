@@ -21,7 +21,9 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
   Linux, sin permiso de ejecución. Para actualizar: `butler push <carpeta> joseamaya/el-despertar-del-sol:windows`.
 - [ ] **Subir la `0.8-demo`,** que es la que muestra el video. Exportada el 2026-12-29 en `build/demo-itch/0.8-demo/` (no se
   versiona), de `main` en `6276409` más el cambio de versión: aspecto de Carmenca en todos los niveles y visión de la
-  huaca. Las capturas de la página son de `f3d3e37`, anteriores a ese aspecto.
+  huaca.
+- [ ] **Renovar las capturas y la portada:** son de `f3d3e37`, anteriores al aspecto nuevo de siete de los ocho niveles.
+- [ ] **Decidir la etiqueta `low-poly`:** el GDD §10 ya dice «realismo cinematográfico» (`DECISIONS/0030`).
 - [ ] **Jugar esa build entera en Windows, con reloj.** La `0.6-cusco` ya se jugó entera en Windows, pero sin
   cronometrar, y los arreglos posteriores no se han probado allí. Cierra también lo que falta de F11.
 - [ ] **Probar los `.zip` finales:** descomprimirlos en una carpeta nueva y arrancar el juego, en Windows y en Linux.
