@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/world/spring_vision.gd" id="10_vision"]
 [ext_resource type="Resource" path="res://resources/levels/susurpuquio_vision.tres" id="11_vision"]
 [ext_resource type="PackedScene" path="res://assets/characters/stock/ual1_standard.glb" id="12_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/figura.glb" id="15_figure"]
 [ext_resource type="Script" path="res://scripts/ui/credits_roll.gd" id="13_credits"]
 [ext_resource type="Resource" path="res://resources/ui/credits_capitulo_1.tres" id="14_credits"]
 [ext_resource type="Resource" path="res://resources/ambience/susurpuquio.tres" id="82_ambience"]
@@ -54,13 +55,17 @@ script = ExtResource("8_spring")
 level = NodePath("../SectorLevel")
 tuning = ExtResource("9_spring")
 
-[node name="SpringVision" type="Node3D" parent="." node_paths=PackedStringArray("pool", "slice", "level")]
+[node name="SpringVision" type="Node3D" parent="." node_paths=PackedStringArray("pool", "slice", "level", "animator", "dialogue", "camera_rig")]
 script = ExtResource("10_vision")
 tuning = ExtResource("11_vision")
 pool = NodePath("../SpringPool")
 slice = NodePath("../SliceDirector")
 level = NodePath("../SectorLevel")
 model_scene = ExtResource("12_model")
+person = ExtResource("15_figure")
+animator = NodePath("../Player/Animator")
+dialogue = NodePath("../DialoguePlayer")
+camera_rig = NodePath("../CameraRig")
 
 [node name="CreditsRoll" type="CanvasLayer" parent="." node_paths=PackedStringArray("slice")]
 script = ExtResource("13_credits")

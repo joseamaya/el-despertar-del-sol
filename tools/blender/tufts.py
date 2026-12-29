@@ -196,6 +196,35 @@ def combed(tree, eye_z: float, thick: float, fall: list, hat: bool = False, band
     return [coat(scalp, 0.005, 0.005 if hat else 0.012), cards.cloth()]
 
 
+def parted(tree, eye_z: float) -> list:
+    """Long hair parted in the middle and combed down to both sides, with nothing to hold it:
+    over the temples and the ears in front, and straight down the back. `loose` goes on from
+    there."""
+    rng = np.random.default_rng(1441)
+    scalp = Scalp(tree, eye_z, HAIRLINE)
+    cards = Cards(scalp)
+    for layer in range(4):
+        for k in range(30):
+            t = (k + rng.uniform(0.0, 1.0)) / 30
+            # Along the parting, from the forehead over the crown to the nape.
+            lean = -0.86 + 2.5 * t
+            for side in (1.0, -1.0):
+                start = Vector((side * rng.uniform(0.0, 0.05), math.sin(lean), math.cos(lean))).normalized()
+                round_ = min(1.5, max(0.0, 0.25 + 1.25 * t + rng.normal(0.0, 0.07)))
+                end = Vector((side * math.cos(round_), math.sin(round_), -0.42)).normalized()
+                path = []
+                for r in range(7):
+                    d = start.slerp(end, 0.985 * r / 6)
+                    path.append(scalp.at(d, 0.004 + 0.0035 * layer + 0.007 * math.sin(math.pi * 0.5 * r / 6)))
+                foot = path[-1]
+                fall = rng.uniform(0.12, 0.19)
+                for r in (1, 2):
+                    path.append(foot + Vector((side * 0.006 * r, -0.006 * r * (1.0 - 2.0 * t), -fall * r / 2)))
+                width = rng.uniform(0.013, 0.021)
+                cards.add(path, [width * f for f in (0.6, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9, 0.6)], LOCK, rng.random() < 0.5, rng.normal(0.0, 0.16))
+    return [coat(scalp, 0.004, 0.006), cards.cloth()]
+
+
 def loose(tree, eye_z: float, paths: list, lie) -> "drape.Cloth":
     """Very long hair over the shoulders and the back: several locks along each of `paths`,
     given as (((x, y, z), half width)..., the way it faces). `lie(p, facing, off)` brings a

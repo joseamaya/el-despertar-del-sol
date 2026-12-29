@@ -16,6 +16,8 @@ uniform float ripple_strength : hint_range(0.0, 1.0) = 0.06;
 uniform vec4 inner_color : source_color = vec4(0.75, 0.9, 1.0, 1.0);
 uniform float inner_light : hint_range(0.0, 16.0) = 0.0;
 uniform float pool_radius = 1.4;
+// Seconds since something fell into it; before that, none.
+uniform float struck = 100.0;
 
 varying vec2 pool_xz;
 
@@ -32,12 +34,24 @@ void fragment() {
 		cos(p.y * 5.7 + t * 2.6) + cos(p.x * 3.9 + t * 1.7)
 	) * ripple_strength * 0.5;
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(slope.x, 0.0, slope.y, 0.0)).xyz);
+	// Rings from where it fell.
+	float spread = length(pool_xz) - struck * 0.55;
+	float ring = sin(spread * 26.0) * exp(-abs(spread) * 5.0) * exp(-struck * 0.7);
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(normalize(pool_xz + vec2(0.0001)) * ring * 0.55, 0.0, 0.0).xzyw).xyz);
 	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), fresnel_power);
-	// Brightest in the middle of the pool: the light comes from below.
-	float centre = 1.0 - smoothstep(0.0, 1.0, length(pool_xz));
+	// Brightest in the middle of the pool: the light comes from below, broken by the water.
+	float r = length(pool_xz);
+	float centre = 1.0 - smoothstep(0.0, 1.0, r);
+	float net = 1.0;
+	vec2 q = pool_xz * 3.4;
+	for (int i = 0; i < 3; i++) {
+		q += vec2(sin(q.y * 1.7 + TIME * 0.7), cos(q.x * 1.5 - TIME * 0.6)) * 0.75;
+		net = min(net, abs(sin(q.x + q.y)));
+	}
+	net = pow(1.0 - net, 5.0);
 	ALBEDO = mix(deep_color.rgb, sky_tint.rgb, fresnel);
 	ROUGHNESS = roughness_value;
 	METALLIC = 0.0;
 	SPECULAR = 0.6;
-	EMISSION = inner_color.rgb * inner_light * (0.3 + 0.7 * centre);
+	EMISSION = inner_color.rgb * inner_light * (0.05 + 0.3 * centre * centre + 0.5 * net * (0.25 + 0.75 * centre) + 0.5 * max(ring, 0.0));
 }

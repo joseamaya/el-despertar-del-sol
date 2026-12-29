@@ -122,6 +122,9 @@ con el Sol y rompen la ambigüedad.
 | B · Silueta con llauto y orejeras | Como A, con el tocado y las orejeras de un Inca | Más concreta, y sigue sin ser el Sol. Los rasgos de Inca la acercan al «yo soy el Sol vuestro padre» |
 | C · La figura de Molina | Tres rayos, culebras y pumas de luz | La más fiel a una fuente, pero dice «el Sol». Pide piezas nuevas |
 
+> **F15 (2026-12-29):** el desarrollador pidió una figura realista en lugar de la silueta de la
+> opción A. Sigue sin nombre ni emblema, y la aprobó ese día; ver `F15-vision-susurpuquio.md`.
+
 ## 5. Al terminar
 
 - **El capítulo queda hecho** en la partida guardada.
