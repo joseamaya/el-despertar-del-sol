@@ -34,3 +34,11 @@ func test_each_kind_keeps_to_its_half_of_the_sheet() -> void:
 			Mesh.ARRAY_TEX_UV
 		]:
 			assert_bool(uv.y > 0.5 and uv.y < 1.0 and uv.x > 0.0 and uv.x < 1.0).is_true()
+
+
+## Black dashes in the mist of Susurpuquio: the light through the blades is worked out per clump.
+func test_the_light_through_the_blades_is_not_worked_out_per_pixel() -> void:
+	var code: String = (load("res://resources/shaders/grass_cards.gdshader") as Shader).code
+	var pixel: String = code.substr(code.find("void fragment()"))
+	assert_str(pixel).contains("BACKLIGHT")
+	assert_str(pixel).not_contains("INV_VIEW_MATRIX")

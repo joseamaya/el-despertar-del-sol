@@ -23,6 +23,7 @@ uniform float cut : hint_range(0.0, 1.0) = 0.38;
 varying float away;
 varying float light;
 varying float dry;
+varying float facing;
 varying vec3 up_view;
 
 void vertex() {
@@ -38,6 +39,8 @@ void vertex() {
 	away = far_blend * smoothstep(14.0, 60.0, distance(root, CAMERA_POSITION_WORLD));
 	float patch_ = textureLod(noise_map, root.xz / 5.7, 0.0).r;
 	float wide = textureLod(noise_map, root.xz / 31.0, 0.0).r;
+	// Per clump: worked out per pixel, some GPUs broke it into black dashes in the lit mist.
+	facing = max(dot(normalize(root - CAMERA_POSITION_WORLD), normalize(sun_dir)), 0.0);
 	light = (0.75 + 0.5 * patch_) * cloud_light(root.xz);
 	dry = (wide - 0.5) * 1.4 + (patch_ - 0.5) * 0.5;
 }
@@ -58,7 +61,6 @@ void fragment() {
 	vec3 own = mix(green, straw, clamp(t.g + dry, 0.0, 1.0)) * (0.12 + 1.25 * tone);
 	ALBEDO = clamp(mix(own, ground_tint * (0.35 + 0.8 * t.r), away) * light, 0.0, 1.0);
 	// Against the sun the tips light up.
-	float facing = max(dot(normalize((INV_VIEW_MATRIX * vec4(-VIEW, 0.0)).xyz), normalize(sun_dir)), 0.0);
 	vec3 lit = own * glow * t.b * through * (1.0 - away) * (0.25 + facing * facing * facing);
 	BACKLIGHT = clamp(lit, 0.0, 1.0);
 	// No shine: with the light let through it broke into white and black sparks.
