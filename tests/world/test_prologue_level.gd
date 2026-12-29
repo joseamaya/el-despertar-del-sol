@@ -67,7 +67,7 @@ func test_the_town_is_closed_and_the_way_is_open() -> void:
 	var ball := SphereShape3D.new()
 	ball.radius = GIRTH
 	query.shape = ball
-	query.collision_mask = SectorBuilder.WORLD_LAYER
+	query.collision_mask = SectorBuilder.WORLD_LAYER | SectorBuilder.LIMIT_LAYER
 	var space: PhysicsDirectSpaceState3D = level.get_world_3d().direct_space_state
 	while not queue.is_empty():
 		var from: Vector3 = queue.pop_back()
