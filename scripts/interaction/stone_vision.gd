@@ -9,6 +9,9 @@ const FOG_SHADER: String = "res://resources/shaders/fog_bank.gdshader"
 const SOUND_BUS: StringName = &"SFX"
 ## Players for the blows: how many can sound at once.
 const VOICES: int = 5
+## Past this share of the fog the dim sun casts no shadow: nobody misses it, and it is what
+## costs most here.
+const SHADOWLESS: float = 0.7
 
 var _tuning: StoneVisionTuning
 var _stones: Array[MeshInstance3D] = []
@@ -17,6 +20,7 @@ var _fog: ShaderMaterial
 var _sun: DirectionalLight3D
 var _sun_energy: float
 var _sun_color: Color
+var _sun_shadow: bool
 var _camera: Camera3D
 var _own_camera: Camera3D
 var _shot: Transform3D
@@ -38,6 +42,7 @@ func play(
 	if _sun != null:
 		_sun_energy = _sun.light_energy
 		_sun_color = _sun.light_color
+		_sun_shadow = _sun.shadow_enabled
 	_rng.seed = 7
 	_next_blow = tuning.wake_at
 	_raise_banks(level, player)
@@ -59,6 +64,7 @@ func show_at(time: float) -> void:
 	if _sun != null:
 		_sun.light_energy = _sun_energy * lerpf(1.0, _tuning.sun_share, share)
 		_sun.light_color = _sun_color.lerp(_tuning.sun_color, share)
+		_sun.shadow_enabled = _sun_shadow and share < SHADOWLESS
 	for i: int in _stones.size():
 		StandingStones.manifest(_stones[i], warrior_at(time, i, _tuning))
 	_film(time)

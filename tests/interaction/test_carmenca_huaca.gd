@@ -106,6 +106,7 @@ func test_offering_and_vision_then_cusi_speaks() -> void:
 	for stone: MeshInstance3D in stones:
 		assert_float(StandingStones.shown(stone)).is_equal_approx(1.0, 0.001)
 	assert_float(sun.light_energy).is_less(sun_energy * 0.5)
+	assert_bool(sun.shadow_enabled).is_false()
 	var rig := _runner.find_child("CameraRig") as CameraController
 	assert_bool(rig.camera.current).is_false()
 	assert_bool(_player.get_node(^"Combat").is_physics_processing()).is_false()
@@ -122,6 +123,7 @@ func test_offering_and_vision_then_cusi_speaks() -> void:
 	for stone: MeshInstance3D in stones:
 		assert_float(StandingStones.shown(stone)).is_equal(0.0)
 	assert_float(sun.light_energy).is_equal_approx(sun_energy, 0.0001)
+	assert_bool(sun.shadow_enabled).is_true()
 	assert_object(_rite.get_node_or_null(^"StoneVision")).is_null()
 	assert_int(_slice.flow.current().kind).is_equal(SliceStep.Kind.DIALOGUE)
 	var box := _runner.find_child("DialogueBox") as DialogueBox

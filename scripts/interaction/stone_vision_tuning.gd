@@ -21,9 +21,9 @@ extends Resource
 ## How much of the fog stays while the warriors stand.
 @export_range(0.0, 1.0, 0.01) var fog_open: float = 0.82
 ## Banks that drift along the ground among the stones, and how thick they are.
-@export_range(0, 40, 1) var banks: int = 14
+@export_range(0, 40, 1) var banks: int = 10
 @export var bank_size: Vector2 = Vector2(13.0, 4.0)
-@export_range(0.0, 1.0, 0.01) var bank_opacity: float = 0.5
+@export_range(0.0, 1.0, 0.01) var bank_opacity: float = 0.56
 
 @export_group("Light")
 ## What is left of the sun, and its colour: they stand dark against the fog.
