@@ -77,19 +77,6 @@ func test_the_valley_has_running_water_and_maize_in_the_wind() -> void:
 		assert_str(_shader_of(level.sector.get_node("Maize%d" % i))).is_equal("plant_wind")
 
 
-func test_a_llama_wears_its_own_wool() -> void:
-	var mesh: ArrayMesh = SectorAmbience.llama(Color.RED, Color.BLUE, PALETTE)
-	var colours: PackedColorArray = mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
-	assert_bool(colours.has(Color.RED)).is_true()
-	assert_bool(colours.has(Color.BLUE)).is_true()
-	assert_bool(colours.has(KitGlb.MISSING)).is_false()
-	var box: AABB = mesh.get_aabb()
-	assert_float(box.position.y).is_between(-0.05, 0.05)
-	assert_float(box.end.y).is_between(1.7, 2.1)
-	# The head looks to +Z, where LlamaPen turns them to walk.
-	assert_float(box.end.z).is_greater(-box.position.z)
-
-
 func test_ambience_adds_and_moves_no_collision() -> void:
 	var sector: Node3D = auto_free(SectorBuilder.build(LAYOUT, PALETTE))
 	var before: Array[Transform3D] = _shapes(sector)

@@ -7,7 +7,6 @@ extends RefCounted
 
 const SHADERS: String = "res://resources/shaders/%s.gdshader"
 const PLANTS: String = "res://assets/environment/kit/plantas.glb"
-const LLAMA: String = "res://assets/environment/kit/llama.glb"
 ## The trodden strip is drawn on a ribbon this much wider than the path, on each side.
 const PATH_MARGIN: float = 0.9
 ## Share of the stones along the path that stay, and how far they stray from its edge.
@@ -191,15 +190,6 @@ static func _water(
 	node.material_override = mat
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sector.add_child(node)
-
-
-## A llama of the kit with its own coat (LlamaPen asks for it in levels with ambience).
-static func llama(wool: Color, dark: Color, p: PaletteTuning) -> ArrayMesh:
-	var paint := func(material: Material) -> Color:
-		return dark if material.resource_name == "dark" else wool
-	var mesh: ArrayMesh = KitGlb.merged(load(LLAMA) as PackedScene, paint)
-	mesh.surface_set_material(0, PaletteMaterials.material_for(p, PaletteMaterials.Role.VERTEX))
-	return mesh
 
 
 ## The grass on cards: between the green of the shrubs and the straw of the ichu.

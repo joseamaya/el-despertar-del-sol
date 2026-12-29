@@ -82,6 +82,19 @@ static func boundary_wall(length: float, height: float, seed: int, p: PaletteTun
 	return KitWalls.merge(parts)
 
 
+## A round pen like KitWalls.corral, in the same segments, with a post at each side of its
+## opening.
+static func corral(
+	radius: float, height: float, gap_deg: float, seed: int, p: PaletteTuning
+) -> ArrayMesh:
+	var parts: Array[Array] = []
+	for seg: Array in KitWalls.corral_segments(radius, gap_deg):
+		# A little longer: the corners of the ring close.
+		var xf: Transform3D = (seg[0] as Transform3D).translated_local(Vector3(-0.12, 0, 0))
+		parts.append([boundary_wall((seg[1] as float) + 0.24, height, seed + parts.size(), p), xf])
+	return KitWalls.merge(parts)
+
+
 ## Stone stairs like KitWalls.stairs: climbing `drop` towards -Z, bottom edge at
 ## z = steps * run, top edge at z = 0, centred on x = 0.
 static func stairs(
