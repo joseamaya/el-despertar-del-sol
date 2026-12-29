@@ -33,6 +33,11 @@ está sin aprobar.
 | 19 | Muestra de realismo cinematográfico, solo en la apertura de Carmenca (pedida el 2026-12-27, `F15-muestra-cinematica.md`, `DECISIONS/0030`) | Dirección aprobada el 2026-12-27; más de 60 FPS medidos el 2026-12-28. Pelo de los diecisiete personajes rehecho. Porra, escudo, champi, lanza y fardos, sin facetas |
 | 10 | Medir todos los niveles y cerrar con `phase-gate` | Medido; cierre pendiente de tu confirmación (`F15-paisaje-y-ambiente.md`) |
 | 20 | Hilo de los diálogos: diez frases que contaban lo ya vivido o se contradecían (pedida el 2026-12-28, `F15-hilo-de-los-dialogos.md`) | Hecha, pendiente de tu revisión |
+| 21 | Visión de la huaca: las piedras de la ladera se vuelven guerreros (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
+| 22 | Ollas, cestos, fogones y asientos sin facetas; humo que no se deshace en hilos (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
+| 23 | Trenzas chancas de tres cabos; pelo que cae sobre la ropa (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
+| 24 | Llamas con vellón, manchas y paso propio; corral de piedra (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
+| 25 | Los chancas pisan el suelo cuando combaten (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
 
 ## Decisiones que se te piden
 1. **Al jugar la muestra:** qué se queda, qué se suaviza y qué se quita.

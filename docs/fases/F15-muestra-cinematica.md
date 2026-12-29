@@ -108,6 +108,4 @@ anillos de color (`WeaponLook.fired`). **Se ve en todos los niveles.** 1 430 tri
 (13,3 ms de GPU antes y ahora, alternadas en el mismo proceso).
 
 ## Queda pendiente
-- Las trenzas de los chancas conservan su forma anterior, y los mechones delanteros de la refugiada atraviesan un poco la
-  manta. Entre las vueltas del turbante del curaca del valle asoma algo de pelo por detrás.
-- Las ollas y cestos del suelo conservan sus facetas y colores lisos.
+Nada de esta lista: las trenzas, el pelo que atravesaba la ropa y las ollas se resolvieron en `F15-vision-y-realismo.md`.
