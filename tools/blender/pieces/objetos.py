@@ -57,7 +57,14 @@ def _hearth(rand) -> None:
             for f in v.link_faces:
                 f.material_index = 4
     kit_common.soften(bm, 1.0)
+    _shallow(bm)
     kit_common.new_object("fogon", bm, ["stone_light|stone_dark|0.5", "stone_dark", SOOT, "stone_dark|smoke|0.6", "inca_red|inca_yellow|0.35"])
+
+
+def _shallow(bm) -> None:
+    """What is sunk in the ground stops just below it."""
+    for v in bm.verts:
+        v.co.z = max(v.co.z, -0.06)
 
 
 def _pot(name: str, rand, kind: int) -> None:
@@ -243,6 +250,7 @@ def _seat(name: str, rand) -> None:
     top = 0.42
     for v in bm.verts:
         v.co.z = min(v.co.z, top + rand.uniform(-0.01, 0.01))
+    _shallow(bm)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.normal_update()
     for f in bm.faces:
