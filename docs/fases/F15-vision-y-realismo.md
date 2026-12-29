@@ -50,3 +50,18 @@ Ahora la mediana es 0,00.
 ![Combate en Carmenca](../img/f15/pisada-combate.jpg)
 
 Se ajusta en `resources/tuning/enemy_stride.tres` y `enemy_animation.tres`. Vale también para el lancero.
+
+## Rendimiento
+Equipo de referencia, 1920×1080 con el 3D al 83 %, sin sincronía vertical.
+
+| Carmenca, dos pasadas con el equipo libre | Mediana | p95 |
+| --- | --- | --- |
+| Inicio | 15,4 ms (65 FPS) | 16,6 ms (60 FPS) |
+| Combate del paso | 13,8 ms (72 FPS) | 15,8 ms (63 FPS) |
+
+La visión pasaba de presupuesto: 19,1 ms de mediana. Se apaga la sombra del sol mientras la niebla es espesa y hay cuatro
+bancos de niebla menos. Alternando en el mismo proceso, con el equipo cargado, la GPU baja de 24,2 a 17,5 ms, menos que jugar
+en ese mismo punto (18,7 ms).
+
+**No verificado:** los FPS de la visión con el equipo libre, los demás niveles y la build exportada. Falta tu juicio al
+jugar: el ritmo de la visión, el paso de los chancas y las llamas.
