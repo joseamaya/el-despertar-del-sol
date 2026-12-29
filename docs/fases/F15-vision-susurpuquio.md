@@ -30,15 +30,14 @@ tiene que ser realista e impactante».
 Al terminar vuelven la cámara, las armas, la luna y la luz del cielo. Los valores están en
 `resources/levels/susurpuquio_vision.tres` y `scripts/world/vision_tuning.gd`.
 
-## Canon: por confirmar
+## Canon: aprobado
 
 - **Las tres frases no cambian**, y el juego sigue sin decir quién habla.
 - **La figura ya no es una silueta sin rasgos**, que era la opción A aprobada en F11. Ahora
   tiene rostro y ropa. No lleva tocado, orejeras, rayos, culebras, pumas ni bastón: una prueba
   comprueba que solo viste túnica y manto.
-- La fila del registro («figura de luz con forma humana») sigue siendo cierta y no la he tocado.
-- **La ropa es licencia:** ningún cronista leído la describe así. Si la apruebas, propongo añadir
-  a esa fila: «La túnica larga, el manto y el pelo suelto de la figura son licencia del juego».
+- **La ropa es licencia:** ningún cronista leído la describe así. El desarrollador aprobó el
+  rostro y la ropa el 2026-12-29, y la fila de la visión en `HISTORICAL_REFERENCES.md` lo dice.
 
 ## Rendimiento
 

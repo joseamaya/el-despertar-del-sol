@@ -123,7 +123,7 @@ con el Sol y rompen la ambigüedad.
 | C · La figura de Molina | Tres rayos, culebras y pumas de luz | La más fiel a una fuente, pero dice «el Sol». Pide piezas nuevas |
 
 > **F15 (2026-12-29):** el desarrollador pidió una figura realista en lugar de la silueta de la
-> opción A. Sigue sin nombre ni emblema; ver `F15-vision-susurpuquio.md`.
+> opción A. Sigue sin nombre ni emblema, y la aprobó ese día; ver `F15-vision-susurpuquio.md`.
 
 ## 5. Al terminar
 
