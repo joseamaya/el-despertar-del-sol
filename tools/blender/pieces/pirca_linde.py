@@ -7,6 +7,8 @@ Cap variants c0, c1, c2: a row of rounded stones laid along the top, base at z =
 BlenderKit puts on the last course without stretching them.
 """
 
+import math
+
 from mathutils import Vector
 
 import bmesh
@@ -21,6 +23,8 @@ BATTER = 0.03
 COURSES = [0.3, 0.24, 0.24, 0.22]
 WIDTHS = (0.3, 0.58)
 SEED = 83
+# Sides of a cap stone.
+SIDES = 7
 GAP = len(stone.TONES)
 MATERIALS = stone.TONES + [stone.GAPS]
 
@@ -54,9 +58,33 @@ def build() -> None:
                 break
             at = Vector((x + r, rand.uniform(-0.03, 0.03), 0.0))
             size = Vector((r, rand.uniform(0.2, 0.25), rand.uniform(0.15, 0.22)))
-            stone.hull_rock(bm, rand, size, 9, rand.choice([0, 1]), rand.choice([1, 2, 3]), sink=0.05, at=at, shell=0.8)
+            _cap_stone(bm, rand, at, size, rand.choice([0, 1, 1, 2]))
             x += r * 1.6
         kit_common.new_object("c%d" % v, bm, MATERIALS)
+
+
+def _cap_stone(bm, rand, at: Vector, size: Vector, material: int) -> None:
+    """A rounded field stone lying on the wall: two uneven rings and a low crown."""
+    turn = rand.uniform(0.0, math.tau)
+    rings = []
+    for out, up in ((1.0, -0.05), (1.04, 0.42), (0.68, 0.86)):
+        ring = []
+        for i in range(SIDES):
+            a = turn + math.tau * i / SIDES
+            r = out * rand.uniform(0.9, 1.06)
+            ring.append(bm.verts.new(at + Vector((math.cos(a) * r * size.x, math.sin(a) * r * size.y, up * size.z))))
+        rings.append(ring)
+    crown = bm.verts.new(at + Vector((rand.uniform(-0.04, 0.04), rand.uniform(-0.04, 0.04), size.z)))
+    faces = []
+    for low, high in zip(rings, rings[1:]):
+        for i in range(SIDES):
+            j = (i + 1) % SIDES
+            faces.append(bm.faces.new([low[i], low[j], high[j], high[i]]))
+    for i in range(SIDES):
+        faces.append(bm.faces.new([rings[-1][i], rings[-1][(i + 1) % SIDES], crown]))
+    for f in faces:
+        f.material_index = material
+        f.smooth = True
 
 
 def _core(bm) -> None:

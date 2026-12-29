@@ -20,6 +20,8 @@ LINTEL = 0.14
 OVERHANG = 0.4
 THATCH = 0.34
 COURSES = 3
+# The hem of a course, from its top down: how far out (share of the slope) and how deep.
+LIP = [(-0.03, 0.02), (0.012, 0.2), (0.012, 0.6)]
 
 # Material slots of an adobe house, in order: PaletteTuning colour names.
 # The shade inside (F14 task 7): past stone_dark on the way from stone_light, so that the door
@@ -36,14 +38,14 @@ class House:
     width: float
     depth: float
     wall_top: float
-    segments: int = 26
+    segments: int = 14
     # Height and width of the footing's stones, from and to.
     footing_course: tuple = (0.17, 0.26)
     footing_stone: tuple = (0.3, 0.5)
 
 
 NORMAL = House(4.5, 3.6, 2.2)
-BIG = House(7.0, 4.2, 2.6, 26, (0.27, 0.33), (0.42, 0.72))
+BIG = House(7.0, 4.2, 2.6, 13, (0.27, 0.33), (0.42, 0.72))
 
 
 def adobe_house(name: str, house: House, seed: int) -> None:
@@ -199,13 +201,17 @@ def roof(bm, rand, house: House, material: int, ceiling_material: int) -> None:
                 return Vector((x, y, ridge - slope * abs(y))) + normal * (THATCH + lift + extra)
 
             top = [point(x0 + (x1 - x0) * i / segments, max(u0, 0.0)) for i in range(segments + 1)]
-            hem = []
+            # A rounded lip that wavers along the roof: the loose ends are cards of straw laid
+            # over it (SectorContact), for a hem cut in points read as the teeth of a saw.
+            wave = [rand.uniform(0.0, math.tau) for _ in range(3)]
+            rows = [[], [], []]
             for i in range(segments + 1):
-                x = x0 + (x1 - x0) * i / segments + rand.uniform(-0.05, 0.05)
-                # Ichu ends hang in tufts: every other point droops further.
-                ragged = (rand.uniform(0.05, 0.11) if i % 2 else rand.uniform(0.0, 0.03)) if 0 < i < segments else 0.03
-                hem.append(point(x, u1 + ragged, -rand.uniform(0.02, 0.08)))
-            _thick_strip(bm, top, hem, normal, THATCH, material, course == COURSES - 1)
+                x = x0 + (x1 - x0) * i / segments
+                droop = 0.03 + 0.012 * sum(math.sin(x * k + w) for k, w in zip((2.3, 4.1, 6.7), wave))
+                droop += rand.uniform(-0.006, 0.006)
+                for row, (out, down) in zip(rows, LIP):
+                    row.append(point(x, u1 + droop + out, -down * THATCH))
+            _thick_strip(bm, top, rows, normal, THATCH, material, course == COURSES - 1)
         # The underside of the whole slope, seen beneath the overhang at the gables.
         eave = side * span
         under = [Vector((x, y, ridge + 0.05 - slope * abs(y))) for x, y in [(x0, 0.0), (x0, eave), (x1, eave), (x1, 0.0)]]
@@ -245,24 +251,28 @@ def _verge_roll(bm, x: float, side: float, ridge: float, slope: float, span: flo
     )
     for f in set(bm.faces) - before:
         f.material_index = material
+        f.smooth = len(f.verts) == 4
 
 
-def _thick_strip(bm, top: list, bottom: list, normal: Vector, thickness: float, material: int, under: bool) -> None:
-    """A slab between two polylines, `thickness` deep along -normal. Without `under` it has no
-    inner side: the course below hides it."""
-    to = [bm.verts.new(p) for p in top]
-    bo = [bm.verts.new(p) for p in bottom]
+def _thick_strip(bm, top: list, lip: list, normal: Vector, thickness: float, material: int, under: bool) -> None:
+    """A slab from the polyline `top` over the rows of its rounded `lip`, `thickness` deep along
+    -normal. Without `under` it has no inner side: the course below hides it."""
+    rows = [[bm.verts.new(p) for p in row] for row in [top, *lip]]
     ti = [bm.verts.new(p - normal * thickness) for p in top]
-    bi = [bm.verts.new(p - normal * thickness) for p in bottom]
+    bi = [bm.verts.new(p - normal * thickness) for p in lip[0]]
     faces = []
     n = len(top) - 1
-    for i in range(n):
-        faces.append(bm.faces.new([to[i], bo[i], bo[i + 1], to[i + 1]]))
-        faces.append(bm.faces.new([bo[i], bi[i], bi[i + 1], bo[i + 1]]))
-        if under:
+    for a, b in zip(rows, [*rows[1:], bi]):
+        for i in range(n):
+            faces.append(bm.faces.new([a[i], b[i], b[i + 1], a[i + 1]]))
+    if under:
+        for i in range(n):
             faces.append(bm.faces.new([ti[i + 1], bi[i + 1], bi[i], ti[i]]))
-    faces.append(bm.faces.new([to[0], ti[0], bi[0], bo[0]]))
-    faces.append(bm.faces.new([bo[n], bi[n], ti[n], to[n]]))
+    for f in faces:
+        f.smooth = True
+    for i in (0, n):
+        end = [row[i] for row in rows] + [bi[i], ti[i]]
+        faces.append(bm.faces.new(end if i else end[::-1]))
     for f in faces:
         f.material_index = material
     bmesh.ops.recalc_face_normals(bm, faces=faces)
@@ -281,6 +291,7 @@ def _ridge_roll(bm, x0: float, x1: float, z: float, material: int) -> None:
     )
     for f in set(bm.faces) - before:
         f.material_index = material
+        f.smooth = len(f.verts) == 4
 
 
 # Material slots of a stone house: the wall stones' tones, the gaps between them and the roof.
