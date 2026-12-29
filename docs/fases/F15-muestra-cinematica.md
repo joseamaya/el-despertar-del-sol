@@ -18,7 +18,7 @@
 | Rocas con filo de cuchillo | Rocas y peñones gastados; cantos redondos junto al camino | `worn_stones` en `levels/carmenca_layout.tres` |
 | Ropa de color puro, piel lisa | Tintes apagados, polvo desde el ruedo, poros y relieve en la piel, pelo más suelto | `people_wear` |
 | Suelo, camino y roca dibujados por código | Grava, tierra pisada y roca con vetas, de fotografías | `photo_surfaces` |
-| Fondo tan nítido como la cara al hablar | Fondo suave, solo durante el diálogo | `blur` en `tuning/dialogue_shot_carmenca.tres` |
+| Fondo tan nítido como la cara al hablar | Fondo suave, solo durante el diálogo | `blur` en `tuning/dialogue_shot.tres` |
 
 Camino, combates, casas, textos y cámara de juego están como estaban.
 

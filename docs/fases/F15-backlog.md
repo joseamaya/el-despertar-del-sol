@@ -38,6 +38,7 @@ está sin aprobar.
 | 23 | Trenzas chancas de tres cabos; pelo que cae sobre la ropa (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
 | 24 | Llamas con vellón, manchas y paso propio; corral de piedra (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
 | 25 | Los chancas pisan el suelo cuando combaten (pedida el 2026-12-28, `F15-vision-y-realismo.md`) | Hecha, pendiente de tu revisión |
+| 26 | El aspecto de Carmenca en los otros siete niveles; aleros, cercos y lomas del fondo (pedida el 2026-12-28, `F15-extension-del-aspecto.md`) | Hecha, pendiente de tu revisión |
 
 ## Decisiones que se te piden
 1. **Al jugar la muestra:** qué se queda, qué se suaviza y qué se quita.
