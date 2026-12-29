@@ -27,6 +27,12 @@ uniform float gullies : hint_range(0.0, 2.0) = 1.0;
 // colour of the air, showed through the dips of the hills like a hole.
 uniform float depth_share : hint_range(0.01, 1.0) = 1.0;
 
+// Tussocks and bushes of the near hills, over the colour of the ground: ichu / ground.
+uniform vec3 tussock = vec3(1.0);
+// What the light of the place does to these colours, which no lamp reaches: blue by night.
+uniform vec3 tint : source_color = vec3(1.0);
+uniform float tussocks : hint_range(0.0, 1.0) = 0.0;
+
 varying vec3 at;
 varying vec3 up;
 varying float away;
@@ -40,8 +46,21 @@ void vertex() {
 	POSITION.z *= depth_share;
 }
 
+// Tufts seen from anywhere: the drawing doubles its size each time the distance does, so that
+// there is always one to see, and never a blur.
+float tufts_at(vec2 xz, float distance_) {
+	float level = log2(max(distance_, 30.0) / 30.0);
+	float span = 11.0 * exp2(floor(level));
+	vec2 gx = dFdx(xz) * 0.5;
+	vec2 gy = dFdy(xz) * 0.5;
+	float fine = textureGrad(surfaces, vec3(xz / span, HILLS), gx / span, gy / span).b;
+	span *= 2.0;
+	float wide = textureGrad(surfaces, vec3(xz / span, HILLS), gx / span, gy / span).b;
+	return mix(fine, wide, fract(level));
+}
+
 void fragment() {
-	vec3 col = to_linear(COLOR.rgb);
+	vec3 col = to_linear(COLOR.rgb) * tint;
 	float clear = exp(-away * haze);
 	vec3 n = normalize(up);
 	vec4 hill = texture(surfaces, vec3(at.xz / hills_span, HILLS));
@@ -65,6 +84,15 @@ void fragment() {
 		float near = texture(surfaces, vec3(at.xz / 9.0, GRASS)).b * texture(surfaces, vec3(at.zx / 23.0, EARTH)).b;
 		float tufts = texture(noise_map, at.xz / 61.0).r * 0.7 + texture(noise_map, at.xz / 17.0).r * 0.3;
 		col *= mix(1.0, near * 4.0, close * 0.7) * mix(1.0, 0.45 + tufts * 1.1, close);
+	}
+	if (tussocks > 0.0 && snow_line > 2.5 && farmed < 0.95) {
+		float drift = texture(noise_map, at.xz / 190.0).r * 0.6 + texture(noise_map, at.zx / 47.0).r * 0.4;
+		float t = tufts_at(at.xz, away);
+		float some = tussocks * (1.0 - farmed) * (1.0 - smoothstep(900.0, 1800.0, away));
+		// Straw where the grass drifts, bare earth and dark bushes between.
+		col *= mix(1.0, 0.95 + 0.3 * smoothstep(0.3, 0.7, drift), some);
+		col *= mix(vec3(1.0), tussock, smoothstep(0.44, 0.62, t) * smoothstep(0.32, 0.6, drift) * some);
+		col *= 1.0 - 0.24 * smoothstep(0.46, 0.38, t) * smoothstep(0.62, 0.4, drift) * some;
 	}
 	float white = smoothstep(snow_line, snow_line + 0.12, at.y + (hill.a - 0.5) * 0.3);
 	white *= smoothstep(0.25, 0.6, n.y + (scrub.a - 0.5) * 0.5);
