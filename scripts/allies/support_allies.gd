@@ -3,8 +3,8 @@ extends Node3D
 ## The family's men at the pass (F4 task 6, DECISIONS/0012): if the player freed the
 ## llamas, when the pass first sees the player a few comuneros run in from behind and
 ## each draws one chanca away. They are chanca warriors on the player's side with their
-## own data: their blows only wear posture down, so the player still finishes every
-## fight. When no free chanca is left facing the player, the nearest drawn one comes back.
+## own data, and their blows can kill (DECISIONS/0032), slower than the player's. When no
+## free chanca is left facing the player, the nearest drawn one comes back.
 ## When the pass's reinforcements arrive, the comuneros left idle draw them away too, but
 ## the nearest one still comes for the player (F4 task 12b). F10 task 9: who comes is a list
 ## of groups by Apoyo (`SupportAllyGroup`), and they may come to several zones, again behind

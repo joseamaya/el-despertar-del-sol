@@ -1,6 +1,7 @@
 # 0012 · Integración del vertical slice en F4
 
-**Fecha:** 2026-11-17 · **Estado:** aceptada (decidida por el desarrollador)
+**Fecha:** 2026-11-17 · **Estado:** aceptada (decidida por el desarrollador) · punto 2 cambiado por `0032`: los
+comuneros ya pueden matar
 
 ## Contexto
 F4 tiene que convertir la Carmenca de F3 en el vertical slice del GDD §14: de 8 a 12

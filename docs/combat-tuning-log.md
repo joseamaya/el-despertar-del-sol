@@ -5,6 +5,7 @@ motivo. Más reciente arriba.
 
 | Fecha | Archivo | Cambio | Motivo |
 | --- | --- | --- | --- |
+| 2026-12-29 | `attacks/enemy/comunero_golpe.tres`, `enemies/comunero.tres` | `damage` 0 → 20; `attack_cooldown_min`/`max` 2,5–4,0 → 2,0–3,0 s | El desarrollador pidió que los aliados del ayllu puedan matar (`DECISIONS/0032`). Un comunero solo tarda 28–112 s en matar a un chanca, 66 s de media (tres semillas) |
 | 2026-11-26 | `attacks/enemy/chanca_estocada.tres`, `tuning/lancer_thrust_pose.tres` | Embestida 0,5 → 0,1 m; la lanza se desliza 0,4 m por el puño al estocar (`thrust_slide`, nuevo) | F9, tarea 11: el desarrollador vio la lanza atravesando el pecho en la estocada. Al deslizarse, la contera queda delante del cuerpo. Alcance de la punta sin cambios: 2,65 m antes y después (medido) |
 | 2026-11-23 | `tuning/player_stamina.tres` | `regen_delay` 0,6 → 0,3 s | F6, tarea 7: con 0,6 s, quien ataca a un ritmo normal no recupera nunca la resistencia y pierde el 81–87 % de las esquivas. Con 0,3 s, el bot de `response_diagnosis.gd` pierde el 0 % con 1 guerrero y el 26 % con 3. La esquiva sigue exigiendo sus 20 completos (`DECISIONS/0007`) |
 | 2026-11-23 | `tuning/player_response.tres` (nuevo) | Búfer de esquiva 0,3 s, búfer de ataque 0,3 s, la esquiva corta la anticipación | F6, tarea 7: las pulsaciones a destiempo se perdían sin aviso (`F6-diagnostico-respuesta.md`) |
