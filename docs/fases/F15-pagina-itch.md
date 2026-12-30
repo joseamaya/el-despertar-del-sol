@@ -19,14 +19,18 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
 - [x] **Subir la build al borrador.** Hecho el 2026-12-28 con `butler`, canales `windows` y `linux`, versión `0.7-demo`.
   Cada `.zip` lleva un `LEEME.txt`: con un solo archivo, itch.io entrega el ejecutable suelto, sin comprimir y, en
   Linux, sin permiso de ejecución. Para actualizar: `butler push <carpeta> joseamaya/el-despertar-del-sol:windows`.
-- [ ] **Subir la `0.8-demo`,** que es la que muestra el video. Exportada el 2026-12-29 en `build/demo-itch/0.8-demo/` (no se
-  versiona), de `main` en `b127061` (PR #240): aspecto de Carmenca en todos los niveles, visión de la huaca y visión de
-  Susurpuquio nueva. Reemplaza a la de esa mañana, que está en `build/demo-itch/anteriores/0.8-demo-sin-vision/`.
+- [ ] **Subir la `0.8-demo`,** que es la que muestra el video. Exportada el 2026-12-30 en `build/demo-itch/0.8-demo/` (no se
+  versiona), de `main` en `85ca57d` (PR #244): aspecto de Carmenca en todos los niveles, visión de la huaca, visión de
+  Susurpuquio, un solo Cusco, cámara corregida y aliados que matan. Reemplaza a la de `b127061`, que está en
+  `build/demo-itch/anteriores/0.8-demo-b127061/`.
 - [ ] **Renovar las capturas y la portada:** son de `f3d3e37`, anteriores al aspecto nuevo de siete de los ocho niveles.
 - [ ] **Decidir la etiqueta `low-poly`:** el GDD §10 ya dice «realismo cinematográfico» (`DECISIONS/0030`).
 - [ ] **Jugar esa build entera en Windows, con reloj.** La `0.6-cusco` ya se jugó entera en Windows, pero sin
   cronometrar, y los arreglos posteriores no se han probado allí. Cierra también lo que falta de F11.
 - [ ] **Probar los `.zip` finales:** descomprimirlos en una carpeta nueva y arrancar el juego, en Windows y en Linux.
+- [ ] **Vigilar la carga de Carmenca:** al comprobar el build del 2026-12-30, dos arranques con ventana no terminaron de
+  cargarla en el tiempo dado (100 y 40 s), con otro programa usando la GPU. No se pudo repetir en diez cargas seguidas,
+  tres de ellas con la caché de shaders vacía. Causa sin confirmar.
 - [ ] **Corregir la duración de la página** con ese tiempo. «30–40 minutos» es una estimación.
 - [ ] **Crear la encuesta** y pegar el enlace, o quitar esa línea. La de F5 es de otra versión.
 - [ ] **Confirmar el texto sobre IA** (sección 4).
