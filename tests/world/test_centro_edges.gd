@@ -90,7 +90,7 @@ func test_something_solid_stops_cusi_all_round() -> void:
 	var ball := SphereShape3D.new()
 	ball.radius = 0.35
 	body.shape = ball
-	body.collision_mask = SectorBuilder.WORLD_LAYER
+	body.collision_mask = SectorBuilder.WORLD_LAYER | SectorBuilder.LIMIT_LAYER
 	var space: PhysicsDirectSpaceState3D = level.get_world_3d().direct_space_state
 	for t: Vector4 in _tries():
 		for turn: float in [-0.7, 0.0, 0.7]:

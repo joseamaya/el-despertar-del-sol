@@ -151,3 +151,25 @@ func test_no_big_rock_inside_the_encounter_zones() -> void:
 			for e: Vector3 in _level.layout.encounters:
 				var d: float = Vector2(xf.origin.x, xf.origin.z).distance_to(Vector2(e.x, e.y))
 				assert_float(d).is_greater(e.z)
+
+
+## F15: with his back to the end of the road, the invisible limit pulled the camera in until
+## it looked down on Cusi's head from inside it. It stops him, not the camera.
+func test_the_limit_of_the_road_does_not_pull_the_camera_in() -> void:
+	var at: Vector3 = _level.to_global_point(Vector2(3.0, 155.0))
+	_player.global_position = at + Vector3.UP * 0.05
+	_player.velocity = Vector3.ZERO
+	for pitch: float in [-55.0, -20.0]:
+		_rig.yaw = 0.0
+		_rig.pitch = deg_to_rad(pitch)
+		_rig.snap_to_target()
+		await _frames(5)
+		var label: String = "pitch %.0f" % pitch
+		(
+			assert_float(_rig.spring_arm.get_hit_length())
+			. override_failure_message(label)
+			. is_equal_approx(_rig.tuning.distance, 0.05)
+		)
+	await _walk_to(_level.to_global_point(Vector2(3.0, 162.0)), 1.0, 120)
+	Input.action_release(&"move_forward")
+	assert_float(_level.sector.to_local(_player.global_position).z).is_less(156.0)

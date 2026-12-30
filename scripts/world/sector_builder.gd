@@ -6,6 +6,8 @@ extends RefCounted
 ## Blockout quality: the detailed kit replaces the pieces in task 5.
 
 const WORLD_LAYER: int = 1
+## The invisible walls (project.godot): they stop the characters, not the camera nor the eyes.
+const LIMIT_LAYER: int = 1 << 2
 ## Ground mesh cell (x, z) in metres. Collision always samples every metre.
 const MESH_CELL: Vector2 = Vector2(2.0, 1.0)
 const STEP_RISE: float = 0.2
@@ -216,6 +218,7 @@ static func _build_limit(root: Node3D, layout: SectorLayout, w: Vector4) -> void
 	var mid := Vector3((a.x + b.x) * 0.5, low - 1.0 + height * 0.5, (a.y + b.y) * 0.5)
 	var col := add_box_collider(root, mid, Vector3(a.distance_to(b), height, 0.3))
 	col.rotation.y = atan2(-(b.y - a.y), b.x - a.x)
+	col.collision_layer = LIMIT_LAYER
 
 
 ## Every house in one mesh (one draw call for the neighbourhood, F4 task 12c), each with
