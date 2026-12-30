@@ -20,8 +20,8 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
   Cada `.zip` lleva un `LEEME.txt`: con un solo archivo, itch.io entrega el ejecutable suelto, sin comprimir y, en
   Linux, sin permiso de ejecución. Para actualizar: `butler push <carpeta> joseamaya/el-despertar-del-sol:windows`.
 - [ ] **Subir la `0.8-demo`,** que es la que muestra el video. Exportada el 2026-12-29 en `build/demo-itch/0.8-demo/` (no se
-  versiona), de `main` en `6276409` más el cambio de versión: aspecto de Carmenca en todos los niveles y visión de la
-  huaca.
+  versiona), de `main` en `b127061` (PR #240): aspecto de Carmenca en todos los niveles, visión de la huaca y visión de
+  Susurpuquio nueva. Reemplaza a la de esa mañana, que está en `build/demo-itch/anteriores/0.8-demo-sin-vision/`.
 - [ ] **Renovar las capturas y la portada:** son de `f3d3e37`, anteriores al aspecto nuevo de siete de los ocho niveles.
 - [ ] **Decidir la etiqueta `low-poly`:** el GDD §10 ya dice «realismo cinematográfico» (`DECISIONS/0030`).
 - [ ] **Jugar esa build entera en Windows, con reloj.** La `0.6-cusco` ya se jugó entera en Windows, pero sin
