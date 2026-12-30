@@ -41,6 +41,7 @@ está sin aprobar.
 | 26 | El aspecto de Carmenca en los otros siete niveles; aleros, cercos y lomas del fondo (pedida el 2026-12-28, `F15-extension-del-aspecto.md`) | Hecha, pendiente de tu revisión |
 | 27 | La visión de Susurpuquio: figura de luz con rostro, ropa y pelo; planos propios (pedida el 2026-12-29, `F15-vision-susurpuquio.md`) | Hecha; figura aprobada, falta jugarla |
 | 28 | Un solo Cusco: la ladera de Carmenca vista desde el prólogo; gente y sombras en la ciudad vista desde Carmenca (pedida el 2026-12-29, `F15-un-solo-cusco.md`) | Hecha, pendiente de tu revisión |
+| 29 | Los aliados del ayllu pueden matar chancas (pedida el 2026-12-29, `DECISIONS/0032`) | Hecha, falta jugarla y ajustar los valores |
 
 ## Decisiones que se te piden
 1. **Al jugar la muestra:** qué se queda, qué se suaviza y qué se quita.

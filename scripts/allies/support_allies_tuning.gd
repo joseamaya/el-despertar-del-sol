@@ -3,7 +3,7 @@ extends Resource
 ## The men who come to fight at Cusi's side (F4 task 6, DECISIONS/0012; F10 task 9 made
 ## them groups by Apoyo): who, for which zones, and where they appear.
 
-## Built from the chanca warrior scene with this data (no blows that kill).
+## Built from the chanca warrior scene with this data: how hard and how often they strike.
 @export var data: EnemyData
 ## Who may come; each group says how many and on what condition.
 @export var groups: Array[SupportAllyGroup] = []

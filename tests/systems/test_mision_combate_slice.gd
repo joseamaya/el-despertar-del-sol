@@ -193,6 +193,28 @@ func test_the_men_come_again_to_the_second_fight_without_a_second_notice() -> vo
 	assert_int(_notices.count(&"NOTICE_ALLIES_CURACAS")).is_equal(1)
 
 
+## DECISIONS/0032: the mission goes on although every scout of a fight, the last one
+## included, falls to the blows of the curacas' men.
+func test_the_mission_goes_on_when_the_allies_kill_every_scout() -> void:
+	await _load([&"provisiones", &"presos"])
+	for zone: int in [1, 2]:
+		await _play_until(SliceStep.Kind.ENCOUNTER, zone)
+		var step: SliceStep = _slice.flow.current()
+		await _engage()
+		var ally: EnemyController = _allies.allies()[0]
+		var blow: AttackData = ally.data.attacks[0]
+		# Again while the fight lasts: the reinforcements, if any.
+		for i: int in 400:
+			if _slice.flow.current() != step:
+				break
+			for enemy: EnemyController in _arena.alive_enemies():
+				enemy.guard.blocking = false
+				enemy.hurtbox.receive_hit(HitInfo.create(blow.damage, blow.posture_damage, ally))
+			await _frames(1)
+		assert_bool(_arena.is_zone_won(zone)).is_true()
+		assert_object(_slice.flow.current()).is_not_same(step)
+
+
 func test_the_valley_curaca_speaks_when_the_road_village_did_not_stay() -> void:
 	await _load([&"provisiones", &"disputa"], [&"disputa_irse"])
 	assert_array(_watching()).contains_exactly([0, 2])
