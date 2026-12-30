@@ -42,6 +42,7 @@ está sin aprobar.
 | 27 | La visión de Susurpuquio: figura de luz con rostro, ropa y pelo; planos propios (pedida el 2026-12-29, `F15-vision-susurpuquio.md`) | Hecha; figura aprobada, falta jugarla |
 | 28 | Un solo Cusco: la ladera de Carmenca vista desde el prólogo; gente y sombras en la ciudad vista desde Carmenca (pedida el 2026-12-29, `F15-un-solo-cusco.md`) | Hecha, pendiente de tu revisión |
 | 29 | Los aliados del ayllu pueden matar chancas (pedida el 2026-12-29, `DECISIONS/0032`) | Hecha, falta jugarla y ajustar los valores |
+| 30 | Los jefes chancas: Asto Huaraca y Tomay Huaraca nombrados en Carmenca, rumor en el centro y entrada del códice (pedida el 2026-12-30, `HISTORICAL_REFERENCES.md`) | Hecha, textos aprobados el 2026-12-30 |
 
 ## Decisiones que se te piden
 1. **Al jugar la muestra:** qué se queda, qué se suaviza y qué se quita.

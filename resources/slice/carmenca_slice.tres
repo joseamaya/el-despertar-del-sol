@@ -299,6 +299,7 @@ act = 4
 kind = 3
 radius = 4.0
 dialogue = ExtResource("9_ending")
+codex_entry = &"jefes_chancas"
 look_at = &"CuscoView"
 look_pitch = -0.3
 sound = ExtResource("10_pututu")

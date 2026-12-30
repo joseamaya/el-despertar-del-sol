@@ -6,6 +6,8 @@ extends CanvasLayer
 
 ## Gap between the bottom of the screen and the subtitle: above the dialogue box.
 const BOTTOM_GAP: int = 240
+## Free space at each side: a long line goes on below instead of running off a small window.
+const SIDE_GAP: int = 60
 
 @export var crowd: SectorCrowd
 ## Other groups whose lines it shows too, with the first crowd's timing (F10 task 8: the
@@ -28,8 +30,11 @@ func _ready() -> void:
 	layer = 11
 	_label = Label.new()
 	_label.name = "Line"
-	_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label.offset_left = SIDE_GAP
+	_label.offset_right = -SIDE_GAP
 	_label.offset_top = -BOTTOM_GAP - 60
 	_label.offset_bottom = -BOTTOM_GAP
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
