@@ -98,7 +98,7 @@ Cada entrada del códice lleva una de tres etiquetas:
 | Episodio | Versión del juego | Fuente o licencia |
 | --- | --- | --- |
 | Fecha | c. 1438 | Cronología tradicional (Cabello Valboa); discutida por historiadores |
-| Amenaza chanca | Los chancas, dirigidos por Uscovilca, Astoyhuaraca y Tomayhuaraca, avanzan desde Andahuaylas | Betanzos |
+| Amenaza chanca | Los chancas, dirigidos por Uscovilca, Astoyhuaraca y Tomayhuaraca, avanzan desde Andahuaylas | Uscovilca vivo y al mando, con Tomayhuaraca de capitán: Betanzos. Astoyhuaraca: Sarmiento. Unirlos es licencia |
 | Huida | Viracocha y Urco se retiran a Caquia Xaquixaguana; Cusi Yupanqui se queda con pocos leales | Betanzos |
 | Aliados | Vicaquirao y Apo Mayta lo acompañan desde el principio | Betanzos / Sarmiento; personalidades inventadas |
 | Visión de Susurpuquio | Ocurre la noche antes de la batalla, no después: es la llamada del héroe. La figura es ambigua: ni Sol ni Viracocha declarados | Sarmiento y Molina la sitúan en Susurpuquio; Betanzos, la última noche antes de la batalla; la figura difiere entre cronistas (`HISTORICAL_REFERENCES.md`) |
@@ -106,8 +106,8 @@ Cada entrada del códice lleva una de tres etiquetas:
 | Defensa del Cusco | Asalto chanca por Carmenca; combate en las calles y laderas | Betanzos |
 | Chañan Cori Coca | Mujer que dirige la defensa del barrio de Choco-Cachona | Santa Cruz Pachacuti; papel ampliado como licencia |
 | Pururaucas | Las piedras se alzan como guerreros en el momento crítico | Varios cronistas; presentación ambigua |
-| Muerte de Uscovilca | Cae en la defensa del Cusco; su imagen sagrada es capturada | Betanzos; duelo final como licencia |
-| Segunda batalla | Persecución y batalla final contra Astoyhuaraca y Tomayhuaraca, llamada Yahuarpampa («campo de sangre») | Betanzos la sitúa cerca de Xaquixaguana; el nombre viene de Garcilaso, que atribuye la victoria a Viracocha: licencia |
+| Muerte de Uscovilca | Cae en la defensa del Cusco; su imagen sagrada es capturada | La muerte, Betanzos; la imagen, Sarmiento; duelo final como licencia |
+| Segunda batalla | Persecución y batalla final contra Astoyhuaraca y Tomayhuaraca, llamada Yahuarpampa («campo de sangre») | Betanzos la sitúa cerca de Xaquixaguana; los dos jefes son de Sarmiento; el nombre viene de Garcilaso, que atribuye la victoria a Viracocha: licencia |
 | Pururaucas como huacas | Tras la guerra, las piedras se guardan y veneran en el Cusco | Tradición cronística |
 | Viracocha rechaza el botín | Cusi Yupanqui ofrece los despojos a su padre, que pide que sea Urco quien los pise; Cusi Yupanqui se niega | Betanzos |
 | Urco | Muere en un enfrentamiento con su hermano | Varias versiones; la forma exacta es licencia |
