@@ -15,7 +15,7 @@ ciudad», detrás de una muralla de piedra, y abajo no se ve lo que se veía ant
 
 | Lugar | Antes | Ahora |
 | --- | --- | --- |
-| La ciudad de abajo | Maqueta a 500 m | El mismo terreno del prólogo: sus casas, cercos, terrazas, arroyos y camino (`LowerSector`) |
+| La ciudad de abajo | Maqueta a 500 m | El mismo terreno del prólogo: sus casas, cercos, terrazas, arroyos y camino (`NeighbourSector`) |
 | El inicio de Carmenca | Muro de pirca de 93 m | El borde de la última terraza del prólogo, cerrado por un límite invisible |
 | Los andenes de Carmenca | Cinco muros enteros, sin casas | Tramos de muro y taludes de tierra (`terrace_gaps`), con 18 casas más |
 | El final del prólogo | Un talud de 4 m que cortaba el camino | Dos terrazas con escalera: el camino sigue hacia Carmenca |
@@ -62,7 +62,7 @@ Dos pasadas alternadas de cada una en ritmo y en combate; una sola en la carga.
 El prólogo sigue igual (89 FPS).
 
 **Recorte posterior:** desde más de 300 m, la ciudad de abajo se dibuja con las casas lejanas del
-kit y sin muros, vasijas ni surcos (`LowerSector`). El combate del paso baja a 1,12 M de
+kit y sin muros, vasijas ni surcos (`NeighbourSector`). El combate del paso baja a 1,12 M de
 primitivas y sube de 81 a 88 FPS (1 % más lento: 60), y en las capturas no se nota la diferencia.
 
 ## Corregido al grabar el tráiler
@@ -77,9 +77,12 @@ primitivas y sube de 81 a 88 FPS (1 % más lento: 60), y en las capturas no se n
   nubes y el humo, que se dibujan sin niebla. `MistVeil` los cubre a la vez, en Carmenca y en
   el centro.
 
+## Después: también desde el prólogo (2026-12-29)
+
+El enlace solo funcionaba en un sentido: ver `F15-un-solo-cusco.md`.
+
 ## No verificado
 
 - Jugarlo de principio a fin, y la build de Windows en Windows.
 - Desde la cumbre solo se ven los techos del fondo de la ciudad: la propia ladera tapa el resto.
-- La ciudad se ve sin gente y sus casas no proyectan sombra desde Carmenca.
 - El centro del capítulo sigue con su propia forma de ciudad.
