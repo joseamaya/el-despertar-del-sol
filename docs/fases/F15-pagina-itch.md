@@ -26,7 +26,7 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
   `build/demo-itch/anteriores/0.8-demo-b127061/`. Antes de subirla, el bot terminó en la build de Linux los siete niveles
   probados (el centro solo se cargó). En Presos, una de seis partidas se atascó: el bot empujaba en línea recta contra
   `Preso_2`, que estaba entre él y `Preso_1`. Un jugador lo rodea; el arreglo sería del bot.
-- [ ] **Renovar las capturas y la portada:** son de `f3d3e37`, anteriores al aspecto nuevo de siete de los ocho niveles.
+- [x] **Renovar las capturas y la portada** con la `0.8-demo`. Hecho el 2026-12-30 (sección 5).
 - [ ] **Decidir la etiqueta `low-poly`:** el GDD §10 ya dice «realismo cinematográfico» (`DECISIONS/0030`).
 - [ ] **Jugar esa build entera en Windows, con reloj.** La `0.6-cusco` ya se jugó entera en Windows, pero sin
   cronometrar, y los arreglos posteriores no se han probado allí. Cierra también lo que falta de F11.
@@ -158,20 +158,20 @@ En `docs/img/itch/`. itch.io recomienda de 3 a 5 capturas y una portada de 630×
 
 | Orden | Archivo | Qué muestra | Uso |
 | --- | --- | --- | --- |
-| Portada | `portada-630x500.png` | El título, Cusi y Vicaquirao sobre el Cusco | Portada |
-| 1 | `01-cusco-al-atardecer.jpg` | Cusi mira la ciudad; diálogo | Elegida |
+| Portada | `portada-630x500.png` | El título y Cusi sobre el Cusco al atardecer | Portada |
+| 1 | `04-la-partida-del-inca.jpg` | Viracocha, Urco y la corte dejan la ciudad | Elegida |
 | 2 | `03-ante-los-curacas.jpg` | Combate con aliados | Elegida |
-| 3 | `09-terrazas-de-carmenca.jpg` | Las terrazas y la gente que huye, con el aspecto nuevo | Elegida |
+| 3 | `09-terrazas-de-carmenca.jpg` | Las terrazas y la gente que huye | Elegida |
 | 4 | `05-la-quebrada.jpg` | Paisaje de la quebrada | Elegida |
 | 5 | `07-irse-o-quedarse.jpg` | Cusi elige qué decirle al pueblo | Elegida |
+| — | `01-cusco-al-atardecer.jpg` | Cusi mira la ciudad; diálogo | Reserva: es la misma vista de la portada |
 | — | `02-campamento-chanca.jpg` | Combate contra tres, con los avisos de golpe | Reserva |
-| — | `04-la-partida-del-inca.jpg` | La corte se va | Reserva |
 | — | `06-centro-del-cusco.jpg` | El centro | Reserva |
 | — | `08-susurpuquio.jpg` | La visión | Reserva: enseña el final del capítulo |
 
-- **Origen:** fotogramas a 1080p de los niveles que jugó el bot el 2026-12-28 con `main` en `f3d3e37`, con la interfaz
-  del juego y sin retoques. La portada es la toma `titulo` de `tools/trailer/promo_takes_h.sh`, filmada con esa
-  misma versión, con el título puesto encima.
+- **Origen:** fotogramas a 1080p de los niveles que jugó el bot el 2026-12-30 con el mismo juego de la `0.8-demo`
+  (`85ca57d`), con la interfaz del juego y sin retoques. La portada es un recorte de la escena final del prólogo, sin el
+  cuadro de diálogo y con el título puesto encima.
 - **El 3D está al 100 %;** los ajustes medidos en el equipo de referencia lo ponen al 83 %, algo menos nítido.
 - **Para mejorarlas:** convienen un primer plano de Cusi golpeando y el códice abierto, que no salen en esas partidas.
 
