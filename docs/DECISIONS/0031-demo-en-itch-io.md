@@ -30,7 +30,7 @@ Textos, imágenes y lista de publicación: `docs/fases/F15-pagina-itch.md`.
 - **F15 no cambia de alcance:** esto es solo difusión. Los cambios que pidan los jugadores van a su fase.
 - **La build no cambia mientras se reparte,** salvo un fallo que impida terminar (`0013`, punto 8).
   **Excepción:** el desarrollador pidió exportar la `0.8-demo` (2026-12-29), porque el video nuevo enseña un aspecto
-  que la `0.7-demo` no tiene. Subirla sigue siendo decisión suya.
+  que la `0.7-demo` no tiene. La subió por decisión suya el 2026-12-30, también sin partida previa en Windows.
 - **Riesgo aceptado:** la primera impresión será con música provisional. Por eso no se anuncia al principio.
 - **Riesgo aceptado:** sin una etapa restringida, un fallo de la descarga lo vería el público. Por eso el
   desarrollador prueba los `.zip` antes de publicar y los descarga de la página en cuanto sea pública.
