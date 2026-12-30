@@ -65,8 +65,13 @@ func rebuild() -> void:
 			layout.start.x, layout.height_at(layout.start.x, layout.start.y) + 1.6, layout.start.y
 		)
 		sector.add_child(BackdropBuilder.build(backdrop, layout, palette, eye))
-		if backdrop.below != null:
-			sector.add_child(LowerSector.build(backdrop, palette, ambience))
+		for neighbour: Node3D in [
+			NeighbourSector.below(backdrop, palette, ambience),
+			NeighbourSector.above(backdrop, palette, ambience),
+			NeighbourSector.people(self)
+		]:
+			if neighbour != null:
+				sector.add_child(neighbour)
 		if player != null and player.camera != null:
 			player.camera.far = backdrop.view_distance
 	SurfaceKind.lay(ambience != null and ambience.photo_surfaces)
@@ -123,9 +128,20 @@ func marker_node(marker: StringName) -> Marker3D:
 	return sector.get_node(NodePath(marker)) as Marker3D
 
 
-## Converts a point of the layout (x, z) to a global position on the ground.
+## Converts a point of the layout (x, z) to a global position on the ground. Past the lower edge
+## it is the ground of the sector below.
 func to_global_point(xz: Vector2) -> Vector3:
-	return sector.to_global(Vector3(xz.x, layout.height_at(xz.x, xz.y), xz.y))
+	var y: float = layout.height_at(xz.x, xz.y)
+	if backdrop != null and backdrop.below != null and xz.y > layout.size.y * 0.5:
+		var at: Vector3 = backdrop.below_at
+		y = backdrop.below.height_at(xz.x - at.x, xz.y - at.z) + at.y
+	return sector.to_global(Vector3(xz.x, y, xz.y))
+
+
+## The ground right under or over a global position.
+func ground_under(at: Vector3) -> Vector3:
+	var local: Vector3 = sector.to_local(at)
+	return to_global_point(Vector2(local.x, local.z))
 
 
 ## Puts the player on a marker, facing `local_direction` (layout frame; +Z is downhill),

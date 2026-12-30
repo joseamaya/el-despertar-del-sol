@@ -114,8 +114,11 @@ func test_the_whole_path_can_be_walked() -> void:
 
 func test_kit_dressing_is_in_place_and_cheap_to_draw() -> void:
 	var sector: Node3D = _level.sector
-	# What lies below is the prologue's Cusco, culled whole when one climbs (test_lower_sector).
-	var own := func(n: Node) -> bool: return not sector.get_node(^"Below").is_ancestor_of(n)
+	# What lies below is the prologue's Cusco with its people, culled when one climbs
+	# (test_neighbour_sector).
+	var town: Array[Node] = [sector.get_node(^"Below"), sector.get_node(^"PeopleBelow")]
+	var own := func(n: Node) -> bool:
+		return not town.any(func(t: Node) -> bool: return t.is_ancestor_of(n))
 	var meshes: int = sector.find_children("*", "MeshInstance3D", true, false).filter(own).size()
 	var multis: Array[Node] = sector.find_children("*", "MultiMeshInstance3D", true, false)
 	multis = multis.filter(own)

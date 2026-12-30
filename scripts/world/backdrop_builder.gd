@@ -83,11 +83,20 @@ static func slope_start(b: BackdropLayout, layout: SectorLayout) -> float:
 	return minf(b.slope_start_z, layout.size.y * 0.5)
 
 
+## The upper edge of what is built: the sector's, or that of the one above it.
+static func top_edge(b: BackdropLayout, layout: SectorLayout) -> float:
+	if b.above != null:
+		return b.above_at.z - b.above.size.y * 0.5
+	return -layout.size.y * 0.5
+
+
 ## Ground height of the backdrop: under the sector it hides below the sector's ground;
 ## below the sector it slides from the sector's edge down to the valley.
 static func height_at(b: BackdropLayout, layout: SectorLayout, x: float, z: float) -> float:
 	if b.below != null and z > b.below_at.z - b.below.size.y * 0.5:
 		return _height_round(b, b.below, x - b.below_at.x, z, b.below_at)
+	if b.above != null and z < -layout.size.y * 0.5:
+		return _height_round(b, b.above, x - b.above_at.x, z, b.above_at)
 	return _height_round(b, layout, x, z, Vector3.ZERO)
 
 

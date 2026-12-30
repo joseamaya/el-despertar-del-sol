@@ -21,7 +21,7 @@ static func mesh(
 	var rows: int = int(b.size.y / b.cell) + rows_behind
 	# Align a row of vertices with the sector's lower edge so the two grounds meet there.
 	var start: float = BackdropBuilder.slope_start(b, layout)
-	var rows_up: float = ceilf((start + layout.size.y * 0.5) / b.cell) + rows_behind
+	var rows_up: float = ceilf((start - BackdropBuilder.top_edge(b, layout)) / b.cell) + rows_behind
 	var origin := Vector2(-columns * b.cell * 0.5, start - rows_up * b.cell)
 	var grid := PackedVector3Array()
 	for iz: int in rows + 1:
@@ -81,7 +81,7 @@ static func _near(b: BackdropLayout, layout: SectorLayout, xz: Vector2) -> bool:
 	var beside: bool = absf(xz.x) < layout.size.x * 0.5 + b.cell * 2.0
 	return (
 		beside
-		and xz.y > -layout.size.y * 0.5 - b.cell * 2.0
+		and xz.y > BackdropBuilder.top_edge(b, layout) - b.cell * 2.0
 		and xz.y < BackdropBuilder.slope_start(b, layout) + b.cell
 	)
 

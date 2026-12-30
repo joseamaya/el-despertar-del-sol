@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="SectorPeople" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/sector_people.gd" id="1_people"]
+[ext_resource type="Script" path="res://scripts/world/sector_person.gd" id="2_person"]
+[ext_resource type="Resource" path="res://resources/characters/comunero.tres" id="look_comunero"]
+[ext_resource type="Resource" path="res://resources/characters/elder.tres" id="look_elder"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_man.tres" id="look_refugee_man"]
+[ext_resource type="Resource" path="res://resources/characters/refugee_woman.tres" id="look_refugee_woman"]
+
+[sub_resource type="Resource" id="Person_0"]
+script = ExtResource("2_person")
+at = Vector2(3.7, 212.8)
+yaw_deg = 20.0
+clip = &"Idle"
+look = ExtResource("look_elder")
+
+[sub_resource type="Resource" id="Person_1"]
+script = ExtResource("2_person")
+at = Vector2(-3.2, 218.1)
+yaw_deg = 60.0
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_refugee_woman")
+
+[sub_resource type="Resource" id="Person_2"]
+script = ExtResource("2_person")
+at = Vector2(-0.9, 231)
+yaw_deg = 181.0
+clip = &"Idle"
+look = ExtResource("look_refugee_man")
+
+[sub_resource type="Resource" id="Person_3"]
+script = ExtResource("2_person")
+at = Vector2(8.9, 225.5)
+yaw_deg = 61.0
+clip = &"Fixing_Kneeling"
+look = ExtResource("look_comunero")
+
+[sub_resource type="Resource" id="Person_4"]
+script = ExtResource("2_person")
+route = PackedVector2Array(3.5, 219, 4.4, 223, 4.7, 227, 3.6, 231.5, 7, 237, 10.2, 241.5, 8, 248.5, 10.2, 241.5, 7, 237, 3.6, 231.5, 4.7, 227, 4.4, 223)
+loop = true
+rest = 6.0
+clip = &"Idle"
+look = ExtResource("look_refugee_man")
+
+[sub_resource type="Resource" id="Person_5"]
+script = ExtResource("2_person")
+route = PackedVector2Array(17, 274, 16, 269, 14.3, 262, 12, 256, 8.5, 252, 12, 256, 14.3, 262, 16, 269)
+loop = true
+rest = 6.0
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+
+[sub_resource type="Resource" id="Person_6"]
+script = ExtResource("2_person")
+at = Vector2(21.5, 257)
+yaw_deg = -30.0
+clip = &"Idle"
+look = ExtResource("look_comunero")
+
+[sub_resource type="Resource" id="Person_7"]
+script = ExtResource("2_person")
+at = Vector2(20.3, 257.8)
+yaw_deg = 150.0
+clip = &"Idle"
+look = ExtResource("look_refugee_woman")
+
+[sub_resource type="Resource" id="Person_8"]
+script = ExtResource("2_person")
+at = Vector2(7, 279.6)
+yaw_deg = 150.0
+clip = &"Idle"
+look = ExtResource("look_elder")
+
+[resource]
+script = ExtResource("1_people")
+walk_speed = 1.3
+draw_distance = 125.0
+body_radius = 0.0
+people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6"), SubResource("Person_7"), SubResource("Person_8")])
