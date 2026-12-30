@@ -135,6 +135,7 @@ exacto es licencia. Eso se sostiene. Lo que falta decidir son la figura y el obj
 | «Por verificar: dónde acampa el grueso chanca» | Betanzos: Vilcaconga, a siete leguas; el asalto baja por Carmenca | Resolver el pendiente |
 | «Huida… con pocos leales» | Betanzos: ocho en total, con Quilescachi Urco Guaranga | Añadir la cifra y el tercer nombre |
 | «Muerte de Uscovilca: cae en la defensa del Cusco» | Betanzos: «preso y muerto». Sarmiento: ya estaba muerto, y llevaban su estatua | Anotar la variante de Sarmiento |
+| «Uscovilca, Astoyhuaraca y Tomayhuaraca: Betanzos» (hallado el 2026-12-30) | Betanzos nombra a Tomayguaraca, no a Astoyhuaraca, que es de Sarmiento | Corregido en el registro y en el GDD §3.2 |
 
 ## 4. Decisiones que se te piden
 
