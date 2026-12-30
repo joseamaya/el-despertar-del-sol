@@ -332,13 +332,14 @@ func _face(body: Node3D, to: Vector3) -> void:
 	body.global_rotation.y = atan2(d.x, d.z)
 
 
-## The ground under `at` (stairs and ramps included), or `at` if there is none.
+## The ground under `at` (stairs and ramps included), or the layout's where nothing is solid:
+## the sector below is only seen.
 func _ground(at: Vector3) -> Vector3:
 	var query := PhysicsRayQueryParameters3D.create(
 		at + Vector3.UP * RAY_UP, at - Vector3.UP * RAY_DOWN, SectorBuilder.WORLD_LAYER
 	)
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
-	return hit[&"position"] if not hit.is_empty() else at
+	return hit[&"position"] if not hit.is_empty() else level.ground_under(at)
 
 
 func _play(body: Node3D, clip: StringName) -> void:

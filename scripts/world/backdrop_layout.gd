@@ -42,11 +42,17 @@ static var _relief: Image
 @export_range(1, 20, 1) var neighbourhoods: int = 7
 @export_range(0, 2000, 1) var houses: int = 320
 
-## The sector right below this one, built as it is when one walks it (LowerSector), and where
+## The sector right below this one, built as it is when one walks it (NeighbourSector), and where
 ## its origin stands in this sector's frame. With it, `slope_start_z` is its lower edge and the
 ## town is only what lies beyond it. None: the slope goes straight down to the valley.
 @export var below: SectorLayout
 @export var below_at: Vector3 = Vector3.ZERO
+## The few people seen in it, at points of this sector's frame. None: an empty town.
+@export var below_people: SectorPeople
+## The same with the sector right above, where the way goes on: its upper edge is then the one
+## of what is built.
+@export var above: SectorLayout
+@export var above_at: Vector3 = Vector3.ZERO
 
 ## Apus: (direction in degrees from local -Z towards +X, distance, base radius, height).
 @export var apus: PackedVector4Array = PackedVector4Array()

@@ -96,5 +96,6 @@ void fragment() {
 	}
 	ALBEDO = col;
 	ROUGHNESS = 1.0;
-	SPECULAR = 0.2;
+	// Far off and against the sun the shine broke into white sparks.
+	SPECULAR = 0.2 * (1.0 - smoothstep(20.0, 60.0, distance(world, CAMERA_POSITION_WORLD)));
 }

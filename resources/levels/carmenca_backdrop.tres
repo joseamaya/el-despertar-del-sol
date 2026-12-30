@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/world/backdrop_layout.gd" id="1_pvg52"]
 [ext_resource type="Resource" path="res://resources/levels/prologo_layout.tres" id="2_below"]
+[ext_resource type="Resource" path="res://resources/levels/carmenca_ciudad_people.tres" id="3_people"]
 
 [resource]
 script = ExtResource("1_pvg52")
@@ -19,3 +20,4 @@ plot = 50.0
 slope_start_z = 390.0
 below = ExtResource("2_below")
 below_at = Vector3(16, -25.9, 270)
+below_people = ExtResource("3_people")

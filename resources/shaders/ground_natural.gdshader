@@ -23,6 +23,8 @@ uniform sampler2D contact : filter_linear, repeat_disable, hint_default_black;
 uniform float contact_amount : hint_range(0.0, 1.0) = 0.0;
 uniform vec2 sector_size = vec2(1.0);
 uniform vec2 sector_turn = vec2(1.0, 0.0);
+// Where the middle of this ground is, in the frame of the level: not 0 for a neighbour.
+uniform vec2 sector_at = vec2(0.0);
 
 varying vec3 world;
 varying vec3 up;
@@ -75,7 +77,7 @@ void fragment() {
 	}
 	if (contact_amount > 0.0) {
 		vec2 own = vec2(at.x * sector_turn.x - at.y * sector_turn.y, at.x * sector_turn.y + at.y * sector_turn.x);
-		float near = texture(contact, own / sector_size + 0.5).r * contact_amount;
+		float near = texture(contact, (own - sector_at) / sector_size + 0.5).r * contact_amount;
 		float worn = smoothstep(0.1, 0.8, near + (soil.a - 0.5) * 0.5);
 		col = mix(col, bare_earth * soil.b * 1.5, worn * 0.7);
 		col *= 1.0 - 0.55 * near * near;
@@ -86,5 +88,6 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(dir, 0.0)).xyz);
 	ALBEDO = col * cloud_light(world.xz);
 	ROUGHNESS = 1.0;
-	SPECULAR = 0.2;
+	// Far off and against the sun the shine broke into white sparks.
+	SPECULAR = 0.2 * (1.0 - smoothstep(20.0, 60.0, distance(world, CAMERA_POSITION_WORLD)));
 }
