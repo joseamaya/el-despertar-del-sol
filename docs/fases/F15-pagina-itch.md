@@ -26,6 +26,10 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
   `build/demo-itch/anteriores/0.8-demo-b127061/`. Antes de subirla, el bot terminó en la build de Linux los siete niveles
   probados (el centro solo se cargó). En Presos, una de seis partidas se atascó: el bot empujaba en línea recta contra
   `Preso_2`, que estaba entre él y `Preso_1`. Un jugador lo rodea; el arreglo sería del bot.
+- [ ] **Decidir si la `0.8.1-demo` reemplaza a la `0.8-demo`.** Exportada el 2026-12-30 en `build/demo-itch/0.8.1-demo/`, de
+  `main` en `7c8f6fa` (PR #249) más el cambio de versión: Asto Huaraca y Tomay Huaraca en los diálogos y en el códice, y
+  frases al pasar que no se cortan. Sin subir. `DECISIONS/0031` pide no cambiar la build mientras se reparte, salvo un fallo
+  que impida terminar: subirla sería otra excepción.
 - [x] **Renovar las capturas y la portada** con la `0.8-demo`. Hecho el 2026-12-30 (sección 5).
 - [ ] **Decidir la etiqueta `low-poly`:** el GDD §10 ya dice «realismo cinematográfico» (`DECISIONS/0030`).
 - [ ] **Jugar esa build entera en Windows, con reloj.** La `0.6-cusco` ya se jugó entera en Windows, pero sin
