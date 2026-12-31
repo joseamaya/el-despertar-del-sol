@@ -76,9 +76,10 @@ func test_huaca_rite_unlocks_a_book_entry() -> void:
 ## sequence and the war stone name an entry of the book, and no entry is named twice.
 func test_each_mission_and_the_war_stone_unlock_their_entry() -> void:
 	var book := load(BOOK) as CodexBook
-	assert_int(book.entries.size()).is_equal(7)
+	assert_int(book.entries.size()).is_equal(8)
 	var named: Array[StringName] = []
 	for path: String in [
+		"res://resources/slice/carmenca_slice.tres",
 		"res://resources/slice/mision_provisiones.tres",
 		"res://resources/slice/mision_presos.tres",
 		"res://resources/slice/mision_disputa.tres",

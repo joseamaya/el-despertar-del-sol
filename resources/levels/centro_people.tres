@@ -75,4 +75,5 @@ rest = 2
 [resource]
 script = ExtResource("1_people")
 people = Array[ExtResource("2_person")]([SubResource("Person_0"), SubResource("Person_1"), SubResource("Person_2"), SubResource("Person_3"), SubResource("Person_4"), SubResource("Person_5"), SubResource("Person_6")])
+line_time = 6.0
 talk_radius = 6.0

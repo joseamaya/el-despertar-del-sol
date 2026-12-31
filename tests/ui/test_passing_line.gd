@@ -68,3 +68,22 @@ func test_vicaquirao_says_they_hold_the_lookout() -> void:
 	assert_str(String(last.speaker)).is_equal("NAME_VICAQUIRAO")
 	assert_str(String(last.text)).is_equal("DLG_OPENING_7")
 	assert_str(tr(last.text)).is_not_equal("DLG_OPENING_7")
+
+
+## A long line (the rumour of Tomay Huaraca, F15) goes on below: it never leaves the window.
+func test_a_long_line_stays_inside_a_small_window() -> void:
+	var label := _line.find_child("Line", true, false) as Label
+	var window: Window = get_tree().root
+	var before: Vector2i = window.size
+	window.size = Vector2i(960, 540)
+	_crowd.person_spoke.emit(&"NAME_GUERRERO", &"HUB_PEOPLE_WARRIOR")
+	label.text = _line.shown_text() if _line.is_showing() else tr(&"HUB_PEOPLE_WARRIOR")
+	label.visible = true
+	await _frames(2)
+	var rect: Rect2 = label.get_global_rect()
+	var lines: int = label.get_line_count()
+	var width: float = label.get_viewport_rect().size.x
+	window.size = before
+	assert_int(lines).is_greater(1)
+	assert_float(rect.position.x).is_greater_equal(0.0)
+	assert_float(rect.end.x).is_less_equal(width)

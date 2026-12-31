@@ -15,7 +15,7 @@ NAME_CUSI,Cusi Yupanqui,Cusi Yupanqui
 DIALOGUE_CONTINUE,E / A: continuar,E / A: continue
 DLG_OPENING_1,"Mira abajo, Cusi. El Cusco despierta sin su Inca.","Look down there, Cusi. Cusco wakes without its Inca."
 DLG_OPENING_2,Los que se quedaron preguntan quién los va a defender.,Those who stayed are asking who will defend them.
-DLG_OPENING_3,Y esos humos son los chancas. Uscovilca ya viene.,And that smoke is the Chancas. Uscovilca is on his way.
+DLG_OPENING_3,"Y esos humos son los chancas. Uscovilca ya viene, con sus capitanes Asto Huaraca y Tomay Huaraca.","And that smoke is the Chancas. Uscovilca is on his way, with his captains Asto Huaraca and Tomay Huaraca."
 DLG_OPENING_4,Los defenderemos nosotros.,We will defend them.
 DLG_OPENING_5,"Sube por las terrazas. Si sus exploradores ya están aquí, que nos encuentren de pie.","Climb the terraces. If their scouts are already here, let them find us standing."
 DLG_OPENING_6,"Y al subir, detente en la huaca de la ladera. Déjale coca: hoy vamos a necesitar su fuerza.","And on the way up, stop at the huaca on the slope. Leave it coca: today we will need its strength."
@@ -35,6 +35,10 @@ CODEX_HUACA_TITLE,Huaca,Huaca
 CODEX_HUACA_SOURCE,"Bernabé Cobo, Historia del Nuevo Mundo (1653)","Bernabé Cobo, Historia del Nuevo Mundo (1653)"
 CODEX_HUACA_BODY,"Para los pueblos andinos, una huaca era cualquier lugar o cosa donde habitaba lo sagrado: un manantial, una cumbre, una roca de forma extraña. Se le dejaban hojas de coca, chicha o maíz, y se le pedía fuerza y consejo. Más de un siglo después de la guerra, Cobo describió cientos de huacas alrededor del Cusco, ordenadas en líneas que partían del templo del Sol.","For the Andean peoples, a huaca was any place or thing where the sacred dwelt: a spring, a peak, a strangely shaped rock. People left it coca leaves, chicha or maize, and asked it for strength and counsel. More than a century after the war, Cobo described hundreds of huacas around Cusco, laid out in lines that ran from the temple of the Sun."
 CODEX_HUACA_NOTE,La forma de la huaca de Carmenca es licencia del juego.,The shape of the Carmenca huaca is a creative licence.
+CODEX_CHIEFS_TITLE,Los jefes chancas,The Chanca chiefs
+CODEX_CHIEFS_SOURCE,"Betanzos, caps. VI y VII; Sarmiento, caps. XXVI y XXVII","Betanzos, chs. VI and VII; Sarmiento, chs. XXVI and XXVII"
+CODEX_CHIEFS_BODY,"Betanzos cuenta que Uscovilca, señor de los chancas, tenía seis capitanes y marchó él mismo contra el Cusco. Uno de ellos, Tomay Huaraca, le pidió esa empresa, y Uscovilca se la negó: la quería para sí. Sarmiento lo cuenta de otro modo: Uscovilca había muerto tiempo atrás, los chancas llevaban su estatua a la guerra, y los mandaban Asto Huaraca y Tomay Huaraca. Los cronistas no coinciden.","Betanzos tells that Uscovilca, lord of the Chancas, had six captains and marched on Cusco himself. One of them, Tomay Huaraca, asked him for that undertaking, and Uscovilca refused: he wanted it for himself. Sarmiento tells it another way: Uscovilca had died long before, the Chancas carried his statue to war, and Asto Huaraca and Tomay Huaraca led them. The chroniclers do not agree."
+CODEX_CHIEFS_NOTE,Que Asto Huaraca sea capitán de Uscovilca es licencia del juego: une las dos crónicas.,That Asto Huaraca is a captain of Uscovilca is a creative licence: it joins the two chronicles.
 CODEX_WAR_STONE_TITLE,La piedra de la guerra,The war stone
 CODEX_WAR_STONE_SOURCE,"Pedro Cieza de León, El señorío de los incas (h. 1553)","Pedro Cieza de León, El señorío de los incas (c. 1553)"
 CODEX_WAR_STONE_BODY,"Cieza cuenta que en la plaza del Cusco había una piedra de la guerra, puesta en tiempos de Yahuar Huácac, y que antes del asalto de los chancas Inca Yupanqui, como llama él a Cusi, salió a la plaza donde estaba esa piedra. Betanzos habla de otra piedra en la plaza, dorada y con forma de pan de azúcar, puesta ya después de la guerra: los cronistas no coinciden.","Cieza tells that in the square of Cusco there was a war stone, set there in the time of Yahuar Huácac, and that before the Chanca assault Inca Yupanqui, as he calls Cusi, went out to the square where that stone stood. Betanzos speaks of another stone in the square, golden and shaped like a sugarloaf, set there only after the war: the chroniclers do not agree."
@@ -215,7 +219,7 @@ NAME_ANCIANA,Anciana,Old woman
 NAME_GUERRERO,Guerrero,Warrior
 HUB_PEOPLE_ELDER,Mis hijos se fueron con la corte. Yo ya no tengo piernas para ese camino.,My sons left with the court. My legs are too old for that road.
 HUB_PEOPLE_LEFT_BEHIND,Se llevaron lo que podían cargar. Lo demás se quedó aquí.,They took what they could carry. The rest stayed here.
-HUB_PEOPLE_WARRIOR,"Cuando bajen los chancas, será por Carmenca.","When the Chancas come down, it will be through Carmenca."
+HUB_PEOPLE_WARRIOR,"Dicen que Tomay Huaraca pidió venir él a matarte, y que Uscovilca no lo dejó. Te quiere para sí.","They say Tomay Huaraca asked to come and kill you himself, and Uscovilca would not let him. He wants you for himself."
 HUB_PEOPLE_CURACAS,"Los curacas han venido, pero solo a mirar.","The curacas have come, but only to watch."
 HUB_SUPPORT_VALLE,Los depósitos están llenos otra vez. Guardamos una parte para tus hombres.,Our stores are full again. We are keeping a share for your men.
 HUB_SUPPORT_QUILESCACHIS,Los nuestros ya están en casa. Ninguno enseñará el camino a los chancas.,Our men are home. None of them will show the Chancas the way.

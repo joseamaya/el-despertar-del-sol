@@ -98,7 +98,7 @@ Cada entrada del códice lleva una de tres etiquetas:
 | Episodio | Versión del juego | Fuente o licencia |
 | --- | --- | --- |
 | Fecha | c. 1438 | Cronología tradicional (Cabello Valboa); discutida por historiadores |
-| Amenaza chanca | Los chancas, dirigidos por Uscovilca, Astoyhuaraca y Tomayhuaraca, avanzan desde Andahuaylas | Uscovilca vivo y al mando, con Tomayhuaraca de capitán: Betanzos. Astoyhuaraca: Sarmiento. Unirlos es licencia |
+| Amenaza chanca | Los chancas, dirigidos por Uscovilca, Asto Huaraca y Tomay Huaraca, avanzan desde Andahuaylas | Uscovilca vivo y al mando, con Tomay Huaraca de capitán: Betanzos. Asto Huaraca: Sarmiento. Unirlos es licencia |
 | Huida | Viracocha y Urco se retiran a Caquia Xaquixaguana; Cusi Yupanqui se queda con pocos leales | Betanzos |
 | Aliados | Vicaquirao y Apo Mayta lo acompañan desde el principio | Betanzos / Sarmiento; personalidades inventadas |
 | Visión de Susurpuquio | Ocurre la noche antes de la batalla, no después: es la llamada del héroe. La figura es ambigua: ni Sol ni Viracocha declarados | Sarmiento y Molina la sitúan en Susurpuquio; Betanzos, la última noche antes de la batalla; la figura difiere entre cronistas (`HISTORICAL_REFERENCES.md`) |
@@ -107,7 +107,7 @@ Cada entrada del códice lleva una de tres etiquetas:
 | Chañan Cori Coca | Mujer que dirige la defensa del barrio de Choco-Cachona | Santa Cruz Pachacuti; papel ampliado como licencia |
 | Pururaucas | Las piedras se alzan como guerreros en el momento crítico | Varios cronistas; presentación ambigua |
 | Muerte de Uscovilca | Cae en la defensa del Cusco; su imagen sagrada es capturada | La muerte, Betanzos; la imagen, Sarmiento; duelo final como licencia |
-| Segunda batalla | Persecución y batalla final contra Astoyhuaraca y Tomayhuaraca, llamada Yahuarpampa («campo de sangre») | Betanzos la sitúa cerca de Xaquixaguana; los dos jefes son de Sarmiento; el nombre viene de Garcilaso, que atribuye la victoria a Viracocha: licencia |
+| Segunda batalla | Persecución y batalla final contra Asto Huaraca y Tomay Huaraca, llamada Yahuarpampa («campo de sangre») | Betanzos la sitúa cerca de Xaquixaguana; los dos jefes son de Sarmiento; el nombre viene de Garcilaso, que atribuye la victoria a Viracocha: licencia |
 | Pururaucas como huacas | Tras la guerra, las piedras se guardan y veneran en el Cusco | Tradición cronística |
 | Viracocha rechaza el botín | Cusi Yupanqui ofrece los despojos a su padre, que pide que sea Urco quien los pise; Cusi Yupanqui se niega | Betanzos |
 | Urco | Muere en un enfrentamiento con su hermano | Varias versiones; la forma exacta es licencia |
@@ -194,7 +194,7 @@ Joven príncipe, hijo menor de Viracocha, sin derecho a la sucesión. Empieza du
 | Personaje | Rol en el juego |
 | --- | --- |
 | Uscovilca | Líder chanca; jefe final del Capítulo II |
-| Astoyhuaraca y Tomayhuaraca | Capitanes chancas; jefes del Capítulo III |
+| Asto Huaraca y Tomay Huaraca | Capitanes chancas; jefes del Capítulo III |
 | Viracocha Inca | El padre que huye; conflicto emocional, no enemigo |
 | Urco | Heredero oficial; rival político del Capítulo IV |
 
@@ -296,7 +296,7 @@ Máquina de estados por nodos (un nodo por estado) más un coordinador de encuen
 | Hondero chanca | Distancia | Busca altura, mantiene distancia, recarga visible, huye si te acercas | Capítulo II |
 | Escudero chanca | Defensivo | Escudo frontal; obliga a flanquear o usar pesado | Capítulo II |
 | Capitán chanca | Mini-jefe | Escudo, ataques pesados, dos fases | Tras validar el combate |
-| Uscovilca / Astoyhuaraca / Tomayhuaraca | Jefes | Patrones únicos y escenario propio | Capítulos II y III |
+| Uscovilca / Asto Huaraca / Tomay Huaraca | Jefes | Patrones únicos y escenario propio | Capítulos II y III |
 
 ## 8. Progresión y sistema de Apoyo
 
@@ -370,7 +370,7 @@ Cuatro capítulos de 1–2 horas cada uno (5–8 horas en total). La visión de 
 
 - Los curacas que esperaban ahora quieren unirse. Decisiones: a quién aceptar y en qué condiciones.
 - Persecución de los restos chancas; Cusi Yupanqui pasa por el refugio de su padre.
-- **Batalla de Yahuarpampa:** la gran batalla abierta. Jefes: Astoyhuaraca y Tomayhuaraca.
+- **Batalla de Yahuarpampa:** la gran batalla abierta. Jefes: Asto Huaraca y Tomay Huaraca.
 - Escena humanizadora del lado chanca tras la victoria.
 
 ### Capítulo IV — El despertar del Sol
