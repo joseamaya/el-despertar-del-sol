@@ -40,6 +40,8 @@ const ACCEPT: int = 0
 
 ## Set by LevelEntry inside the game shell. Null: nobody offers a mission.
 var progress: ChapterProgress
+## Said at the end of the arrival, by who goes with Cusi (set by HubArrival). Null: nobody.
+var arrival_last: DialogueScript
 var _near: HubTalk
 var _busy: bool = false
 var _objective: String = ""
@@ -69,6 +71,7 @@ func start() -> void:
 	if first:
 		progress.set_flag(ARRIVAL_FLAG)
 		await _play(arrival)
+		await _play(arrival_last)
 		arrival_finished.emit()
 	for id: StringName in back:
 		progress.set_flag(_after_flag(id))
