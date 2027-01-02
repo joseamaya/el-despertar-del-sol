@@ -147,13 +147,56 @@ func test_in_a_fight_they_draw_chancas_away_and_come_back_after() -> void:
 		assert_object(ally.perception.target).is_null()
 
 
-## The lone chanca is Cusi's (DECISIONS/0032).
-func test_a_lone_chanca_stays_his() -> void:
+## The lone chanca keeps going for Cusi, and both men strike at it (DECISIONS/0034).
+func test_both_help_him_with_a_lone_chanca() -> void:
 	await _load(MISSION, true)
 	await _engage(2)
 	var chanca: EnemyController = _arena.alive_enemies()[0]
 	assert_object(_allies.holder_of(chanca)).is_null()
 	assert_object(chanca.perception.target).is_same(_player)
+	assert_object(chanca.director).is_not_null()
+	for ally: EnemyController in _allies.allies():
+		assert_object(ally.perception.target).is_same(chanca)
+	var hitters: Array[Node3D] = []
+	chanca.hurtbox.hit_received.connect(func(info: HitInfo) -> void: hitters.append(info.attacker))
+	var health := _player.get_node(^"Health") as HealthComponent
+	Engine.time_scale = 2.0
+	for i: int in 1800:
+		if not hitters.is_empty():
+			break
+		health.reset()
+		await _frames(1)
+	assert_array(hitters).is_not_empty()
+	assert_array(_allies.allies()).contains(hitters)
+	await _kill_zone()
+	for ally: EnemyController in _allies.allies():
+		assert_object(ally.perception.target).is_null()
+
+
+## Both far behind at once: each comes back to a spot of his own, on the ground.
+func test_two_lost_men_do_not_come_back_to_the_same_spot() -> void:
+	await _load(MISSION, true)
+	var men: Array[EnemyController] = _allies.allies()
+	for i: int in men.size():
+		men[i].global_position = _player.global_position + Vector3(60.0 + 3.0 * i, 0.0, 0.0)
+	await _frames(3)
+	assert_float(men[0].distance_to(men[1].global_position)).is_greater(0.9)
+	await _frames(60)
+	for ally: EnemyController in men:
+		assert_float(ally.distance_to(_player.global_position)).is_less(20.0)
+		assert_float(absf(ally.global_position.y - _player.global_position.y)).is_less(4.0)
+
+
+func test_no_more_than_the_tuning_says_help_at_once() -> void:
+	await _load(MISSION, true)
+	var tuning := _allies.tuning.duplicate() as SupportAlliesTuning
+	tuning.max_helpers = 1
+	_allies.tuning = tuning
+	await _engage(2)
+	var helping: int = 0
+	for ally: EnemyController in _allies.allies():
+		helping += 1 if ally.perception.target != null else 0
+	assert_int(helping).is_equal(1)
 
 
 func test_whoever_falls_is_back_with_the_next_zone() -> void:

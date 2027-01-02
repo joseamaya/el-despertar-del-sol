@@ -39,3 +39,4 @@ que la cite.
 | 0031 | La demo del Capítulo I, también en itch.io | Aceptada |
 | 0032 | Los aliados del ayllu pueden matar | Aceptada · cambia el punto 2 de `0012` |
 | 0033 | Cusi no va solo: la escolta | Aceptada |
+| 0034 | Quien no tiene rival ayuda a Cusi con el suyo | Aceptada · cambia una consecuencia de `0032` |

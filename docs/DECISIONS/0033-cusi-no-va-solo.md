@@ -25,9 +25,9 @@ Valores en `resources/tuning/ally_follow.tres`; quién va, en `resources/tuning/
 
 ## Consecuencias
 - «Ante los curacas» pasa de 5 aliados como máximo a 6.
-- **Contra un solo chanca no ayudan:** es de Cusi, por `0032`. Pasa en un combate de Provisiones y en otro de los presos.
+- **Contra un solo chanca** ayudan a Cusi (`0034`). Pasa en un combate de Provisiones y en otro de los presos.
 - **La dificultad no se ha juzgado:** las misiones se equilibraron para Cusi solo. El bot, que no puede morir, tarda
-  casi lo mismo en los combates de Provisiones: 76 s con escolta y 80 s sin ella (una partida de cada una).
+  casi lo mismo en los combates de Provisiones: 76 s con escolta y 80 s sin ella (una partida de cada una), medido antes de `0034`.
 - **Coste medido:** unas 8 llamadas de dibujo y 0,01 M de primitivas más por combate. Los FPS quedan **sin medir**: había
   otro proyecto usando la GPU y las pasadas, con y sin escolta, no se podían comparar.
 

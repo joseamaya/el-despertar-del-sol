@@ -10,6 +10,11 @@ const MOVING: float = 0.5
 const SWAP_GAIN: float = 1.0
 ## Metres ahead of their place they aim at while Cusi moves.
 const LEAD: float = 1.0
+## Closer than this to another man a spot is taken: two bodies in one place throw each other
+## off the map.
+const ELBOW_ROOM: float = 1.0
+## Spots tried one behind the other before giving up.
+const ROWS: int = 8
 
 var tuning: AllyFollowTuning
 ## Where Cusi is heading (flat, unit).
@@ -27,9 +32,19 @@ func slot(player: PlayerController, index: int, map: RID) -> Vector3:
 	return on_ground(_raw_slot(player, index, _swapped), map)
 
 
-## `metres` behind Cusi as he goes, on the navmesh `map`.
-func behind(player: PlayerController, metres: float, map: RID) -> Vector3:
-	return on_ground(player.global_position - heading * metres, map)
+## A free spot at least `metres` behind Cusi as he goes, on the navmesh `map`: clear of `men`.
+func behind(
+	player: PlayerController, metres: float, map: RID, men: Array[EnemyController]
+) -> Vector3:
+	var side: Vector3 = heading.cross(Vector3.UP)
+	var at: Vector3 = player.global_position
+	for row: int in ROWS:
+		var back: Vector3 = player.global_position - heading * (metres + row * tuning.row_gap)
+		for aside: float in [0.0, tuning.row_gap, -tuning.row_gap]:
+			at = on_ground(back + side * aside, map)
+			if men.all(func(m: EnemyController) -> bool: return m.distance_to(at) > ELBOW_ROOM):
+				return at
+	return at
 
 
 ## The nearest walkable point to `point`, or the same point before the navmesh is ready.

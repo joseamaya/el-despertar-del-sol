@@ -7,7 +7,8 @@ extends Node3D
 ## him between fights (AllyFollow), and in any fight each draws one chanca away. They are
 ## chanca warriors on the player's side with their own data, and their blows can kill
 ## (DECISIONS/0032), slower than the player's. When no free chanca is left facing the
-## player, the nearest drawn one comes back. When reinforcements arrive, the idle ones draw
+## player, the nearest drawn one comes back; whoever has none of his own helps Cusi with his
+## (DECISIONS/0034), which keeps going for Cusi. When reinforcements arrive, the idle ones draw
 ## them away too, but the nearest one still comes for the player (F4 task 12b).
 ## Whoever falls is out until the next checkpoint or zone; nobody is lost for good.
 
@@ -31,6 +32,7 @@ var progress: ChapterProgress
 var _allies: Array[EnemyController] = []
 ## The bodies of those who fell; they go on their own (EnemyDead), or all on a retry.
 var _fallen: Array[Node] = []
+var _help := AllyHelp.new()
 ## Ally -> who he is ("group:number"), so that only the missing ones are brought.
 var _who: Dictionary[EnemyController, String] = {}
 ## Chanca drawn away -> the comunero holding it, and the director it had.
@@ -70,6 +72,7 @@ func _physics_process(_delta: float) -> void:
 		_shared = true
 		_pair_idle()
 	_release_if_alone()
+	_help_cusi()
 	_walk_along()
 
 
@@ -142,14 +145,37 @@ func _missing(walks_along: bool) -> Array[Dictionary]:
 	return out
 
 
+func _help_cusi() -> void:
+	var idle: Array[EnemyController] = []
+	for ally: EnemyController in _allies:
+		if not _pairs.values().has(ally):
+			idle.append(ally)
+	_help.update(idle, _nearest_free(), tuning.max_helpers)
+
+
+## The chanca nearest to Cusi that nobody holds, once the zone has seen him; or null.
+func _nearest_free() -> EnemyController:
+	var best: EnemyController = null
+	if not arena.is_zone_engaged():
+		return best
+	var at: Vector3 = arena.player.global_position
+	for chanca: EnemyController in arena.alive_enemies():
+		if _pairs.has(chanca):
+			continue
+		if best == null or chanca.distance_to(at) < best.distance_to(at):
+			best = chanca
+	return best
+
+
 func _walk_along() -> void:
 	if _follow == null:
 		return
 	var busy: Array[EnemyController] = []
 	busy.assign(_pairs.values())
+	busy.append_array(_help.helpers)
 	var fight: bool = arena.is_zone_engaged()
 	for ally: EnemyController in _follow.update(_allies, busy, arena.player, fight):
-		ally.global_position = _follow.behind(arena.player, tuning.spawn_behind, _map())
+		ally.global_position = _follow.behind(arena.player, tuning.spawn_behind, _map(), _allies)
 		ally.velocity = Vector3.ZERO
 		ally.home_position = ally.global_position
 		ally.reset_physics_interpolation()
@@ -253,6 +279,7 @@ func _on_ally_died(ally: EnemyController) -> void:
 		if _pairs[chanca] == ally:
 			_release(chanca)
 	_allies.erase(ally)
+	_help.helpers.erase(ally)
 	_fallen.append(ally)
 	ally.tree_exiting.connect(_fallen.erase.bind(ally))
 	_who.erase(ally)
@@ -268,7 +295,7 @@ func _on_checkpoint_reached(_marker: StringName) -> void:
 	if not _joined or _follow == null:
 		return
 	for who: Dictionary in _missing(true):
-		var at: Vector3 = _follow.behind(arena.player, tuning.spawn_behind, _map())
+		var at: Vector3 = _follow.behind(arena.player, tuning.spawn_behind, _map(), _allies)
 		_spawn(who, at + Vector3.UP * 0.1)
 
 
@@ -278,6 +305,7 @@ func _on_checkpoint_reached(_marker: StringName) -> void:
 func _on_encounter_started() -> void:
 	_pairs.clear()
 	_directors.clear()
+	_help.helpers.clear()
 	_arrived = false
 	_shared = false
 	if _lost:
