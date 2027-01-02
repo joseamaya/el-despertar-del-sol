@@ -32,8 +32,20 @@ extends Resource
 ## Seconds between changes of circling direction (random in [min, max]).
 @export_range(0.2, 10.0, 0.1, "suffix:s") var strafe_switch_min: float = 1.5
 @export_range(0.2, 10.0, 0.1, "suffix:s") var strafe_switch_max: float = 3.0
-## How long the body stays before disappearing after death.
-@export_range(0.0, 10.0, 0.1, "suffix:s") var corpse_time: float = 1.5
+
+@export_group("Muerte")
+## How long the body stays, at least: after that it goes once the camera does not see it.
+@export_range(0.0, 120.0, 0.5, "suffix:s") var corpse_time: float = 20.0
+## The last blow pushes him back at this speed for this long.
+@export_range(0.0, 8.0, 0.1, "suffix:m/s") var death_push_speed: float = 2.0
+@export_range(0.0, 1.0, 0.05, "suffix:s") var death_push_time: float = 0.25
+## When the body meets the ground in the death clip (its sound).
+@export_range(0.0, 3.0, 0.05, "suffix:s") var death_land_time: float = 0.75
+@export_range(0.5, 3.0, 0.05) var death_clip_speed: float = 1.35
+## When the hand lets the weapon go.
+@export_range(0.0, 3.0, 0.05, "suffix:s") var death_drop_time: float = 0.35
+## How far to his right it ends up, clear of his legs.
+@export_range(0.0, 2.0, 0.05, "suffix:m") var death_drop_aside: float = 0.35
 
 @export_group("Ataque")
 ## Picked at random. Telegraph = windup (GDD §6.5: 0.6–0.8 s for a basic enemy).

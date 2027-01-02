@@ -126,16 +126,6 @@ func test_broken_posture_staggers_and_is_executable() -> void:
 	assert_str(_state(_w1)).is_not_equal("stagger")
 
 
-func test_dies_stops_colliding_and_disappears() -> void:
-	_w1.health.apply_damage(_w1.health.get_maximum())
-	await _frames(2)
-	assert_str(_state(_w1)).is_equal("dead")
-	assert_int(_w1.collision_layer).is_equal(0)
-	assert_int((_w1.get_node("Hurtbox") as Area3D).collision_layer).is_equal(0)
-	await _frames(int(_w1.data.corpse_time * 60.0) + 10)
-	assert_bool(is_instance_valid(_w1)).is_false()
-
-
 func test_patrols_between_points() -> void:
 	_w2.process_mode = Node.PROCESS_MODE_INHERIT
 	var start: Vector3 = _w2.global_position

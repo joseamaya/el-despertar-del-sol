@@ -16,6 +16,9 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactPlate_light_000.ogg" id="14_1h3ao"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactPlate_light_001.ogg" id="15_sghnv"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactPlate_light_002.ogg" id="16_emiyf"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactSoft_medium_000.ogg" id="17_fall0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactSoft_medium_001.ogg" id="18_fall1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_impact/impactSoft_medium_002.ogg" id="19_fall2"]
 
 [resource]
 script = ExtResource("13_yqq2o")
@@ -24,3 +27,4 @@ hit_heavy = Array[AudioStream]([ExtResource("10_gr5eh"), ExtResource("11_1qctf")
 blocked = Array[AudioStream]([ExtResource("1_xsh6u"), ExtResource("2_x2dch"), ExtResource("3_gf5pp")])
 telegraph = Array[AudioStream]([ExtResource("14_1h3ao"), ExtResource("15_sghnv"), ExtResource("16_emiyf")])
 death = Array[AudioStream]([ExtResource("4_5dqn7"), ExtResource("5_eimgw"), ExtResource("6_epman")])
+fall = Array[AudioStream]([ExtResource("17_fall0"), ExtResource("18_fall1"), ExtResource("19_fall2")])

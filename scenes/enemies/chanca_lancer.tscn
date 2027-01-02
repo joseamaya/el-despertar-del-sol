@@ -54,4 +54,12 @@ telegraphs = [NodePath("../AttackTelegraph"), NodePath("../Visual/Model/Armature
 [node name="Guard" parent="."]
 data = ExtResource("5_data")
 
+[node name="WeaponDrop" parent="." node_paths=PackedStringArray("weapon", "holder")]
+weapon = NodePath("../Visual/Model/Armature/GeneralSkeleton/ThrustPose/Lanza")
+holder = NodePath("../Visual/Model/Armature/GeneralSkeleton/ThrustPose")
+butt = 0.9
+tip = 1.66
+butt_radius = 0.02
+tip_radius = 0.03
+
 [editable path="Visual/Model/Armature/GeneralSkeleton/ThrustPose/Lanza"]

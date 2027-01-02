@@ -6,7 +6,7 @@ extends Node3D
 signal sound_played(event: StringName)
 
 const EVENTS: Array[StringName] = [
-	&"hit", &"hit_heavy", &"blocked", &"parried", &"evaded", &"telegraph", &"death"
+	&"hit", &"hit_heavy", &"blocked", &"parried", &"evaded", &"telegraph", &"death", &"fall"
 ]
 
 @export var sounds: CombatAudioSet
@@ -15,6 +15,7 @@ const EVENTS: Array[StringName] = [
 @export var player_defense: DefenseComponent
 @export var guard: EnemyGuard
 @export var enemy_combat: EnemyCombat
+@export var enemy_dead: EnemyDead
 
 var last_event: StringName = &""
 var _players: Dictionary = {}
@@ -50,6 +51,8 @@ func _ready() -> void:
 		guard.blocked.connect(_on_event.bind(&"blocked"))
 	if enemy_combat != null:
 		enemy_combat.attack_started.connect(_on_attack_started)
+	if enemy_dead != null:
+		enemy_dead.body_landed.connect(play.bind(&"fall"))
 
 
 ## Plays one of the event's variants. Unknown or empty events are ignored.

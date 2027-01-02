@@ -168,24 +168,21 @@ func test_whoever_falls_is_back_with_the_next_zone() -> void:
 	_slice.checkpoint_reached.emit(&"Checkpoint2")
 	await _frames(3)
 	assert_int(_allies.allies().size()).is_equal(2)
-	# The corpse goes on its own, and nothing else changes.
-	Engine.time_scale = 4.0
-	await _frames(int(fallen.data.corpse_time * 60.0) + 10)
-	assert_bool(is_instance_valid(fallen)).is_false()
-	assert_int(_allies.allies().size()).is_equal(2)
 
 
 func test_after_a_defeat_they_start_again_beside_him_whole() -> void:
 	await _load(MISSION, true)
 	await _engage(3)
 	var before: Array[EnemyController] = _allies.allies().duplicate()
-	before[0].health.apply_damage(before[0].health.get_maximum())
+	var fallen: EnemyController = before[0]
+	fallen.health.apply_damage(fallen.health.get_maximum())
 	var health := _player.get_node(^"Health") as HealthComponent
 	health.apply_damage(health.get_maximum())
 	await _frames(10)
 	_arena.reset_encounter()
 	await _frames(5)
 	assert_int(_allies.allies().size()).is_equal(2)
+	assert_bool(is_instance_valid(fallen)).is_false()
 	assert_float(_farthest()).is_less(4.5)
 	for ally: EnemyController in _allies.allies():
 		assert_float(ally.health.current).is_equal(ally.health.get_maximum())

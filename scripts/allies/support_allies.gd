@@ -29,6 +29,8 @@ var progress: ChapterProgress
 
 ## The ones standing.
 var _allies: Array[EnemyController] = []
+## The bodies of those who fell; they go on their own (EnemyDead), or all on a retry.
+var _fallen: Array[Node] = []
 ## Ally -> who he is ("group:number"), so that only the missing ones are brought.
 var _who: Dictionary[EnemyController, String] = {}
 ## Chanca drawn away -> the comunero holding it, and the director it had.
@@ -251,6 +253,8 @@ func _on_ally_died(ally: EnemyController) -> void:
 		if _pairs[chanca] == ally:
 			_release(chanca)
 	_allies.erase(ally)
+	_fallen.append(ally)
+	ally.tree_exiting.connect(_fallen.erase.bind(ally))
 	_who.erase(ally)
 
 
@@ -280,6 +284,9 @@ func _on_encounter_started() -> void:
 		_lost = false
 		for ally: EnemyController in _allies:
 			ally.queue_free()
+		for body: Node in _fallen.duplicate():
+			body.queue_free()
+		_fallen.clear()
 		_allies.clear()
 		_who.clear()
 		if _joined:
