@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://resources/enemies/comunero.tres" id="2_data"]
 [ext_resource type="Resource" path="res://resources/characters/comunero.tres" id="3_look"]
 [ext_resource type="Script" path="res://scripts/allies/support_ally_group.gd" id="4_group"]
+[ext_resource type="Resource" path="res://resources/tuning/ally_follow.tres" id="6_follow"]
 
 [sub_resource type="Resource" id="Group_carmenca"]
 script = ExtResource("4_group")
@@ -15,4 +16,5 @@ ayllu = &"ayllu_carmenca"
 script = ExtResource("1_tuning")
 data = ExtResource("2_data")
 groups = Array[ExtResource("4_group")]([SubResource("Group_carmenca")])
+follow = ExtResource("6_follow")
 look = ExtResource("3_look")

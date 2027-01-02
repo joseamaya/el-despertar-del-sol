@@ -18,6 +18,27 @@ static func follow_slot(
 	return leader - ahead * distance + side * offset
 
 
+## The place of companion `index` of those who walk at the leader's sides (F15): pairs, one
+## each side `aside` metres away, `behind` metres back; each pair `row_gap` behind the last.
+## `swapped`: the first one takes the other side.
+static func flank_slot(
+	leader: Vector3,
+	forward: Vector3,
+	index: int,
+	aside: float,
+	behind: float,
+	row_gap: float,
+	swapped: bool = false
+) -> Vector3:
+	var ahead := Vector3(forward.x, 0.0, forward.z)
+	if ahead.length_squared() < 0.0001:
+		ahead = Vector3.FORWARD
+	ahead = ahead.normalized()
+	var right: bool = (index % 2 == 0) != swapped
+	var side: Vector3 = ahead.cross(Vector3.UP) * (1.0 if right else -1.0)
+	return leader - ahead * (behind + floorf(index * 0.5) * row_gap) + side * aside
+
+
 ## Whether a Chanca at `enemy` goes for the person at `person`: Cusi, at `leader`, is
 ## farther than `protect` from them and the Chanca is within `threat` of them.
 static func threatens(

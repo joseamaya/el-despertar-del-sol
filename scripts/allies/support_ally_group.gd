@@ -12,6 +12,12 @@ extends Resource
 @export var min_level: SupportLedger.Level = SupportLedger.Level.SYMPATHIZER
 @export var flag: StringName = &""
 @export var without_flag: StringName = &""
+## They come only while this ayllu is below `min_level`: the loyal warrior who goes with Cusi
+## when nobody from Carmenca does (F15).
+@export var unless_ayllu: StringName = &""
+## They walk with Cusi from the start of the level and fight in every zone, instead of
+## running in when one of the tuning's zones sees him (F15).
+@export var walks_along: bool = false
 ## Their outfit; null: the tuning's.
 @export var look: CharacterLook
 
@@ -21,7 +27,11 @@ extends Resource
 func comes(slice: SliceDirector, support: SupportLedger, progress: ChapterProgress) -> bool:
 	if slice_flag != &"" and slice != null and slice.has_flag(slice_flag):
 		return true
-	if ayllu == &"" or support == null or support.level(ayllu) < min_level:
+	if support == null or (ayllu == &"" and unless_ayllu == &""):
+		return false
+	if ayllu != &"" and support.level(ayllu) < min_level:
+		return false
+	if unless_ayllu != &"" and support.level(unless_ayllu) >= min_level:
 		return false
 	if flag != &"" and (progress == null or not progress.has_flag(flag)):
 		return false

@@ -35,6 +35,7 @@ de 110 s: en una pelea normal no habría matado nunca.
   mata, el encuentro termina igual.
 - **Sin cambiar:** un aliado que acaba con su chanca, o al que se lo quitan, se retira y no ayuda a Cusi con el suyo.
   Un jugador de la F5 lo pidió (`docs/fases/F5-resultados.md`, O1); es otra decisión.
+  **Cambiado por `0034`** (2027-01-02): ahora sí ayuda.
 
 ## Cuándo revisarla
 - Al jugarla: si los aliados matan demasiado, se baja `damage`; si no se nota, se sube o se acorta la pausa.
