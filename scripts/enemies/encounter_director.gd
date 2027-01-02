@@ -34,6 +34,14 @@ func register(enemy: Node3D) -> void:
 	enemy.tree_exiting.connect(_on_member_exiting.bind(enemy))
 
 
+## Out of the fight (he fell): no turn to attack, and the others do not keep clear of him.
+func unregister(enemy: Node3D) -> void:
+	if not _members.has(enemy):
+		return
+	enemy.tree_exiting.disconnect(_on_member_exiting.bind(enemy))
+	_on_member_exiting(enemy)
+
+
 ## Grants a token if one is free and the last grant was long enough ago. Holding one
 ## already counts as granted.
 func request_token(enemy: Node3D) -> bool:

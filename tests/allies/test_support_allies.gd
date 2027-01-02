@@ -163,9 +163,8 @@ func test_a_comunero_kills_its_chanca_in_the_fight() -> void:
 	await _frames(3)
 	assert_object(_allies.holder_of(chanca)).is_null()
 	assert_bool(_arena.is_zone_won(PASS)).is_false()
-	# The body goes like any other.
-	await _frames(int(chanca.data.corpse_time * 60.0 / TIME_SCALE) + 10)
-	assert_bool(is_instance_valid(chanca)).is_false()
+	# He stays down like any other (test_enemy_dead).
+	assert_bool(is_instance_valid(chanca)).is_true()
 
 
 func test_the_zone_goes_on_and_is_won_when_a_comunero_kills_the_last_one() -> void:

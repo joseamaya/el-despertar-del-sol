@@ -164,3 +164,18 @@ func test_zones_without_reinforcements_are_won_at_once() -> void:
 	await _kill_all()
 	assert_array(won).is_equal([1])
 	assert_bool(_arena.is_wave_pending()).is_false()
+
+
+## The fallen of a zone stay when the next one starts (F15), and go with a retry.
+func test_the_fallen_stay_when_the_next_zone_starts() -> void:
+	_arena.start_zone(1)
+	await _frames(3)
+	var fallen: EnemyController = _arena.alive_enemies()[0]
+	await _kill_all()
+	_arena.start_zone(2)
+	await _frames(3)
+	assert_bool(is_instance_valid(fallen)).is_true()
+	assert_array(_arena.alive_enemies()).not_contains([fallen])
+	_arena.reset_encounter()
+	await _frames(3)
+	assert_bool(is_instance_valid(fallen)).is_false()
