@@ -50,3 +50,14 @@ func test_arrived_only_when_everyone_is_inside() -> void:
 	assert_bool(EscortRules.all_within(inside, Vector3.ZERO, 3.0)).is_true()
 	inside.append(Vector3(4, 0, 0))
 	assert_bool(EscortRules.all_within(inside, Vector3.ZERO, 3.0)).is_false()
+
+
+func test_companions_walk_in_pairs_at_the_sides() -> void:
+	var at: Callable = func(i: int, swapped: bool) -> Vector3:
+		return EscortRules.flank_slot(
+			Vector3(10, 0, 0), Vector3(0, 3, -2), i, 2.0, 1.0, 1.5, swapped
+		)
+	assert_vector(at.call(0, false)).is_equal_approx(Vector3(12, 0, 1), Vector3.ONE * 0.001)
+	assert_vector(at.call(1, false)).is_equal_approx(Vector3(8, 0, 1), Vector3.ONE * 0.001)
+	assert_vector(at.call(2, false)).is_equal_approx(Vector3(12, 0, 2.5), Vector3.ONE * 0.001)
+	assert_vector(at.call(0, true)).is_equal_approx(Vector3(8, 0, 1), Vector3.ONE * 0.001)

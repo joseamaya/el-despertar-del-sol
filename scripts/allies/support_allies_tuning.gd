@@ -12,6 +12,8 @@ extends Resource
 ## They appear this far behind the player (downhill, where the player came from).
 @export_range(4.0, 40.0, 0.5, "suffix:m") var spawn_behind: float = 12.0
 @export_range(0.5, 5.0, 0.1, "suffix:m") var spawn_spread: float = 1.6
+## How they walk with Cusi when they are not fighting.
+@export var follow: AllyFollowTuning
 ## How they look unless their group says otherwise: the comunero's outfit (task 10).
 @export var look: CharacterLook
 ## Banner the first time they arrive (translation key).

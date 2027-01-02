@@ -43,6 +43,8 @@ está sin aprobar.
 | 28 | Un solo Cusco: la ladera de Carmenca vista desde el prólogo; gente y sombras en la ciudad vista desde Carmenca (pedida el 2026-12-29, `F15-un-solo-cusco.md`) | Hecha, pendiente de tu revisión |
 | 29 | Los aliados del ayllu pueden matar chancas (pedida el 2026-12-29, `DECISIONS/0032`) | Hecha, falta jugarla y ajustar los valores |
 | 30 | Los jefes chancas: Asto Huaraca y Tomay Huaraca nombrados en Carmenca, rumor en el centro y entrada del códice (pedida el 2026-12-30, `HISTORICAL_REFERENCES.md`) | Hecha, textos aprobados el 2026-12-30 |
+| 32 | La escolta: los hombres de Carmenca, o un guerrero leal, van con Cusi en las misiones (pedida el 2027-01-02, `DECISIONS/0033`) | Hecha, falta jugarla y ajustar los valores |
+| 33 | El centro, sobre la misma ciudad del prólogo (pedida el 2027-01-02) | Después de la 32 |
 
 ## Decisiones que se te piden
 1. **Al jugar la muestra:** qué se queda, qué se suaviza y qué se quita.

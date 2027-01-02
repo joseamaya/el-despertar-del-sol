@@ -1,22 +1,25 @@
 extends GdUnitTestSuite
 ## Who fights at Cusi's side (F10 task 9): a group comes with its level flag (Carmenca's
-## llamas) or with its ayllu's Apoyo and the chapter flags it asks. Only Carmenca and «Ante
-## los curacas» bring men: the other levels built on Carmenca bring nobody, even with the
-## pass's ayllu won (before, its comuneros would have joined the third fight of missions A
-## and B).
+## llamas) or with its ayllu's Apoyo and the chapter flags it asks. Two men of Carmenca walk
+## with him in every mission of the curacas, or one loyal warrior if he did not help them
+## (F15, DECISIONS/0033); the prologue, the hub and Susurpuquio bring nobody.
 
 const CHAPTER: String = "res://resources/chapters/capitulo_1.tres"
 const WITH_ALLIES: Dictionary[String, String] = {
 	"res://scenes/levels/carmenca.tscn": "res://resources/tuning/support_allies.tres",
 	"res://scenes/levels/mision_combate.tscn": "res://resources/tuning/support_allies_curacas.tres",
 }
+const ESCORT: String = "res://resources/tuning/support_allies_escolta.tres"
+const WITH_ESCORT: Array[String] = [
+	"res://scenes/levels/mision_provisiones.tscn",
+	"res://scenes/levels/mision_presos.tscn",
+	"res://scenes/levels/mision_disputa.tscn",
+]
 const WITHOUT: Array[String] = [
 	"res://scenes/levels/prologo.tscn",
 	"res://scenes/levels/centro.tscn",
 	"res://scenes/levels/mision_esbozo.tscn",
-	"res://scenes/levels/mision_provisiones.tscn",
-	"res://scenes/levels/mision_presos.tscn",
-	"res://scenes/levels/mision_disputa.tscn",
+	"res://scenes/levels/susurpuquio.tscn",
 ]
 
 var _support: SupportLedger
@@ -64,7 +67,7 @@ func test_the_curacas_send_two_of_the_road_if_they_stayed_one_if_some_left() -> 
 	var men: Callable = func() -> int:
 		var n: int = 0
 		for g: SupportAllyGroup in tuning.groups:
-			n += g.count if g.comes(null, _support, _progress) else 0
+			n += g.count if not g.walks_along and g.comes(null, _support, _progress) else 0
 		return n
 	assert_int(men.call()).is_equal(2)
 	_progress.set_flag(&"disputa_irse")
@@ -72,11 +75,40 @@ func test_the_curacas_send_two_of_the_road_if_they_stayed_one_if_some_left() -> 
 	assert_array(tuning.zones).contains_exactly([1, 2])
 
 
-func test_only_carmenca_and_the_slope_bring_men() -> void:
+## Who walks with Cusi, by what he did at Carmenca: never nobody inside the chapter.
+func test_two_of_carmenca_walk_with_him_or_one_loyal_warrior() -> void:
+	for path: String in [ESCORT, WITH_ALLIES.values()[1]]:
+		var tuning := load(path) as SupportAlliesTuning
+		assert_object(tuning.follow).is_not_null()
+		var support := SupportLedger.new((load(CHAPTER) as ChapterData).support)
+		var walking: Callable = func() -> Array[SupportAllyGroup]:
+			return tuning.groups.filter(
+				func(g: SupportAllyGroup) -> bool:
+					return g.walks_along and g.comes(null, support, _progress)
+			)
+		var alone: Array[SupportAllyGroup] = walking.call()
+		assert_int(alone.size()).is_equal(1)
+		assert_int(alone[0].count).is_equal(1)
+		assert_str(alone[0].look.resource_path).ends_with("loyal_warrior.tres")
+		support.gain(&"ayllu_carmenca")
+		var helped: Array[SupportAllyGroup] = walking.call()
+		assert_int(helped.size()).is_equal(1)
+		assert_int(helped[0].count).is_equal(2)
+		for g: SupportAllyGroup in tuning.groups:
+			if g.walks_along:
+				assert_bool(g.comes(null, null, null)).is_false()
+
+
+func test_each_level_brings_its_own_men() -> void:
 	for path: String in WITH_ALLIES:
 		var level: Node = (load(path) as PackedScene).instantiate()
 		var allies := level.find_child("SupportAllies") as SupportAllies
 		assert_str(allies.tuning.resource_path).is_equal(WITH_ALLIES[path])
+		level.free()
+	for path: String in WITH_ESCORT:
+		var level: Node = (load(path) as PackedScene).instantiate()
+		var allies := level.find_child("SupportAllies") as SupportAllies
+		assert_str(allies.tuning.resource_path).is_equal(ESCORT)
 		level.free()
 	for path: String in WITHOUT:
 		var level: Node = (load(path) as PackedScene).instantiate()

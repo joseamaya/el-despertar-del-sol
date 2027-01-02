@@ -5,6 +5,8 @@
 [ext_resource type="Resource" path="res://resources/characters/comunero.tres" id="3_look"]
 [ext_resource type="Script" path="res://scripts/allies/support_ally_group.gd" id="4_group"]
 [ext_resource type="Resource" path="res://resources/characters/armed_comunero.tres" id="5_armed"]
+[ext_resource type="Resource" path="res://resources/tuning/ally_follow.tres" id="6_follow"]
+[ext_resource type="Resource" path="res://resources/characters/loyal_warrior.tres" id="7_loyal"]
 
 [sub_resource type="Resource" id="Group_valle"]
 script = ExtResource("4_group")
@@ -31,12 +33,21 @@ look = ExtResource("5_armed")
 
 [sub_resource type="Resource" id="Group_carmenca"]
 script = ExtResource("4_group")
+count = 2
 ayllu = &"ayllu_carmenca"
+walks_along = true
+
+[sub_resource type="Resource" id="Group_leal"]
+script = ExtResource("4_group")
+unless_ayllu = &"ayllu_carmenca"
+walks_along = true
+look = ExtResource("7_loyal")
 
 [resource]
 script = ExtResource("1_tuning")
 data = ExtResource("2_data")
-groups = Array[ExtResource("4_group")]([SubResource("Group_valle"), SubResource("Group_quilescachis"), SubResource("Group_camino_stay"), SubResource("Group_camino_leave"), SubResource("Group_carmenca")])
+groups = Array[ExtResource("4_group")]([SubResource("Group_valle"), SubResource("Group_quilescachis"), SubResource("Group_camino_stay"), SubResource("Group_camino_leave"), SubResource("Group_carmenca"), SubResource("Group_leal")])
 zones = PackedInt32Array(1, 2)
+follow = ExtResource("6_follow")
 look = ExtResource("3_look")
 notice = &"NOTICE_ALLIES_CURACAS"

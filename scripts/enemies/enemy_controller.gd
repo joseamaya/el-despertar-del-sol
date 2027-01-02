@@ -28,6 +28,9 @@ const ARRIVE_DISTANCE: float = 0.4
 @export var patrol_points: Array[Vector3] = []
 
 var home_position: Vector3 = Vector3.ZERO
+## How fast it goes home. 0: at its walking pace. Whoever walks with Cusi keeps up with him
+## this way (AllyFollow).
+var home_speed: float = 0.0
 var _desired: Vector3 = Vector3.ZERO
 var _face_point: Vector3 = Vector3.ZERO
 var _has_face_point: bool = false

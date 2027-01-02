@@ -177,7 +177,8 @@ func test_the_curacas_who_back_cusi_watch_and_their_men_come() -> void:
 		assert_bool(enemy.perception.has_target()).is_true()
 	assert_int(lancers).is_equal(2)
 	assert_bool(_allies.has_arrived()).is_true()
-	assert_int(_allies.allies().size()).is_equal(2)
+	# The two curacas' men, and the loyal warrior who walks with Cusi (F15).
+	assert_int(_allies.allies().size()).is_equal(3)
 	assert_int(_armed_allies()).is_equal(2)
 	assert_array(_notices).contains([&"NOTICE_ALLIES_CURACAS"])
 
@@ -189,7 +190,8 @@ func test_the_men_come_again_to_the_second_fight_without_a_second_notice() -> vo
 	await _engage()
 	assert_int(_arena.alive_enemies().size()).is_equal(4)
 	assert_bool(_allies.has_arrived()).is_true()
-	assert_int(_allies.allies().size()).is_equal(2)
+	# The two curacas' men, and the loyal warrior who walks with Cusi (F15).
+	assert_int(_allies.allies().size()).is_equal(3)
 	assert_int(_notices.count(&"NOTICE_ALLIES_CURACAS")).is_equal(1)
 
 
@@ -218,14 +220,15 @@ func test_the_mission_goes_on_when_the_allies_kill_every_scout() -> void:
 func test_the_valley_curaca_speaks_when_the_road_village_did_not_stay() -> void:
 	await _load([&"provisiones", &"disputa"], [&"disputa_irse"])
 	assert_array(_watching()).contains_exactly([0, 2])
-	assert_int(_allies.coming().size()).is_equal(2)
+	# With the loyal warrior (F15): nobody from Carmenca came.
+	assert_int(_allies.coming().size()).is_equal(3)
 	assert_int(_armed_allies()).is_equal(2)
 	assert_str(await _ending_line()).is_equal(tr(&"DLG_SHOW_END_VALLEY_1"))
 
 
 func test_the_road_curaca_speaks_when_his_men_stayed() -> void:
 	await _load([&"presos", &"disputa", &"carmenca"], [&"disputa_quedarse"])
-	# One of the Quilescachis, two of the road, and one comunero of the pass.
+	# One of the Quilescachis, two of the road, and the two of the pass who walk with him.
 	assert_int(_armed_allies()).is_equal(3)
 	assert_int(_allies.coming().size()).is_equal(3)
 	assert_str(await _ending_line()).is_equal(tr(&"DLG_SHOW_END_ROAD_1"))

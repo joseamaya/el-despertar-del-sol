@@ -38,3 +38,4 @@ que la cite.
 | 0030 | Muestra de realismo cinematográfico en Carmenca | Aprobada y extendida a todos los niveles; cambia el estilo del GDD |
 | 0031 | La demo del Capítulo I, también en itch.io | Aceptada |
 | 0032 | Los aliados del ayllu pueden matar | Aceptada · cambia el punto 2 de `0012` |
+| 0033 | Cusi no va solo: la escolta | Aceptada |

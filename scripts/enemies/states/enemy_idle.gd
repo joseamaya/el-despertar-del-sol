@@ -13,7 +13,8 @@ func physics_update(_delta: float) -> StringName:
 		return &"alert"
 	if not enemy.patrol_points.is_empty():
 		return &"patrol"
-	enemy.move_to(enemy.home_position, enemy.data.walk_speed)
+	var speed: float = enemy.home_speed if enemy.home_speed > 0.0 else enemy.data.walk_speed
+	enemy.move_to(enemy.home_position, speed)
 	return &""
 
 
