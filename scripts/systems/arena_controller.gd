@@ -134,7 +134,7 @@ func reset_encounter() -> void:
 ## Zone mode: spawns the enemies of zone `zone` (1-based), which becomes the active one.
 func start_zone(zone: int) -> void:
 	assert(is_zoned() and zone >= 1 and zone <= zone_sizes.size(), "Arena: no zone %d." % zone)
-	_clear_enemies()
+	_clear_enemies(true)
 	_new_attempt()
 	active_zone = zone
 	_spawn_zone(zone)
@@ -206,11 +206,17 @@ func _hunt() -> void:
 			sense.alert_to(sense.target.global_position)
 
 
-func _clear_enemies() -> void:
+## With `keep_fallen`, the bodies of the last fight stay where they are and go on their own.
+func _clear_enemies(keep_fallen: bool = false) -> void:
+	var fallen: Array[EnemyController] = []
 	for enemy: EnemyController in _enemies:
-		if is_instance_valid(enemy):
+		if not is_instance_valid(enemy):
+			continue
+		if keep_fallen and enemy.is_dead():
+			fallen.append(enemy)
+		else:
 			enemy.queue_free()
-	_enemies.clear()
+	_enemies = fallen
 
 
 func _spawn_zone(zone: int) -> void:

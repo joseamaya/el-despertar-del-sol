@@ -44,6 +44,7 @@ está sin aprobar.
 | 29 | Los aliados del ayllu pueden matar chancas (pedida el 2026-12-29, `DECISIONS/0032`) | Hecha, falta jugarla y ajustar los valores |
 | 30 | Los jefes chancas: Asto Huaraca y Tomay Huaraca nombrados en Carmenca, rumor en el centro y entrada del códice (pedida el 2026-12-30, `HISTORICAL_REFERENCES.md`) | Hecha, textos aprobados el 2026-12-30 |
 | 31 | La respuesta que rechaza ayudar con las llamas en Carmenca ya no habla del Cusco como si Cusi viniera de lejos (pedida el 2027-01-02) | Hecha, texto aprobado el 2027-01-02 |
+| 32 | La muerte de los chancas: se hundían bajo el suelo y desaparecían a los 1,5 s; ahora ceden al golpe, sueltan el arma, caen y quedan tendidos (pedida el 2027-01-02) | Hecha, falta jugarla y ajustar los tiempos |
 
 ## Decisiones que se te piden
 1. **Al jugar la muestra:** qué se queda, qué se suaviza y qué se quita.

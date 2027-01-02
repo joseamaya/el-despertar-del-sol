@@ -11,6 +11,8 @@ extends Resource
 ## Audible attack warning at the start of the windup (GDD §12.4).
 @export var telegraph: Array[AudioStream] = []
 @export var death: Array[AudioStream] = []
+## The body meeting the ground.
+@export var fall: Array[AudioStream] = []
 
 ## Hits with at least this posture damage use `hit_heavy`.
 @export_range(0.0, 200.0, 1.0) var heavy_threshold: float = 20.0

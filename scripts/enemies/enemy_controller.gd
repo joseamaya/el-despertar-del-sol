@@ -6,6 +6,8 @@ extends CharacterBody3D
 const ACCELERATION: float = 20.0
 const GRAVITY: float = 20.0
 const ARRIVE_DISTANCE: float = 0.4
+## Physics layer of the ground and the walls.
+const WORLD_MASK: int = 1
 
 @export var data: EnemyData
 @export var nav_agent: NavigationAgent3D
