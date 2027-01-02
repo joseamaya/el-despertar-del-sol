@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 
 const SCENE: String = "res://scenes/levels/centro.tscn"
 const CHAPTER: String = "res://resources/chapters/capitulo_1.tres"
+const SUPPORT: String = "res://resources/support/capitulo_1_apoyo.tres"
 
 var _runner: GdUnitSceneRunner
 var _talks: HubTalks
@@ -88,3 +89,46 @@ func test_the_prompt_is_clear_of_the_lines_in_passing() -> void:
 	var label := prompt.find_children("*", "Label", true, false)[0] as Label
 	assert_bool(line.is_visible_in_tree() and label.is_visible_in_tree()).is_true()
 	assert_bool(line.get_global_rect().intersects(label.get_global_rect())).is_false()
+
+
+## Plays the arrival with Carmenca's ayllu on Cusi's side or not; the last line heard.
+func _last_line(carmenca: bool) -> DialogueLine:
+	var ledger := SupportLedger.new(load(SUPPORT) as SupportTuning)
+	if carmenca:
+		ledger.gain(&"ayllu_carmenca")
+	(_runner.find_child("SupportAllies") as SupportAllies).support = ledger
+	_talks.arrival_delay = 0.0
+	var heard: Array[DialogueLine] = [null]
+	_dialogue.line_shown.connect(func(_i: int) -> void: heard[0] = _dialogue.current_line())
+	_talks.start()
+	for i: int in 60:
+		if _dialogue.is_playing():
+			_dialogue.advance()
+		await get_tree().process_frame
+	return heard[0]
+
+
+## DECISIONS/0033: who goes with Cusi on the missions says so, and is there to be seen.
+func test_a_man_of_carmenca_says_they_go_with_him() -> void:
+	var line: DialogueLine = await _last_line(true)
+	assert_str(String(line.text)).is_equal("HUB_ESCORT_CARMENCA")
+	_assert_companion_is(line.speaker)
+
+
+func test_without_carmenca_the_loyal_warrior_speaks() -> void:
+	var line: DialogueLine = await _last_line(false)
+	assert_str(String(line.text)).is_equal("HUB_ESCORT_LOYAL")
+	_assert_companion_is(line.speaker)
+
+
+func test_the_companion_is_hidden_after_the_first_visit() -> void:
+	_talks.progress.set_flag(HubTalks.ARRIVAL_FLAG)
+	assert_object(await _last_line(true)).is_null()
+	assert_bool((_runner.scene().get_node(^"Acompanante") as Node3D).visible).is_false()
+
+
+func _assert_companion_is(speaker: StringName) -> void:
+	var man := _runner.scene().get_node(^"Acompanante") as SectorNpc
+	assert_bool(man.visible and man.is_walking()).is_true()
+	var framing := _runner.find_child("DialogueFraming") as DialogueFraming
+	assert_object(framing.body_of(speaker)).is_same(man)

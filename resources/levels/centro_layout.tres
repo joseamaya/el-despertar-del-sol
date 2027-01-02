@@ -25,6 +25,7 @@ ending = Vector2(22, 52)
 cusco_view = Vector2(30, 620)
 points = Dictionary[StringName, Vector2]({
 &"ApoMayta": Vector2(-5, -4),
+&"Acompanante": Vector2(7, 0),
 &"Curaca_valle": Vector2(-21, -22),
 &"Curaca_quilescachis": Vector2(-21, 22),
 &"Curaca_camino": Vector2(21, -22),

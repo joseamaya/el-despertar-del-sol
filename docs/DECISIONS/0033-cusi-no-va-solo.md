@@ -20,6 +20,12 @@ agente, pendientes de que los juegue
    hombres de los curacas lo siguen entre los dos combates.
 7. **Sigue solo** en el prólogo, hasta encontrar a Vicaquirao, y en Susurpuquio, como cuenta Betanzos (cap. VII). En el
    centro, los de Carmenca están en la plaza.
+8. **Uno de ellos lo dice en el centro,** la primera vez que Cusi llega (textos aprobados por el desarrollador el
+   2027-01-02). Habla el que irá con él en las misiones:
+   - Comunero: «Nos devolviste las llamas, señor. Donde vayas, iremos contigo.»
+   - Guerrero leal: «Vicaquirao me manda contigo, señor. No andarás solo.»
+
+![Las dos frases](../img/f15/escolta-frases.jpg)
 
 Valores en `resources/tuning/ally_follow.tres`; quién va, en `resources/tuning/support_allies_escolta.tres`.
 

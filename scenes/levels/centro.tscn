@@ -35,6 +35,9 @@
 
 [ext_resource type="Script" path="res://scripts/chapter/hub_arrival.gd" id="93_arrival"]
 [ext_resource type="Resource" path="res://resources/tuning/dialogue_shot.tres" id="99_shot"]
+[ext_resource type="Resource" path="res://resources/tuning/support_allies_escolta.tres" id="94_escort"]
+[ext_resource type="Resource" path="res://resources/dialogue/centro/escolta_carmenca.tres" id="95_carmenca"]
+[ext_resource type="Resource" path="res://resources/dialogue/centro/escolta_leal.tres" id="96_loyal"]
 
 [node name="Centro" instance=ExtResource("1_carmenca")]
 
@@ -70,13 +73,18 @@ people = [NodePath("../ApoMayta"), NodePath("../CuracaValle"), NodePath("../Cura
 hub_talks = NodePath("../HubTalks")
 crowds = [NodePath("../Crowd"), NodePath("../SupportCrowd")]
 
-[node name="HubArrival" type="Node" parent="." node_paths=PackedStringArray("talks", "level", "player", "people")]
+[node name="HubArrival" type="Node" parent="." node_paths=PackedStringArray("talks", "level", "player", "people", "support_allies", "companion")]
 script = ExtResource("93_arrival")
 talks = NodePath("../HubTalks")
 level = NodePath("../SectorLevel")
 player = NodePath("../Player")
 people = [NodePath("../Vicaquirao"), NodePath("../ApoMayta")]
 spots = PackedVector2Array(-14.9, -47.4, -11.3, -46.8)
+escort = ExtResource("94_escort")
+escort_lines = Array[ExtResource("90_dscript")]([ExtResource("95_carmenca"), ExtResource("96_loyal")])
+support_allies = NodePath("../SupportAllies")
+companion = NodePath("../Acompanante")
+companion_spot = Vector2(-12.2, -50.8)
 
 [node name="PassingLine" parent="." node_paths=PackedStringArray("more_crowds")]
 more_crowds = [NodePath("../SupportCrowd")]
@@ -96,6 +104,14 @@ speaker = &"NAME_APO_MAYTA"
 look = ExtResource("7_apo")
 
 [node name="Model" parent="ApoMayta" instance=ExtResource("6_model")]
+
+[node name="Acompanante" type="Node3D" parent="." node_paths=PackedStringArray("level")]
+visible = false
+script = ExtResource("5_npc")
+level = NodePath("../SectorLevel")
+marker = &"Acompanante"
+
+[node name="Model" parent="Acompanante" instance=ExtResource("6_model")]
 
 [node name="CuracaValle" type="Node3D" parent="." node_paths=PackedStringArray("level", "face")]
 script = ExtResource("5_npc")
@@ -151,4 +167,4 @@ tuning = ExtResource("90_allies")
 
 [node name="DialogueFraming" parent="." node_paths=PackedStringArray("cast")]
 tuning = ExtResource("99_shot")
-cast = [NodePath("../Vicaquirao"), NodePath("../ApoMayta"), NodePath("../CuracaValle"), NodePath("../CuracaQuilescachis"), NodePath("../CuracaCamino")]
+cast = [NodePath("../Vicaquirao"), NodePath("../ApoMayta"), NodePath("../CuracaValle"), NodePath("../CuracaQuilescachis"), NodePath("../CuracaCamino"), NodePath("../Acompanante")]
