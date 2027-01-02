@@ -27,7 +27,9 @@ más publicarla: la página abre y las dos descargas son idénticas a la build.
   probados (el centro solo se cargó). En Presos, una de seis partidas se atascó: el bot empujaba en línea recta contra
   `Preso_2`, que estaba entre él y `Preso_1`. Un jugador lo rodea; el arreglo sería del bot.
 - [ ] **Decidir si la `0.8.2-demo` reemplaza a la `0.8-demo`.** Exportada el 2027-01-02 en `build/demo-itch/0.8.2-demo/`, de
-  `main` en `91a2958` (PR #252) más el cambio de versión. Lleva lo de la `0.8.1-demo`, que no se llegó a subir (Asto Huaraca
+  `main` en `99f2b1c`, ya con la escolta de Cusi (PR #253); la primera exportación de ese día, sin ella, está en
+  `anteriores/0.8.2-demo-sin-escolta/`. El bot terminó en la build de Linux las cuatro misiones con escolta, y la de los
+  presos también con el guerrero leal. Lleva lo de la `0.8.1-demo`, que no se llegó a subir (Asto Huaraca
   y Tomay Huaraca en los diálogos y en el códice, frases al pasar que no se cortan), y dos arreglos: los chancas caen y quedan
   tendidos en vez de hundirse bajo el suelo, y la respuesta que rechaza las llamas. Sin subir. `DECISIONS/0031` pide no
   cambiar la build mientras se reparte, salvo un fallo que impida terminar: subirla sería otra excepción.
